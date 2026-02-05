@@ -1,9 +1,9 @@
 from .base import BaseTF
 from .mv_imputer import ImputationTF
 from .normalizer import StandardScalerTF
-from .discretizer import KBinsTF, QuantileTF
+from .discretizer import DiscretizerTF, KBinsTF, QuantileTF
 from .feature_selector import FeatureSelectionTF
-from .outlier_cleaner import ZScoreOutlierTF
+from .outlier_cleaner import OutlierCleanerTF, ZScoreOutlierTF
 from .identity import IdentityTF
 from .pca import PCATF
 from .smote import SMOTETF
@@ -13,9 +13,11 @@ __all__ = [
     "ImputationTF",
     "StandardScalerTF",
     "KBinsTF",
+    "DiscretizerTF",
     "QuantileTF",
     "FeatureSelectionTF",
     "ZScoreOutlierTF",
+    "OutlierCleanerTF",
     "IdentityTF",
     "PCATF",
     "SMOTETF",

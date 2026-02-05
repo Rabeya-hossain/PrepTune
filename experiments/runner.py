@@ -69,16 +69,57 @@ if __name__ == "__main__":
 
     model_spec = {"name": "logreg", "params": {"max_iter": 3000}}
 
-    search_space = [
-        [("feature_selection", fs)]
-        for fs in range(5, 501, 50)
+    import numpy as np
+    from itertools import product
+
+    imputation_vals = ["mean", "median", "mode", 5, 7, 9]   # mean/median/mode or KNN k
+    normalizers = ["ZS", "MM", "MA", "RS"]
+    outlier_methods = [
+        ("ZS", 4),
+        ("ZS", 3),
+        ("ZS", 2),
+        ("MAD", 3),
+        ("MAD", 2.5),
+        ("MAD", 2),
+        ("IQR", 2),
+        ("IQR", 1.5),
+        ("IQR", 1),
+        ("identity", None),   # keep identity as “no cleaning”
+    ]
+    discretizers = [
+        ("uniform", 5),
+        ("uniform", 10),
+        ("uniform", 20),
+        ("quantile", 5),
+        ("quantile", 10),
+        ("quantile", 20),
+        ("identity", None),   # keep identity as “no discretization”
     ]
 
-    best_pt, best_acc, history = run_ucb_search(
-        "madelon",
-        search_space,
-        model_spec,
-        budget=10,
-        initial_sample=80,
-    )
-    print(best_pt, best_acc)
+    search_space = []
+    for im, norm, oc, disc in product(imputation_vals, normalizers, outlier_methods, discretizers):
+        pipeline = [
+            ("imputation", im),
+            ("scaler", norm),
+            ("cleaning_outliers", oc) if oc[0] != "identity" else ("identity", None),
+            ("discretizer", {"n_bins": disc[1], "strategy": disc[0]}) if disc[0] != "identity" else ("identity", None),
+        ]
+        search_space.append(pipeline)
+    
+    DATASET = ["../baselines/DiffPrep/data/abalone/data.csv",
+               "../baselines/DiffPrep/data/obesity/data.csv",
+               "../baselines/DiffPrep/data/ada_prior/data.csv",
+               "../baselines/DiffPrep/data/house_prices/data.csv",
+                "../baselines/DiffPrep/data/pbcseq/data.csv",
+                "../baselines/DiffPrep/data/wall_robot_nav/data.csv"
+               ]
+    for data in DATASET:
+        print(f"Running UCB search on dataset: {data}")
+        best_pt, best_acc, history = run_ucb_search(
+            data,
+            search_space,
+            model_spec,
+            budget=10,
+            initial_sample=100,
+        )
+        print(best_pt, best_acc)

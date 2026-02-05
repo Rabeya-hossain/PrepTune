@@ -7,10 +7,19 @@ class Pipeline:
 
     def fit_transform(self, X, y=None):
         for tf in self.tfs:
-            out = tf.fit_transform(X, y)
+            if getattr(tf, "requires_y", False):
+                out = tf.fit_transform(X, y)
+            else:
+                try:
+                    out = tf.fit_transform(X, y)
+                except TypeError:
+                    out = tf.fit_transform(X)
             if out is None:
                 return None
-            X, y = out
+            if isinstance(out, tuple) and len(out) == 2:
+                X, y = out
+            else:
+                X = out
         return X, y
 
     def transform(self, X):

@@ -10,28 +10,41 @@ def lhs_like_sample(points: List, n: int, rng: np.random.Generator):
         return list(points)
 
     ops = [op for op, _ in points[0]]
-    values = {op: list(dict.fromkeys(p[i][1] for p in points)) for i, op in enumerate(ops)}
+    def _key(v):
+        if isinstance(v, dict):
+            return tuple(sorted((k, _key(val)) for k, val in v.items()))
+        if isinstance(v, (list, tuple)):
+            return tuple(_key(x) for x in v)
+        return v
+
+    values = {
+        i: list(dict.fromkeys(_key(p[i][1]) for p in points))
+        for i in range(len(points[0]))
+    }
 
     lhs = {}
-    for op in ops:
-        vals = np.array(values[op])
+    for stage_idx in range(len(points[0])):
+        vals = list(values[stage_idx])
         k = len(vals)
         bins = np.linspace(0, k, n + 1, dtype=int)
         picks = []
-        for i in range(n):
-            lo = bins[i]
-            hi = max(bins[i + 1], lo + 1)
+        for j in range(n):
+            lo = bins[j]
+            hi = max(bins[j + 1], lo + 1)
             hi = min(hi, k)
             idx = rng.integers(lo, hi)
             picks.append(vals[idx])
         rng.shuffle(picks)
-        lhs[op] = picks
+        lhs[stage_idx] = picks
 
     scores = []
     for idx, p in enumerate(points):
         score = 0
-        for i, (op, val) in enumerate(p):
-            score += abs(values[op].index(val) - values[op].index(lhs[op][idx % n]))
+        for stage_idx, (_, val) in enumerate(p):
+            score += abs(
+                values[stage_idx].index(_key(val))
+                - values[stage_idx].index(lhs[stage_idx][idx % n])
+            )
         scores.append((score, idx))
 
     scores.sort(key=lambda x: x[0])

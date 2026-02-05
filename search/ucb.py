@@ -26,6 +26,8 @@ def ucb_cluster_search(
     refine_additional_ratio: float = 0.3,
     ucb_c: float = 1.0,
 ):
+    import warnings
+    warnings.filterwarnings("ignore")
     rng = np.random.default_rng(random_state)
     all_points = list(search_space)
 
@@ -86,7 +88,9 @@ def ucb_cluster_search(
             return float("inf")
         return mean + ucb_c * np.sqrt(np.log(total + 1) / n)
 
+    print(f"[UCB] Sampling initial points: {min(initial_sample, len(all_points))}")
     init_pts = sample(all_points, min(initial_sample, len(all_points)))
+    print(f"[UCB] Clustering initial points into {initial_clusters} clusters")
     init_clusters_map = cluster_points(init_pts, initial_clusters)
 
     clusters = []
@@ -106,6 +110,7 @@ def ucb_cluster_search(
         clusters.append({"points": pts, "mean": mean, "n": n})
 
     while budget > 0:
+        print(f"[UCB] Budget remaining: {budget} | total evals: {total_evals}")
         best_cluster = max(
             clusters,
             key=lambda c: ucb(c["mean"], c["n"], total_evals),
@@ -114,6 +119,7 @@ def ucb_cluster_search(
         if len(best_cluster["points"]) <= 1:
             break
 
+        print(f"[UCB] Refining best cluster into {refine_clusters} sub-clusters")
         children = cluster_points(
             best_cluster["points"],
             refine_clusters,
@@ -122,6 +128,7 @@ def ucb_cluster_search(
         clusters.remove(best_cluster)
 
         for pts in children.values():
+            print(f"[UCB] Evaluating up to {refine_per_cluster} points in a sub-cluster")
             for pt in sample(pts, refine_per_cluster):
                 if budget <= 0:
                     break

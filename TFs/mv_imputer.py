@@ -22,8 +22,13 @@ class ImputationTF(BaseTF):
         return KNNImputer(n_neighbors=int(self.param))
 
     def fit_transform(self, X, y=None):
+        if self.param == "identity":
+            self.imputer = None
+            return X, y
         self.imputer = self._build()
         return self.imputer.fit_transform(X), y
 
     def transform(self, X):
+        if self.imputer is None:
+            return X
         return self.imputer.transform(X)

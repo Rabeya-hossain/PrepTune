@@ -49,4 +49,5 @@ def lhs_like_sample(points: List, n: int, rng: np.random.Generator):
 
     scores.sort(key=lambda x: x[0])
     selected_idx = [idx for _, idx in scores[:n]]
+    # print("sampled points:", [points[i] for i in selected_idx])
     return [points[i] for i in selected_idx]

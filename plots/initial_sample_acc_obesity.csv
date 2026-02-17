@@ -1,0 +1,101 @@
+point,val_accuracy,test_accuracy,valid
+"[('cleaning_outliers', ('ZS', 2)), ('scaler', 'RS'), ('discretizer', {'n_bins': 10, 'strategy': 'quantile', 'columns': [0, 1, 2, 3]})]",0.781991,0.796690,1
+"[('cleaning_outliers', ('IQR', 1.5)), ('scaler', 'RS'), ('discretizer', {'n_bins': 5, 'strategy': 'uniform', 'columns': [0, 1, 2, 3]})]",0.706161,0.737589,1
+"[('cleaning_outliers', ('IQR', 1.5)), ('scaler', 'MA'), ('discretizer', {'n_bins': 20, 'strategy': 'uniform', 'columns': [0, 1, 2, 3]})]",0.803318,0.810875,1
+"[('cleaning_outliers', ('ZS', 3)), ('scaler', 'RS'), ('discretizer', {'n_bins': 5, 'strategy': 'quantile', 'columns': [0, 1, 2, 3]})]",0.824645,0.810875,1
+"[('cleaning_outliers', ('ZS', 2)), ('scaler', 'RS'), ('identity', None)]",0.831754,0.843972,1
+"[('cleaning_outliers', ('MAD', 2)), ('scaler', 'MM'), ('discretizer', {'n_bins': 20, 'strategy': 'quantile', 'columns': [0, 1, 2, 3]})]",0.748815,0.754137,1
+"[('cleaning_outliers', ('MAD', 2.5)), ('scaler', 'MA'), ('identity', None)]",0.736967,0.744681,1
+"[('cleaning_outliers', ('ZS', 2)), ('scaler', 'ZS'), ('discretizer', {'n_bins': 20, 'strategy': 'quantile', 'columns': [0, 1, 2, 3]})]",0.803318,0.799054,1
+"[('cleaning_outliers', ('MAD', 2)), ('scaler', 'ZS'), ('discretizer', {'n_bins': 10, 'strategy': 'uniform', 'columns': [0, 1, 2, 3]})]",0.687204,0.690307,1
+"[('cleaning_outliers', ('ZS', 3)), ('scaler', 'RS'), ('discretizer', {'n_bins': 20, 'strategy': 'quantile', 'columns': [0, 1, 2, 3]})]",0.827014,0.813239,1
+"[('cleaning_outliers', ('IQR', 1.5)), ('scaler', 'RS'), ('discretizer', {'n_bins': 20, 'strategy': 'quantile', 'columns': [0, 1, 2, 3]})]",0.815166,0.799054,1
+"[('cleaning_outliers', ('ZS', 4)), ('scaler', 'MM'), ('discretizer', {'n_bins': 10, 'strategy': 'quantile', 'columns': [0, 1, 2, 3]})]",0.853081,0.834515,1
+"[('cleaning_outliers', ('MAD', 3)), ('scaler', 'MM'), ('discretizer', {'n_bins': 20, 'strategy': 'quantile', 'columns': [0, 1, 2, 3]})]",0.746445,0.761229,1
+"[('cleaning_outliers', ('IQR', 1.5)), ('scaler', 'MM'), ('discretizer', {'n_bins': 5, 'strategy': 'quantile', 'columns': [0, 1, 2, 3]})]",0.798578,0.770686,1
+"[('cleaning_outliers', ('ZS', 3)), ('scaler', 'MA'), ('discretizer', {'n_bins': 30, 'strategy': 'quantile', 'columns': [0, 1, 2, 3]})]",0.827014,0.815603,1
+"[('cleaning_outliers', ('IQR', 2)), ('scaler', 'MA'), ('discretizer', {'n_bins': 10, 'strategy': 'uniform', 'columns': [0, 1, 2, 3]})]",0.810427,0.796690,1
+"[('cleaning_outliers', ('ZS', 4)), ('scaler', 'ZS'), ('identity', None)]",0.869668,0.862884,1
+"[('cleaning_outliers', ('ZS', 3)), ('scaler', 'ZS'), ('discretizer', {'n_bins': 20, 'strategy': 'uniform', 'columns': [0, 1, 2, 3]})]",0.843602,0.827423,1
+"[('cleaning_outliers', ('ZS', 3)), ('scaler', 'ZS'), ('discretizer', {'n_bins': 5, 'strategy': 'quantile', 'columns': [0, 1, 2, 3]})]",0.824645,0.810875,1
+"[('cleaning_outliers', ('MAD', 3)), ('scaler', 'ZS'), ('discretizer', {'n_bins': 10, 'strategy': 'uniform', 'columns': [0, 1, 2, 3]})]",0.746445,0.747045,1
+"[('cleaning_outliers', ('MAD', 2.5)), ('scaler', 'ZS'), ('discretizer', {'n_bins': 20, 'strategy': 'uniform', 'columns': [0, 1, 2, 3]})]",0.767773,0.777778,1
+"[('cleaning_outliers', ('MAD', 2.5)), ('scaler', 'ZS'), ('discretizer', {'n_bins': 10, 'strategy': 'quantile', 'columns': [0, 1, 2, 3]})]",0.729858,0.730496,1
+"[('cleaning_outliers', ('MAD', 2)), ('scaler', 'ZS'), ('discretizer', {'n_bins': 30, 'strategy': 'quantile', 'columns': [0, 1, 2, 3]})]",0.729858,0.744681,1
+"[('cleaning_outliers', ('IQR', 1.5)), ('scaler', 'ZS'), ('discretizer', {'n_bins': 10, 'strategy': 'uniform', 'columns': [0, 1, 2, 3]})]",0.803318,0.815603,1
+"[('cleaning_outliers', ('IQR', 1.5)), ('scaler', 'ZS'), ('discretizer', {'n_bins': 30, 'strategy': 'quantile', 'columns': [0, 1, 2, 3]})]",0.815166,0.820331,1
+"[('identity', None), ('scaler', 'ZS'), ('discretizer', {'n_bins': 5, 'strategy': 'uniform', 'columns': [0, 1, 2, 3]})]",0.770142,0.789598,1
+"[('cleaning_outliers', ('ZS', 4)), ('scaler', 'RS'), ('discretizer', {'n_bins': 10, 'strategy': 'uniform', 'columns': [0, 1, 2, 3]})]",0.829384,0.839243,1
+"[('cleaning_outliers', ('ZS', 2)), ('scaler', 'RS'), ('discretizer', {'n_bins': 5, 'strategy': 'quantile', 'columns': [0, 1, 2, 3]})]",0.777251,0.791962,1
+"[('cleaning_outliers', ('MAD', 3)), ('scaler', 'RS'), ('discretizer', {'n_bins': 10, 'strategy': 'uniform', 'columns': [0, 1, 2, 3]})]",0.746445,0.747045,1
+"[('cleaning_outliers', ('MAD', 2.5)), ('scaler', 'RS'), ('discretizer', {'n_bins': 5, 'strategy': 'uniform', 'columns': [0, 1, 2, 3]})]",0.684834,0.687943,1
+"[('cleaning_outliers', ('MAD', 2.5)), ('scaler', 'RS'), ('discretizer', {'n_bins': 10, 'strategy': 'quantile', 'columns': [0, 1, 2, 3]})]",0.729858,0.730496,1
+"[('cleaning_outliers', ('MAD', 2)), ('scaler', 'RS'), ('discretizer', {'n_bins': 10, 'strategy': 'uniform', 'columns': [0, 1, 2, 3]})]",0.687204,0.690307,1
+"[('cleaning_outliers', ('IQR', 2)), ('scaler', 'RS'), ('discretizer', {'n_bins': 5, 'strategy': 'uniform', 'columns': [0, 1, 2, 3]})]",0.691943,0.725768,1
+"[('cleaning_outliers', ('IQR', 2)), ('scaler', 'RS'), ('discretizer', {'n_bins': 30, 'strategy': 'quantile', 'columns': [0, 1, 2, 3]})]",0.808057,0.820331,1
+"[('cleaning_outliers', ('IQR', 1)), ('scaler', 'RS'), ('discretizer', {'n_bins': 5, 'strategy': 'quantile', 'columns': [0, 1, 2, 3]})]",0.800948,0.770686,1
+"[('cleaning_outliers', ('IQR', 1)), ('scaler', 'RS'), ('discretizer', {'n_bins': 30, 'strategy': 'quantile', 'columns': [0, 1, 2, 3]})]",0.803318,0.806147,1
+"[('identity', None), ('scaler', 'RS'), ('discretizer', {'n_bins': 10, 'strategy': 'uniform', 'columns': [0, 1, 2, 3]})]",0.841232,0.851064,1
+"[('cleaning_outliers', ('ZS', 4)), ('scaler', 'MM'), ('identity', None)]",0.869668,0.862884,1
+"[('cleaning_outliers', ('ZS', 2)), ('scaler', 'MM'), ('discretizer', {'n_bins': 30, 'strategy': 'quantile', 'columns': [0, 1, 2, 3]})]",0.803318,0.806147,1
+"[('cleaning_outliers', ('MAD', 3)), ('scaler', 'MM'), ('discretizer', {'n_bins': 10, 'strategy': 'uniform', 'columns': [0, 1, 2, 3]})]",0.746445,0.747045,1
+"[('cleaning_outliers', ('MAD', 3)), ('scaler', 'MM'), ('discretizer', {'n_bins': 20, 'strategy': 'uniform', 'columns': [0, 1, 2, 3]})]",0.779621,0.784870,1
+"[('cleaning_outliers', ('MAD', 2)), ('scaler', 'MM'), ('discretizer', {'n_bins': 20, 'strategy': 'uniform', 'columns': [0, 1, 2, 3]})]",0.734597,0.706856,1
+"[('cleaning_outliers', ('IQR', 2)), ('scaler', 'MA'), ('discretizer', {'n_bins': 5, 'strategy': 'uniform', 'columns': [0, 1, 2, 3]})]",0.691943,0.725768,1
+"[('cleaning_outliers', ('IQR', 1)), ('scaler', 'MA'), ('discretizer', {'n_bins': 10, 'strategy': 'quantile', 'columns': [0, 1, 2, 3]})]",0.793839,0.834515,1
+"[('identity', None), ('scaler', 'MA'), ('discretizer', {'n_bins': 20, 'strategy': 'uniform', 'columns': [0, 1, 2, 3]})]",0.831754,0.806147,1
+"[('identity', None), ('scaler', 'MA'), ('discretizer', {'n_bins': 5, 'strategy': 'quantile', 'columns': [0, 1, 2, 3]})]",0.815166,0.817967,1
+"[('cleaning_outliers', ('MAD', 3)), ('scaler', 'ZS'), ('discretizer', {'n_bins': 5, 'strategy': 'uniform', 'columns': [0, 1, 2, 3]})]",0.651659,0.654846,1
+"[('cleaning_outliers', ('MAD', 3)), ('scaler', 'ZS'), ('discretizer', {'n_bins': 5, 'strategy': 'quantile', 'columns': [0, 1, 2, 3]})]",0.729858,0.704492,1
+"[('cleaning_outliers', ('MAD', 2.5)), ('scaler', 'ZS'), ('discretizer', {'n_bins': 10, 'strategy': 'uniform', 'columns': [0, 1, 2, 3]})]",0.732227,0.728132,1
+"[('cleaning_outliers', ('ZS', 4)), ('scaler', 'RS'), ('discretizer', {'n_bins': 5, 'strategy': 'quantile', 'columns': [0, 1, 2, 3]})]",0.824645,0.810875,1
+"[('cleaning_outliers', ('ZS', 3)), ('scaler', 'RS'), ('discretizer', {'n_bins': 5, 'strategy': 'uniform', 'columns': [0, 1, 2, 3]})]",0.736967,0.782506,1
+"[('cleaning_outliers', ('ZS', 3)), ('scaler', 'RS'), ('discretizer', {'n_bins': 10, 'strategy': 'quantile', 'columns': [0, 1, 2, 3]})]",0.857820,0.836879,1
+"[('cleaning_outliers', ('ZS', 2)), ('scaler', 'RS'), ('discretizer', {'n_bins': 30, 'strategy': 'quantile', 'columns': [0, 1, 2, 3]})]",0.803318,0.806147,1
+"[('cleaning_outliers', ('MAD', 2.5)), ('scaler', 'RS'), ('discretizer', {'n_bins': 10, 'strategy': 'uniform', 'columns': [0, 1, 2, 3]})]",0.732227,0.728132,1
+"[('cleaning_outliers', ('MAD', 2.5)), ('scaler', 'RS'), ('discretizer', {'n_bins': 20, 'strategy': 'uniform', 'columns': [0, 1, 2, 3]})]",0.767773,0.777778,1
+"[('cleaning_outliers', ('MAD', 2.5)), ('scaler', 'RS'), ('discretizer', {'n_bins': 30, 'strategy': 'quantile', 'columns': [0, 1, 2, 3]})]",0.791469,0.784870,1
+"[('cleaning_outliers', ('IQR', 1)), ('scaler', 'RS'), ('identity', None)]",0.862559,0.860520,1
+"[('identity', None), ('scaler', 'RS'), ('discretizer', {'n_bins': 5, 'strategy': 'quantile', 'columns': [0, 1, 2, 3]})]",0.815166,0.817967,1
+"[('cleaning_outliers', ('ZS', 2)), ('scaler', 'MM'), ('discretizer', {'n_bins': 10, 'strategy': 'quantile', 'columns': [0, 1, 2, 3]})]",0.781991,0.796690,1
+"[('cleaning_outliers', ('MAD', 2.5)), ('scaler', 'MM'), ('discretizer', {'n_bins': 30, 'strategy': 'quantile', 'columns': [0, 1, 2, 3]})]",0.791469,0.784870,1
+"[('cleaning_outliers', ('MAD', 2)), ('scaler', 'MM'), ('identity', None)]",0.675355,0.671395,1
+"[('cleaning_outliers', ('IQR', 1.5)), ('scaler', 'MM'), ('discretizer', {'n_bins': 30, 'strategy': 'quantile', 'columns': [0, 1, 2, 3]})]",0.815166,0.820331,1
+"[('cleaning_outliers', ('IQR', 1.5)), ('scaler', 'MM'), ('identity', None)]",0.869668,0.874704,1
+"[('cleaning_outliers', ('IQR', 1)), ('scaler', 'MM'), ('discretizer', {'n_bins': 20, 'strategy': 'uniform', 'columns': [0, 1, 2, 3]})]",0.812796,0.810875,1
+"[('cleaning_outliers', ('IQR', 1)), ('scaler', 'MM'), ('discretizer', {'n_bins': 30, 'strategy': 'quantile', 'columns': [0, 1, 2, 3]})]",0.803318,0.806147,1
+"[('cleaning_outliers', ('ZS', 4)), ('scaler', 'MA'), ('discretizer', {'n_bins': 5, 'strategy': 'quantile', 'columns': [0, 1, 2, 3]})]",0.824645,0.810875,1
+"[('cleaning_outliers', ('ZS', 3)), ('scaler', 'MA'), ('discretizer', {'n_bins': 20, 'strategy': 'quantile', 'columns': [0, 1, 2, 3]})]",0.827014,0.813239,1
+"[('cleaning_outliers', ('ZS', 2)), ('scaler', 'MA'), ('discretizer', {'n_bins': 10, 'strategy': 'quantile', 'columns': [0, 1, 2, 3]})]",0.781991,0.796690,1
+"[('cleaning_outliers', ('MAD', 3)), ('scaler', 'MA'), ('discretizer', {'n_bins': 10, 'strategy': 'quantile', 'columns': [0, 1, 2, 3]})]",0.732227,0.787234,1
+"[('cleaning_outliers', ('MAD', 2.5)), ('scaler', 'MA'), ('discretizer', {'n_bins': 10, 'strategy': 'uniform', 'columns': [0, 1, 2, 3]})]",0.732227,0.728132,1
+"[('cleaning_outliers', ('MAD', 2)), ('scaler', 'MA'), ('discretizer', {'n_bins': 10, 'strategy': 'quantile', 'columns': [0, 1, 2, 3]})]",0.696682,0.685579,1
+"[('cleaning_outliers', ('IQR', 2)), ('scaler', 'MA'), ('discretizer', {'n_bins': 30, 'strategy': 'quantile', 'columns': [0, 1, 2, 3]})]",0.808057,0.820331,1
+"[('cleaning_outliers', ('ZS', 2)), ('scaler', 'ZS'), ('discretizer', {'n_bins': 10, 'strategy': 'quantile', 'columns': [0, 1, 2, 3]})]",0.781991,0.796690,1
+"[('cleaning_outliers', ('MAD', 2)), ('scaler', 'ZS'), ('identity', None)]",0.675355,0.671395,1
+"[('cleaning_outliers', ('IQR', 2)), ('scaler', 'ZS'), ('discretizer', {'n_bins': 20, 'strategy': 'uniform', 'columns': [0, 1, 2, 3]})]",0.810427,0.784870,1
+"[('cleaning_outliers', ('IQR', 2)), ('scaler', 'ZS'), ('discretizer', {'n_bins': 10, 'strategy': 'quantile', 'columns': [0, 1, 2, 3]})]",0.819905,0.803783,1
+"[('cleaning_outliers', ('IQR', 1.5)), ('scaler', 'ZS'), ('discretizer', {'n_bins': 5, 'strategy': 'quantile', 'columns': [0, 1, 2, 3]})]",0.798578,0.770686,1
+"[('cleaning_outliers', ('IQR', 1)), ('scaler', 'ZS'), ('discretizer', {'n_bins': 30, 'strategy': 'quantile', 'columns': [0, 1, 2, 3]})]",0.803318,0.806147,1
+"[('cleaning_outliers', ('IQR', 1)), ('scaler', 'ZS'), ('discretizer', {'n_bins': 20, 'strategy': 'quantile', 'columns': [0, 1, 2, 3]})]",0.805687,0.801418,1
+"[('identity', None), ('scaler', 'ZS'), ('discretizer', {'n_bins': 10, 'strategy': 'quantile', 'columns': [0, 1, 2, 3]})]",0.838863,0.841608,1
+"[('identity', None), ('scaler', 'ZS'), ('discretizer', {'n_bins': 20, 'strategy': 'quantile', 'columns': [0, 1, 2, 3]})]",0.822275,0.827423,1
+"[('cleaning_outliers', ('ZS', 2)), ('scaler', 'RS'), ('discretizer', {'n_bins': 5, 'strategy': 'uniform', 'columns': [0, 1, 2, 3]})]",0.753555,0.749409,1
+"[('cleaning_outliers', ('ZS', 2)), ('scaler', 'RS'), ('discretizer', {'n_bins': 20, 'strategy': 'quantile', 'columns': [0, 1, 2, 3]})]",0.803318,0.799054,1
+"[('cleaning_outliers', ('MAD', 3)), ('scaler', 'RS'), ('discretizer', {'n_bins': 5, 'strategy': 'quantile', 'columns': [0, 1, 2, 3]})]",0.729858,0.704492,1
+"[('cleaning_outliers', ('MAD', 2)), ('scaler', 'RS'), ('discretizer', {'n_bins': 5, 'strategy': 'quantile', 'columns': [0, 1, 2, 3]})]",0.654028,0.666667,1
+"[('cleaning_outliers', ('MAD', 2)), ('scaler', 'RS'), ('identity', None)]",0.675355,0.671395,1
+"[('cleaning_outliers', ('IQR', 2)), ('scaler', 'RS'), ('discretizer', {'n_bins': 10, 'strategy': 'quantile', 'columns': [0, 1, 2, 3]})]",0.819905,0.803783,1
+"[('cleaning_outliers', ('IQR', 1.5)), ('scaler', 'RS'), ('discretizer', {'n_bins': 10, 'strategy': 'uniform', 'columns': [0, 1, 2, 3]})]",0.803318,0.815603,1
+"[('cleaning_outliers', ('IQR', 1)), ('scaler', 'RS'), ('discretizer', {'n_bins': 5, 'strategy': 'uniform', 'columns': [0, 1, 2, 3]})]",0.718009,0.718676,1
+"[('cleaning_outliers', ('ZS', 3)), ('scaler', 'MM'), ('discretizer', {'n_bins': 10, 'strategy': 'uniform', 'columns': [0, 1, 2, 3]})]",0.836493,0.853428,1
+"[('cleaning_outliers', ('ZS', 3)), ('scaler', 'MM'), ('discretizer', {'n_bins': 20, 'strategy': 'quantile', 'columns': [0, 1, 2, 3]})]",0.827014,0.813239,1
+"[('cleaning_outliers', ('MAD', 3)), ('scaler', 'MM'), ('discretizer', {'n_bins': 5, 'strategy': 'quantile', 'columns': [0, 1, 2, 3]})]",0.729858,0.704492,1
+"[('cleaning_outliers', ('MAD', 3)), ('scaler', 'MM'), ('discretizer', {'n_bins': 30, 'strategy': 'quantile', 'columns': [0, 1, 2, 3]})]",0.751185,0.782506,1
+"[('cleaning_outliers', ('IQR', 2)), ('scaler', 'MM'), ('discretizer', {'n_bins': 5, 'strategy': 'uniform', 'columns': [0, 1, 2, 3]})]",0.691943,0.725768,1
+"[('cleaning_outliers', ('IQR', 2)), ('scaler', 'MM'), ('discretizer', {'n_bins': 10, 'strategy': 'quantile', 'columns': [0, 1, 2, 3]})]",0.819905,0.803783,1
+"[('cleaning_outliers', ('IQR', 2)), ('scaler', 'MM'), ('identity', None)]",0.874408,0.874704,1
+"[('cleaning_outliers', ('IQR', 1.5)), ('scaler', 'MM'), ('discretizer', {'n_bins': 10, 'strategy': 'uniform', 'columns': [0, 1, 2, 3]})]",0.803318,0.815603,1
+"[('cleaning_outliers', ('IQR', 1)), ('scaler', 'MM'), ('discretizer', {'n_bins': 10, 'strategy': 'quantile', 'columns': [0, 1, 2, 3]})]",0.793839,0.834515,1
+"[('identity', None), ('scaler', 'MM'), ('discretizer', {'n_bins': 5, 'strategy': 'uniform', 'columns': [0, 1, 2, 3]})]",0.770142,0.789598,1
+"[('cleaning_outliers', ('ZS', 3)), ('scaler', 'MA'), ('discretizer', {'n_bins': 10, 'strategy': 'uniform', 'columns': [0, 1, 2, 3]})]",0.836493,0.853428,1

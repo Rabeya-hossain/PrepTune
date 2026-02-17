@@ -1,0 +1,5 @@
+point,val_accuracy,test_accuracy,valid
+"[('imputation', 'mean'), ('identity', None), ('scaler', 'ZS'), ('identity', None)]",0.873288,0.897260,1
+"[('imputation', 'mean'), ('identity', None), ('scaler', 'RS'), ('identity', None)]",0.873288,0.897260,1
+"[('imputation', 'mean'), ('identity', None), ('scaler', 'MM'), ('identity', None)]",0.873288,0.897260,1
+"[('imputation', 'mean'), ('identity', None), ('scaler', 'MA'), ('identity', None)]",0.873288,0.897260,1

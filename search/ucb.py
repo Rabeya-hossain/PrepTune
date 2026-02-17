@@ -24,7 +24,7 @@ def ucb_cluster_search(
     refine_clusters: int = 2,
     refine_per_cluster: int = 2,
     refine_additional_ratio: float = 0.3,
-    ucb_c: float = 1.0,
+    ucb_c: float = 2.0,
 ):
     import warnings
     warnings.filterwarnings("ignore")
@@ -35,6 +35,7 @@ def ucb_cluster_search(
         return tuple((op, repr(param)) for op, param in point)
 
     eval_cache = {}
+    point_map = {}
     history = []
 
     def sample(points, n):
@@ -46,6 +47,7 @@ def ucb_cluster_search(
 
         for pt in points:
             ctx = transform_fn(pt)
+            # print(f"Transformed point: {pt} | dataset : {ctx['Xtr'][0:5]}")
             if ctx is not None:
                 valid.append(pt)
                 datasets.append(ctx["Xtr"])
@@ -101,7 +103,9 @@ def ucb_cluster_search(
             if budget <= 0:
                 break
             acc = eval_fn(pt)
-            eval_cache[point_key(pt)] = acc
+            key = point_key(pt)
+            eval_cache[key] = acc
+            point_map[key] = pt
             history.append({"stage": "init", "point": pt, "acc": acc})
             budget -= 1
             total_evals += 1
@@ -133,7 +137,9 @@ def ucb_cluster_search(
                 if budget <= 0:
                     break
                 acc = eval_fn(pt)
-                eval_cache[point_key(pt)] = acc
+                key = point_key(pt)
+                eval_cache[key] = acc
+                point_map[key] = pt
                 history.append({"stage": "refine", "point": pt, "acc": acc})
                 budget -= 1
                 total_evals += 1
@@ -142,4 +148,4 @@ def ucb_cluster_search(
             clusters.append({"points": pts, "mean": mean, "n": n})
 
     best_key = max(eval_cache, key=lambda k: eval_cache[k])
-    return best_key, eval_cache[best_key], history
+    return point_map[best_key], eval_cache[best_key], history

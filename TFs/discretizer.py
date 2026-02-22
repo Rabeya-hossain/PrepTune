@@ -1,86 +1,86 @@
 from __future__ import annotations
 
 import numpy as np
-from sklearn.preprocessing import KBinsDiscretizer, QuantileTransformer
+from sklearn.preprocessing import KBinsDiscretizer
 
 from .base import BaseTF
 
 
-class KBinsTF(BaseTF):
+class DiscretizerTF(BaseTF):
+    """Discretize numeric features into ordinal bins."""
+
+    method = "discretizer"
+
+    def __init__(self, n_bins=5, columns=None, strategy="uniform", max_bins=20):
+        if n_bins is None:
+            raise ValueError("DiscretizerTF requires n_bins")
+
+        n_bins = int(n_bins)
+        if n_bins < 2:
+            raise ValueError(f"DiscretizerTF requires n_bins >= 2, got {n_bins}")
+
+        strategy = str(strategy).lower()
+        if strategy not in {"uniform", "quantile", "kmeans"}:
+            raise ValueError(
+                f"Invalid discretizer strategy: {strategy}. "
+                "Use 'uniform', 'quantile', or 'kmeans'."
+            )
+
+        self.n_bins = min(n_bins, int(max_bins)) if max_bins is not None else n_bins
+        self.strategy = strategy
+        self.columns = None if columns is None else list(columns)
+        self.kbins = KBinsDiscretizer(
+            n_bins=self.n_bins,
+            encode="ordinal",
+            strategy=self.strategy,
+        )
+        self._active_columns = None
+
+    def _resolve_columns(self, X):
+        n_features = X.shape[1]
+        if self.columns is None:
+            return list(range(n_features))
+        cols = [int(c) for c in self.columns if 0 <= int(c) < n_features]
+        return list(dict.fromkeys(cols))
+
+    def fit_transform(self, X, y=None):
+        X = np.asarray(X, dtype=float)
+        cols = self._resolve_columns(X)
+        self._active_columns = cols
+
+        if not cols:
+            return X, y
+
+        X_out = np.array(X, copy=True)
+        X_out[:, cols] = self.kbins.fit_transform(X[:, cols])
+        return X_out, y
+
+    def transform(self, X):
+        X = np.asarray(X, dtype=float)
+        cols = self._active_columns
+        if not cols:
+            return X
+
+        X_out = np.array(X, copy=True)
+        X_out[:, cols] = self.kbins.transform(X[:, cols])
+        return X_out
+
+
+class KBinsTF(DiscretizerTF):
     method = "kbins"
 
-    def __init__(self, n_bins, columns=None, strategy="quantile"):
-        if isinstance(n_bins, str) and "_" in n_bins:
-            s, v = n_bins.split("_", 1)
-            strategy = s
-            n_bins = int(float(v))
-        elif isinstance(n_bins, (tuple, list)) and len(n_bins) == 2:
-            n_bins, strategy = n_bins
-        self.n_bins = n_bins
-        self.strategy = strategy
-        self.columns = columns
-        self.kb = KBinsDiscretizer(
-            n_bins=n_bins,
-            encode="onehot-dense",
-            strategy=strategy,
-        )
-
-    def fit_transform(self, X, y=None):
-        cols = self.columns
-        if cols is None:
-            cols = list(range(X.shape[1]))
-            # cols = [1, 13]
-        X2 = X.copy()
-        X_binned = self.kb.fit_transform(X2[:, cols])
-        if X_binned.shape[1] != len(cols):
-            X2 = self._replace_cols_with_binned(X2, cols, X_binned)
-        else:
-            X2[:, cols] = X_binned
-        self.columns = cols
-        return X2, y
-
-    def transform(self, X):
-        X2 = X.copy()
-        X_binned = self.kb.transform(X2[:, self.columns])
-        if X_binned.shape[1] != len(self.columns):
-            X2 = self._replace_cols_with_binned(X2, self.columns, X_binned)
-        else:
-            X2[:, self.columns] = X_binned
-        return X2
-
-    def _replace_cols_with_binned(self, X, cols, X_binned):
-        col_pos = {c: i for i, c in enumerate(cols)}
-        offsets = np.cumsum([0] + list(self.kb.n_bins_))
-        blocks = []
-        for c in range(X.shape[1]):
-            pos = col_pos.get(c)
-            if pos is None:
-                blocks.append(X[:, c : c + 1])
-            else:
-                start = offsets[pos]
-                end = offsets[pos + 1]
-                blocks.append(X_binned[:, start:end])
-        return np.concatenate(blocks, axis=1)
+    def __init__(self, n_bins=5, columns=None, strategy="quantile", max_bins=20):
+        super().__init__(n_bins=n_bins, columns=columns, strategy=strategy, max_bins=max_bins)
 
 
-class QuantileTF(BaseTF):
+class QuantileTF(KBinsTF):
     method = "quantile"
 
-    def __init__(self, n_quantiles, random_state=42):
-        self.n_quantiles = n_quantiles
-        self.random_state = random_state
-        self.qt = QuantileTransformer(
-            n_quantiles=n_quantiles,
-            output_distribution="uniform",
-            random_state=random_state,
+    def __init__(self, n_quantiles, random_state=42, columns=None, max_bins=20):
+        del random_state
+        super().__init__(
+            n_bins=n_quantiles,
+            columns=columns,
+            strategy="quantile",
+            max_bins=max_bins,
         )
-
-    def fit_transform(self, X, y=None):
-        return self.qt.fit_transform(X), y
-
-    def transform(self, X):
-        return self.qt.transform(X)
-
-
-class DiscretizerTF(KBinsTF):
-    method = "discretizer"

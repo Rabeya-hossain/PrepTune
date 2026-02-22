@@ -1,0 +1,2 @@
+dataset,tag,best_val_acc,best_test_acc,best_score,evaluations,best_point
+../baselines/DiffPrep/data/obesity/data.csv,obesity,0.9431279897689819,0.9503546357154846,0.9431279897689819,10,"[('imputation', 'mode'), ('cleaning_outliers', ('MAD', 3)), ('scaler', 'MM'), ('identity', None)]"

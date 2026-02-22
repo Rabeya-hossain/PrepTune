@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from typing import Any, Dict, Iterable, List, Tuple
+from typing import Any, Dict, Iterable, List
 
 from HPO_feb.TFs import (
     DiscretizerTF,
@@ -35,9 +35,11 @@ TF_REGISTRY = {
 
 def _build_tf(name: str, param=None, extra: Dict[str, Any] | None = None):
     extra = extra or {}
+    if name not in TF_REGISTRY:
+        raise ValueError(f"Unknown transformer name: {name}")
     cls = TF_REGISTRY[name]
 
-    if name == "scaler" or name == "identity":
+    if name in {"scaler", "identity"}:
         return cls()
     if name == "imputation":
         return cls(param)

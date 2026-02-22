@@ -1,0 +1,14 @@
+dataset,tag,best_val_acc,best_test_acc
+../baselines/DiffPrep/data/abalone/data.csv,abalone,0.29425838589668274,0.27392345666885376
+../baselines/DiffPrep/data/obesity/data.csv,obesity,0.9668246507644653,0.9598108530044556
+../baselines/DiffPrep/data/ada_prior/data.csv,ada_prior,0.8411828875541687,0.8444687724113464
+../baselines/DiffPrep/data/house_prices/data.csv,house_prices,0.9349315166473389,0.9417808055877686
+../baselines/DiffPrep/data/pbcseq/data.csv,pbcseq,0.7763496041297913,0.7377892136573792
+../baselines/DiffPrep/data/page-blocks/data.csv,page-blocks,0.9735159873962402,0.96712327003479
+../baselines/DiffPrep/data/wall-robot-navigation/data.csv,wall-robot-navigation,0.9688359498977661,0.946886420249939
+../baselines/DiffPrep/data/eeg/data.csv,eeg,0.9305741190910339,0.9255674481391907
+../baselines/DiffPrep/data/google/data.csv,google,0.6654215455055237,0.6600853800773621
+../baselines/DiffPrep/data/microaggregation2/data.csv,microaggregation2,0.6237499713897705,0.6352499723434448
+../baselines/DiffPrep/data/mozilla4/data.csv,mozilla4,0.9424251914024353,0.9401736855506897
+../baselines/DiffPrep/data/pol/data.csv,pol,0.9909999966621399,0.9883333444595337
+../baselines/DiffPrep/data/avila/data.csv,avila,0.8346909284591675,0.8421178460121155

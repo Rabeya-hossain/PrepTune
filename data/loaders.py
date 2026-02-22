@@ -9,7 +9,13 @@ from sklearn.impute import SimpleImputer
 
 
 def load_and_prepare(
-    path, test_size=0.2, val_size=0.2, random_state=42, stratify=False
+    path,
+    test_size=0.2,
+    val_size=0.2,
+    random_state=42,
+    stratify=False,
+    return_feature_parts=False,
+    cat_imputation="mode",
 ):
     if path.endswith(".csv"):
         df = pd.read_csv(path)
@@ -95,11 +101,32 @@ def load_and_prepare(
         stratify=y_temp if stratify and len(np.unique(y_temp)) > 1 else None,
     )
 
-    # Impute missing categorical values with mode, then one-hot encode categorical features.
+    # Split numeric/categorical after train/val/test split.
     if isinstance(Xtr, pd.DataFrame):
-        cat_cols = Xtr.select_dtypes(include=["object", "category"]).columns
+        cat_cols = Xtr.select_dtypes(include=["object", "category", "bool"]).columns
+        num_cols = Xtr.columns.difference(cat_cols)
+
+        Xtr_num = Xtr[num_cols].to_numpy(dtype=float) if len(num_cols) > 0 else np.empty((len(Xtr), 0))
+        Xval_num = Xval[num_cols].to_numpy(dtype=float) if len(num_cols) > 0 else np.empty((len(Xval), 0))
+        Xte_num = Xte[num_cols].to_numpy(dtype=float) if len(num_cols) > 0 else np.empty((len(Xte), 0))
+
+        # Remove numeric columns that are all missing in training.
+        if Xtr_num.shape[1] > 0:
+            keep = ~np.all(np.isnan(Xtr_num), axis=0)
+            Xtr_num = Xtr_num[:, keep]
+            Xval_num = Xval_num[:, keep]
+            Xte_num = Xte_num[:, keep]
+
         if len(cat_cols) > 0:
-            cat_imputer = SimpleImputer(strategy="most_frequent")
+            if cat_imputation == "mode":
+                cat_imputer = SimpleImputer(strategy="most_frequent")
+            elif cat_imputation == "dummy":
+                cat_imputer = SimpleImputer(strategy="constant", fill_value="dummy")
+            else:
+                raise ValueError(
+                    f"Unsupported cat_imputation: {cat_imputation}. "
+                    "Use 'mode' or 'dummy'."
+                )
             Xtr_cat = cat_imputer.fit_transform(Xtr[cat_cols])
             Xval_cat = cat_imputer.transform(Xval[cat_cols])
             Xte_cat = cat_imputer.transform(Xte[cat_cols])
@@ -111,31 +138,31 @@ def load_and_prepare(
             Xtr_cat_ohe = ohe.fit_transform(Xtr_cat)
             Xval_cat_ohe = ohe.transform(Xval_cat)
             Xte_cat_ohe = ohe.transform(Xte_cat)
-
-            num_cols = Xtr.select_dtypes(include=["number"]).columns
-            Xtr_num = Xtr[num_cols].to_numpy(dtype=float)
-            Xval_num = Xval[num_cols].to_numpy(dtype=float)
-            Xte_num = Xte[num_cols].to_numpy(dtype=float)
-
-            Xtr = np.concatenate([Xtr_num, Xtr_cat_ohe], axis=1)
-            Xval = np.concatenate([Xval_num, Xval_cat_ohe], axis=1)
-            Xte = np.concatenate([Xte_num, Xte_cat_ohe], axis=1)
         else:
-            Xtr = Xtr.to_numpy(dtype=float)
-            Xval = Xval.to_numpy(dtype=float)
-            Xte = Xte.to_numpy(dtype=float)
-
-    # Remove columns that are all missing in training (mirror DiffPrep logic)
-    if isinstance(Xtr, np.ndarray):
-        keep = ~np.all(np.isnan(Xtr), axis=0)
-        Xtr = Xtr[:, keep]
-        Xval = Xval[:, keep]
-        Xte = Xte[:, keep]
+            Xtr_cat_ohe = np.empty((len(Xtr), 0))
+            Xval_cat_ohe = np.empty((len(Xval), 0))
+            Xte_cat_ohe = np.empty((len(Xte), 0))
     else:
-        is_all_na = Xtr.isnull().values.all(axis=0)
-        columns = Xtr.columns[~is_all_na]
-        Xtr = Xtr[columns]
-        Xval = Xval[columns]
-        Xte = Xte[columns]
+        Xtr_num = np.asarray(Xtr, dtype=float)
+        Xval_num = np.asarray(Xval, dtype=float)
+        Xte_num = np.asarray(Xte, dtype=float)
+
+        keep = ~np.all(np.isnan(Xtr_num), axis=0)
+        Xtr_num = Xtr_num[:, keep]
+        Xval_num = Xval_num[:, keep]
+        Xte_num = Xte_num[:, keep]
+
+        Xtr_cat_ohe = np.empty((Xtr_num.shape[0], 0))
+        Xval_cat_ohe = np.empty((Xval_num.shape[0], 0))
+        Xte_cat_ohe = np.empty((Xte_num.shape[0], 0))
+
+    if return_feature_parts:
+        Xtr = {"num": Xtr_num, "cat": Xtr_cat_ohe}
+        Xval = {"num": Xval_num, "cat": Xval_cat_ohe}
+        Xte = {"num": Xte_num, "cat": Xte_cat_ohe}
+    else:
+        Xtr = np.concatenate([Xtr_num, Xtr_cat_ohe], axis=1)
+        Xval = np.concatenate([Xval_num, Xval_cat_ohe], axis=1)
+        Xte = np.concatenate([Xte_num, Xte_cat_ohe], axis=1)
 
     return Xtr, Xval, Xte, ytr, yval, yte

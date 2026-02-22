@@ -1,26 +1,27 @@
 from __future__ import annotations
 
-from typing import Callable, Dict
+from dataclasses import dataclass
+from typing import Dict, Iterable
 
+import numpy as np
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import accuracy_score
+from sklearn.neural_network import MLPClassifier
 
 from HPO_feb.data import load_and_prepare
-from HPO_feb.metrics.emd import compute_emd_distance_matrix
 from HPO_feb.pipeline import build_pipeline
-from HPO_feb.search.sampling import lhs_like_sample
 from HPO_feb.search.ucb import ucb_cluster_search
 
 
-def _set_seeds(seed: int):
+def _set_seeds(seed: int) -> None:
     import random
-    import numpy as np
 
     random.seed(seed)
     np.random.seed(seed)
     try:
         import torch
+
         torch.manual_seed(seed)
         if torch.cuda.is_available():
             torch.cuda.manual_seed(seed)
@@ -31,141 +32,303 @@ def _set_seeds(seed: int):
         pass
 
 
-def make_transform_fn(Xtr_raw, Xval_raw, Xte_raw, ytr_raw, yval_raw, yte_raw):
-    cache = {}
-
-    def point_key(point):
-        return tuple((op, repr(param)) for op, param in point)
-
-    def transform_fn(point):
-        key = point_key(point)
-        if key in cache:
-            return cache[key]
-
-        pipe = build_pipeline(point, random_state=42)
-        out = pipe.fit_transform(Xtr_raw, ytr_raw)
-        if out is None:
-            cache[key] = None
-            return None
-
-        Xtr_t, ytr_t = out
-        Xval_t = pipe.transform(Xval_raw)
-        Xte_t = pipe.transform(Xte_raw)
-        ctx = {
-            "Xtr": Xtr_t,
-            "Xval": Xval_t,
-            "Xte": Xte_t,
-            "ytr": ytr_t,
-            "yval": yval_raw,
-            "yte": yte_raw,
-        }
-        cache[key] = ctx
-        return ctx
-
-    return transform_fn
+def _point_key(point):
+    return tuple((op, repr(param)) for op, param in point)
 
 
-def make_eval_fn(transform_fn: Callable, model_spec: Dict):
-    def make_model():
-        if model_spec["name"] == "logreg":
-            return LogisticRegression(**model_spec.get("params", {}))
-        if model_spec["name"] == "rf":
-            params = dict(model_spec.get("params", {}))
-            params.setdefault("random_state", 42)
-            return RandomForestClassifier(**params)
-        if model_spec["name"] == "diffprep_logreg":
-            try:
-                import torch
-                import torch.nn as nn
-            except Exception as exc:
-                raise RuntimeError("PyTorch is required for diffprep_logreg") from exc
+def _split_parts(X):
+    if isinstance(X, dict) and "num" in X and "cat" in X:
+        return np.asarray(X["num"]), np.asarray(X["cat"])
+    X_arr = np.asarray(X)
+    return X_arr, np.empty((len(X_arr), 0))
 
-            class DiffPrepLogReg(nn.Module):
-                def __init__(self, input_dim, output_dim):
-                    super().__init__()
-                    self.linear = nn.Linear(input_dim, output_dim)
 
-                def forward(self, x):
-                    return self.linear(x)
+def _join_features(X_num, X_cat):
+    X_num = np.asarray(X_num)
+    X_cat = np.asarray(X_cat)
+    if X_cat.shape[1] == 0:
+        return X_num
+    if X_num.shape[1] == 0:
+        return X_cat
+    return np.concatenate([X_num, X_cat], axis=1)
 
-            return DiffPrepLogReg
-        raise ValueError(f"Unknown model: {model_spec['name']}")
 
-    def eval_fn(point):
-        ctx = transform_fn(point)
-        if ctx is None:
-            return 0.0
-        name = model_spec["name"]
-        if name in {"logreg", "rf"}:
-            _set_seeds(42)
-            model = make_model()
-            model.fit(ctx["Xtr"], ctx["ytr"])
-            preds = model.predict(ctx["Xval"])
-            return accuracy_score(ctx["yval"], preds)
+def _torch_tensors(ctx, device):
+    import torch
 
-        if name == "diffprep_logreg":
-            import numpy as np
-            import torch
-            import torch.nn as nn
+    Xtr = torch.tensor(np.asarray(ctx["Xtr"]), dtype=torch.float32, device=device)
+    ytr = torch.tensor(np.asarray(ctx["ytr"]), dtype=torch.long, device=device)
+    Xval = torch.tensor(np.asarray(ctx["Xval"]), dtype=torch.float32, device=device)
+    yval = torch.tensor(np.asarray(ctx["yval"]), dtype=torch.long, device=device)
+    Xte = torch.tensor(np.asarray(ctx["Xte"]), dtype=torch.float32, device=device)
+    yte = torch.tensor(np.asarray(ctx["yte"]), dtype=torch.long, device=device)
+    return Xtr, ytr, Xval, yval, Xte, yte
 
-            _set_seeds(42)
-            params = model_spec.get("params", {})
-            epochs = int(params.get("epochs", 50))
-            lr = float(params.get("lr", 1e-2))
-            weight_decay = float(params.get("weight_decay", 0.0))
-            batch_size = int(params.get("batch_size", 256))
-            device = params.get("device", "cpu")
 
-            Xtr = torch.tensor(np.asarray(ctx["Xtr"]), dtype=torch.float32, device=device)
-            ytr = torch.tensor(np.asarray(ctx["ytr"]), dtype=torch.long, device=device)
-            Xval = torch.tensor(
-                np.asarray(ctx["Xval"]), dtype=torch.float32, device=device
-            )
-            yval = torch.tensor(
-                np.asarray(ctx["yval"]), dtype=torch.long, device=device
+def _torch_accuracy(model, x, y):
+    import torch
+
+    model.eval()
+    with torch.no_grad():
+        preds = torch.argmax(model(x), dim=1)
+        return float((preds == y).float().mean().item())
+
+
+def _evaluate_torch_model(ctx, model_spec: Dict, *, random_state: int):
+    import torch
+    import torch.nn as nn
+
+    name = model_spec["name"]
+    params = dict(model_spec.get("params", {}))
+    _set_seeds(random_state)
+
+    if name == "torch_nn2_relu100":
+        params.setdefault("hidden_dim", 100)
+        params.setdefault("dropout", 0.2)
+        params.setdefault("lr", 1e-3)
+        params.setdefault("weight_decay", 1e-4)
+        params.setdefault("epochs", 100)
+        params.setdefault("batch_size", 64)
+        params.setdefault("patience", 10)
+        params.setdefault("min_delta", 0.0)
+        params.setdefault("optimizer", "adamw")
+        use_early_stopping = True
+
+        def build_model(input_dim, num_classes):
+            return nn.Sequential(
+                nn.Linear(input_dim, int(params["hidden_dim"])),
+                nn.ReLU(),
+                nn.Dropout(float(params["dropout"])),
+                nn.Linear(int(params["hidden_dim"]), num_classes),
             )
 
-            input_dim = Xtr.shape[1]
-            num_classes = int(torch.max(ytr).item() + 1)
-            ModelCls = make_model()
-            model = ModelCls(input_dim, num_classes).to(device)
+    elif name == "diffprep_logreg":
+        params.setdefault("lr", 1e-2)
+        params.setdefault("weight_decay", 0.0)
+        params.setdefault("epochs", 50)
+        params.setdefault("batch_size", 256)
+        params.setdefault("optimizer", "adam")
+        use_early_stopping = False
 
-            criterion = nn.CrossEntropyLoss()
-            optim = torch.optim.Adam(
-                model.parameters(), lr=lr, weight_decay=weight_decay
-            )
+        def build_model(input_dim, num_classes):
+            return nn.Linear(input_dim, num_classes)
 
-            n = Xtr.shape[0]
-            idx = torch.arange(n, device=device)
+    else:
+        raise ValueError(f"Unsupported torch model: {name}")
 
-            model.train()
-            for _ in range(epochs):
-                perm = idx[torch.randperm(n, device=device)]
-                for i in range(0, n, batch_size):
-                    batch_idx = perm[i : i + batch_size]
-                    xb = Xtr[batch_idx]
-                    yb = ytr[batch_idx]
-                    optim.zero_grad(set_to_none=True)
-                    logits = model(xb)
-                    loss = criterion(logits, yb)
-                    loss.backward()
-                    optim.step()
+    device = params.get("device", "cpu")
+    Xtr, ytr, Xval, yval, Xte, yte = _torch_tensors(ctx, device)
 
+    model = build_model(Xtr.shape[1], int(torch.max(ytr).item() + 1)).to(device)
+
+    criterion = nn.CrossEntropyLoss()
+    optimizer_name = str(params.get("optimizer", "adamw")).lower()
+    if optimizer_name == "adam":
+        optimizer = torch.optim.Adam(
+            model.parameters(),
+            lr=float(params["lr"]),
+            weight_decay=float(params["weight_decay"]),
+        )
+    else:
+        optimizer = torch.optim.AdamW(
+            model.parameters(),
+            lr=float(params["lr"]),
+            weight_decay=float(params["weight_decay"]),
+        )
+
+    n = Xtr.shape[0]
+    idx = torch.arange(n, device=device)
+    batch_size = int(params["batch_size"])
+    epochs = int(params["epochs"])
+
+    best_state = None
+    best_val_loss = float("inf")
+    wait = 0
+    patience = int(params.get("patience", 10))
+    min_delta = float(params.get("min_delta", 0.0))
+
+    for _ in range(epochs):
+        model.train()
+        perm = idx[torch.randperm(n, device=device)]
+        for i in range(0, n, batch_size):
+            batch_idx = perm[i : i + batch_size]
+            xb = Xtr[batch_idx]
+            yb = ytr[batch_idx]
+            optimizer.zero_grad(set_to_none=True)
+            loss = criterion(model(xb), yb)
+            loss.backward()
+            optimizer.step()
+
+        if use_early_stopping:
             model.eval()
             with torch.no_grad():
-                logits = model(Xval)
-                preds = torch.argmax(logits, dim=1)
-                acc = (preds == yval).float().mean().item()
-            return float(acc)
+                val_loss = float(criterion(model(Xval), yval).item())
+            if val_loss < (best_val_loss - min_delta):
+                best_val_loss = val_loss
+                best_state = {
+                    k: v.detach().cpu().clone() for k, v in model.state_dict().items()
+                }
+                wait = 0
+            else:
+                wait += 1
+                if wait >= patience:
+                    break
 
-        raise ValueError(f"Unknown model: {name}")
+    if best_state is not None:
+        model.load_state_dict({k: v.to(device) for k, v in best_state.items()})
 
-    return eval_fn
+    return {
+        "train_acc": _torch_accuracy(model, Xtr, ytr),
+        "val_acc": _torch_accuracy(model, Xval, yval),
+        "test_acc": _torch_accuracy(model, Xte, yte),
+    }
+
+
+def _evaluate_sklearn_model(ctx, model_spec: Dict, *, random_state: int):
+    name = model_spec["name"]
+    params = dict(model_spec.get("params", {}))
+
+    model_builders = {
+        "logreg": lambda p: LogisticRegression(**p),
+        "rf": lambda p: RandomForestClassifier(
+            **{**p, "random_state": p.get("random_state", random_state)}
+        ),
+        "mlp2_relu100": lambda p: MLPClassifier(
+            **{
+                **p,
+                "hidden_layer_sizes": p.get("hidden_layer_sizes", (100,)),
+                "activation": p.get("activation", "relu"),
+                "random_state": p.get("random_state", random_state),
+                "max_iter": p.get("max_iter", 300),
+            }
+        ),
+    }
+
+    if name not in model_builders:
+        raise ValueError(f"Unsupported sklearn model: {name}")
+
+    _set_seeds(random_state)
+    model = model_builders[name](params)
+    model.fit(ctx["Xtr"], ctx["ytr"])
+
+    return {
+        "train_acc": float(accuracy_score(ctx["ytr"], model.predict(ctx["Xtr"]))),
+        "val_acc": float(accuracy_score(ctx["yval"], model.predict(ctx["Xval"]))),
+        "test_acc": float(accuracy_score(ctx["yte"], model.predict(ctx["Xte"]))),
+    }
+
+
+@dataclass
+class SearchEvaluator:
+    model_spec: Dict
+    random_state: int = 42
+
+    def __post_init__(self):
+        self._transform_cache = {}
+        self._metric_cache = {}
+
+    @classmethod
+    def from_dataset(
+        cls,
+        dataset,
+        model_spec,
+        *,
+        test_size=0.2,
+        val_size=0.2,
+        random_state=42,
+        cat_imputation="mode",
+    ):
+        Xtr, Xval, Xte, ytr, yval, yte = load_and_prepare(
+            dataset,
+            test_size=test_size,
+            val_size=val_size,
+            random_state=random_state,
+            return_feature_parts=True,
+            cat_imputation=cat_imputation,
+        )
+        evaluator = cls(model_spec=model_spec, random_state=random_state)
+        evaluator.set_data(Xtr, Xval, Xte, ytr, yval, yte)
+        return evaluator
+
+    def set_data(self, Xtr_raw, Xval_raw, Xte_raw, ytr_raw, yval_raw, yte_raw):
+        self._transform_cache.clear()
+        self._metric_cache.clear()
+        self.Xtr_num_raw, self.Xtr_cat_raw = _split_parts(Xtr_raw)
+        self.Xval_num_raw, self.Xval_cat_raw = _split_parts(Xval_raw)
+        self.Xte_num_raw, self.Xte_cat_raw = _split_parts(Xte_raw)
+        self.ytr_raw = ytr_raw
+        self.yval_raw = yval_raw
+        self.yte_raw = yte_raw
+
+    def transform(self, point):
+        key = _point_key(point)
+        if key in self._transform_cache:
+            return self._transform_cache[key]
+
+        pipe = build_pipeline(point, random_state=self.random_state)
+        out = pipe.fit_transform(self.Xtr_num_raw, self.ytr_raw)
+        if out is None:
+            self._transform_cache[key] = None
+            return None
+
+        Xtr_num_t, ytr_t = out
+        Xval_num_t = pipe.transform(self.Xval_num_raw)
+        Xte_num_t = pipe.transform(self.Xte_num_raw)
+
+        if (
+            Xtr_num_t.shape[0] != self.Xtr_cat_raw.shape[0]
+            or Xval_num_t.shape[0] != self.Xval_cat_raw.shape[0]
+            or Xte_num_t.shape[0] != self.Xte_cat_raw.shape[0]
+        ):
+            self._transform_cache[key] = None
+            return None
+
+        ctx = {
+            "Xtr": _join_features(Xtr_num_t, self.Xtr_cat_raw),
+            "Xval": _join_features(Xval_num_t, self.Xval_cat_raw),
+            "Xte": _join_features(Xte_num_t, self.Xte_cat_raw),
+            "ytr": ytr_t,
+            "yval": self.yval_raw,
+            "yte": self.yte_raw,
+        }
+        self._transform_cache[key] = ctx
+        return ctx
+
+    def evaluate(self, point):
+        key = _point_key(point)
+        if key in self._metric_cache:
+            return self._metric_cache[key]
+
+        ctx = self.transform(point)
+        if ctx is None:
+            metrics = {"valid": False, "train_acc": 0.0, "val_acc": 0.0, "test_acc": 0.0}
+            self._metric_cache[key] = metrics
+            return metrics
+
+        model_name = self.model_spec["name"]
+        if model_name in {"logreg", "rf", "mlp2_relu100"}:
+            metrics = _evaluate_sklearn_model(
+                ctx,
+                self.model_spec,
+                random_state=self.random_state,
+            )
+        elif model_name in {"torch_nn2_relu100", "diffprep_logreg"}:
+            metrics = _evaluate_torch_model(
+                ctx,
+                self.model_spec,
+                random_state=self.random_state,
+            )
+        else:
+            raise ValueError(f"Unknown model: {model_name}")
+
+        metrics["valid"] = True
+        self._metric_cache[key] = metrics
+        return metrics
 
 
 def run_ucb_search(
     dataset,
-    search_space,
+    search_space: Iterable,
     model_spec,
     *,
     test_size=0.2,
@@ -179,17 +342,20 @@ def run_ucb_search(
     refine_per_cluster=2,
     refine_additional_ratio=0.3,
     ucb_c=1.0,
+    cat_imputation="mode",
 ):
-    Xtr, Xval, Xte, ytr, yval, yte = load_and_prepare(
-        dataset, test_size=test_size, val_size=val_size, random_state=random_state
+    evaluator = SearchEvaluator.from_dataset(
+        dataset,
+        model_spec,
+        test_size=test_size,
+        val_size=val_size,
+        random_state=random_state,
+        cat_imputation=cat_imputation,
     )
-    transform_fn = make_transform_fn(Xtr, Xval, Xte, ytr, yval, yte)
-    eval_fn = make_eval_fn(transform_fn, model_spec)
 
     return ucb_cluster_search(
         search_space,
-        eval_fn,
-        transform_fn=transform_fn,
+        evaluator,
         budget=budget,
         random_state=random_state,
         initial_sample=initial_sample,
@@ -200,228 +366,3 @@ def run_ucb_search(
         refine_additional_ratio=refine_additional_ratio,
         ucb_c=ucb_c,
     )
-
-
-def run_initial_grid_search(
-    dataset,
-    search_space,
-    model_spec,
-    *,
-    test_size=0.2,
-    val_size=0.2,
-    random_state=42,
-    initial_sample=100,
-    n_clusters=5,
-    output_csv=None,
-    plot_path=None,
-    show_plot=False,
-):
-    import csv
-    from pathlib import Path
-
-    import numpy as np
-    from sklearn.cluster import KMeans
-    from sklearn.manifold import MDS
-
-    Xtr, Xval, Xte, ytr, yval, yte = load_and_prepare(
-        dataset, test_size=test_size, val_size=val_size, random_state=random_state
-    )
-    transform_fn = make_transform_fn(Xtr, Xval, Xte, ytr, yval, yte)
-    eval_fn = make_eval_fn(transform_fn, model_spec)
-
-    rng = np.random.default_rng(random_state)
-    all_points = list(search_space)
-    sampled = lhs_like_sample(all_points, min(initial_sample, len(all_points)), rng)
-
-    records = []
-    valid_points = []
-    datasets = []
-
-    for pt in sampled:
-        ctx = transform_fn(pt)
-        if ctx is None:
-            records.append(
-                {"point": pt, "val_acc": 0.0, "test_acc": 0.0, "valid": False}
-            )
-            continue
-        val_acc = float(eval_fn(pt))
-        test_acc = float(evaluate_point(pt, transform_fn, model_spec)["test_acc"])
-        records.append(
-            {
-                "point": pt,
-                "val_acc": val_acc,
-                "test_acc": test_acc,
-                "valid": True,
-            }
-        )
-        valid_points.append(pt)
-        datasets.append(ctx["Xtr"])
-
-    valid_records = [r for r in records if r["valid"]]
-    if not valid_records:
-        return None, 0.0, records, {}
-
-    best_record = max(valid_records, key=lambda r: r["val_acc"])
-    best_pt = best_record["point"]
-    best_acc = float(best_record["val_acc"])
-
-    if output_csv:
-        out_path = Path(output_csv)
-        out_path.parent.mkdir(parents=True, exist_ok=True)
-        with out_path.open("w", newline="") as f:
-            writer = csv.writer(f)
-            writer.writerow(["point", "val_accuracy", "test_accuracy", "valid"])
-            for r in records:
-                writer.writerow(
-                    [
-                        repr(r["point"]),
-                        f"{r['val_acc']:.6f}",
-                        f"{r['test_acc']:.6f}",
-                        int(r["valid"]),
-                    ]
-                )
-
-    embed = None
-    labels = None
-    # if len(valid_points) >= 2:
-    #     D = compute_emd_distance_matrix(datasets)
-    #     mds = MDS(n_components=2, dissimilarity="precomputed", random_state=random_state)
-    #     embed = mds.fit_transform(D)
-    #     k = min(n_clusters, len(valid_points))
-    #     labels = KMeans(n_clusters=k, random_state=random_state).fit_predict(embed)
-
-    #     if plot_path or show_plot:
-    #         import matplotlib.pyplot as plt
-
-    #         accs = np.array([r["test_acc"] for r in valid_records], dtype=float)
-    #         x = np.arange(len(accs))
-    #         fig, ax = plt.subplots(figsize=(9, 5))
-    #         cmap = plt.get_cmap("tab20", k)
-    #         ax.scatter(
-    #             x,
-    #             accs,
-    #             c=labels,
-    #             cmap=cmap,
-    #             s=90,
-    #             alpha=0.85,
-    #             edgecolor="black",
-    #             linewidth=0.3,
-    #         )
-    #         ax.set_title("Initial Sample Test Accuracy by Cluster")
-    #         ax.set_xlabel("Point Index")
-    #         ax.set_ylabel("Test Accuracy")
-    #         fig.tight_layout()
-
-    #         if plot_path:
-    #             plot_path = Path(plot_path)
-    #             plot_path.parent.mkdir(parents=True, exist_ok=True)
-    #             fig.savefig(plot_path, dpi=160)
-    #         if show_plot:
-    #             plt.show()
-    #         plt.close(fig)
-
-    return best_pt, best_acc, records, {"embed": embed, "labels": labels}
-
-
-def evaluate_point(point, transform_fn: Callable, model_spec: Dict):
-    ctx = transform_fn(point)
-    if ctx is None:
-        return {"train_acc": 0.0, "val_acc": 0.0, "test_acc": 0.0}
-
-    def make_model():
-        if model_spec["name"] == "logreg":
-            return LogisticRegression(**model_spec.get("params", {}))
-        if model_spec["name"] == "rf":
-            params = dict(model_spec.get("params", {}))
-            params.setdefault("random_state", 42)
-            return RandomForestClassifier(**params)
-        if model_spec["name"] == "diffprep_logreg":
-            try:
-                import torch
-                import torch.nn as nn
-            except Exception as exc:
-                raise RuntimeError("PyTorch is required for diffprep_logreg") from exc
-
-            class DiffPrepLogReg(nn.Module):
-                def __init__(self, input_dim, output_dim):
-                    super().__init__()
-                    self.linear = nn.Linear(input_dim, output_dim)
-
-                def forward(self, x):
-                    return self.linear(x)
-
-            return DiffPrepLogReg
-        raise ValueError(f"Unknown model: {model_spec['name']}")
-
-    name = model_spec["name"]
-    if name in {"logreg", "rf"}:
-        _set_seeds(42)
-        model = make_model()
-        model.fit(ctx["Xtr"], ctx["ytr"])
-        train_preds = model.predict(ctx["Xtr"])
-        val_preds = model.predict(ctx["Xval"])
-        test_preds = model.predict(ctx["Xte"])
-        return {
-            "train_acc": accuracy_score(ctx["ytr"], train_preds),
-            "val_acc": accuracy_score(ctx["yval"], val_preds),
-            "test_acc": accuracy_score(ctx["yte"], test_preds),
-        }
-
-    if name == "diffprep_logreg":
-        import numpy as np
-        import torch
-        import torch.nn as nn
-
-        _set_seeds(42)
-        params = model_spec.get("params", {})
-        epochs = int(params.get("epochs", 50))
-        lr = float(params.get("lr", 1e-2))
-        weight_decay = float(params.get("weight_decay", 0.0))
-        batch_size = int(params.get("batch_size", 256))
-        device = params.get("device", "cpu")
-
-        Xtr = torch.tensor(np.asarray(ctx["Xtr"]), dtype=torch.float32, device=device)
-        ytr = torch.tensor(np.asarray(ctx["ytr"]), dtype=torch.long, device=device)
-        Xval = torch.tensor(np.asarray(ctx["Xval"]), dtype=torch.float32, device=device)
-        yval = torch.tensor(np.asarray(ctx["yval"]), dtype=torch.long, device=device)
-        Xte = torch.tensor(np.asarray(ctx["Xte"]), dtype=torch.float32, device=device)
-        yte = torch.tensor(np.asarray(ctx["yte"]), dtype=torch.long, device=device)
-
-        input_dim = Xtr.shape[1]
-        num_classes = int(torch.max(ytr).item() + 1)
-        ModelCls = make_model()
-        model = ModelCls(input_dim, num_classes).to(device)
-
-        criterion = nn.CrossEntropyLoss()
-        optim = torch.optim.Adam(model.parameters(), lr=lr, weight_decay=weight_decay)
-
-        n = Xtr.shape[0]
-        idx = torch.arange(n, device=device)
-
-        model.train()
-        for _ in range(epochs):
-            perm = idx[torch.randperm(n, device=device)]
-            for i in range(0, n, batch_size):
-                batch_idx = perm[i : i + batch_size]
-                xb = Xtr[batch_idx]
-                yb = ytr[batch_idx]
-                optim.zero_grad(set_to_none=True)
-                logits = model(xb)
-                loss = criterion(logits, yb)
-                loss.backward()
-                optim.step()
-
-        def _acc(x, y):
-            model.eval()
-            with torch.no_grad():
-                logits = model(x)
-                preds = torch.argmax(logits, dim=1)
-                return (preds == y).float().mean().item()
-
-        return {
-            "train_acc": float(_acc(Xtr, ytr)),
-            "val_acc": float(_acc(Xval, yval)),
-            "test_acc": float(_acc(Xte, yte)),
-        }
-
-    raise ValueError(f"Unknown model: {name}")

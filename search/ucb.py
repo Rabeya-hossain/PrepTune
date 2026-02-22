@@ -1,7 +1,6 @@
 from __future__ import annotations
 
 from collections import defaultdict
-from typing import Callable, List, Tuple
 
 import numpy as np
 from sklearn.cluster import KMeans
@@ -13,9 +12,8 @@ from HPO_feb.search.sampling import lhs_like_sample
 
 def ucb_cluster_search(
     search_space,
-    eval_fn: Callable,
+    evaluator,
     *,
-    transform_fn: Callable,
     budget: int,
     random_state: int = 42,
     initial_sample: int = 100,
@@ -26,7 +24,10 @@ def ucb_cluster_search(
     refine_additional_ratio: float = 0.3,
     ucb_c: float = 2.0,
 ):
+    del refine_additional_ratio
+
     import warnings
+
     warnings.filterwarnings("ignore")
     rng = np.random.default_rng(random_state)
     all_points = list(search_space)
@@ -34,7 +35,7 @@ def ucb_cluster_search(
     def point_key(point):
         return tuple((op, repr(param)) for op, param in point)
 
-    eval_cache = {}
+    score_cache = {}
     point_map = {}
     history = []
 
@@ -42,45 +43,38 @@ def ucb_cluster_search(
         return lhs_like_sample(points, n, rng)
 
     def cluster_points(points, k):
-        valid = []
+        valid_points = []
         datasets = []
 
-        for pt in points:
-            ctx = transform_fn(pt)
-            # print(f"Transformed point: {pt} | dataset : {ctx['Xtr'][0:5]}")
-            if ctx is not None:
-                valid.append(pt)
-                datasets.append(ctx["Xtr"])
+        for point in points:
+            ctx = evaluator.transform(point)
+            if ctx is None:
+                continue
+            valid_points.append(point)
+            datasets.append(ctx["Xtr"])
 
-        if len(valid) <= 1:
-            return {0: valid}
+        if len(valid_points) <= 1:
+            return {0: valid_points}
 
-        D = compute_emd_distance_matrix(datasets)
-
-        mds = MDS(
-            n_components=min(5, len(valid) - 1),
+        distance_matrix = compute_emd_distance_matrix(datasets)
+        embedded = MDS(
+            n_components=min(5, len(valid_points) - 1),
             dissimilarity="precomputed",
             random_state=random_state,
-        )
-        X_embed = mds.fit_transform(D)
+        ).fit_transform(distance_matrix)
 
         labels = KMeans(
-            n_clusters=min(k, len(valid)),
+            n_clusters=min(k, len(valid_points)),
             random_state=random_state,
-        ).fit_predict(X_embed)
+        ).fit_predict(embedded)
 
         clusters = defaultdict(list)
-        for pt, lab in zip(valid, labels):
-            clusters[lab].append(pt)
-
+        for point, label in zip(valid_points, labels):
+            clusters[label].append(point)
         return clusters
 
     def cluster_stats(points):
-        scores = [
-            eval_cache[point_key(pt)]
-            for pt in points
-            if point_key(pt) in eval_cache
-        ]
+        scores = [score_cache[point_key(point)] for point in points if point_key(point) in score_cache]
         if not scores:
             return 0.0, 0
         return float(np.mean(scores)), len(scores)
@@ -91,61 +85,62 @@ def ucb_cluster_search(
         return mean + ucb_c * np.sqrt(np.log(total + 1) / n)
 
     print(f"[UCB] Sampling initial points: {min(initial_sample, len(all_points))}")
-    init_pts = sample(all_points, min(initial_sample, len(all_points)))
+    init_points = sample(all_points, min(initial_sample, len(all_points)))
+
     print(f"[UCB] Clustering initial points into {initial_clusters} clusters")
-    init_clusters_map = cluster_points(init_pts, initial_clusters)
+    initial_clusters_map = cluster_points(init_points, initial_clusters)
 
     clusters = []
     total_evals = 0
 
-    for pts in init_clusters_map.values():
-        for pt in sample(pts, initial_per_cluster):
+    for points in initial_clusters_map.values():
+        for point in sample(points, initial_per_cluster):
             if budget <= 0:
                 break
-            acc = eval_fn(pt)
-            key = point_key(pt)
-            eval_cache[key] = acc
-            point_map[key] = pt
-            history.append({"stage": "init", "point": pt, "acc": acc})
+
+            metrics = evaluator.evaluate(point)
+            score = float(metrics["val_acc"])
+            key = point_key(point)
+            score_cache[key] = score
+            point_map[key] = point
+            history.append({"stage": "init", "point": point, "score": score, "metrics": metrics})
             budget -= 1
             total_evals += 1
 
-        mean, n = cluster_stats(pts)
-        clusters.append({"points": pts, "mean": mean, "n": n})
+        mean, n = cluster_stats(points)
+        clusters.append({"points": points, "mean": mean, "n": n})
 
-    while budget > 0:
+    while budget > 0 and clusters:
         print(f"[UCB] Budget remaining: {budget} | total evals: {total_evals}")
-        best_cluster = max(
-            clusters,
-            key=lambda c: ucb(c["mean"], c["n"], total_evals),
-        )
+        best_cluster = max(clusters, key=lambda c: ucb(c["mean"], c["n"], total_evals))
 
         if len(best_cluster["points"]) <= 1:
             break
 
         print(f"[UCB] Refining best cluster into {refine_clusters} sub-clusters")
-        children = cluster_points(
-            best_cluster["points"],
-            refine_clusters,
-        )
-
+        children = cluster_points(best_cluster["points"], refine_clusters)
         clusters.remove(best_cluster)
 
-        for pts in children.values():
+        for points in children.values():
             print(f"[UCB] Evaluating up to {refine_per_cluster} points in a sub-cluster")
-            for pt in sample(pts, refine_per_cluster):
+            for point in sample(points, refine_per_cluster):
                 if budget <= 0:
                     break
-                acc = eval_fn(pt)
-                key = point_key(pt)
-                eval_cache[key] = acc
-                point_map[key] = pt
-                history.append({"stage": "refine", "point": pt, "acc": acc})
+
+                metrics = evaluator.evaluate(point)
+                score = float(metrics["val_acc"])
+                key = point_key(point)
+                score_cache[key] = score
+                point_map[key] = point
+                history.append({"stage": "refine", "point": point, "score": score, "metrics": metrics})
                 budget -= 1
                 total_evals += 1
 
-            mean, n = cluster_stats(pts)
-            clusters.append({"points": pts, "mean": mean, "n": n})
+            mean, n = cluster_stats(points)
+            clusters.append({"points": points, "mean": mean, "n": n})
 
-    best_key = max(eval_cache, key=lambda k: eval_cache[k])
-    return point_map[best_key], eval_cache[best_key], history
+    if not score_cache:
+        return None, 0.0, history
+
+    best_key = max(score_cache, key=lambda k: score_cache[k])
+    return point_map[best_key], score_cache[best_key], history

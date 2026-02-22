@@ -1,0 +1,6 @@
+dataset,tag,best_val_acc,best_test_acc
+../baselines/DiffPrep/data/USCensus/data.csv,USCensus,0.8511977791786194,0.8567480444908142
+../baselines/DiffPrep/data/jungle_chess_2pcs_raw_endgame_complete/data.csv,jungle_chess_2pcs_raw_endgame_complete,0.8331102132797241,0.8333333134651184
+../baselines/DiffPrep/data/shuttle/data.csv,shuttle,0.9994827508926392,0.9995689392089844
+../baselines/DiffPrep/data/connect-4/data.csv,connect-4,0.8050621747970581,0.8041740655899048
+../baselines/DiffPrep/data/Run_or_walk_information/data.csv,Run_or_walk_information,0.9878090023994446,0.9880347847938538

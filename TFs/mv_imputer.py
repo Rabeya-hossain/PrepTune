@@ -19,13 +19,19 @@ class ImputationTF(BaseTF):
             return SimpleImputer(strategy="median")
         if self.param == "mode":
             return SimpleImputer(strategy="most_frequent")
-        return KNNImputer(n_neighbors=int(self.param))
+        return KNNImputer(n_neighbors=max(1, int(self.param)))
 
     def fit_transform(self, X, y=None):
         if self.param == "identity":
             self.imputer = None
             return X, y
-        self.imputer = self._build()
+        if self.param not in {"mean", "median", "mode"}:
+            k = max(1, int(self.param))
+            if hasattr(X, "shape") and X.shape[0] > 1:
+                k = min(k, X.shape[0] - 1)
+            self.imputer = KNNImputer(n_neighbors=k)
+        else:
+            self.imputer = self._build()
         return self.imputer.fit_transform(X), y
 
     def transform(self, X):

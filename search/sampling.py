@@ -21,6 +21,10 @@ def lhs_like_sample(points: List, n: int, rng: np.random.Generator):
         i: list(dict.fromkeys(_key(p[i][1]) for p in points))
         for i in range(len(points[0]))
     }
+    value_to_idx = {
+        i: {v: idx for idx, v in enumerate(vals)}
+        for i, vals in values.items()
+    }
 
     lhs = {}
     for stage_idx in range(len(points[0])):
@@ -41,9 +45,10 @@ def lhs_like_sample(points: List, n: int, rng: np.random.Generator):
     for idx, p in enumerate(points):
         score = 0
         for stage_idx, (_, val) in enumerate(p):
+            val_idx = value_to_idx[stage_idx][_key(val)]
+            lhs_idx = value_to_idx[stage_idx][lhs[stage_idx][idx % n]]
             score += abs(
-                values[stage_idx].index(_key(val))
-                - values[stage_idx].index(lhs[stage_idx][idx % n])
+                val_idx - lhs_idx
             )
         scores.append((score, idx))
 

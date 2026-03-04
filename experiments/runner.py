@@ -5,7 +5,6 @@ import csv
 import json
 import sys
 import warnings
-from itertools import product
 from pathlib import Path
 
 import numpy as np
@@ -24,13 +23,13 @@ except Exception:
 try:
     from HPO_feb.data import load_and_prepare
     from HPO_feb.pipeline import build_pipeline
-    from HPO_feb.search import run_ucb_search
+    from HPO_feb.search import run_bayes_search, run_ucb_search
 except ModuleNotFoundError:
     repo_root = Path(__file__).resolve().parents[2]
     sys.path.insert(0, str(repo_root))
     from HPO_feb.data import load_and_prepare  # type: ignore
     from HPO_feb.pipeline import build_pipeline  # type: ignore
-    from HPO_feb.search import run_ucb_search  # type: ignore
+    from HPO_feb.search import run_bayes_search, run_ucb_search  # type: ignore
 
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
@@ -49,6 +48,40 @@ DEFAULT_MODEL_SPEC = {
         "device": "cpu",
     },
 }
+
+MODEL_SPECS = {
+    "torch_nn2_relu100": DEFAULT_MODEL_SPEC,
+    "rf": {
+        "name": "rf",
+        "params": {
+            "n_estimators": 300,
+            "max_depth": None,
+            "min_samples_split": 2,
+            "min_samples_leaf": 1,
+            "n_jobs": -1,
+        },
+    },
+    "logreg": {
+        "name": "logreg",
+        "params": {
+            "max_iter": 1000,
+        },
+    },
+    "mlp2_relu100": {
+        "name": "mlp2_relu100",
+        "params": {
+            "hidden_layer_sizes": (100,),
+            "activation": "relu",
+            "max_iter": 300,
+        },
+    },
+}
+
+
+def _resolve_model_spec(model: str):
+    if model not in MODEL_SPECS:
+        raise ValueError(f"Unsupported model: {model}. Choose from: {sorted(MODEL_SPECS)}")
+    return MODEL_SPECS[model]
 
 
 def _load_pipeline_spec(spec):
@@ -135,50 +168,28 @@ def run_pipeline_on_dataset(
 
 
 def build_default_search_space():
-    imputation_vals = ["mean", "median", "mode", 5, 7, 9, 20]
-    normalizers = ["ZS", "RS", "MM", "MA"]
-    outlier_methods = [
-        ("ZS", 4),
-        ("ZS", 3),
-        ("ZS", 2),
-        ("MAD", 3),
-        ("MAD", 2.5),
-        ("MAD", 2),
-        ("IQR", 2),
-        ("IQR", 1.5),
-        ("IQR", 1),
-        ("identity", None),
-    ]
-    discretizers = [
-        ("uniform", 5),
-        ("uniform", 10),
-        ("uniform", 20),
-        ("quantile", 5),
-        ("quantile", 10),
-        ("quantile", 20),
-        ("identity", None),
-    ]
-
-    space = []
-    for im, norm, oc, disc in product(
-        imputation_vals,
-        normalizers,
-        outlier_methods,
-        discretizers,
-    ):
-        pipeline = [
-            ("imputation", im),
-            ("cleaning_outliers", oc) if oc[0] != "identity" else ("identity", None),
-            ("scaler", norm),
-            (
-                "discretizer",
-                {"n_bins": disc[1], "strategy": disc[0]},
-            )
-            if disc[0] != "identity"
-            else ("identity", None),
+    imputation_vals = ["mean", "mode", "median"]
+    normalization_vals = ["standard", "minmax", "robust", "maxabs"]
+    return [
+        [
+            # ("imputation", im),
+            # ("smote", sm),
+            # ("zscore", zs),
+            # ("polynomialfeatures", 2),
+            # ("varianceThreshold", 0.0),
+            # ("feature_selection", fs),
+            ("discretizer", kb),
+            
+            ("scaler", nr),
         ]
-        space.append(pipeline)
-    return space
+        # for im in imputation_vals
+        # for sm in range(2, 30, 3)
+        # for fs in range(5, 200, 10)
+        # for zs in np.linspace(1.5, 7.0, 50)
+        for kb in range(2, 20, 2)
+
+        for nr in normalization_vals
+    ]
 
 
 def _dataset_tag(path):
@@ -188,10 +199,22 @@ def _dataset_tag(path):
 
 def _best_history_metrics(history):
     if not history:
-        return 0.0, 0.0
+        return {
+            "metric_name": "accuracy",
+            "val_score": 0.0,
+            "test_score": 0.0,
+            "val_acc": 0.0,
+            "test_acc": 0.0,
+        }
     best = max(history, key=lambda h: h["score"])
     metrics = best.get("metrics", {})
-    return float(metrics.get("val_acc", best["score"])), float(metrics.get("test_acc", 0.0))
+    return {
+        "metric_name": str(metrics.get("metric_name", "accuracy")),
+        "val_score": float(metrics.get("val_score", best["score"])),
+        "test_score": float(metrics.get("test_score", 0.0)),
+        "val_acc": float(metrics.get("val_acc", 0.0)),
+        "test_acc": float(metrics.get("test_acc", 0.0)),
+    }
 
 
 def run_default_experiment(
@@ -209,6 +232,11 @@ def run_default_experiment(
     refine_clusters=2,
     refine_per_cluster=2,
     ucb_c=1.0,
+    search_method="ucb",
+    bo_initial_sample=12,
+    bo_xi=0.01,
+    bo_n_estimators=200,
+    metric="accuracy",
     output_dir="plots",
 ):
     model_spec = model_spec or DEFAULT_MODEL_SPEC
@@ -222,31 +250,55 @@ def run_default_experiment(
         dataset_path = _resolve_dataset_path(dataset)
         tag = _dataset_tag(dataset_path)
 
-        print(f"Running UCB search on dataset: {dataset_path}")
-        best_point, best_score, history = run_ucb_search(
-            dataset_path,
-            search_space,
-            model_spec,
-            test_size=test_size,
-            val_size=val_size,
-            random_state=random_state,
-            budget=budget,
-            initial_sample=initial_sample,
-            initial_clusters=initial_clusters,
-            initial_per_cluster=initial_per_cluster,
-            refine_clusters=refine_clusters,
-            refine_per_cluster=refine_per_cluster,
-            ucb_c=ucb_c,
-            cat_imputation=cat_imputation,
-        )
+        method = str(search_method).strip().lower()
+        if method == "ucb":
+            print(f"Running UCB search on dataset: {dataset_path}")
+            best_point, best_score, history = run_ucb_search(
+                dataset_path,
+                search_space,
+                model_spec,
+                test_size=test_size,
+                val_size=val_size,
+                random_state=random_state,
+                budget=budget,
+                initial_sample=initial_sample,
+                initial_clusters=initial_clusters,
+                initial_per_cluster=initial_per_cluster,
+                refine_clusters=refine_clusters,
+                refine_per_cluster=refine_per_cluster,
+                ucb_c=ucb_c,
+                cat_imputation=cat_imputation,
+                metric=metric,
+            )
+        elif method == "bayes":
+            print(f"Running Bayesian optimization on dataset: {dataset_path}")
+            best_point, best_score, history = run_bayes_search(
+                dataset_path,
+                search_space,
+                model_spec,
+                test_size=test_size,
+                val_size=val_size,
+                random_state=random_state,
+                budget=budget,
+                initial_sample=bo_initial_sample,
+                xi=bo_xi,
+                n_estimators=bo_n_estimators,
+                cat_imputation=cat_imputation,
+                metric=metric,
+            )
+        else:
+            raise ValueError("search_method must be one of: ucb, bayes")
 
-        best_val, best_test = _best_history_metrics(history)
+        best_metrics = _best_history_metrics(history)
         summary_rows.append(
             {
                 "dataset": dataset_path,
                 "tag": tag,
-                "best_val_acc": best_val,
-                "best_test_acc": best_test,
+                "metric_name": best_metrics["metric_name"],
+                "best_val_score": best_metrics["val_score"],
+                "best_test_score": best_metrics["test_score"],
+                "best_val_acc": best_metrics["val_acc"],
+                "best_test_acc": best_metrics["test_acc"],
                 "best_score": float(best_score),
                 "best_point": repr(best_point),
                 "evaluations": len(history),
@@ -254,33 +306,52 @@ def run_default_experiment(
         )
 
         print(
-            f"Best val acc: {best_val:.4f} | best test acc: {best_test:.4f} | "
+            f"Best val {best_metrics['metric_name']}: {best_metrics['val_score']:.4f} | "
+            f"best test {best_metrics['metric_name']}: {best_metrics['test_score']:.4f} | "
+            f"val acc: {best_metrics['val_acc']:.4f} | test acc: {best_metrics['test_acc']:.4f} | "
             f"evals: {len(history)}"
         )
 
-        history_csv = out_dir / f"ucb_history_{tag}.csv"
+        history_csv = out_dir / f"{method}_history_{tag}.csv"
         with history_csv.open("w", newline="") as f:
             writer = csv.writer(f)
-            writer.writerow(["stage", "score", "val_acc", "test_acc", "point"])
+            writer.writerow(
+                [
+                    "stage",
+                    "score",
+                    "metric_name",
+                    "val_score",
+                    "test_score",
+                    "val_acc",
+                    "test_acc",
+                    "point",
+                ]
+            )
             for row in history:
                 m = row.get("metrics", {})
                 writer.writerow(
                     [
                         row.get("stage", ""),
                         f"{float(row.get('score', 0.0)):.6f}",
+                        str(m.get("metric_name", "accuracy")),
+                        f"{float(m.get('val_score', 0.0)):.6f}",
+                        f"{float(m.get('test_score', 0.0)):.6f}",
                         f"{float(m.get('val_acc', 0.0)):.6f}",
                         f"{float(m.get('test_acc', 0.0)):.6f}",
                         repr(row.get("point")),
                     ]
                 )
 
-    summary_csv = out_dir / "ucb_summary.csv"
+    summary_csv = out_dir / f"{str(search_method).strip().lower()}_summary.csv"
     with summary_csv.open("w", newline="") as f:
         writer = csv.DictWriter(
             f,
             fieldnames=[
                 "dataset",
                 "tag",
+                "metric_name",
+                "best_val_score",
+                "best_test_score",
                 "best_val_acc",
                 "best_test_acc",
                 "best_score",
@@ -295,7 +366,7 @@ def run_default_experiment(
 
 
 def parse_args(argv=None):
-    parser = argparse.ArgumentParser(description="Run HPO_feb UCB experiments")
+    parser = argparse.ArgumentParser(description="Run HPO_feb search experiments")
     parser.add_argument(
         "--dataset",
         action="append",
@@ -314,17 +385,34 @@ def parse_args(argv=None):
     parser.add_argument("--refine-clusters", type=int, default=2)
     parser.add_argument("--refine-per-cluster", type=int, default=2)
     parser.add_argument("--ucb-c", type=float, default=1.0)
+    parser.add_argument("--search-method", choices=["ucb", "bayes"], default="ucb")
+    parser.add_argument("--bo-initial-sample", type=int, default=4)
+    parser.add_argument("--bo-xi", type=float, default=0.01)
+    parser.add_argument("--bo-n-estimators", type=int, default=100)
+    parser.add_argument(
+        "--model",
+        choices=sorted(MODEL_SPECS.keys()),
+        default="rf",
+        help="Model used to score each pipeline candidate",
+    )
+    parser.add_argument(
+        "--metric",
+        choices=["accuracy", "f1_macro", "f1_weighted", "f1_micro", "f1"],
+        default="accuracy",
+        help="Optimization metric used by UCB",
+    )
     parser.add_argument("--output-dir", default="plots")
     return parser.parse_args(argv)
 
 
 def main(argv=None):
     args = parse_args(argv)
-    datasets = args.datasets or ["../baselines/DiffPrep/data/obesity/data.csv"]
+    datasets = args.datasets or ["../baselines/DiffPrep/data/sonar/data.csv"]
+    model_spec = _resolve_model_spec(args.model)
 
     run_default_experiment(
         datasets,
-        model_spec=DEFAULT_MODEL_SPEC,
+        model_spec=model_spec,
         test_size=args.test_size,
         val_size=args.val_size,
         random_state=args.seed,
@@ -336,6 +424,11 @@ def main(argv=None):
         refine_clusters=args.refine_clusters,
         refine_per_cluster=args.refine_per_cluster,
         ucb_c=args.ucb_c,
+        search_method=args.search_method,
+        bo_initial_sample=args.bo_initial_sample,
+        bo_xi=args.bo_xi,
+        bo_n_estimators=args.bo_n_estimators,
+        metric=args.metric,
         output_dir=args.output_dir,
     )
 

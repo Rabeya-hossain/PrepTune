@@ -10,7 +10,7 @@ class FeatureSelectionTF(BaseTF):
     method = "feature_selection"
 
     def __init__(self, k):
-        self.k = k
+        self.k = max(1, int(k))
         self.idx = None
 
     def fit_transform(self, X, y=None):

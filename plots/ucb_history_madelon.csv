@@ -1,0 +1,11 @@
+stage,score,val_acc,test_acc,point
+init,0.717308,0.717308,0.721154,"[('feature_selection', 465), ('zscore', np.float64(6.663265306122449))]"
+init,0.775000,0.775000,0.771154,"[('feature_selection', 55), ('zscore', np.float64(6.326530612244898))]"
+init,0.751923,0.751923,0.767308,"[('feature_selection', 115), ('zscore', np.float64(6.326530612244898))]"
+init,0.863462,0.863462,0.851923,"[('feature_selection', 15), ('zscore', np.float64(4.979591836734694))]"
+init,0.836538,0.836538,0.817308,"[('feature_selection', 25), ('zscore', np.float64(4.979591836734694))]"
+init,0.665385,0.665385,0.678846,"[('feature_selection', 5), ('zscore', np.float64(5.76530612244898))]"
+refine,0.665385,0.665385,0.678846,"[('feature_selection', 5), ('zscore', np.float64(4.979591836734694))]"
+refine,0.863462,0.863462,0.851923,"[('feature_selection', 15), ('zscore', np.float64(4.979591836734694))]"
+refine,0.836538,0.836538,0.817308,"[('feature_selection', 25), ('zscore', np.float64(4.979591836734694))]"
+refine,0.836538,0.836538,0.817308,"[('feature_selection', 25), ('zscore', np.float64(5.76530612244898))]"

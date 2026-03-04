@@ -1,2 +1,2 @@
-dataset,tag,best_val_acc,best_test_acc,best_score,evaluations,best_point
-../baselines/DiffPrep/data/obesity/data.csv,obesity,0.9431279897689819,0.9503546357154846,0.9431279897689819,10,"[('imputation', 'mode'), ('cleaning_outliers', ('MAD', 3)), ('scaler', 'MM'), ('identity', None)]"
+dataset,tag,metric_name,best_val_score,best_test_score,best_val_acc,best_test_acc,best_score,evaluations,best_point
+../baselines/DiffPrep/data/sonar/data.csv,sonar,accuracy,0.8333333333333334,0.8809523809523809,0.8333333333333334,0.8809523809523809,0.8333333333333334,10,"[('discretizer', 16), ('scaler', 'standard')]"

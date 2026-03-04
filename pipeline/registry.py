@@ -10,9 +10,11 @@ from HPO_feb.TFs import (
     KBinsTF,
     OutlierCleanerTF,
     PCATF,
+    PolynomialFeaturesTF,
     QuantileTF,
     SMOTETF,
     StandardScalerTF,
+    VarianceThresholdTF,
     ZScoreOutlierTF,
 )
 from .pipeline import Pipeline
@@ -30,16 +32,32 @@ TF_REGISTRY = {
     "outlier_cleaner": OutlierCleanerTF,
     "pca": PCATF,
     "smote": SMOTETF,
+    "polynomialfeatures": PolynomialFeaturesTF,
+    "polynomial_features": PolynomialFeaturesTF,
+    "variancethreshold": VarianceThresholdTF,
+    "variance_threshold": VarianceThresholdTF,
 }
+
+
+def _normalize_name(name: str) -> str:
+    normalized = str(name).strip().replace("-", "_").replace(" ", "_").lower()
+    if normalized in {"variancethreshold"}:
+        return "variancethreshold"
+    if normalized in {"polynomialfeatures"}:
+        return "polynomialfeatures"
+    return normalized
 
 
 def _build_tf(name: str, param=None, extra: Dict[str, Any] | None = None):
     extra = extra or {}
+    name = _normalize_name(name)
     if name not in TF_REGISTRY:
         raise ValueError(f"Unknown transformer name: {name}")
     cls = TF_REGISTRY[name]
 
-    if name in {"scaler", "identity"}:
+    if name == "scaler":
+        return cls(param)
+    if name == "identity":
         return cls()
     if name == "imputation":
         return cls(param)
@@ -84,6 +102,17 @@ def _build_tf(name: str, param=None, extra: Dict[str, Any] | None = None):
             k_neighbors=param,
             random_state=extra.get("random_state", 42),
         )
+    if name in {"polynomialfeatures", "polynomial_features"}:
+        if isinstance(param, dict):
+            return cls(
+                degree=param.get("degree", 2),
+                include_bias=param.get("include_bias", False),
+            )
+        return cls(degree=param)
+    if name in {"variancethreshold", "variance_threshold"}:
+        if isinstance(param, dict):
+            return cls(threshold=param.get("threshold", 0.0))
+        return cls(threshold=param if param is not None else 0.0)
 
     return cls(param)
 

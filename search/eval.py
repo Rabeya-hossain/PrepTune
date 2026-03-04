@@ -6,11 +6,12 @@ from typing import Dict, Iterable
 import numpy as np
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.linear_model import LogisticRegression
-from sklearn.metrics import accuracy_score
+from sklearn.metrics import accuracy_score, f1_score
 from sklearn.neural_network import MLPClassifier
 
 from HPO_feb.data import load_and_prepare
 from HPO_feb.pipeline import build_pipeline
+from HPO_feb.search.bayes import bayes_search
 from HPO_feb.search.ucb import ucb_cluster_search
 
 
@@ -34,6 +35,50 @@ def _set_seeds(seed: int) -> None:
 
 def _point_key(point):
     return tuple((op, repr(param)) for op, param in point)
+
+
+def _normalize_metric_name(metric: str) -> str:
+    name = str(metric).strip().lower()
+    aliases = {
+        "acc": "accuracy",
+        "accuracy": "accuracy",
+        "f1": "f1",
+        "f1_macro": "f1_macro",
+        "f1_weighted": "f1_weighted",
+        "f1_micro": "f1_micro",
+    }
+    if name not in aliases:
+        raise ValueError(
+            f"Unsupported metric: {metric}. "
+            "Choose from: accuracy, f1, f1_macro, f1_weighted, f1_micro"
+        )
+    return aliases[name]
+
+
+def _metric_score(y_true, y_pred, metric_name: str) -> float:
+    if metric_name == "accuracy":
+        return float(accuracy_score(y_true, y_pred))
+    if metric_name == "f1":
+        return float(f1_score(y_true, y_pred, zero_division=0))
+    if metric_name == "f1_macro":
+        return float(f1_score(y_true, y_pred, average="macro", zero_division=0))
+    if metric_name == "f1_weighted":
+        return float(f1_score(y_true, y_pred, average="weighted", zero_division=0))
+    if metric_name == "f1_micro":
+        return float(f1_score(y_true, y_pred, average="micro", zero_division=0))
+    raise ValueError(f"Unsupported metric: {metric_name}")
+
+
+def _build_metrics(ytr, ytr_pred, yval, yval_pred, yte, yte_pred, metric_name: str) -> Dict[str, float]:
+    return {
+        "metric_name": metric_name,
+        "train_acc": float(accuracy_score(ytr, ytr_pred)),
+        "val_acc": float(accuracy_score(yval, yval_pred)),
+        "test_acc": float(accuracy_score(yte, yte_pred)),
+        "train_score": _metric_score(ytr, ytr_pred, metric_name),
+        "val_score": _metric_score(yval, yval_pred, metric_name),
+        "test_score": _metric_score(yte, yte_pred, metric_name),
+    }
 
 
 def _split_parts(X):
@@ -65,16 +110,16 @@ def _torch_tensors(ctx, device):
     return Xtr, ytr, Xval, yval, Xte, yte
 
 
-def _torch_accuracy(model, x, y):
+def _torch_predict(model, x):
     import torch
 
     model.eval()
     with torch.no_grad():
         preds = torch.argmax(model(x), dim=1)
-        return float((preds == y).float().mean().item())
+        return preds.detach().cpu().numpy()
 
 
-def _evaluate_torch_model(ctx, model_spec: Dict, *, random_state: int):
+def _evaluate_torch_model(ctx, model_spec: Dict, *, random_state: int, metric_name: str):
     import torch
     import torch.nn as nn
 
@@ -177,14 +222,21 @@ def _evaluate_torch_model(ctx, model_spec: Dict, *, random_state: int):
     if best_state is not None:
         model.load_state_dict({k: v.to(device) for k, v in best_state.items()})
 
-    return {
-        "train_acc": _torch_accuracy(model, Xtr, ytr),
-        "val_acc": _torch_accuracy(model, Xval, yval),
-        "test_acc": _torch_accuracy(model, Xte, yte),
-    }
+    ytr_np = ytr.detach().cpu().numpy()
+    yval_np = yval.detach().cpu().numpy()
+    yte_np = yte.detach().cpu().numpy()
+    return _build_metrics(
+        ytr_np,
+        _torch_predict(model, Xtr),
+        yval_np,
+        _torch_predict(model, Xval),
+        yte_np,
+        _torch_predict(model, Xte),
+        metric_name,
+    )
 
 
-def _evaluate_sklearn_model(ctx, model_spec: Dict, *, random_state: int):
+def _evaluate_sklearn_model(ctx, model_spec: Dict, *, random_state: int, metric_name: str):
     name = model_spec["name"]
     params = dict(model_spec.get("params", {}))
 
@@ -211,19 +263,28 @@ def _evaluate_sklearn_model(ctx, model_spec: Dict, *, random_state: int):
     model = model_builders[name](params)
     model.fit(ctx["Xtr"], ctx["ytr"])
 
-    return {
-        "train_acc": float(accuracy_score(ctx["ytr"], model.predict(ctx["Xtr"]))),
-        "val_acc": float(accuracy_score(ctx["yval"], model.predict(ctx["Xval"]))),
-        "test_acc": float(accuracy_score(ctx["yte"], model.predict(ctx["Xte"]))),
-    }
+    ytr_pred = model.predict(ctx["Xtr"])
+    yval_pred = model.predict(ctx["Xval"])
+    yte_pred = model.predict(ctx["Xte"])
+    return _build_metrics(
+        np.asarray(ctx["ytr"]),
+        ytr_pred,
+        np.asarray(ctx["yval"]),
+        yval_pred,
+        np.asarray(ctx["yte"]),
+        yte_pred,
+        metric_name,
+    )
 
 
 @dataclass
 class SearchEvaluator:
     model_spec: Dict
     random_state: int = 42
+    metric: str = "accuracy"
 
     def __post_init__(self):
+        self.metric = _normalize_metric_name(self.metric)
         self._transform_cache = {}
         self._metric_cache = {}
 
@@ -237,6 +298,7 @@ class SearchEvaluator:
         val_size=0.2,
         random_state=42,
         cat_imputation="mode",
+        metric="accuracy",
     ):
         Xtr, Xval, Xte, ytr, yval, yte = load_and_prepare(
             dataset,
@@ -246,7 +308,7 @@ class SearchEvaluator:
             return_feature_parts=True,
             cat_imputation=cat_imputation,
         )
-        evaluator = cls(model_spec=model_spec, random_state=random_state)
+        evaluator = cls(model_spec=model_spec, random_state=random_state, metric=metric)
         evaluator.set_data(Xtr, Xval, Xte, ytr, yval, yte)
         return evaluator
 
@@ -275,18 +337,41 @@ class SearchEvaluator:
         Xval_num_t = pipe.transform(self.Xval_num_raw)
         Xte_num_t = pipe.transform(self.Xte_num_raw)
 
-        if (
-            Xtr_num_t.shape[0] != self.Xtr_cat_raw.shape[0]
-            or Xval_num_t.shape[0] != self.Xval_cat_raw.shape[0]
-            or Xte_num_t.shape[0] != self.Xte_cat_raw.shape[0]
-        ):
+        # Row-changing transforms (for example SMOTE or outlier row filtering) are
+        # compatible with numeric-only datasets. For mixed data, categorical rows
+        # cannot be realigned here, so such points are marked invalid.
+        if self.Xtr_cat_raw.shape[1] == 0:
+            Xtr_cat_t = np.empty((Xtr_num_t.shape[0], 0))
+        elif Xtr_num_t.shape[0] == self.Xtr_cat_raw.shape[0]:
+            Xtr_cat_t = self.Xtr_cat_raw
+        else:
+            self._transform_cache[key] = None
+            return None
+
+        if self.Xval_cat_raw.shape[1] == 0:
+            Xval_cat_t = np.empty((Xval_num_t.shape[0], 0))
+        elif Xval_num_t.shape[0] == self.Xval_cat_raw.shape[0]:
+            Xval_cat_t = self.Xval_cat_raw
+        else:
+            self._transform_cache[key] = None
+            return None
+
+        if self.Xte_cat_raw.shape[1] == 0:
+            Xte_cat_t = np.empty((Xte_num_t.shape[0], 0))
+        elif Xte_num_t.shape[0] == self.Xte_cat_raw.shape[0]:
+            Xte_cat_t = self.Xte_cat_raw
+        else:
+            self._transform_cache[key] = None
+            return None
+
+        if ytr_t is None or len(ytr_t) != Xtr_num_t.shape[0]:
             self._transform_cache[key] = None
             return None
 
         ctx = {
-            "Xtr": _join_features(Xtr_num_t, self.Xtr_cat_raw),
-            "Xval": _join_features(Xval_num_t, self.Xval_cat_raw),
-            "Xte": _join_features(Xte_num_t, self.Xte_cat_raw),
+            "Xtr": _join_features(Xtr_num_t, Xtr_cat_t),
+            "Xval": _join_features(Xval_num_t, Xval_cat_t),
+            "Xte": _join_features(Xte_num_t, Xte_cat_t),
             "ytr": ytr_t,
             "yval": self.yval_raw,
             "yte": self.yte_raw,
@@ -301,7 +386,16 @@ class SearchEvaluator:
 
         ctx = self.transform(point)
         if ctx is None:
-            metrics = {"valid": False, "train_acc": 0.0, "val_acc": 0.0, "test_acc": 0.0}
+            metrics = {
+                "metric_name": self.metric,
+                "valid": False,
+                "train_acc": 0.0,
+                "val_acc": 0.0,
+                "test_acc": 0.0,
+                "train_score": 0.0,
+                "val_score": 0.0,
+                "test_score": 0.0,
+            }
             self._metric_cache[key] = metrics
             return metrics
 
@@ -311,12 +405,14 @@ class SearchEvaluator:
                 ctx,
                 self.model_spec,
                 random_state=self.random_state,
+                metric_name=self.metric,
             )
         elif model_name in {"torch_nn2_relu100", "diffprep_logreg"}:
             metrics = _evaluate_torch_model(
                 ctx,
                 self.model_spec,
                 random_state=self.random_state,
+                metric_name=self.metric,
             )
         else:
             raise ValueError(f"Unknown model: {model_name}")
@@ -343,6 +439,7 @@ def run_ucb_search(
     refine_additional_ratio=0.3,
     ucb_c=1.0,
     cat_imputation="mode",
+    metric="accuracy",
 ):
     evaluator = SearchEvaluator.from_dataset(
         dataset,
@@ -351,6 +448,7 @@ def run_ucb_search(
         val_size=val_size,
         random_state=random_state,
         cat_imputation=cat_imputation,
+        metric=metric,
     )
 
     return ucb_cluster_search(
@@ -365,4 +463,40 @@ def run_ucb_search(
         refine_per_cluster=refine_per_cluster,
         refine_additional_ratio=refine_additional_ratio,
         ucb_c=ucb_c,
+    )
+
+
+def run_bayes_search(
+    dataset,
+    search_space: Iterable,
+    model_spec,
+    *,
+    test_size=0.2,
+    val_size=0.2,
+    random_state=42,
+    budget=10,
+    initial_sample=12,
+    xi=0.01,
+    n_estimators=200,
+    cat_imputation="mode",
+    metric="accuracy",
+):
+    evaluator = SearchEvaluator.from_dataset(
+        dataset,
+        model_spec,
+        test_size=test_size,
+        val_size=val_size,
+        random_state=random_state,
+        cat_imputation=cat_imputation,
+        metric=metric,
+    )
+
+    return bayes_search(
+        search_space,
+        evaluator,
+        budget=budget,
+        random_state=random_state,
+        initial_sample=initial_sample,
+        xi=xi,
+        n_estimators=n_estimators,
     )

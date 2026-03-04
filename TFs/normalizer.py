@@ -9,7 +9,19 @@ class StandardScalerTF(BaseTF):
     method = "scaler"
 
     def __init__(self, method="ZS"):
-        self.method = method
+        aliases = {
+            "standard": "ZS",
+            "zscore": "ZS",
+            "zs": "ZS",
+            "minmax": "MM",
+            "mm": "MM",
+            "maxabs": "MA",
+            "ma": "MA",
+            "robust": "RS",
+            "rs": "RS",
+        }
+        key = str(method).strip().lower()
+        self.method = aliases.get(key, str(method).strip().upper())
         if self.method == "ZS":
             self.scaler = StandardScaler()
         elif self.method == "MM":

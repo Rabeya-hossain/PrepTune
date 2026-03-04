@@ -99,7 +99,7 @@ def ucb_cluster_search(
                 break
 
             metrics = evaluator.evaluate(point)
-            score = float(metrics["val_acc"])
+            score = float(metrics.get("val_score", metrics.get("val_acc", 0.0)))
             key = point_key(point)
             score_cache[key] = score
             point_map[key] = point
@@ -128,7 +128,7 @@ def ucb_cluster_search(
                     break
 
                 metrics = evaluator.evaluate(point)
-                score = float(metrics["val_acc"])
+                score = float(metrics.get("val_score", metrics.get("val_acc", 0.0)))
                 key = point_key(point)
                 score_cache[key] = score
                 point_map[key] = point

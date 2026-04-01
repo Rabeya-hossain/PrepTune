@@ -1,0 +1,21 @@
+{
+  "dataset": "../baselines/DiffPrep/data/madelon/data.csv",
+  "base_point_index": 10187,
+  "base_point": [
+    [
+      "zscore",
+      "np.float64(6.663265306122449)"
+    ],
+    [
+      "feature_selection",
+      "505"
+    ],
+    [
+      "scaler",
+      "'maxabs'"
+    ]
+  ],
+  "base_point_valid": true,
+  "max_values_per_operator": 15,
+  "num_pairs": 1
+}

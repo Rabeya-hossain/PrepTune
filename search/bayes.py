@@ -1,146 +1,110 @@
 from __future__ import annotations
 
-from math import erf, exp, pi, sqrt
+from typing import Dict, Iterable, List, Tuple
 
 import numpy as np
 from sklearn.ensemble import RandomForestRegressor
 
-
-def _point_key(point):
-    return tuple((op, repr(param)) for op, param in point)
+from HPO_feb.search.sampling import lhs_like_sample
 
 
-def _canon(v):
-    if isinstance(v, dict):
-        return tuple(sorted((k, _canon(val)) for k, val in v.items()))
-    if isinstance(v, (list, tuple)):
-        return tuple(_canon(x) for x in v)
-    return v
-
-
-def _build_encoder(points):
-    stage_vals = {}
-    for stage_idx in range(len(points[0])):
-        vals = []
-        seen = set()
-        for p in points:
-            key = _canon(p[stage_idx][1])
-            if key in seen:
-                continue
-            seen.add(key)
-            vals.append(key)
-        stage_vals[stage_idx] = {val: idx for idx, val in enumerate(vals)}
-
-    def encode(point):
-        return np.array(
-            [
-                float(stage_vals[i][_canon(point[i][1])])
-                for i in range(len(point))
-            ],
-            dtype=float,
-        )
-
-    return encode
-
-
-def _normal_pdf(z):
-    return exp(-0.5 * z * z) / sqrt(2.0 * pi)
-
-
-def _normal_cdf(z):
-    return 0.5 * (1.0 + erf(z / sqrt(2.0)))
-
-
-def _expected_improvement(mu, sigma, best, xi):
-    sigma = max(float(sigma), 1e-12)
-    imp = float(mu) - float(best) - float(xi)
-    z = imp / sigma
-    return imp * _normal_cdf(z) + sigma * _normal_pdf(z)
-
-
-def bayes_search(
-    search_space,
+def bayes_rf_search(
+    search_space: Iterable,
     evaluator,
     *,
     budget: int,
     random_state: int = 42,
-    initial_sample: int = 12,
-    xi: float = 0.01,
-    n_estimators: int = 200,
+    initial_sample: int = 20,
+    acq_beta: float = 1.0,
+    rf_estimators: int = 300,
+    rf_max_depth=None,
 ):
-    rng = np.random.default_rng(random_state)
     points = list(search_space)
-    if not points or budget <= 0:
+    if budget <= 0 or not points:
         return None, 0.0, []
 
-    # Deduplicate while preserving order.
-    point_map = {}
-    unique_points = []
-    for p in points:
-        k = _point_key(p)
-        if k in point_map:
+    rng = np.random.default_rng(random_state)
+
+    def _point_key(point):
+        return tuple((op, repr(param)) for op, param in point)
+
+    unique_ops = [op for op, _ in points[0]]
+    value_maps: Dict[str, Dict[str, int]] = {}
+    for stage_idx, op in enumerate(unique_ops):
+        seen = {}
+        for point in points:
+            token = repr(point[stage_idx][1])
+            if token not in seen:
+                seen[token] = len(seen)
+        value_maps[op] = seen
+
+    def _encode_point(point) -> np.ndarray:
+        feats = []
+        for op, value in point:
+            feats.append(float(value_maps[op][repr(value)]))
+        return np.asarray(feats, dtype=float)
+
+    X_all = np.vstack([_encode_point(p) for p in points])
+    point_to_idx = {_point_key(p): i for i, p in enumerate(points)}
+    idx_to_point = {i: p for i, p in enumerate(points)}
+    key_to_point = {_point_key(p): p for p in points}
+
+    history: List[Dict] = []
+    y_obs: List[float] = []
+    x_obs_idx: List[int] = []
+    score_cache: Dict[Tuple, float] = {}
+
+    n_init = min(max(int(initial_sample), 1), len(points), int(budget))
+    init_points = lhs_like_sample(points, n_init, rng)
+    for point in init_points:
+        key = _point_key(point)
+        if key in score_cache:
             continue
-        point_map[k] = p
-        unique_points.append(p)
-    points = unique_points
-
-    encode = _build_encoder(points)
-    X_all = np.vstack([encode(p) for p in points])
-
-    n_points = len(points)
-    n_init = min(max(1, int(initial_sample)), n_points, budget)
-
-    all_idx = np.arange(n_points)
-    rng.shuffle(all_idx)
-    eval_idx = list(all_idx[:n_init])
-
-    y = np.full(n_points, np.nan, dtype=float)
-    history = []
-
-    def evaluate_index(idx, stage):
-        point = points[idx]
         metrics = evaluator.evaluate(point)
         score = float(metrics.get("val_score", metrics.get("val_acc", 0.0)))
-        y[idx] = score
-        history.append({"stage": stage, "point": point, "score": score, "metrics": metrics})
-
-    for idx in eval_idx:
-        evaluate_index(idx, "init")
-
-    remaining_budget = budget - n_init
-
-    while remaining_budget > 0:
-        observed_mask = ~np.isnan(y)
-        unobserved_idx = np.where(~observed_mask)[0]
-        if unobserved_idx.size == 0:
+        score_cache[key] = score
+        y_obs.append(score)
+        x_obs_idx.append(point_to_idx[key])
+        history.append({"stage": "init", "point": point, "score": score, "metrics": metrics})
+        if len(history) >= budget:
             break
 
-        if observed_mask.sum() < 2:
-            next_idx = int(rng.choice(unobserved_idx))
+    while len(history) < budget:
+        evaluated = set(x_obs_idx)
+        remaining_idx = [i for i in range(len(points)) if i not in evaluated]
+        if not remaining_idx:
+            break
+
+        if len(x_obs_idx) <= 1:
+            pick_idx = int(rng.choice(remaining_idx))
         else:
-            model = RandomForestRegressor(
-                n_estimators=int(n_estimators),
+            rf = RandomForestRegressor(
+                n_estimators=int(rf_estimators),
+                max_depth=rf_max_depth,
                 random_state=random_state,
                 n_jobs=-1,
             )
-            model.fit(X_all[observed_mask], y[observed_mask])
+            rf.fit(X_all[np.asarray(x_obs_idx)], np.asarray(y_obs, dtype=float))
 
-            X_cand = X_all[unobserved_idx]
-            tree_preds = np.vstack([tree.predict(X_cand) for tree in model.estimators_])
+            X_cand = X_all[np.asarray(remaining_idx)]
+            tree_preds = np.vstack([tree.predict(X_cand) for tree in rf.estimators_])
             mu = np.mean(tree_preds, axis=0)
             sigma = np.std(tree_preds, axis=0)
-            best = float(np.nanmax(y))
-            ei = np.array([
-                _expected_improvement(m, s, best, xi)
-                for m, s in zip(mu, sigma)
-            ])
-            next_idx = int(unobserved_idx[int(np.argmax(ei))])
+            acquisition = mu + float(acq_beta) * sigma
+            pick_rel = int(np.argmax(acquisition))
+            pick_idx = int(remaining_idx[pick_rel])
 
-        evaluate_index(next_idx, "bo")
-        remaining_budget -= 1
+        point = idx_to_point[pick_idx]
+        key = _point_key(point)
+        metrics = evaluator.evaluate(point)
+        score = float(metrics.get("val_score", metrics.get("val_acc", 0.0)))
+        score_cache[key] = score
+        y_obs.append(score)
+        x_obs_idx.append(pick_idx)
+        history.append({"stage": "bo", "point": point, "score": score, "metrics": metrics})
 
-    if np.all(np.isnan(y)):
+    if not score_cache:
         return None, 0.0, history
 
-    best_idx = int(np.nanargmax(y))
-    return points[best_idx], float(y[best_idx]), history
+    best_key = max(score_cache, key=lambda k: score_cache[k])
+    return key_to_point[best_key], float(score_cache[best_key]), history

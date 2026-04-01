@@ -1,0 +1,445 @@
+UCB Search Method: Technical Flow Summary
+=========================================
+
+This document summarizes how the UCB-based hyperparameter search works in the current codebase when given an arbitrary dataset configuration. It is written from the perspective of the execution path implemented in `HPO_feb/experiments/runner.py`, `HPO_feb/search/eval.py`, and `HPO_feb/search/ucb.py`.
+
+
+1. High-Level Objective
+-----------------------
+
+The purpose of the UCB method in this codebase is to search over a discrete pipeline configuration space and identify the pipeline point with the best validation performance under a fixed evaluation budget. Each pipeline point is a sequence of preprocessing operators and parameters, for example:
+
+    [("imputation", "mean"), ("scaler", "standard"), ("feature_selection", 50)]
+
+The search does not directly optimize a continuous acquisition function. Instead, it:
+
+1. Starts from a finite search space of candidate pipeline points.
+2. Builds transformed representations of those points on the training data.
+3. Clusters similar pipeline outcomes.
+4. Selects representative points from clusters.
+5. Scores them with a model.
+6. Uses an Upper Confidence Bound (UCB) rule to decide which clusters to refine.
+
+Conceptually, it is a cluster-guided discrete search over pipeline configurations, where the UCB criterion balances exploitation of clusters with good average performance and exploration of clusters with few evaluations.
+
+
+2. Input to the Method
+----------------------
+
+The UCB flow starts from a dataset configuration loaded by `runner.py`. For each dataset, the normalized run configuration contains:
+
+- dataset path
+- search space
+- model specification
+- metric name
+- test split size
+- validation split size
+- categorical imputation mode
+
+This normalization happens in `_resolve_dataset_run(...)`.
+
+The final UCB call is made by `_run_ucb(...)`, which forwards the dataset path, discrete search space, model specification, split settings, metric, and UCB hyperparameters into `run_ucb_search(...)`.
+
+
+3. Search Space Construction
+----------------------------
+
+The UCB method assumes that the search space is already discrete before the search begins. In practice, this discrete search space is usually generated from a dataset JSON config using `load_dataset_config_from_json(...)`. Operator spaces defined in JSON are expanded into explicit candidate values, and the Cartesian product over operators forms the full search space.
+
+Therefore, before UCB starts, the method already has a finite set of candidate points. UCB does not create new operator values during search. It only selects among the existing points.
+
+
+4. Pre-Search Sensitivity Filtering in `runner.py`
+--------------------------------------------------
+
+In the default experiment loop, the UCB path does not immediately search the original search space. Before calling `_run_ucb(...)`, `runner.py` applies:
+
+    filter_search_space_by_adjacent_sensitivity(...)
+
+This is an important stage in the overall workflow.
+
+Its role is to reduce the original search space using adjacent sensitivity information. The filter:
+
+- analyzes local operator sensitivity
+- selects operator values considered sufficiently informative or diverse
+- constructs a smaller filtered search space
+- falls back to the original space if filtering would eliminate everything
+
+The runner then prints:
+
+- the original and filtered search-space sizes
+- the chosen base point index
+- selected values for each operator
+- any reason why filtering was skipped
+
+This means that the UCB search is typically run on a sensitivity-filtered version of the original search space rather than the raw full combinatorial space.
+
+For a paper description, the clean way to say this is:
+
+    "Before UCB-based search, the candidate pipeline space is pruned using an adjacent-sensitivity filter that retains a subset of operator values judged informative around a valid base point."
+
+
+5. Dataset Loading and Split Construction
+-----------------------------------------
+
+Inside `run_ucb_search(...)`, the first major step is:
+
+    SearchEvaluator.from_dataset(...)
+
+This creates a `SearchEvaluator` object and loads the dataset through `load_and_prepare(...)`.
+
+The evaluator stores:
+
+- raw numeric training, validation, and test blocks
+- raw categorical training, validation, and test blocks
+- train, validation, and test labels
+
+The data are loaded once per run, then reused for all candidate points.
+
+This is a key design choice: the UCB search compares many preprocessing pipelines on the same fixed split, which ensures that differences between points are attributable to the pipeline rather than to repeated random resampling during search.
+
+
+6. Role of `SearchEvaluator`
+----------------------------
+
+`SearchEvaluator` is the core object that converts a pipeline point into a model-ready dataset and then into a performance score.
+
+It has two layers of caching:
+
+- `_transform_cache`: stores transformed datasets for pipeline points
+- `_metric_cache`: stores final metric outputs for pipeline points
+
+This avoids recomputing the same pipeline transformation or model evaluation if a point is revisited.
+
+The evaluator provides two essential functions:
+
+1. `transform(point)`
+2. `evaluate(point)`
+
+
+7. Point Transformation Pipeline
+--------------------------------
+
+The `transform(point)` method performs the following sequence:
+
+1. Build the pipeline with `build_pipeline(point, random_state=...)`.
+2. Fit and apply the pipeline to the raw numeric training data.
+3. Apply the fitted pipeline to validation and test numeric data.
+4. Re-attach the categorical feature block if row counts still align.
+5. Return a context dictionary containing transformed train/validation/test features and labels.
+
+The returned context has:
+
+- `Xtr`
+- `Xval`
+- `Xte`
+- `ytr`
+- `yval`
+- `yte`
+
+If the pipeline is invalid, `transform(point)` returns `None`.
+
+Examples of invalidity include:
+
+- a transformer returns `None`
+- transformed row counts no longer align with categorical features
+- transformed training labels do not align with transformed training rows
+
+This means the UCB method is robust to infeasible pipeline points. Such points are silently marked invalid rather than crashing the full search.
+
+
+8. Model Evaluation
+-------------------
+
+The `evaluate(point)` method is called once a candidate point has been selected for scoring.
+
+It first calls `transform(point)`.
+
+If the point is invalid:
+
+- the method returns a metric dictionary with `valid=False`
+- all scores are set to zero
+
+If the point is valid:
+
+- the configured model is trained on the transformed training set
+- predictions or scores are generated on train, validation, and test
+- the requested metric is computed
+- the result is cached and returned
+
+The model family is selected from the dataset run configuration. The code supports both sklearn-based models and torch-based models.
+
+The key optimization target for UCB is:
+
+    validation score if available, otherwise validation accuracy
+
+This value is what the search loop stores as the scalar reward for the point.
+
+
+9. Representation of Pipeline Points for UCB
+--------------------------------------------
+
+The UCB method does not cluster points directly in parameter space. Instead, it clusters points by the distributions of the transformed training data they produce.
+
+This is a distinctive property of the implementation.
+
+For each valid point:
+
+1. The point is transformed into `ctx["Xtr"]`.
+2. The transformed training distribution is compressed.
+3. Distances between compressed distributions are computed.
+
+Compression happens in `_compress_distribution(...)`.
+
+There are two cases:
+
+- If the training set is already small enough, the method uses the full transformed matrix with uniform weights.
+- Otherwise, it runs KMeans with `cluster_repr_k` clusters and replaces the dataset with cluster centroids plus centroid weights.
+
+The intention is to build a compact representation of the transformed data distribution while preserving major geometric structure.
+
+For a paper, this can be summarized as:
+
+    "Each candidate pipeline is represented by the empirical distribution of its transformed training set, optionally compressed into weighted KMeans centroids."
+
+
+10. Distance Between Points
+---------------------------
+
+Distances between pipeline points are computed from these compressed transformed datasets, not from raw operator values.
+
+For a pair of points:
+
+- their transformed training distributions are compared with `max_feature_emd(...)`
+- pairwise distances are cached in `distance_cache`
+
+The distance matrix is therefore a matrix over transformed-dataset distributions.
+
+This gives the clustering phase a semantics that is more meaningful than parameter-space proximity alone. Two pipeline points are considered similar if they induce similar transformed training distributions.
+
+
+11. Initial Candidate Sampling
+------------------------------
+
+The full search space may still be large after sensitivity filtering. The UCB search does not immediately cluster the entire space. It first selects an initial subset:
+
+    init_points = sample(all_points, min(initial_sample, len(all_points)))
+
+Sampling is done through `lhs_like_sample(...)`, which serves as a diversity-oriented sampling step over the discrete space.
+
+This initial subset is the starting pool for the first clustering stage.
+
+
+12. Initial Clustering Stage
+----------------------------
+
+The sampled initial points are clustered by `cluster_points(...)`.
+
+This procedure:
+
+1. Discards invalid points.
+2. Builds transformed-data representations for valid points.
+3. Computes the pairwise distance matrix.
+4. Uses MDS to embed those distances into a low-dimensional Euclidean space.
+5. Runs KMeans on the embedding.
+
+The result is a mapping from cluster label to a list of points.
+
+This is important: clustering occurs over an MDS embedding derived from pairwise transformed-data distances. It is therefore a two-stage geometry:
+
+- first an EMD-based distance space
+- then an MDS embedding
+- then KMeans clustering
+
+
+13. Representative Point Selection Within Clusters
+--------------------------------------------------
+
+Once a cluster is formed, the search does not score every point in the cluster immediately. It selects a small set of representative points via `select_cluster_points(...)`.
+
+This selection uses a farthest-point strategy:
+
+- start from a random seed point
+- optionally add the farthest point from the seed
+- repeatedly add the point with the largest minimum distance to already selected points
+
+This encourages diversity among the selected representatives.
+
+Thus, even within a cluster, the method avoids redundant evaluations of highly similar points.
+
+
+14. Initial Evaluation Phase
+----------------------------
+
+For each initial cluster:
+
+- a limited number of representative points (`initial_per_cluster`) are evaluated
+- each evaluation returns a metric dictionary
+- the validation score is stored in `score_cache`
+- the point itself is stored in `point_map`
+- a history entry is recorded with stage `"init"`
+
+After scoring representatives, the cluster receives summary statistics:
+
+- mean score of evaluated points in the cluster
+- number of evaluated points in the cluster
+
+These cluster statistics are later used by the UCB rule.
+
+
+15. UCB Cluster Selection Logic
+-------------------------------
+
+After initialization, the remaining budget is allocated adaptively using a cluster-level UCB criterion:
+
+    UCB(mean, n, total) = mean + c * sqrt(log(total + 1) / n)
+
+where:
+
+- `mean` is the average score of evaluated points in that cluster
+- `n` is the number of evaluated points in that cluster
+- `total` is the total number of evaluations completed so far
+- `c` is the exploration coefficient `ucb_c`
+
+Interpretation:
+
+- clusters with high average performance are favored
+- clusters with few evaluations receive an exploration bonus
+- completely unevaluated clusters would receive infinite priority, though the initialization phase normally ensures clusters start with evaluated representatives
+
+This is a cluster-level UCB, not a point-level UCB.
+
+
+16. Refinement Phase
+--------------------
+
+At each refinement iteration:
+
+1. The cluster with highest UCB is selected.
+2. If it contains only one point, refinement stops for that branch.
+3. Otherwise the cluster is recursively split into `refine_clusters` sub-clusters using the same `cluster_points(...)` procedure.
+4. From each child sub-cluster, up to `refine_per_cluster` representative points are evaluated.
+5. New mean and count statistics are computed for each child cluster.
+6. The parent cluster is removed and the child clusters are inserted into the active cluster list.
+
+This implements a hierarchical search process:
+
+- coarse exploration first
+- then recursive refinement of promising regions
+
+The method therefore behaves like an adaptive partitioning strategy over the discrete search space, where partition geometry is induced by transformed-data similarity.
+
+
+17. Budget Handling
+-------------------
+
+The search runs under a strict evaluation budget.
+
+The budget is decremented only when a point is actually evaluated with `evaluator.evaluate(point)`.
+
+Budget is not charged for:
+
+- candidate sampling
+- transformation caching
+- compressed representation building
+- clustering
+- distance computation
+
+This means the nominal evaluation budget controls model-training calls, but not all preprocessing overhead. In practice, the non-evaluation stages can still be computationally expensive.
+
+
+18. Output of the Search
+------------------------
+
+When the loop finishes:
+
+- if no point was ever successfully scored, the method returns `(None, 0.0, history)`
+- otherwise it returns:
+  - the best point found
+  - its best validation score
+  - the full history of evaluated points
+
+The "best" point is the point with maximum cached scalar score.
+
+
+19. Logging and Reporting in `runner.py`
+----------------------------------------
+
+Back in `runner.py`, the UCB branch:
+
+1. receives `best_point`, `best_score`, and `history`
+2. extracts the best metric bundle using `_best_history_metrics(...)`
+3. prints the best validation score, best test score, validation accuracy, test accuracy, and evaluation count
+4. writes the full evaluation history to:
+
+       plots/ucb_history_<tag>.csv
+
+5. appends a summary row for:
+
+       plots/ucb_summary.csv
+
+Each history row includes:
+
+- stage (`init` or `refine`)
+- scalar search score
+- metric name
+- validation score
+- test score
+- validation accuracy
+- test accuracy
+- pipeline point representation
+
+This is the data needed to reconstruct the trajectory of the search for analysis in a paper.
+
+
+20. Conceptual Interpretation for a Paper
+-----------------------------------------
+
+A concise and accurate paper description of this UCB method would be:
+
+    "We perform budgeted hyperparameter search over a discrete pipeline space. Candidate pipelines are first pruned using adjacent operator sensitivity. Each remaining pipeline is represented by the distribution of its transformed training data, optionally compressed using weighted KMeans centroids. Pairwise distances between candidates are computed using an Earth Mover's Distance variant over transformed feature distributions. We then cluster the candidates via MDS embedding followed by KMeans, evaluate a small diverse subset of representatives per cluster, and allocate the remaining budget using a cluster-level Upper Confidence Bound rule. Promising clusters are recursively refined and re-clustered until the evaluation budget is exhausted."
+
+
+21. Main Strengths of the Method
+--------------------------------
+
+The implementation has several strong design choices:
+
+- It searches over meaningful transformed-data behavior rather than raw hyperparameter proximity.
+- It can discard invalid pipelines gracefully.
+- It uses caching to avoid repeated transformation and evaluation.
+- It applies diversity-aware representative selection within clusters.
+- It naturally supports hierarchical refinement under a fixed evaluation budget.
+- It integrates search-space pruning through sensitivity filtering before search.
+
+
+22. Main Computational Costs
+----------------------------
+
+The most expensive parts are typically:
+
+- transforming many candidate points
+- caching transformed datasets
+- compressing transformed datasets with KMeans
+- computing pairwise EMD-style distances
+- running MDS on the resulting distance matrix
+
+Therefore, although the evaluation budget limits model-fitting calls, runtime and memory can still be dominated by representation-building and clustering for large or wide datasets.
+
+
+23. Important Implementation Detail
+-----------------------------------
+
+The standalone operator sensitivity analysis functions are not the same thing as the pre-search filtering step used by UCB.
+
+The normal UCB path uses:
+
+    filter_search_space_by_adjacent_sensitivity(...)
+
+The separate full sensitivity analysis path is triggered independently through the CLI sensitivity mode and is not part of the standard UCB loop.
+
+
+24. Bottom-Line Summary
+-----------------------
+
+The UCB method in this repository is best understood as a discrete, cluster-guided, hierarchical search over preprocessing pipelines. It does not optimize directly in parameter space. Instead, it organizes the search around similarities between transformed training distributions, evaluates diverse representatives from those groups, and uses a UCB rule to focus later evaluations on the most promising clusters under a fixed evaluation budget.

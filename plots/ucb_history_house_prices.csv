@@ -1,11 +1,2 @@
-stage,score,val_acc,test_acc,point
-init,0.900685,0.900685,0.924658,"[('imputation', 'mode'), ('cleaning_outliers', ('IQR', 1.5)), ('scaler', 'ZS'), ('discretizer', {'n_bins': 5, 'strategy': 'quantile'})]"
-init,0.904110,0.904110,0.917808,"[('imputation', 20), ('cleaning_outliers', ('IQR', 1.5)), ('scaler', 'ZS'), ('discretizer', {'n_bins': 5, 'strategy': 'quantile'})]"
-init,0.914384,0.914384,0.910959,"[('imputation', 'mode'), ('cleaning_outliers', ('MAD', 3)), ('scaler', 'MM'), ('identity', None)]"
-init,0.904110,0.904110,0.917808,"[('imputation', 5), ('cleaning_outliers', ('MAD', 2)), ('scaler', 'MA'), ('discretizer', {'n_bins': 20, 'strategy': 'quantile'})]"
-init,0.904110,0.904110,0.934932,"[('imputation', 'median'), ('cleaning_outliers', ('IQR', 1.5)), ('scaler', 'ZS'), ('discretizer', {'n_bins': 20, 'strategy': 'uniform'})]"
-init,0.910959,0.910959,0.924658,"[('imputation', 7), ('cleaning_outliers', ('ZS', 4)), ('scaler', 'MM'), ('discretizer', {'n_bins': 20, 'strategy': 'uniform'})]"
-refine,0.924658,0.924658,0.910959,"[('imputation', 7), ('cleaning_outliers', ('MAD', 2)), ('scaler', 'MA'), ('discretizer', {'n_bins': 10, 'strategy': 'uniform'})]"
-refine,0.904110,0.904110,0.928082,"[('imputation', 'median'), ('cleaning_outliers', ('MAD', 2.5)), ('scaler', 'ZS'), ('discretizer', {'n_bins': 10, 'strategy': 'quantile'})]"
-refine,0.910959,0.910959,0.928082,"[('imputation', 20), ('cleaning_outliers', ('IQR', 2)), ('scaler', 'ZS'), ('identity', None)]"
-refine,0.914384,0.914384,0.928082,"[('imputation', 20), ('cleaning_outliers', ('IQR', 1)), ('scaler', 'MM'), ('identity', None)]"
+stage,score,metric_name,val_score,test_score,val_acc,test_acc,point
+init,0.907534,accuracy,0.907534,0.904110,0.907534,0.904110,"[('imputation', 'mean'), ('polynomialfeatures', 2), ('feature_selection', 40)]"

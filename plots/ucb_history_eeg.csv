@@ -1,11 +1,2 @@
 stage,score,metric_name,val_score,test_score,val_acc,test_acc,point
-init,0.633845,accuracy,0.633845,0.617824,0.633845,0.617824,"[('zscore', np.float64(4.642857142857142)), ('polynomialfeatures', 2), ('varianceThreshold', 0.0), ('feature_selection', 175), ('scaler', 'minmax')]"
-init,0.633845,accuracy,0.633845,0.617824,0.633845,0.617824,"[('zscore', np.float64(4.642857142857142)), ('polynomialfeatures', 2), ('varianceThreshold', 0.0), ('feature_selection', 165), ('scaler', 'minmax')]"
-init,0.632844,accuracy,0.632844,0.621829,0.632844,0.621829,"[('zscore', np.float64(6.438775510204081)), ('polynomialfeatures', 2), ('varianceThreshold', 0.0), ('feature_selection', 145), ('scaler', 'minmax')]"
-init,0.578438,accuracy,0.578438,0.551068,0.578438,0.551068,"[('zscore', np.float64(3.520408163265306)), ('polynomialfeatures', 2), ('varianceThreshold', 0.0), ('feature_selection', 25), ('scaler', 'robust')]"
-init,0.583111,accuracy,0.583111,0.558077,0.583111,0.558077,"[('zscore', np.float64(1.7244897959183674)), ('polynomialfeatures', 2), ('varianceThreshold', 0.0), ('feature_selection', 25), ('scaler', 'robust')]"
-init,0.651202,accuracy,0.651202,0.639186,0.651202,0.639186,"[('zscore', np.float64(6.551020408163265)), ('polynomialfeatures', 2), ('varianceThreshold', 0.0), ('feature_selection', 175), ('scaler', 'robust')]"
-refine,0.627170,accuracy,0.627170,0.614486,0.627170,0.614486,"[('zscore', np.float64(3.857142857142857)), ('polynomialfeatures', 2), ('varianceThreshold', 0.0), ('feature_selection', 175), ('scaler', 'minmax')]"
-refine,0.576435,accuracy,0.576435,0.557076,0.576435,0.557076,"[('zscore', np.float64(5.877551020408164)), ('polynomialfeatures', 2), ('varianceThreshold', 0.0), ('feature_selection', 5), ('scaler', 'minmax')]"
-refine,0.602470,accuracy,0.602470,0.572430,0.602470,0.572430,"[('zscore', np.float64(3.295918367346939)), ('polynomialfeatures', 2), ('varianceThreshold', 0.0), ('feature_selection', 65), ('scaler', 'maxabs')]"
-refine,0.609146,accuracy,0.609146,0.577770,0.609146,0.577770,"[('zscore', np.float64(6.214285714285714)), ('polynomialfeatures', 2), ('varianceThreshold', 0.0), ('feature_selection', 95), ('scaler', 'maxabs')]"
+init,0.647196,accuracy,0.647196,0.635514,0.647196,0.635514,"[('imputation', 'median'), ('scaler', 'robust'), ('variancethreshold', 0.0), ('kbins', {'n_bins': 15, 'strategy': 'quantile'})]"

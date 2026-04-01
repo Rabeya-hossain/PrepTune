@@ -7,7 +7,11 @@ from .outlier_cleaner import OutlierCleanerTF, ZScoreOutlierTF
 from .identity import IdentityTF
 from .pca import PCATF
 from .smote import SMOTETF
-from .feature_engineering import PolynomialFeaturesTF, VarianceThresholdTF
+from .feature_engineering import (
+    PolynomialFeaturesTF,
+    RandomTreesEmbeddingTF,
+    VarianceThresholdTF,
+)
 
 __all__ = [
     "BaseTF",
@@ -23,5 +27,6 @@ __all__ = [
     "PCATF",
     "SMOTETF",
     "PolynomialFeaturesTF",
+    "RandomTreesEmbeddingTF",
     "VarianceThresholdTF",
 ]

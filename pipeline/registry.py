@@ -11,6 +11,7 @@ from HPO_feb.TFs import (
     OutlierCleanerTF,
     PCATF,
     PolynomialFeaturesTF,
+    RandomTreesEmbeddingTF,
     QuantileTF,
     SMOTETF,
     StandardScalerTF,
@@ -34,6 +35,9 @@ TF_REGISTRY = {
     "smote": SMOTETF,
     "polynomialfeatures": PolynomialFeaturesTF,
     "polynomial_features": PolynomialFeaturesTF,
+    "randomtreesembedding": RandomTreesEmbeddingTF,
+    "random_trees_embedding": RandomTreesEmbeddingTF,
+    "randomtrees": RandomTreesEmbeddingTF,
     "variancethreshold": VarianceThresholdTF,
     "variance_threshold": VarianceThresholdTF,
 }
@@ -45,6 +49,8 @@ def _normalize_name(name: str) -> str:
         return "variancethreshold"
     if normalized in {"polynomialfeatures"}:
         return "polynomialfeatures"
+    if normalized in {"randomtreesembedding", "randomtrees"}:
+        return "randomtreesembedding"
     return normalized
 
 
@@ -98,8 +104,25 @@ def _build_tf(name: str, param=None, extra: Dict[str, Any] | None = None):
     if name == "pca":
         return cls(param, random_state=extra.get("random_state", 42))
     if name == "smote":
+        k_neighbors = param
+        sampling_ratio = "auto"
+        if isinstance(param, dict):
+            k_neighbors = param.get("k_neighbors", param.get("k", 5))
+            sampling_ratio = param.get(
+                "sampling_ratio",
+                param.get(
+                    "sampling_strategy",
+                    param.get("ratio", "auto"),
+                ),
+            )
+        elif isinstance(param, (tuple, list)):
+            if len(param) >= 1:
+                k_neighbors = param[0]
+            if len(param) >= 2:
+                sampling_ratio = param[1]
         return cls(
-            k_neighbors=param,
+            k_neighbors=k_neighbors,
+            sampling_ratio=sampling_ratio,
             random_state=extra.get("random_state", 42),
         )
     if name in {"polynomialfeatures", "polynomial_features"}:
@@ -109,6 +132,19 @@ def _build_tf(name: str, param=None, extra: Dict[str, Any] | None = None):
                 include_bias=param.get("include_bias", False),
             )
         return cls(degree=param)
+    if name in {"randomtreesembedding", "random_trees_embedding", "randomtrees"}:
+        if isinstance(param, dict):
+            return cls(
+                n_estimators=param.get("n_estimators", param.get("n", 100)),
+                max_depth=param.get("max_depth", 5),
+                min_samples_split=param.get("min_samples_split", 2),
+                min_samples_leaf=param.get("min_samples_leaf", 1),
+                random_state=param.get("random_state", extra.get("random_state", 42)),
+                sparse_output=param.get("sparse_output", False),
+            )
+        if param is None:
+            return cls(random_state=extra.get("random_state", 42))
+        return cls(n_estimators=param, random_state=extra.get("random_state", 42))
     if name in {"variancethreshold", "variance_threshold"}:
         if isinstance(param, dict):
             return cls(threshold=param.get("threshold", 0.0))

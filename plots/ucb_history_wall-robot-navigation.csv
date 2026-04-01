@@ -1,0 +1,2 @@
+stage,score,metric_name,val_score,test_score,val_acc,test_acc,point
+init,0.861595,accuracy,0.861595,0.849817,0.861595,0.849817,"[('imputation', 'mean'), ('polynomialfeatures', 2), ('feature_selection', 40)]"

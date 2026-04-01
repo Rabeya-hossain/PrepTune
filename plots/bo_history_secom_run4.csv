@@ -1,0 +1,11 @@
+stage,score,metric_name,val_score,test_score,val_acc,test_acc,point
+init,0.157303,f1,0.157303,0.101266,0.761146,0.773885,"[('imputation', 5), ('smote', {'k_neighbors': 21}), ('feature_selection', 545)]"
+init,0.121951,f1,0.121951,0.106667,0.770701,0.786624,"[('imputation', 'mean'), ('smote', {'k_neighbors': 5}), ('feature_selection', 325)]"
+init,0.112360,f1,0.112360,0.166667,0.748408,0.808917,"[('imputation', 'mean'), ('smote', {'k_neighbors': 13}), ('feature_selection', 335)]"
+init,0.187500,f1,0.187500,0.160920,0.751592,0.767516,"[('imputation', 'mean'), ('smote', {'k_neighbors': 37}), ('feature_selection', 75)]"
+bo,0.210526,f1,0.210526,0.163934,0.665605,0.675159,"[('imputation', 'mean'), ('smote', {'k_neighbors': 37}), ('feature_selection', 5)]"
+bo,0.178862,f1,0.178862,0.178571,0.678344,0.707006,"[('imputation', 'mean'), ('smote', {'k_neighbors': 37}), ('feature_selection', 15)]"
+bo,0.210526,f1,0.210526,0.163934,0.665605,0.675159,"[('imputation', 'median'), ('smote', {'k_neighbors': 37}), ('feature_selection', 5)]"
+bo,0.210526,f1,0.210526,0.163934,0.665605,0.675159,"[('imputation', 5), ('smote', {'k_neighbors': 37}), ('feature_selection', 5)]"
+bo,0.216667,f1,0.216667,0.214286,0.700637,0.719745,"[('imputation', 'median'), ('smote', {'k_neighbors': 29}), ('feature_selection', 5)]"
+bo,0.224000,f1,0.224000,0.203390,0.691083,0.700637,"[('imputation', 5), ('smote', {'k_neighbors': 29}), ('feature_selection', 5)]"

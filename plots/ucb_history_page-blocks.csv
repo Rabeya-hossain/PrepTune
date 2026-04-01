@@ -1,0 +1,2 @@
+stage,score,metric_name,val_score,test_score,val_acc,test_acc,point
+init,0.966210,accuracy,0.966210,0.967123,0.966210,0.967123,"[('imputation', 'median'), ('scaler', 'robust'), ('variancethreshold', 0.0), ('kbins', {'n_bins': 15, 'strategy': 'quantile'})]"

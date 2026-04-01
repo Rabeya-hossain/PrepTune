@@ -1,2 +1,2 @@
 dataset,tag,metric_name,best_val_score,best_test_score,best_val_acc,best_test_acc,best_score,evaluations,best_point
-../baselines/DiffPrep/data/sonar/data.csv,sonar,accuracy,0.8095238095238095,0.8809523809523809,0.8095238095238095,0.8809523809523809,0.8095238095238095,10,"[('discretizer', 16), ('scaler', 'minmax')]"
+../baselines/DiffPrep/data/arrhythmia/data.csv,arrhythmia,accuracy,0.6593406593406593,0.7472527472527473,0.6593406593406593,0.7472527472527473,0.6593406593406593,10,"[('imputation', 'mean'), ('feature_selection', 195), ('scaler', 'maxabs')]"

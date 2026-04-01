@@ -1,0 +1,7 @@
+dataset,operator_index,operator,param_value,param_repr,valid,emd_to_base_point,val_accuracy,test_accuracy,train_accuracy
+../baselines/DiffPrep/data/student/data.csv,0,imputation,mean,'mean',True,0.0,0.906054279749478,0.9498956158663883,1.0
+../baselines/DiffPrep/data/student/data.csv,0,imputation,mode,'mode',True,0.0,0.906054279749478,0.9498956158663883,1.0
+../baselines/DiffPrep/data/student/data.csv,0,imputation,median,'median',True,0.0,0.906054279749478,0.9498956158663883,1.0
+../baselines/DiffPrep/data/student/data.csv,0,imputation,3,3,True,0.0,0.906054279749478,0.9498956158663883,1.0
+../baselines/DiffPrep/data/student/data.csv,0,imputation,5,5,True,0.0,0.906054279749478,0.9498956158663883,1.0
+../baselines/DiffPrep/data/student/data.csv,0,imputation,7,7,True,0.0,0.906054279749478,0.9498956158663883,1.0

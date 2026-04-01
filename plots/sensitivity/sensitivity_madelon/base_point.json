@@ -1,0 +1,19 @@
+{
+  "dataset": "../baselines/DiffPrep/data/madelon/data.csv",
+  "base_point_index": 118,
+  "base_point": [
+    [
+      "imputation",
+      "'mode'"
+    ],
+    [
+      "feature_selection",
+      "15"
+    ],
+    [
+      "scaler",
+      "'robust'"
+    ]
+  ],
+  "base_point_valid": true
+}

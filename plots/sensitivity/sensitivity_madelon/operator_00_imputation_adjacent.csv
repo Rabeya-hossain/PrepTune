@@ -1,0 +1,6 @@
+dataset,operator_index,operator,left_param_value,left_param_repr,right_param_value,right_param_repr,valid_pair,emd_adjacent
+../baselines/DiffPrep/data/madelon/data.csv,0,imputation,mean,'mean',mode,'mode',True,0.0
+../baselines/DiffPrep/data/madelon/data.csv,0,imputation,mode,'mode',median,'median',True,0.0
+../baselines/DiffPrep/data/madelon/data.csv,0,imputation,median,'median',3,3,True,0.0
+../baselines/DiffPrep/data/madelon/data.csv,0,imputation,3,3,5,5,True,0.0
+../baselines/DiffPrep/data/madelon/data.csv,0,imputation,5,5,7,7,True,0.0

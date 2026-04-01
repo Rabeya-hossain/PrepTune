@@ -8,12 +8,30 @@ from sklearn.preprocessing import LabelEncoder, OneHotEncoder
 from sklearn.impute import SimpleImputer
 
 
+def _print_split_summary(Xtr, Xval, Xte, ytr, yval, yte):
+    labels_tr, counts_tr = np.unique(np.asarray(ytr), return_counts=True)
+    labels_val, counts_val = np.unique(np.asarray(yval), return_counts=True)
+    labels_te, counts_te = np.unique(np.asarray(yte), return_counts=True)
+
+    train_counts = {int(lbl): int(cnt) for lbl, cnt in zip(labels_tr, counts_tr)}
+    val_counts = {int(lbl): int(cnt) for lbl, cnt in zip(labels_val, counts_val)}
+    test_counts = {int(lbl): int(cnt) for lbl, cnt in zip(labels_te, counts_te)}
+
+    print(f"Split shapes -> train: {Xtr.shape}, validation: {Xval.shape}, test: {Xte.shape}")
+    print(
+        "Class counts -> "
+        f"train: {train_counts}, "
+        f"validation: {val_counts}, "
+        f"test: {test_counts}"
+    )
+
+
 def load_and_prepare(
     path,
     test_size=0.2,
     val_size=0.2,
     random_state=42,
-    stratify=False,
+    stratify=True,
     return_feature_parts=False,
     cat_imputation="mode",
 ):
@@ -50,7 +68,7 @@ def load_and_prepare(
 
         y = (y == 1).astype(int)
         X_temp, X_test, y_temp, y_test = train_test_split(
-            X, y, test_size=test_size, random_state=random_state, stratify=y
+            X, y, test_size=test_size, random_state=random_state
         )
         val_ratio = val_size / (1.0 - test_size)
         X_train, X_val, y_train, y_val = train_test_split(
@@ -58,8 +76,9 @@ def load_and_prepare(
             y_temp,
             test_size=val_ratio,
             random_state=random_state,
-            stratify=y_temp,
+            
         )
+        _print_split_summary(X_train, X_val, X_test, y_train, y_val, y_test)
         return X_train, X_val, X_test, y_train, y_val, y_test
 
     else:
@@ -89,7 +108,7 @@ def load_and_prepare(
         y,
         test_size=test_size,
         random_state=random_state,
-        stratify=y if stratify and len(np.unique(y)) > 1 else None,
+        # stratify=y if stratify and len(np.unique(y)) > 1 else None,
     )
 
     val_ratio = val_size / (1.0 - test_size)
@@ -98,8 +117,9 @@ def load_and_prepare(
         y_temp,
         test_size=val_ratio,
         random_state=random_state,
-        stratify=y_temp if stratify and len(np.unique(y_temp)) > 1 else None,
+        # stratify=y_temp if stratify and len(np.unique(y_temp)) > 1 else None,
     )
+    _print_split_summary(Xtr, Xval, Xte, ytr, yval, yte)
 
     # Split numeric/categorical after train/val/test split.
     if isinstance(Xtr, pd.DataFrame):

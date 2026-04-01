@@ -1,0 +1,11 @@
+dataset,operator_index,operator,param_value,param_repr,valid,emd_to_base_point,val_accuracy,test_accuracy,train_accuracy
+../baselines/DiffPrep/data/student/data.csv,1,smote,2,2,True,3.965143605745093,0.9123173277661796,0.9478079331941545,1.0
+../baselines/DiffPrep/data/student/data.csv,1,smote,5,5,True,5.5399662221389985,0.9102296450939458,0.9478079331941545,1.0
+../baselines/DiffPrep/data/student/data.csv,1,smote,8,8,True,5.321397154324324,0.9039665970772442,0.9478079331941545,1.0
+../baselines/DiffPrep/data/student/data.csv,1,smote,11,11,True,4.9477167413344185,0.9081419624217119,0.9519832985386222,1.0
+../baselines/DiffPrep/data/student/data.csv,1,smote,14,14,True,4.168664759689506,0.906054279749478,0.9478079331941545,1.0
+../baselines/DiffPrep/data/student/data.csv,1,smote,17,17,True,3.551409483861292,0.906054279749478,0.9457202505219207,1.0
+../baselines/DiffPrep/data/student/data.csv,1,smote,20,20,True,0.0,0.906054279749478,0.9498956158663883,1.0
+../baselines/DiffPrep/data/student/data.csv,1,smote,23,23,True,3.094152293896859,0.9081419624217119,0.9519832985386222,1.0
+../baselines/DiffPrep/data/student/data.csv,1,smote,26,26,True,1.4010941115743252,0.8977035490605428,0.9478079331941545,1.0
+../baselines/DiffPrep/data/student/data.csv,1,smote,29,29,True,4.604128111852309,0.9018789144050104,0.9498956158663883,1.0

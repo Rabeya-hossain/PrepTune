@@ -1,2 +1,2 @@
-dataset,tag,metric_name,best_val_score,best_test_score,best_val_acc,best_test_acc,best_score,evaluations,best_point
-../baselines/DiffPrep/data/sonar/data.csv,sonar,accuracy,0.8333333333333334,0.8809523809523809,0.8333333333333334,0.8809523809523809,0.8333333333333334,10,"[('discretizer', 16), ('scaler', 'standard')]"
+dataset,tag,metric_name,best_val_score,best_test_score,best_val_acc,best_test_acc,best_score,evaluations,best_point,runs,seeds,best_test_acc_std
+/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/data/kddcup/data.csv,kddcup,auc,0.7562154157898839,0.5090235347363656,0.987,0.982,0.7562154157898839,9,"[('imputation', 'mean'), ('scaler', 'minmax'), ('feature_selection', 160)]",1,[42],0.0

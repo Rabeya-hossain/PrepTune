@@ -136,6 +136,7 @@ def filter_search_space_by_adjacent_sensitivity(
     val_size=0.2,
     random_state=42,
     cat_imputation="mode",
+    cat_encoding="onehot",
     metric="accuracy",
     emd_threshold: float = 0.1,
     random_extra_min: int = 2,
@@ -153,6 +154,7 @@ def filter_search_space_by_adjacent_sensitivity(
         val_size=val_size,
         random_state=random_state,
         cat_imputation=cat_imputation,
+        cat_encoding=cat_encoding,
         metric=metric,
     )
     metric_name = str(evaluator.metric)
@@ -210,6 +212,7 @@ def filter_search_space_by_adjacent_sensitivity(
             adjacent_meta.append((left_i, right_i, emd))
             if not math.isnan(emd):
                 raw_emd_values.append(emd)
+        print("raw emd values of the operator: ", op_name, raw_emd_values)
 
         selected_from_pairs = set()
         if raw_emd_values:
@@ -297,6 +300,7 @@ def run_operator_sensitivity(
     val_size=0.2,
     random_state=42,
     cat_imputation="mode",
+    cat_encoding="onehot",
     output_dir="plots/sensitivity",
     distance_mode="base",
     metric="accuracy",
@@ -312,6 +316,7 @@ def run_operator_sensitivity(
         val_size=val_size,
         random_state=random_state,
         cat_imputation=cat_imputation,
+        cat_encoding=cat_encoding,
         metric=metric,
     )
     metric_name = str(evaluator.metric)
@@ -665,6 +670,7 @@ def run_two_operator_sensitivity(
     val_size=0.2,
     random_state=42,
     cat_imputation="mode",
+    cat_encoding="onehot",
     output_dir="plots/sensitivity",
     metric="accuracy",
 ):
@@ -679,6 +685,7 @@ def run_two_operator_sensitivity(
         val_size=val_size,
         random_state=random_state,
         cat_imputation=cat_imputation,
+        cat_encoding=cat_encoding,
         metric=metric,
     )
     metric_name = str(evaluator.metric)

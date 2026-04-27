@@ -95,6 +95,7 @@ def load_dataset_config_from_json(
     default_test_size: float = 0.2,
     default_val_size: float = 0.2,
     default_cat_imputation: str = "mode",
+    default_cat_encoding: str = "onehot",
     default_model: str = "logreg",
     default_metric: str = "accuracy",
 ) -> Dict[str, Any]:
@@ -132,6 +133,7 @@ def load_dataset_config_from_json(
         "test_size": float(split.get("test_size", default_test_size)),
         "val_size": float(split.get("val_size", default_val_size)),
         "cat_imputation": str(split.get("cat_imputation", default_cat_imputation)),
+        "cat_encoding": str(split.get("cat_encoding", default_cat_encoding)),
         "model": str(config.get("model", default_model)),
         "metric": str(config.get("metric", default_metric)),
         "config_path": str(path),

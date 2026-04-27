@@ -24,12 +24,6 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
 from HPO_feb.data import load_and_prepare
 from HPO_feb.experiments.dataset_config import load_dataset_config_from_json
-from HPO_feb.experiments.sensitivity import (
-    filter_search_space_by_adjacent_sensitivity,
-    run_operator_sensitivity,
-    run_two_operator_sensitivity,
-    sample_top_points_from_adjacent_sensitivity,
-)
 from HPO_feb.pipeline import build_pipeline
 from HPO_feb.search import run_bayes_search, run_ucb_search
 
@@ -53,6 +47,7 @@ MODEL_SPECS = {
         "params": {
             "n_estimators": 300, "max_depth": None,
             "min_samples_split": 2, "min_samples_leaf": 1, "n_jobs": -1,
+            "class_weight": "balanced",
         },
     },
     "logreg": {
@@ -142,6 +137,7 @@ def run_pipeline_on_dataset(
     val_size=0.2,
     random_state=42,
     cat_imputation="mode",
+    cat_encoding="onehot",
 ):
     spec = _load_pipeline_spec(pipeline_spec)
     dataset = _resolve_dataset_path(dataset)
@@ -151,34 +147,24 @@ def run_pipeline_on_dataset(
         test_size=test_size,
         val_size=val_size,
         random_state=random_state,
-        return_feature_parts=True,
+        return_feature_parts=False,
         cat_imputation=cat_imputation,
+        cat_encoding=cat_encoding,
     )
 
     pipe = build_pipeline(spec, random_state=random_state)
-    out = pipe.fit_transform(np.asarray(Xtr["num"]), ytr)
+    out = pipe.fit_transform(np.asarray(Xtr), ytr)
     if out is None:
         return None
 
-    Xtr_num_t, ytr_t = out
-    Xval_num_t = pipe.transform(np.asarray(Xval["num"]))
-    Xte_num_t = pipe.transform(np.asarray(Xte["num"]))
-
-    Xtr_cat = np.asarray(Xtr["cat"])
-    Xval_cat = np.asarray(Xval["cat"])
-    Xte_cat = np.asarray(Xte["cat"])
-
-    if (
-        Xtr_num_t.shape[0] != Xtr_cat.shape[0]
-        or Xval_num_t.shape[0] != Xval_cat.shape[0]
-        or Xte_num_t.shape[0] != Xte_cat.shape[0]
-    ):
-        return None
+    Xtr_t, ytr_t = out
+    Xval_t = pipe.transform(np.asarray(Xval))
+    Xte_t = pipe.transform(np.asarray(Xte))
 
     return (
-        np.concatenate([Xtr_num_t, Xtr_cat], axis=1),
-        np.concatenate([Xval_num_t, Xval_cat], axis=1),
-        np.concatenate([Xte_num_t, Xte_cat], axis=1),
+        Xtr_t,
+        Xval_t,
+        Xte_t,
         ytr_t, yval, yte,
     )
 
@@ -210,6 +196,7 @@ DEFAULT_METRIC = "accuracy"
 DEFAULT_TEST_SIZE = 0.2
 DEFAULT_VAL_SIZE = 0.2
 DEFAULT_CAT_IMPUTATION = "mode"
+DEFAULT_CAT_ENCODING = "onehot"
 
 
 def build_default_search_space():
@@ -241,6 +228,7 @@ def _build_default_dataset_config(dataset_entry: str):
         "test_size": DEFAULT_TEST_SIZE,
         "val_size": DEFAULT_VAL_SIZE,
         "cat_imputation": DEFAULT_CAT_IMPUTATION,
+        "cat_encoding": DEFAULT_CAT_ENCODING,
     }
 
 
@@ -284,6 +272,7 @@ def _resolve_dataset_run(dataset_config):
         "test_size": float(dataset_config["test_size"]),
         "val_size": float(dataset_config["val_size"]),
         "cat_imputation": str(dataset_config["cat_imputation"]),
+        "cat_encoding": str(dataset_config.get("cat_encoding", DEFAULT_CAT_ENCODING)),
     }
 
 
@@ -300,6 +289,7 @@ def _run_ucb(dataset_run, *, random_state, budget, ucb_kwargs):
         random_state=random_state,
         budget=budget,
         cat_imputation=dataset_run["cat_imputation"],
+        cat_encoding=dataset_run["cat_encoding"],
         metric=dataset_run["metric"],
         **ucb_kwargs,
     )
@@ -315,6 +305,7 @@ def _run_bo(dataset_run, *, random_state, split_random_state, budget, bo_kwargs)
         split_random_state=split_random_state,
         budget=budget,
         cat_imputation=dataset_run["cat_imputation"],
+        cat_encoding=dataset_run["cat_encoding"],
         metric=dataset_run["metric"],
         **bo_kwargs,
     )
@@ -403,6 +394,8 @@ def run_default_experiment(
         dataset_run = _resolve_dataset_run(dataset_config)
         tag = dataset_run["tag"]
         if method == "ucb":
+            from HPO_feb.experiments.sensitivity import filter_search_space_by_adjacent_sensitivity
+
             filter_result = filter_search_space_by_adjacent_sensitivity(
                 dataset_run["dataset_path"],
                 dataset_run["search_space"],
@@ -411,8 +404,9 @@ def run_default_experiment(
                 val_size=dataset_run["val_size"],
                 random_state=random_state,
                 cat_imputation=dataset_run["cat_imputation"],
+                cat_encoding=dataset_run["cat_encoding"],
                 metric=dataset_run["metric"],
-                emd_threshold=0.1,
+                emd_threshold=0.5,
                 random_extra_min=2,
                 random_extra_max=3,
             )
@@ -549,6 +543,11 @@ def run_default_experiment(
 # ---------------------------------------------------------------------------
 
 def _run_sensitivity(args, dataset_run):
+    from HPO_feb.experiments.sensitivity import (
+        run_operator_sensitivity,
+        sample_top_points_from_adjacent_sensitivity,
+    )
+
     print(f"Running operator sensitivity on dataset: {dataset_run['dataset_path']}")
     run_operator_sensitivity(
         dataset_run["dataset_path"],
@@ -558,6 +557,7 @@ def _run_sensitivity(args, dataset_run):
         val_size=dataset_run["val_size"],
         random_state=args.seed,
         cat_imputation=dataset_run["cat_imputation"],
+        cat_encoding=dataset_run["cat_encoding"],
         output_dir=args.sensitivity_output_dir,
         distance_mode=args.sensitivity_distance_mode,
         metric=dataset_run["metric"],
@@ -638,6 +638,8 @@ def main(argv=None):
         return
 
     if args.sensitivity_sample_top_k > 0:
+        from HPO_feb.experiments.sensitivity import sample_top_points_from_adjacent_sensitivity
+
         for cfg in dataset_configs:
             dataset_run = _resolve_dataset_run(cfg)
             sensitivity_dir = Path(args.sensitivity_output_dir) / f"sensitivity_{dataset_run['tag']}"

@@ -107,16 +107,36 @@ def _build_metrics(
 SKLEARN_MODELS = {"logreg", "rf", "mlp2_relu100"}
 
 
-def _binary_score_from_estimator(model, X):
+def _positive_class_index(classes, positive_label=1) -> int:
+    classes = list(classes)
+    if positive_label in classes:
+        return classes.index(positive_label)
+    if len(classes) == 2:
+        return 1
+    raise ValueError("Binary score extraction requires exactly two estimator classes.")
+
+
+def _binary_score_from_estimator(model, X, *, positive_label=1):
     if hasattr(model, "predict_proba"):
         scores = np.asarray(model.predict_proba(X))
         if scores.ndim == 2:
             if scores.shape[1] < 2:
                 raise ValueError("Binary AUC requires probability scores for both classes.")
+            if hasattr(model, "classes_"):
+                return scores[:, _positive_class_index(model.classes_, positive_label)]
             return scores[:, 1]
         return scores
     if hasattr(model, "decision_function"):
-        return np.asarray(model.decision_function(X))
+        scores = np.asarray(model.decision_function(X))
+        if scores.ndim == 2:
+            if scores.shape[1] < 2:
+                raise ValueError("Binary AUC requires decision scores for both classes.")
+            if hasattr(model, "classes_"):
+                return scores[:, _positive_class_index(model.classes_, positive_label)]
+            return scores[:, 1]
+        if hasattr(model, "classes_") and len(model.classes_) == 2 and model.classes_[0] == positive_label:
+            return -scores
+        return scores
     raise ValueError("AUC requires an estimator with predict_proba or decision_function.")
 
 

@@ -23,22 +23,17 @@ from HPO_feb.search.ucb import ucb_cluster_search
 # Feature helpers
 # ---------------------------------------------------------------------------
 
-def _split_parts(X):
-    """Return (X_num, X_cat) from a dict or plain array."""
+def _to_feature_matrix(X):
+    """Return a single 2D feature matrix from a dict or plain array."""
     if isinstance(X, dict) and "num" in X and "cat" in X:
-        return np.asarray(X["num"]), np.asarray(X["cat"])
-    X_arr = np.asarray(X)
-    return X_arr, np.empty((len(X_arr), 0))
-
-
-def _join_features(X_num, X_cat):
-    """Concatenate numeric and categorical columns."""
-    X_num, X_cat = np.asarray(X_num), np.asarray(X_cat)
-    if X_cat.shape[1] == 0:
-        return X_num
-    if X_num.shape[1] == 0:
-        return X_cat
-    return np.concatenate([X_num, X_cat], axis=1)
+        X_num = np.asarray(X["num"])
+        X_cat = np.asarray(X["cat"])
+        if X_cat.shape[1] == 0:
+            return X_num
+        if X_num.shape[1] == 0:
+            return X_cat
+        return np.concatenate([X_num, X_cat], axis=1)
+    return np.asarray(X)
 
 
 def _point_key(point):
@@ -73,6 +68,7 @@ class SearchEvaluator:
         random_state=42,
         split_random_state=None,
         cat_imputation="mode",
+        cat_encoding="onehot",
         metric="accuracy",
     ):
         if split_random_state is None:
@@ -85,6 +81,7 @@ class SearchEvaluator:
             random_state=split_random_state,
             return_feature_parts=True,
             cat_imputation=cat_imputation,
+            cat_encoding=cat_encoding,
         )
         evaluator = cls(model_spec=model_spec, random_state=random_state, metric=metric)
         evaluator.set_data(Xtr, Xval, Xte, ytr, yval, yte)
@@ -93,20 +90,12 @@ class SearchEvaluator:
     def set_data(self, Xtr_raw, Xval_raw, Xte_raw, ytr_raw, yval_raw, yte_raw):
         self._transform_cache.clear()
         self._metric_cache.clear()
-        self.Xtr_num_raw, self.Xtr_cat_raw = _split_parts(Xtr_raw)
-        self.Xval_num_raw, self.Xval_cat_raw = _split_parts(Xval_raw)
-        self.Xte_num_raw, self.Xte_cat_raw = _split_parts(Xte_raw)
+        self.Xtr_raw = _to_feature_matrix(Xtr_raw)
+        self.Xval_raw = _to_feature_matrix(Xval_raw)
+        self.Xte_raw = _to_feature_matrix(Xte_raw)
         self.ytr_raw = ytr_raw
         self.yval_raw = yval_raw
         self.yte_raw = yte_raw
-
-    def _align_cat(self, X_num_t, X_cat_raw):
-        """Return the categorical block aligned to X_num_t, or None if row counts differ."""
-        if X_cat_raw.shape[1] == 0:
-            return np.empty((X_num_t.shape[0], 0))
-        if X_num_t.shape[0] == X_cat_raw.shape[0]:
-            return X_cat_raw
-        return None  # row-changing transform with mixed data → invalid
 
     def transform(self, point):
         """Apply pipeline point to the raw data splits. Returns a ctx dict or None."""
@@ -115,31 +104,23 @@ class SearchEvaluator:
             return self._transform_cache[key]
 
         pipe = build_pipeline(point, random_state=self.random_state)
-        out = pipe.fit_transform(self.Xtr_num_raw, self.ytr_raw)
+        out = pipe.fit_transform(self.Xtr_raw, self.ytr_raw)
         if out is None:
             self._transform_cache[key] = None
             return None
 
-        Xtr_num_t, ytr_t = out
-        Xval_num_t = pipe.transform(self.Xval_num_raw)
-        Xte_num_t = pipe.transform(self.Xte_num_raw)
+        Xtr_t, ytr_t = out
+        Xval_t = pipe.transform(self.Xval_raw)
+        Xte_t = pipe.transform(self.Xte_raw)
 
-        Xtr_cat_t = self._align_cat(Xtr_num_t, self.Xtr_cat_raw)
-        Xval_cat_t = self._align_cat(Xval_num_t, self.Xval_cat_raw)
-        Xte_cat_t = self._align_cat(Xte_num_t, self.Xte_cat_raw)
-
-        if any(c is None for c in (Xtr_cat_t, Xval_cat_t, Xte_cat_t)):
-            self._transform_cache[key] = None
-            return None
-
-        if ytr_t is None or len(ytr_t) != Xtr_num_t.shape[0]:
+        if ytr_t is None or len(ytr_t) != Xtr_t.shape[0]:
             self._transform_cache[key] = None
             return None
 
         ctx = {
-            "Xtr": _join_features(Xtr_num_t, Xtr_cat_t),
-            "Xval": _join_features(Xval_num_t, Xval_cat_t),
-            "Xte": _join_features(Xte_num_t, Xte_cat_t),
+            "Xtr": Xtr_t,
+            "Xval": Xval_t,
+            "Xte": Xte_t,
             "ytr": ytr_t,
             "yval": self.yval_raw,
             "yte": self.yte_raw,
@@ -199,13 +180,14 @@ def run_ucb_search(
     refine_additional_ratio=0.3,
     ucb_c=1.0,
     cat_imputation="mode",
+    cat_encoding="onehot",
     metric="accuracy",
 ):
     evaluator = SearchEvaluator.from_dataset(
         dataset, model_spec,
         test_size=test_size, val_size=val_size,
         random_state=random_state, split_random_state=split_random_state,
-        cat_imputation=cat_imputation, metric=metric,
+        cat_imputation=cat_imputation, cat_encoding=cat_encoding, metric=metric,
     )
     return ucb_cluster_search(
         search_space, evaluator,
@@ -232,13 +214,14 @@ def run_bayes_search(
     rf_estimators=300,
     rf_max_depth=None,
     cat_imputation="mode",
+    cat_encoding="onehot",
     metric="accuracy",
 ):
     evaluator = SearchEvaluator.from_dataset(
         dataset, model_spec,
         test_size=test_size, val_size=val_size,
         random_state=random_state, split_random_state=split_random_state,
-        cat_imputation=cat_imputation, metric=metric,
+        cat_imputation=cat_imputation, cat_encoding=cat_encoding, metric=metric,
     )
     return bayes_rf_search(
         search_space, evaluator,

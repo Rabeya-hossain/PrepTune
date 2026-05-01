@@ -1,8 +1,8 @@
-"""Pipeline evaluator and search entry-points."""
+"""Pipeline evaluator: applies a pipeline point and scores a model on it."""
 from __future__ import annotations
 
 from dataclasses import dataclass, field
-from typing import Dict, Iterable
+from typing import Dict
 
 import numpy as np
 
@@ -15,16 +15,9 @@ from HPO_feb.search.models import (
     evaluate_torch_model,
     normalize_metric_name,
 )
-from HPO_feb.search.bayes import bayes_rf_search
-from HPO_feb.search.ucb import ucb_cluster_search
 
-
-# ---------------------------------------------------------------------------
-# Feature helpers
-# ---------------------------------------------------------------------------
 
 def _to_feature_matrix(X):
-    """Return a single 2D feature matrix from a dict or plain array."""
     if isinstance(X, dict) and "num" in X and "cat" in X:
         X_num = np.asarray(X["num"])
         X_cat = np.asarray(X["cat"])
@@ -39,10 +32,6 @@ def _to_feature_matrix(X):
 def _point_key(point):
     return tuple((op, repr(param)) for op, param in point)
 
-
-# ---------------------------------------------------------------------------
-# Evaluator
-# ---------------------------------------------------------------------------
 
 @dataclass
 class SearchEvaluator:
@@ -97,6 +86,10 @@ class SearchEvaluator:
         self.yval_raw = yval_raw
         self.yte_raw = yte_raw
 
+    def reset_caches(self):
+        self._transform_cache.clear()
+        self._metric_cache.clear()
+
     def transform(self, point):
         """Apply pipeline point to the raw data splits. Returns a ctx dict or None."""
         key = _point_key(point)
@@ -110,17 +103,14 @@ class SearchEvaluator:
             return None
 
         Xtr_t, ytr_t = out
-        Xval_t = pipe.transform(self.Xval_raw)
-        Xte_t = pipe.transform(self.Xte_raw)
-
         if ytr_t is None or len(ytr_t) != Xtr_t.shape[0]:
             self._transform_cache[key] = None
             return None
 
         ctx = {
             "Xtr": Xtr_t,
-            "Xval": Xval_t,
-            "Xte": Xte_t,
+            "Xval": pipe.transform(self.Xval_raw),
+            "Xte": pipe.transform(self.Xte_raw),
             "ytr": ytr_t,
             "yval": self.yval_raw,
             "yte": self.yte_raw,
@@ -144,88 +134,15 @@ class SearchEvaluator:
             self._metric_cache[key] = metrics
             return metrics
 
-        model_name = self.model_spec["name"]
+        name = self.model_spec["name"]
         kwargs = dict(model_spec=self.model_spec, random_state=self.random_state, metric_name=self.metric)
-        if model_name in SKLEARN_MODELS:
+        if name in SKLEARN_MODELS:
             metrics = evaluate_sklearn_model(ctx, **kwargs)
-        elif model_name in TORCH_MODELS:
+        elif name in TORCH_MODELS:
             metrics = evaluate_torch_model(ctx, **kwargs)
         else:
-            raise ValueError(f"Unknown model: {model_name}")
+            raise ValueError(f"Unknown model: {name}")
 
         metrics["valid"] = True
         self._metric_cache[key] = metrics
         return metrics
-
-
-# ---------------------------------------------------------------------------
-# Search entry-points
-# ---------------------------------------------------------------------------
-
-def run_ucb_search(
-    dataset,
-    search_space: Iterable,
-    model_spec,
-    *,
-    test_size=0.2,
-    val_size=0.2,
-    random_state=42,
-    split_random_state=None,
-    budget=10,
-    initial_sample=100,
-    initial_clusters=2,
-    initial_per_cluster=3,
-    refine_clusters=2,
-    refine_per_cluster=2,
-    refine_additional_ratio=0.3,
-    ucb_c=1.0,
-    cat_imputation="mode",
-    cat_encoding="onehot",
-    metric="accuracy",
-):
-    evaluator = SearchEvaluator.from_dataset(
-        dataset, model_spec,
-        test_size=test_size, val_size=val_size,
-        random_state=random_state, split_random_state=split_random_state,
-        cat_imputation=cat_imputation, cat_encoding=cat_encoding, metric=metric,
-    )
-    return ucb_cluster_search(
-        search_space, evaluator,
-        budget=budget, random_state=random_state,
-        initial_sample=initial_sample,
-        initial_clusters=initial_clusters, initial_per_cluster=initial_per_cluster,
-        refine_clusters=refine_clusters, refine_per_cluster=refine_per_cluster,
-        refine_additional_ratio=refine_additional_ratio, ucb_c=ucb_c,
-    )
-
-
-def run_bayes_search(
-    dataset,
-    search_space: Iterable,
-    model_spec,
-    *,
-    test_size=0.2,
-    val_size=0.2,
-    random_state=42,
-    split_random_state=None,
-    budget=10,
-    initial_sample=20,
-    acq_beta=1.0,
-    rf_estimators=300,
-    rf_max_depth=None,
-    cat_imputation="mode",
-    cat_encoding="onehot",
-    metric="accuracy",
-):
-    evaluator = SearchEvaluator.from_dataset(
-        dataset, model_spec,
-        test_size=test_size, val_size=val_size,
-        random_state=random_state, split_random_state=split_random_state,
-        cat_imputation=cat_imputation, cat_encoding=cat_encoding, metric=metric,
-    )
-    return bayes_rf_search(
-        search_space, evaluator,
-        budget=budget, random_state=random_state,
-        initial_sample=initial_sample, acq_beta=acq_beta,
-        rf_estimators=rf_estimators, rf_max_depth=rf_max_depth,
-    )

@@ -1,7 +1,6 @@
 from __future__ import annotations
 
 import csv
-import itertools
 import json
 import math
 from pathlib import Path
@@ -50,30 +49,14 @@ def _extract_operator_values(search_space: Sequence[Sequence]) -> List[List]:
 
 
 def _build_variant_point(base_point: Sequence, op_idx: int, new_param):
-    point = []
-    for i, (op_name, param) in enumerate(base_point):
-        point.append((op_name, new_param if i == op_idx else param))
-    return point
+    return [
+        (op_name, new_param if i == op_idx else param)
+        for i, (op_name, param) in enumerate(base_point)
+    ]
 
 
-def _build_two_variant_point(base_point: Sequence, op_i: int, val_i, op_j: int, val_j):
-    point = []
-    for idx, (op_name, param) in enumerate(base_point):
-        if idx == op_i:
-            point.append((op_name, val_i))
-        elif idx == op_j:
-            point.append((op_name, val_j))
-        else:
-            point.append((op_name, param))
-    return point
-
-
-def _limit_values(values: Sequence, max_values: int | None):
-    values = list(values)
-    if max_values is None or max_values <= 0 or len(values) <= max_values:
-        return values
-    idx = np.linspace(0, len(values) - 1, int(max_values), dtype=int)
-    return [values[i] for i in idx]
+def _point_key(point: Sequence) -> Tuple[Tuple[str, str], ...]:
+    return tuple((str(op), repr(param)) for op, param in point)
 
 
 def _is_all_numeric(values: Sequence) -> bool:
@@ -85,6 +68,244 @@ def _is_all_numeric(values: Sequence) -> bool:
     return True
 
 
+def _ordered_value_indices(values: Sequence) -> List[int]:
+    if _is_all_numeric(values):
+        order = np.argsort(np.asarray([float(v) for v in values]))
+        return [int(i) for i in order]
+    return list(range(len(values)))
+
+
+def _fixed_interval_indices(n_values: int, n_keep: int) -> List[int]:
+    n_values = int(max(n_values, 0))
+    n_keep = int(max(n_keep, 0))
+    if n_values == 0 or n_keep == 0:
+        return []
+    if n_keep >= n_values:
+        return list(range(n_values))
+    if n_keep == 1:
+        return [0]
+
+    raw = np.linspace(0, n_values - 1, num=n_keep)
+    picked = []
+    seen = set()
+    for idx in raw.tolist():
+        rounded = int(round(idx))
+        rounded = min(max(rounded, 0), n_values - 1)
+        if rounded in seen:
+            continue
+        seen.add(rounded)
+        picked.append(rounded)
+
+    for idx in range(n_values):
+        if len(picked) >= n_keep:
+            break
+        if idx not in seen:
+            seen.add(idx)
+            picked.append(idx)
+    return sorted(picked)
+
+
+def _allocate_counts_with_minimum(total_budget: int, capacities: Sequence[int], minimum: int = 1) -> List[int]:
+    capacities = [int(max(c, 0)) for c in capacities]
+    if not capacities:
+        return []
+
+    counts = [min(int(minimum), cap) for cap in capacities]
+    budget_left = int(total_budget) - sum(counts)
+    if budget_left <= 0:
+        return counts
+
+    while budget_left > 0:
+        room = [cap - count for cap, count in zip(capacities, counts)]
+        total_room = sum(r for r in room if r > 0)
+        if total_room <= 0:
+            break
+
+        progress = 0
+        for idx, free in sorted(enumerate(room), key=lambda x: x[1], reverse=True):
+            if budget_left <= 0:
+                break
+            if free <= 0:
+                continue
+            counts[idx] += 1
+            budget_left -= 1
+            progress += 1
+        if progress == 0:
+            break
+
+    return [min(count, cap) for count, cap in zip(counts, capacities)]
+
+
+def _subsample_operator_values(values: Sequence, keep_count: int) -> List:
+    ordered_idx = _ordered_value_indices(values)
+    keep_pos = set(_fixed_interval_indices(len(ordered_idx), keep_count))
+    selected_ordered_idx = [ordered_idx[pos] for pos in range(len(ordered_idx)) if pos in keep_pos]
+    return [values[idx] for idx in selected_ordered_idx]
+
+
+def _plan_sensitivity_materialization(
+    values_by_idx: Sequence[Sequence],
+    *,
+    materialization_budget: int | None,
+    beam_width: int,
+) -> Dict[str, Any]:
+    if materialization_budget is None:
+        return {
+            "beam_width": int(max(1, beam_width)),
+            "values_by_idx": [list(values) for values in values_by_idx],
+            "budget": None,
+            "estimated_cost": None,
+            "used_value_subsampling": False,
+            "notes": [],
+        }
+
+    budget = int(max(materialization_budget, 1))
+    max_beam_width = int(max(1, beam_width))
+    op_sizes = [len(values) for values in values_by_idx]
+    notes: List[str] = []
+
+    if not op_sizes:
+        return {
+            "beam_width": max_beam_width,
+            "values_by_idx": [],
+            "budget": budget,
+            "estimated_cost": 0,
+            "used_value_subsampling": False,
+            "notes": notes,
+        }
+
+    first_cost = op_sizes[0]
+    tail_cost = sum(op_sizes[1:])
+    planned_beam_width = max_beam_width
+
+    if tail_cost > 0:
+        feasible_beam = (budget - first_cost) // tail_cost
+        planned_beam_width = min(max_beam_width, max(1, int(feasible_beam)))
+
+    estimated_cost = first_cost + planned_beam_width * tail_cost
+    planned_values_by_idx = [list(values) for values in values_by_idx]
+    used_value_subsampling = False
+
+    if estimated_cost > budget:
+        per_operator_budget = _allocate_counts_with_minimum(budget, op_sizes, minimum=1)
+        planned_values_by_idx = [
+            _subsample_operator_values(values, keep_count)
+            for values, keep_count in zip(values_by_idx, per_operator_budget)
+        ]
+        estimated_cost = sum(len(values) for values in planned_values_by_idx)
+        planned_beam_width = 1
+        used_value_subsampling = True
+        notes.append(
+            "Sensitivity budget could not cover all operator values even with beam_width=1; "
+            "used fixed-interval value subsampling."
+        )
+    elif planned_beam_width < max_beam_width:
+        notes.append(
+            f"Reduced sensitivity beam width from {max_beam_width} to {planned_beam_width} "
+            "to satisfy the sensitivity materialization budget."
+        )
+
+    return {
+        "beam_width": planned_beam_width,
+        "values_by_idx": planned_values_by_idx,
+        "budget": budget,
+        "estimated_cost": estimated_cost,
+        "used_value_subsampling": used_value_subsampling,
+        "notes": notes,
+    }
+
+
+def _select_sensitive_keys(
+    values: Sequence,
+    transformed: Sequence,
+    *,
+    emd_threshold: float,
+) -> Tuple[set, List[float]]:
+    ordered_idx = _ordered_value_indices(values)
+    raw_emd_values = []
+    if not ordered_idx:
+        return set(), raw_emd_values
+
+    selected_idx = [ordered_idx[0]]
+
+    for cand_i in ordered_idx[1:]:
+        cand_X = transformed[cand_i]
+        if cand_X is None:
+            continue
+
+        keep_candidate = True
+        for kept_i in selected_idx:
+            kept_X = transformed[kept_i]
+            if kept_X is None:
+                keep_candidate = False
+                break
+
+            emd = float(max_feature_emd(cand_X, kept_X))
+            if math.isnan(emd):
+                keep_candidate = False
+                break
+
+            raw_emd_values.append(emd)
+            if emd <= float(emd_threshold):
+                keep_candidate = False
+                break
+
+        if keep_candidate:
+            selected_idx.append(cand_i)
+
+    selected = {repr(values[idx]) for idx in selected_idx}
+    return selected, raw_emd_values
+
+
+def _select_farthest_beam(
+    candidate_points: Sequence[Sequence],
+    transformed: Sequence,
+    *,
+    beam_width: int,
+    rng: np.random.Generator,
+) -> List[List]:
+    valid_candidates = [
+        (list(point), np.asarray(Xtr))
+        for point, Xtr in zip(candidate_points, transformed)
+        if Xtr is not None
+    ]
+
+    if not valid_candidates:
+        return []
+    if len(valid_candidates) <= int(beam_width):
+        return [point for point, _ in valid_candidates]
+
+    seed_idx = int(rng.integers(0, len(valid_candidates)))
+    selected = [seed_idx]
+    remaining = set(range(len(valid_candidates)))
+    remaining.remove(seed_idx)
+
+    min_dists = np.full(len(valid_candidates), -math.inf, dtype=float)
+    seed_X = valid_candidates[seed_idx][1]
+    for idx in remaining:
+        dist = float(max_feature_emd(seed_X, valid_candidates[idx][1]))
+        min_dists[idx] = dist if not math.isnan(dist) else -math.inf
+
+    while remaining and len(selected) < int(beam_width):
+        next_idx = max(remaining, key=lambda idx: float(min_dists[idx]))
+        if not math.isfinite(float(min_dists[next_idx])):
+            next_idx = min(remaining)
+        selected.append(next_idx)
+        remaining.remove(next_idx)
+
+        next_X = valid_candidates[next_idx][1]
+        for idx in remaining:
+            dist = float(max_feature_emd(next_X, valid_candidates[idx][1]))
+            if math.isnan(dist):
+                continue
+            if not math.isfinite(float(min_dists[idx])):
+                min_dists[idx] = dist
+            else:
+                min_dists[idx] = min(float(min_dists[idx]), dist)
+
+    return [valid_candidates[idx][0] for idx in selected]
+
+
 def _select_valid_base_point(
     search_space: Sequence[Sequence],
     evaluator: SearchEvaluator,
@@ -93,234 +314,181 @@ def _select_valid_base_point(
     rng = np.random.default_rng(random_state)
     order = np.arange(len(search_space))
     rng.shuffle(order)
-    failure_examples = []
 
     for idx in order.tolist():
         point = list(search_space[int(idx)])
         try:
             ctx = evaluator.transform(point)
-        except Exception as exc:
-            if len(failure_examples) < 5:
-                failure_examples.append(
-                    {
-                        "index": int(idx),
-                        "point": point,
-                        "reason": f"{type(exc).__name__}: {exc}",
-                    }
-                )
+        except Exception:
             continue
         if ctx is not None:
             return int(idx), point, np.asarray(ctx["Xtr"])
 
-        if len(failure_examples) < 5:
-            failure_examples.append(
-                {
-                    "index": int(idx),
-                    "point": point,
-                    "reason": "transform returned None",
-                }
-            )
-
-    raise ValueError(
-        "No valid base point found in search_space for this dataset/model. "
-        f"Example failures: {failure_examples}"
-    )
+    raise ValueError("No valid base point found in search_space for this dataset/model.")
 
 
 def filter_search_space_by_adjacent_sensitivity(
-    dataset,
     search_space: Iterable,
-    model_spec,
+    evaluator: SearchEvaluator,
     *,
-    test_size=0.2,
-    val_size=0.2,
-    random_state=42,
-    cat_imputation="mode",
-    cat_encoding="onehot",
-    metric="accuracy",
+    random_state: int = 42,
     emd_threshold: float = 0.1,
-    random_extra_min: int = 2,
-    random_extra_max: int = 3,
+    beam_width: int = 10,
+    materialization_budget: int | None = None,
 ) -> Dict[str, Any]:
+    """Beam-search filter that keeps only sensitivity-relevant pipeline values.
+
+    Uses the provided evaluator (which already holds train/val/test splits) so the
+    dataset is not re-loaded.
+    """
     search_space = list(search_space)
     if not search_space:
         raise ValueError("search_space is empty.")
 
     rng = np.random.default_rng(random_state)
-    evaluator = SearchEvaluator.from_dataset(
-        dataset,
-        model_spec,
-        test_size=test_size,
-        val_size=val_size,
-        random_state=random_state,
-        cat_imputation=cat_imputation,
-        cat_encoding=cat_encoding,
-        metric=metric,
-    )
     metric_name = str(evaluator.metric)
+    values_by_idx = _extract_operator_values(search_space)
+    plan = _plan_sensitivity_materialization(
+        values_by_idx,
+        materialization_budget=materialization_budget,
+        beam_width=beam_width,
+    )
+    planned_values_by_idx = plan["values_by_idx"]
+    beam_width = int(plan["beam_width"])
 
-    try:
-        base_idx, base_point, _ = _select_valid_base_point(search_space, evaluator, random_state)
-    except ValueError as exc:
+    beam_points: List[List] = [[]]
+    selected_by_operator: List[Dict[str, Any]] = []
+    filter_notes: List[str] = list(plan["notes"])
+    retained_keys_by_idx: List[set] = []
+
+    def _empty_result(reason: str):
         return {
-            "dataset": str(dataset),
             "metric_name": metric_name,
-            "base_point_index": None,
-            "base_point": None,
             "original_size": len(search_space),
             "filtered_size": len(search_space),
             "used_original_space": True,
-            "selected_by_operator": [],
+            "selected_by_operator": selected_by_operator,
             "search_space": list(search_space),
-            "filter_skipped_reason": str(exc),
+            "filter_skipped_reason": reason,
+            "beam_width": int(beam_width),
+            "sensitivity_materialization_budget": plan["budget"],
+            "estimated_sensitivity_materializations": plan["estimated_cost"],
         }
-    values_by_idx = _extract_operator_values(search_space)
 
-    selected_by_operator: List[Dict[str, Any]] = []
-    selected_keys_by_idx: List[set] = []
+    for op_idx, (values, planned_values) in enumerate(zip(values_by_idx, planned_values_by_idx)):
+        op_name = str(search_space[0][op_idx][0])
+        retained_keys = set()
 
-    for op_idx, values in enumerate(values_by_idx):
-        op_name = str(base_point[op_idx][0])
+        for beam_point in beam_points:
+            transformed = []
+            for param in planned_values:
+                prefix = list(beam_point) + [(op_name, param)]
+                ctx = evaluator.transform(prefix)
+                transformed.append(None if ctx is None else np.asarray(ctx["Xtr"]))
 
-        points = []
-        transformed = []
-        for param in values:
-            p = _build_variant_point(base_point, op_idx, param)
-            ctx = evaluator.transform(p)
-            Xtr = None if ctx is None else np.asarray(ctx["Xtr"])
-            points.append((param, p))
-            transformed.append(Xtr)
+            selected_keys, _ = _select_sensitive_keys(
+                planned_values, transformed, emd_threshold=emd_threshold,
+            )
+            retained_keys.update(selected_keys)
 
-        numeric_values = [p[0] for p in points]
-        is_numeric = _is_all_numeric(numeric_values)
-        if is_numeric:
-            order = np.argsort(np.asarray([float(v) for v in numeric_values]))
-            ordered_idx = [int(i) for i in order]
-        else:
-            ordered_idx = list(range(len(points)))
+        if not retained_keys:
+            retained_keys = {repr(param) for param in planned_values}
+            filter_notes.append(
+                f"operator {op_idx} ({op_name}) retained no values above threshold; used all planned values."
+            )
 
-        adjacent_meta = []
-        raw_emd_values = []
-        for left_i, right_i in zip(ordered_idx[:-1], ordered_idx[1:]):
-            left_X = transformed[left_i]
-            right_X = transformed[right_i]
-            if left_X is None or right_X is None:
-                emd = math.nan
-            else:
-                emd = float(max_feature_emd(left_X, right_X))
+        retained_values = [param for param in planned_values if repr(param) in retained_keys]
+        retained_keys_by_idx.append(set(retained_keys))
+        print(
+            f"[SensitivityFilter] op#{op_idx} {op_name} retained parameter values: {retained_values}"
+        )
 
-            adjacent_meta.append((left_i, right_i, emd))
-            if not math.isnan(emd):
-                raw_emd_values.append(emd)
-        print("raw emd values of the operator: ", op_name, raw_emd_values)
-
-        selected_from_pairs = set()
-        if raw_emd_values:
-            emd_min = float(min(raw_emd_values))
-            emd_max = float(max(raw_emd_values))
-
-            for left_i, right_i, emd in adjacent_meta:
-                if math.isnan(emd):
+        candidate_points = []
+        seen_candidates = set()
+        for beam_point in beam_points:
+            for param in retained_values:
+                candidate = list(beam_point) + [(op_name, param)]
+                key = _point_key(candidate)
+                if key in seen_candidates:
                     continue
-                if emd_max > emd_min:
-                    norm_emd = (emd - emd_min) / (emd_max - emd_min)
-                else:
-                    norm_emd = 0.0
-                if norm_emd > float(emd_threshold):
-                    selected_from_pairs.add(repr(points[left_i][0]))
-                    selected_from_pairs.add(repr(points[right_i][0]))
+                seen_candidates.add(key)
+                candidate_points.append(candidate)
 
-        all_keys_in_order = [repr(points[i][0]) for i in ordered_idx]
-        remaining_keys = [k for k in all_keys_in_order if k not in selected_from_pairs]
+        candidate_transformed = []
+        for point in candidate_points:
+            ctx = evaluator.transform(point)
+            candidate_transformed.append(None if ctx is None else np.asarray(ctx["Xtr"]))
 
-        low = max(int(random_extra_min), 0)
-        high = max(int(random_extra_max), low)
-        n_extra_target = int(rng.integers(low, high + 1))
-        n_extra = min(n_extra_target, len(remaining_keys))
-        extra_keys = set()
-        if n_extra > 0:
-            extra_idx = rng.choice(len(remaining_keys), size=n_extra, replace=False)
-            extra_keys = {remaining_keys[int(i)] for i in np.atleast_1d(extra_idx)}
+        next_beam = _select_farthest_beam(
+            candidate_points, candidate_transformed, beam_width=beam_width, rng=rng,
+        )
 
-        final_keys = set(selected_from_pairs) | set(extra_keys)
-        if not final_keys:
-            fallback_take = min(max(1, low), len(all_keys_in_order))
-            pick_idx = rng.choice(len(all_keys_in_order), size=fallback_take, replace=False)
-            final_keys = {all_keys_in_order[int(i)] for i in np.atleast_1d(pick_idx)}
+        if not next_beam:
+            filter_notes.append(
+                f"operator {op_idx} ({op_name}) produced no valid beam candidates; using original search space."
+            )
+            return _empty_result("; ".join(filter_notes))
 
-        selected_keys_by_idx.append(final_keys)
-        selected_values = [points[i][0] for i in ordered_idx if repr(points[i][0]) in final_keys]
+        beam_points = next_beam
+        print(f"[SensitivityFilter] op#{op_idx} {op_name} retained beam pipelines:")
+        for beam_idx, beam_point in enumerate(beam_points, start=1):
+            print(f"[SensitivityFilter]   beam[{beam_idx}] = {beam_point}")
         selected_by_operator.append(
             {
                 "operator_index": op_idx,
                 "operator": op_name,
-                "selected_values": selected_values,
-                "selected_count": len(selected_values),
+                "selected_values": retained_values,
+                "selected_count": len(retained_values),
                 "num_total_values": len(values),
-                "selected_from_adjacent_pairs": len(selected_from_pairs),
-                "random_extra_selected": len(extra_keys),
+                "planned_num_values": len(planned_values),
+                "beam_size_after_selection": len(beam_points),
             }
         )
 
-    filtered_search_space = []
-    for point in search_space:
-        keep = True
-        for op_idx, (_, param) in enumerate(point):
-            if repr(param) not in selected_keys_by_idx[op_idx]:
-                keep = False
-                break
-        if keep:
-            filtered_search_space.append(point)
-
-    used_original_space = False
-    if not filtered_search_space:
-        filtered_search_space = list(search_space)
-        used_original_space = True
+    final_search_space = [
+        list(point)
+        for point in search_space
+        if all(repr(param) in retained_keys_by_idx[i] for i, (_, param) in enumerate(point))
+    ]
+    if not final_search_space:
+        return _empty_result("beam search returned no final pipelines")
 
     return {
-        "dataset": str(dataset),
         "metric_name": metric_name,
-        "base_point_index": int(base_idx),
-        "base_point": base_point,
         "original_size": len(search_space),
-        "filtered_size": len(filtered_search_space),
-        "used_original_space": used_original_space,
+        "filtered_size": len(final_search_space),
+        "used_original_space": False,
         "selected_by_operator": selected_by_operator,
-        "search_space": filtered_search_space,
-        "filter_skipped_reason": None,
+        "search_space": final_search_space,
+        "filter_skipped_reason": "; ".join(filter_notes) if filter_notes else None,
+        "beam_width": int(beam_width),
+        "sensitivity_materialization_budget": plan["budget"],
+        "estimated_sensitivity_materializations": plan["estimated_cost"],
     }
 
 
 def run_operator_sensitivity(
     dataset,
     search_space: Iterable,
-    model_spec,
+    evaluator: SearchEvaluator,
     *,
-    test_size=0.2,
-    val_size=0.2,
-    random_state=42,
-    cat_imputation="mode",
-    cat_encoding="onehot",
-    output_dir="plots/sensitivity",
-    distance_mode="base",
-    metric="accuracy",
+    random_state: int = 42,
+    output_dir: str = "plots/sensitivity",
+    distance_mode: str = "base",
 ):
+    """Per-operator sensitivity scan around a single base point.
+
+    Uses the provided evaluator (already loaded with the dataset splits).
+    """
     search_space = list(search_space)
     if not search_space:
         raise ValueError("search_space is empty.")
 
-    evaluator = SearchEvaluator.from_dataset(
-        dataset,
-        model_spec,
-        test_size=test_size,
-        val_size=val_size,
-        random_state=random_state,
-        cat_imputation=cat_imputation,
-        cat_encoding=cat_encoding,
-        metric=metric,
-    )
-    metric_name = str(evaluator.metric)
+    distance_mode = str(distance_mode).strip().lower()
+    if distance_mode not in {"base", "adjacent"}:
+        raise ValueError("distance_mode must be one of: base, adjacent")
 
+    metric_name = str(evaluator.metric)
     base_idx, base_point, base_Xtr = _select_valid_base_point(
         search_space, evaluator, random_state
     )
@@ -340,10 +508,6 @@ def run_operator_sensitivity(
             indent=2,
         )
     )
-
-    distance_mode = str(distance_mode).strip().lower()
-    if distance_mode not in {"base", "adjacent"}:
-        raise ValueError("distance_mode must be one of: base, adjacent")
 
     values_by_idx = _extract_operator_values(search_space)
     all_rows = []
@@ -367,60 +531,34 @@ def run_operator_sensitivity(
             if Xtr is not None:
                 valid_values.append(param)
 
-        emd_to_base = []
-        for Xi in transformed:
-            if Xi is None:
-                emd_to_base.append(math.nan)
-                continue
-
-            if base_Xtr is None:
-                emd_to_base.append(math.nan)
-            else:
-                emd_to_base.append(float(max_feature_emd(base_Xtr, Xi)))
-
-        numeric_values = [p[0] for p in points]
-        is_numeric = _is_all_numeric(numeric_values)
-        if is_numeric:
-            order = np.argsort(np.asarray([float(v) for v in numeric_values]))
-            ordered_idx = [int(i) for i in order]
-        else:
-            ordered_idx = list(range(len(points)))
+        is_numeric = _is_all_numeric([p[0] for p in points])
+        ordered_idx = _ordered_value_indices([p[0] for p in points])
 
         if distance_mode == "base":
+            emd_to_base = [
+                math.nan if (Xi is None or base_Xtr is None) else float(max_feature_emd(base_Xtr, Xi))
+                for Xi in transformed
+            ]
+
             op_csv = out_dir / f"operator_{op_idx:02d}_{_safe_name(op_name)}.csv"
             with op_csv.open("w", newline="") as f:
                 writer = csv.writer(f)
-                writer.writerow(
-                    [
-                        "dataset",
-                        "operator_index",
-                        "operator",
-                        "param_value",
-                        "param_repr",
-                        "valid",
-                        "emd_to_base_point",
-                        "metric_name",
-                        "val_score",
-                        "test_score",
-                        "train_score",
-                    ]
-                )
+                writer.writerow([
+                    "dataset", "operator_index", "operator",
+                    "param_value", "param_repr", "valid", "emd_to_base_point",
+                    "metric_name", "val_score", "test_score", "train_score",
+                ])
                 for i in ordered_idx:
                     param, _ = points[i]
                     Xi = transformed[i]
-                    metrics = metric_rows[i]
+                    m = metric_rows[i]
                     row = [
-                        str(dataset),
-                        op_idx,
-                        op_name,
-                        str(param),
-                        repr(param),
-                        Xi is not None,
-                        emd_to_base[i],
-                        str(metrics.get("metric_name", metric_name)),
-                        float(metrics.get("val_score", 0.0)),
-                        float(metrics.get("test_score", 0.0)),
-                        float(metrics.get("train_score", 0.0)),
+                        str(dataset), op_idx, op_name, str(param), repr(param),
+                        Xi is not None, emd_to_base[i],
+                        str(m.get("metric_name", metric_name)),
+                        float(m.get("val_score", 0.0)),
+                        float(m.get("test_score", 0.0)),
+                        float(m.get("train_score", 0.0)),
                     ]
                     writer.writerow(row)
                     all_rows.append(row)
@@ -429,15 +567,13 @@ def run_operator_sensitivity(
             y_vals = [emd_to_base[i] for i in ordered_idx]
 
             if is_numeric:
-                x_plot = [float(points[i][0]) for i in ordered_idx]
                 plt.figure(figsize=(8, 4))
-                plt.plot(x_plot, y_vals, marker="o")
+                plt.plot([float(points[i][0]) for i in ordered_idx], y_vals, marker="o")
                 plt.xlabel("Parameter value")
             else:
-                x_plot = list(range(len(ordered_idx)))
                 plt.figure(figsize=(10, 4))
-                plt.plot(x_plot, y_vals, marker="o")
-                plt.xticks(x_plot, x_labels, rotation=45, ha="right")
+                plt.plot(range(len(ordered_idx)), y_vals, marker="o")
+                plt.xticks(range(len(ordered_idx)), x_labels, rotation=45, ha="right")
                 plt.xlabel("Parameter value")
 
             plt.ylabel("EMD to base point")
@@ -446,11 +582,9 @@ def run_operator_sensitivity(
             plot_path = out_dir / f"operator_{op_idx:02d}_{_safe_name(op_name)}.png"
             plt.savefig(plot_path, dpi=150)
             plt.close()
-            valid_emd_values = [v for v in y_vals if not math.isnan(v)]
-            summary_max_emd = float(max(valid_emd_values)) if valid_emd_values else 0.0
-            summary_mean_emd = float(np.mean(valid_emd_values)) if valid_emd_values else 0.0
         else:
             adjacent_rows = []
+            y_vals = []
             for left_i, right_i in zip(ordered_idx[:-1], ordered_idx[1:]):
                 left_param, _ = points[left_i]
                 right_param, _ = points[right_i]
@@ -460,50 +594,31 @@ def run_operator_sensitivity(
                     emd_adj = math.nan
                 else:
                     emd_adj = float(max_feature_emd(left_X, right_X))
-                adjacent_rows.append(
-                    [
-                        str(dataset),
-                        op_idx,
-                        op_name,
-                        str(left_param),
-                        repr(left_param),
-                        str(right_param),
-                        repr(right_param),
-                        left_X is not None and right_X is not None,
-                        emd_adj,
-                    ]
-                )
+                y_vals.append(emd_adj)
+                adjacent_rows.append([
+                    str(dataset), op_idx, op_name,
+                    str(left_param), repr(left_param),
+                    str(right_param), repr(right_param),
+                    left_X is not None and right_X is not None, emd_adj,
+                ])
 
             op_csv = out_dir / f"operator_{op_idx:02d}_{_safe_name(op_name)}_adjacent.csv"
             with op_csv.open("w", newline="") as f:
                 writer = csv.writer(f)
-                writer.writerow(
-                    [
-                        "dataset",
-                        "operator_index",
-                        "operator",
-                        "left_param_value",
-                        "left_param_repr",
-                        "right_param_value",
-                        "right_param_repr",
-                        "valid_pair",
-                        "emd_adjacent",
-                    ]
-                )
+                writer.writerow([
+                    "dataset", "operator_index", "operator",
+                    "left_param_value", "left_param_repr",
+                    "right_param_value", "right_param_repr",
+                    "valid_pair", "emd_adjacent",
+                ])
                 writer.writerows(adjacent_rows)
                 all_rows.extend(adjacent_rows)
 
             if is_numeric:
-                x_plot = []
-                y_vals = []
-                for left_i, right_i in zip(ordered_idx[:-1], ordered_idx[1:]):
-                    x_plot.append((float(points[left_i][0]) + float(points[right_i][0])) / 2.0)
-                    left_X = transformed[left_i]
-                    right_X = transformed[right_i]
-                    if left_X is None or right_X is None:
-                        y_vals.append(math.nan)
-                    else:
-                        y_vals.append(float(max_feature_emd(left_X, right_X)))
+                x_plot = [
+                    (float(points[left_i][0]) + float(points[right_i][0])) / 2.0
+                    for left_i, right_i in zip(ordered_idx[:-1], ordered_idx[1:])
+                ]
                 plt.figure(figsize=(8, 4))
                 plt.plot(x_plot, y_vals, marker="o")
                 plt.xlabel("Adjacent parameter midpoint")
@@ -512,11 +627,9 @@ def run_operator_sensitivity(
                     f"{points[left_i][0]}->{points[right_i][0]}"
                     for left_i, right_i in zip(ordered_idx[:-1], ordered_idx[1:])
                 ]
-                x_plot = list(range(len(x_labels)))
-                y_vals = [row[-1] for row in adjacent_rows]
                 plt.figure(figsize=(10, 4))
-                plt.plot(x_plot, y_vals, marker="o")
-                plt.xticks(x_plot, x_labels, rotation=45, ha="right")
+                plt.plot(range(len(x_labels)), y_vals, marker="o")
+                plt.xticks(range(len(x_labels)), x_labels, rotation=45, ha="right")
                 plt.xlabel("Adjacent parameter pair")
 
             plt.ylabel("EMD between adjacent points")
@@ -525,9 +638,10 @@ def run_operator_sensitivity(
             plot_path = out_dir / f"operator_{op_idx:02d}_{_safe_name(op_name)}_adjacent.png"
             plt.savefig(plot_path, dpi=150)
             plt.close()
-            valid_emd_values = [v for v in y_vals if not math.isnan(v)]
-            summary_max_emd = float(max(valid_emd_values)) if valid_emd_values else 0.0
-            summary_mean_emd = float(np.mean(valid_emd_values)) if valid_emd_values else 0.0
+
+        valid_emd_values = [v for v in y_vals if not math.isnan(v)]
+        summary_max_emd = float(max(valid_emd_values)) if valid_emd_values else 0.0
+        summary_mean_emd = float(np.mean(valid_emd_values)) if valid_emd_values else 0.0
 
         val_scores = [float(m.get("val_score", 0.0)) for m in metric_rows]
         test_scores = [float(m.get("test_score", 0.0)) for m in metric_rows]
@@ -535,27 +649,18 @@ def run_operator_sensitivity(
 
         if is_numeric:
             x_metric = [float(points[i][0]) for i in ordered_idx]
-            val_metric_plot = [val_scores[i] for i in ordered_idx]
-            test_metric_plot = [test_scores[i] for i in ordered_idx]
-            train_metric_plot = [train_scores[i] for i in ordered_idx]
             plt.figure(figsize=(8, 4))
-            plt.plot(x_metric, val_metric_plot, marker="o", label="val_score")
-            plt.plot(x_metric, test_metric_plot, marker="o", label="test_score")
-            plt.plot(x_metric, train_metric_plot, marker="o", label="train_score")
-            plt.xlabel("Parameter value")
         else:
-            x_labels_metric = [str(points[i][0]) for i in ordered_idx]
             x_metric = list(range(len(ordered_idx)))
-            val_metric_plot = [val_scores[i] for i in ordered_idx]
-            test_metric_plot = [test_scores[i] for i in ordered_idx]
-            train_metric_plot = [train_scores[i] for i in ordered_idx]
             plt.figure(figsize=(10, 4))
-            plt.plot(x_metric, val_metric_plot, marker="o", label="val_score")
-            plt.plot(x_metric, test_metric_plot, marker="o", label="test_score")
-            plt.plot(x_metric, train_metric_plot, marker="o", label="train_score")
-            plt.xticks(x_metric, x_labels_metric, rotation=45, ha="right")
-            plt.xlabel("Parameter value")
 
+        plt.plot(x_metric, [val_scores[i] for i in ordered_idx], marker="o", label="val_score")
+        plt.plot(x_metric, [test_scores[i] for i in ordered_idx], marker="o", label="test_score")
+        plt.plot(x_metric, [train_scores[i] for i in ordered_idx], marker="o", label="train_score")
+
+        if not is_numeric:
+            plt.xticks(x_metric, [str(points[i][0]) for i in ordered_idx], rotation=45, ha="right")
+        plt.xlabel("Parameter value")
         plt.ylabel(f"Score ({metric_name})")
         plt.title(f"{tag} | {op_name} Score ({metric_name}, index={op_idx})")
         plt.legend()
@@ -569,364 +674,53 @@ def run_operator_sensitivity(
             for x, m in zip(transformed, metric_rows)
             if x is not None
         ]
-        summary_rows.append(
-            {
-                "dataset": str(dataset),
-                "operator_index": op_idx,
-                "operator": op_name,
-                "distance_mode": distance_mode,
-                "num_values": len(values),
-                "num_valid_values": len(valid_values),
-                "max_emd": summary_max_emd,
-                "mean_emd": summary_mean_emd,
-                "metric_name": metric_name,
-                "best_val_score": float(max(valid_scores)) if valid_scores else 0.0,
-                "mean_val_score": float(np.mean(valid_scores)) if valid_scores else 0.0,
-                "csv_path": str(op_csv),
-                "plot_path": str(plot_path),
-                "metric_plot_path": str(metric_plot_path),
-            }
-        )
+        summary_rows.append({
+            "dataset": str(dataset),
+            "operator_index": op_idx,
+            "operator": op_name,
+            "distance_mode": distance_mode,
+            "num_values": len(values),
+            "num_valid_values": len(valid_values),
+            "max_emd": summary_max_emd,
+            "mean_emd": summary_mean_emd,
+            "metric_name": metric_name,
+            "best_val_score": float(max(valid_scores)) if valid_scores else 0.0,
+            "mean_val_score": float(np.mean(valid_scores)) if valid_scores else 0.0,
+            "csv_path": str(op_csv),
+            "plot_path": str(plot_path),
+            "metric_plot_path": str(metric_plot_path),
+        })
 
     all_csv = out_dir / "all_operator_sensitivity.csv"
     with all_csv.open("w", newline="") as f:
         writer = csv.writer(f)
         if distance_mode == "base":
-            writer.writerow(
-                [
-                    "dataset",
-                    "operator_index",
-                    "operator",
-                    "param_value",
-                    "param_repr",
-                    "valid",
-                    "emd_to_base_point",
-                    "metric_name",
-                    "val_score",
-                    "test_score",
-                    "train_score",
-                ]
-            )
+            writer.writerow([
+                "dataset", "operator_index", "operator",
+                "param_value", "param_repr", "valid", "emd_to_base_point",
+                "metric_name", "val_score", "test_score", "train_score",
+            ])
         else:
-            writer.writerow(
-                [
-                    "dataset",
-                    "operator_index",
-                    "operator",
-                    "left_param_value",
-                    "left_param_repr",
-                    "right_param_value",
-                    "right_param_repr",
-                    "valid_pair",
-                    "emd_adjacent",
-                ]
-            )
+            writer.writerow([
+                "dataset", "operator_index", "operator",
+                "left_param_value", "left_param_repr",
+                "right_param_value", "right_param_repr",
+                "valid_pair", "emd_adjacent",
+            ])
         writer.writerows(all_rows)
 
     summary_csv = out_dir / "summary.csv"
     with summary_csv.open("w", newline="") as f:
-        writer = csv.DictWriter(
-            f,
-            fieldnames=[
-                "dataset",
-                "operator_index",
-                "operator",
-                "distance_mode",
-                "num_values",
-                "num_valid_values",
-                "max_emd",
-                "mean_emd",
-                "metric_name",
-                "best_val_score",
-                "mean_val_score",
-                "csv_path",
-                "plot_path",
-                "metric_plot_path",
-            ],
-        )
+        writer = csv.DictWriter(f, fieldnames=[
+            "dataset", "operator_index", "operator", "distance_mode",
+            "num_values", "num_valid_values", "max_emd", "mean_emd",
+            "metric_name", "best_val_score", "mean_val_score",
+            "csv_path", "plot_path", "metric_plot_path",
+        ])
         writer.writeheader()
         writer.writerows(summary_rows)
 
     print(f"Sensitivity summary saved: {summary_csv}")
-    return {
-        "dataset": str(dataset),
-        "tag": tag,
-        "base_point_index": base_idx,
-        "base_point": base_point,
-        "summary_csv": str(summary_csv),
-        "all_csv": str(all_csv),
-        "rows": summary_rows,
-    }
-
-
-def run_two_operator_sensitivity(
-    dataset,
-    search_space: Iterable,
-    model_spec,
-    *,
-    op_pairs: Sequence[Tuple[int, int]] | None = None,
-    max_values_per_operator: int | None = None,
-    test_size=0.2,
-    val_size=0.2,
-    random_state=42,
-    cat_imputation="mode",
-    cat_encoding="onehot",
-    output_dir="plots/sensitivity",
-    metric="accuracy",
-):
-    search_space = list(search_space)
-    if not search_space:
-        raise ValueError("search_space is empty.")
-
-    evaluator = SearchEvaluator.from_dataset(
-        dataset,
-        model_spec,
-        test_size=test_size,
-        val_size=val_size,
-        random_state=random_state,
-        cat_imputation=cat_imputation,
-        cat_encoding=cat_encoding,
-        metric=metric,
-    )
-    metric_name = str(evaluator.metric)
-
-    base_idx, base_point, base_Xtr = _select_valid_base_point(
-        search_space, evaluator, random_state
-    )
-    n_ops = len(base_point)
-
-    values_by_idx = _extract_operator_values(search_space)
-    limited_values = [
-        _limit_values(values, max_values=max_values_per_operator) for values in values_by_idx
-    ]
-
-    if op_pairs is None:
-        pairs = list(itertools.combinations(range(n_ops), 2))
-    else:
-        pairs = []
-        for op_i, op_j in op_pairs:
-            i = int(op_i)
-            j = int(op_j)
-            if i == j:
-                raise ValueError("Each operator pair must have distinct indices.")
-            if i < 0 or j < 0 or i >= n_ops or j >= n_ops:
-                raise ValueError(f"Invalid operator index pair ({i}, {j}) for n_ops={n_ops}.")
-            if i > j:
-                i, j = j, i
-            if (i, j) not in pairs:
-                pairs.append((i, j))
-
-    tag = _dataset_tag(str(dataset))
-    out_dir = Path(output_dir) / f"sensitivity2_{tag}"
-    out_dir.mkdir(parents=True, exist_ok=True)
-
-    (out_dir / "base_point.json").write_text(
-        json.dumps(
-            {
-                "dataset": str(dataset),
-                "base_point_index": base_idx,
-                "base_point": [(op, repr(param)) for op, param in base_point],
-                "base_point_valid": True,
-                "max_values_per_operator": max_values_per_operator,
-                "num_pairs": len(pairs),
-            },
-            indent=2,
-        )
-    )
-
-    all_rows = []
-    summary_rows = []
-
-    for op_i, op_j in pairs:
-        op_i_name = str(base_point[op_i][0])
-        op_j_name = str(base_point[op_j][0])
-        vals_i = limited_values[op_i]
-        vals_j = limited_values[op_j]
-
-        val_i_labels = [str(v) for v in vals_i]
-        val_j_labels = [str(v) for v in vals_j]
-        i_key_to_idx = {repr(v): idx for idx, v in enumerate(vals_i)}
-        j_key_to_idx = {repr(v): idx for idx, v in enumerate(vals_j)}
-
-        emd_matrix = np.full((len(vals_j), len(vals_i)), np.nan, dtype=float)
-        val_score_matrix = np.full((len(vals_j), len(vals_i)), np.nan, dtype=float)
-        test_score_matrix = np.full((len(vals_j), len(vals_i)), np.nan, dtype=float)
-        train_score_matrix = np.full((len(vals_j), len(vals_i)), np.nan, dtype=float)
-        valid_matrix = np.zeros((len(vals_j), len(vals_i)), dtype=bool)
-
-        for val_i, val_j in itertools.product(vals_i, vals_j):
-            point = _build_two_variant_point(base_point, op_i, val_i, op_j, val_j)
-            ctx = evaluator.transform(point)
-            Xtr = None if ctx is None else np.asarray(ctx["Xtr"])
-            metrics = evaluator.evaluate(point)
-
-            if Xtr is None or base_Xtr is None:
-                emd = math.nan
-            else:
-                emd = float(max_feature_emd(base_Xtr, Xtr))
-
-            row_idx = j_key_to_idx[repr(val_j)]
-            col_idx = i_key_to_idx[repr(val_i)]
-            emd_matrix[row_idx, col_idx] = emd
-            if Xtr is not None:
-                valid_matrix[row_idx, col_idx] = True
-                val_score_matrix[row_idx, col_idx] = float(metrics.get("val_score", 0.0))
-                test_score_matrix[row_idx, col_idx] = float(metrics.get("test_score", 0.0))
-                train_score_matrix[row_idx, col_idx] = float(metrics.get("train_score", 0.0))
-
-            all_rows.append(
-                [
-                    str(dataset),
-                    op_i,
-                    op_i_name,
-                    str(val_i),
-                    repr(val_i),
-                    op_j,
-                    op_j_name,
-                    str(val_j),
-                    repr(val_j),
-                    Xtr is not None,
-                    emd,
-                    str(metrics.get("metric_name", metric_name)),
-                    float(metrics.get("val_score", 0.0)),
-                    float(metrics.get("test_score", 0.0)),
-                    float(metrics.get("train_score", 0.0)),
-                ]
-            )
-
-        pair_stem = (
-            f"pair_{op_i:02d}_{_safe_name(op_i_name)}__"
-            f"{op_j:02d}_{_safe_name(op_j_name)}"
-        )
-        pair_csv = out_dir / f"{pair_stem}.csv"
-        with pair_csv.open("w", newline="") as f:
-            writer = csv.writer(f)
-            writer.writerow(
-                [
-                    "dataset",
-                    "operator_i_index",
-                    "operator_i",
-                    "operator_i_value",
-                    "operator_i_value_repr",
-                    "operator_j_index",
-                    "operator_j",
-                    "operator_j_value",
-                    "operator_j_value_repr",
-                    "valid",
-                    "emd_to_base_point",
-                    "metric_name",
-                    "val_score",
-                    "test_score",
-                    "train_score",
-                ]
-            )
-            writer.writerows(
-                row
-                for row in all_rows
-                if int(row[1]) == op_i and int(row[5]) == op_j
-            )
-
-        plt.figure(figsize=(8, 6))
-        plt.imshow(emd_matrix, aspect="auto", origin="lower")
-        plt.colorbar(label="EMD to base point")
-        plt.xticks(range(len(vals_i)), val_i_labels, rotation=45, ha="right")
-        plt.yticks(range(len(vals_j)), val_j_labels)
-        plt.xlabel(f"{op_i_name} (index={op_i})")
-        plt.ylabel(f"{op_j_name} (index={op_j})")
-        plt.title(f"{tag} | Two-operator EMD")
-        plt.tight_layout()
-        emd_plot = out_dir / f"{pair_stem}_emd.png"
-        plt.savefig(emd_plot, dpi=150)
-        plt.close()
-
-        plt.figure(figsize=(8, 6))
-        plt.imshow(val_score_matrix, aspect="auto", origin="lower")
-        plt.colorbar(label=f"Validation score ({metric_name})")
-        plt.xticks(range(len(vals_i)), val_i_labels, rotation=45, ha="right")
-        plt.yticks(range(len(vals_j)), val_j_labels)
-        plt.xlabel(f"{op_i_name} (index={op_i})")
-        plt.ylabel(f"{op_j_name} (index={op_j})")
-        plt.title(f"{tag} | Two-operator validation score ({metric_name})")
-        plt.tight_layout()
-        val_plot = out_dir / f"{pair_stem}_val_score.png"
-        plt.savefig(val_plot, dpi=150)
-        plt.close()
-
-        valid_mask = valid_matrix
-        valid_emd = emd_matrix[~np.isnan(emd_matrix)]
-        valid_val_score = val_score_matrix[valid_mask]
-        summary_rows.append(
-            {
-                "dataset": str(dataset),
-                "operator_i_index": op_i,
-                "operator_i": op_i_name,
-                "operator_j_index": op_j,
-                "operator_j": op_j_name,
-                "num_values_i": len(vals_i),
-                "num_values_j": len(vals_j),
-                "num_combinations": int(valid_mask.sum()),
-                "max_emd_to_base": float(np.max(valid_emd)) if len(valid_emd) else 0.0,
-                "mean_emd_to_base": float(np.mean(valid_emd)) if len(valid_emd) else 0.0,
-                "metric_name": metric_name,
-                "best_val_score": float(np.max(valid_val_score)) if len(valid_val_score) else 0.0,
-                "mean_val_score": float(np.mean(valid_val_score)) if len(valid_val_score) else 0.0,
-                "csv_path": str(pair_csv),
-                "emd_plot_path": str(emd_plot),
-                "val_score_plot_path": str(val_plot),
-            }
-        )
-
-    all_csv = out_dir / "all_pair_sensitivity.csv"
-    with all_csv.open("w", newline="") as f:
-        writer = csv.writer(f)
-        writer.writerow(
-            [
-                "dataset",
-                "operator_i_index",
-                "operator_i",
-                "operator_i_value",
-                "operator_i_value_repr",
-                "operator_j_index",
-                "operator_j",
-                "operator_j_value",
-                "operator_j_value_repr",
-                "valid",
-                "emd_to_base_point",
-                "metric_name",
-                "val_score",
-                "test_score",
-                "train_score",
-            ]
-        )
-        writer.writerows(all_rows)
-
-    summary_csv = out_dir / "summary.csv"
-    with summary_csv.open("w", newline="") as f:
-        writer = csv.DictWriter(
-            f,
-            fieldnames=[
-                "dataset",
-                "operator_i_index",
-                "operator_i",
-                "operator_j_index",
-                "operator_j",
-                "num_values_i",
-                "num_values_j",
-                "num_combinations",
-                "max_emd_to_base",
-                "mean_emd_to_base",
-                "metric_name",
-                "best_val_score",
-                "mean_val_score",
-                "csv_path",
-                "emd_plot_path",
-                "val_score_plot_path",
-            ],
-        )
-        writer.writeheader()
-        writer.writerows(summary_rows)
-
-    print(f"Two-operator sensitivity summary saved: {summary_csv}")
     return {
         "dataset": str(dataset),
         "tag": tag,
@@ -958,9 +752,7 @@ def sample_top_points_from_adjacent_sensitivity(
     sampled_rows = []
     for csv_path in adjacent_files:
         with csv_path.open("r", newline="") as f:
-            reader = csv.DictReader(f)
-            rows = list(reader)
-
+            rows = list(csv.DictReader(f))
         if not rows:
             continue
 
@@ -968,22 +760,10 @@ def sample_top_points_from_adjacent_sensitivity(
         operator_name = str(rows[0].get("operator", ""))
         dataset = str(rows[0].get("dataset", ""))
 
-        # key -> {"value": str, "repr": str, "changes": [float, ...]}
-        value_changes = {}
-
-        def _init_value(key: str, value: str, value_repr: str):
-            if key not in value_changes:
-                value_changes[key] = {
-                    "value": value,
-                    "repr": value_repr,
-                    "changes": [],
-                }
-
+        value_changes: Dict[str, Dict[str, Any]] = {}
         for row in rows:
-            valid_pair = str(row.get("valid_pair", "")).strip().lower() == "true"
-            if not valid_pair:
+            if str(row.get("valid_pair", "")).strip().lower() != "true":
                 continue
-
             try:
                 emd = float(row.get("emd_adjacent", "nan"))
             except Exception:
@@ -991,60 +771,41 @@ def sample_top_points_from_adjacent_sensitivity(
             if math.isnan(emd):
                 continue
 
-            left_value = str(row.get("left_param_value", ""))
-            left_repr = str(row.get("left_param_repr", ""))
-            right_value = str(row.get("right_param_value", ""))
-            right_repr = str(row.get("right_param_repr", ""))
-            left_key = left_repr
-            right_key = right_repr
+            for side in ("left", "right"):
+                value = str(row.get(f"{side}_param_value", ""))
+                value_repr = str(row.get(f"{side}_param_repr", ""))
+                info = value_changes.setdefault(
+                    value_repr, {"value": value, "repr": value_repr, "changes": []}
+                )
+                info["changes"].append(emd)
 
-            _init_value(left_key, left_value, left_repr)
-            _init_value(right_key, right_value, right_repr)
-            value_changes[left_key]["changes"].append(emd)
-            value_changes[right_key]["changes"].append(emd)
-
-        scored = []
-        for info in value_changes.values():
-            changes = info["changes"]
-            if not changes:
-                continue
-            score = float(np.mean(changes))
-            scored.append((score, info["value"], info["repr"], len(changes)))
-
+        scored = [
+            (float(np.mean(info["changes"])), info["value"], info["repr"], len(info["changes"]))
+            for info in value_changes.values()
+            if info["changes"]
+        ]
         scored.sort(key=lambda x: x[0], reverse=True)
-        selected = scored[:top_k]
 
-        for rank, (score, value, value_repr, n_neighbors) in enumerate(selected, start=1):
-            sampled_rows.append(
-                {
-                    "dataset": dataset,
-                    "operator_index": operator_index,
-                    "operator": operator_name,
-                    "rank": rank,
-                    "selected_param_value": value,
-                    "selected_param_repr": value_repr,
-                    "change_score": score,
-                    "num_neighbor_pairs": n_neighbors,
-                    "source_csv": str(csv_path),
-                }
-            )
+        for rank, (score, value, value_repr, n_neighbors) in enumerate(scored[:top_k], start=1):
+            sampled_rows.append({
+                "dataset": dataset,
+                "operator_index": operator_index,
+                "operator": operator_name,
+                "rank": rank,
+                "selected_param_value": value,
+                "selected_param_repr": value_repr,
+                "change_score": score,
+                "num_neighbor_pairs": n_neighbors,
+                "source_csv": str(csv_path),
+            })
 
     out_csv = sensitivity_dir / f"sampled_top_{top_k}_points.csv"
     with out_csv.open("w", newline="") as f:
-        writer = csv.DictWriter(
-            f,
-            fieldnames=[
-                "dataset",
-                "operator_index",
-                "operator",
-                "rank",
-                "selected_param_value",
-                "selected_param_repr",
-                "change_score",
-                "num_neighbor_pairs",
-                "source_csv",
-            ],
-        )
+        writer = csv.DictWriter(f, fieldnames=[
+            "dataset", "operator_index", "operator", "rank",
+            "selected_param_value", "selected_param_repr",
+            "change_score", "num_neighbor_pairs", "source_csv",
+        ])
         writer.writeheader()
         writer.writerows(sampled_rows)
 

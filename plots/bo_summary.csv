@@ -1,2 +1,2 @@
-dataset,tag,metric_name,best_val_score,best_test_score,best_val_acc,best_test_acc,best_score,evaluations,best_point,runs,seeds,best_test_acc_std
-/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/data/mammography/data.csv,mammography,f1,0.5882419144975722,0.5844370916246392,0.9820295037997319,0.9813142601698702,0.5882419144975722,10,"[('smote', {'sampling_strategy': 0.1}), ('scaler', 'robust')]",10,"[191664963, 1662057957, 1405681631, 942484272, 929893137, 1843824992, 184566854, 1497586438, 432652533, 202244314]",0.00026821636119800374
+dataset,tag,metric_name,best_val_score,best_test_score,evaluations,best_point,runs,seeds,runtime_seconds,avg_runtime_seconds
+/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/data/madelon/data.csv,madelon,auc,0.9146079881656806,0.9013091715976331,10,"[('feature_selection', 25), ('outlier_cleaner', {'method': 'ZS', 'param': 2.25}), ('scaler', 'standard')]",1,[42],8.508915464393795,8.508915464393795

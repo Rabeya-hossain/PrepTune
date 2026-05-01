@@ -3,8 +3,8 @@ from __future__ import annotations
 
 import argparse
 import csv
-import json
 import sys
+import time
 import warnings
 from pathlib import Path
 
@@ -22,13 +22,12 @@ except Exception:
 # Make the package importable whether this file is run as a script or as a module.
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
-from HPO_feb.data import load_and_prepare
 from HPO_feb.experiments.dataset_config import load_dataset_config_from_json
-from HPO_feb.pipeline import build_pipeline
-from HPO_feb.search import run_bayes_search, run_ucb_search
+from HPO_feb.search import SearchEvaluator, bayes_rf_search, ucb_cluster_search
 
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
+
 
 # ---------------------------------------------------------------------------
 # Model catalogue
@@ -50,15 +49,14 @@ MODEL_SPECS = {
             "class_weight": "balanced",
         },
     },
-    "logreg": {
-        "name": "logreg",
-        "params": {"max_iter": 1000},
-    },
+    "logreg": {"name": "logreg", "params": {"max_iter": 1000}},
     "mlp2_relu100": {
         "name": "mlp2_relu100",
         "params": {"hidden_layer_sizes": (100,), "activation": "relu", "max_iter": 300},
     },
 }
+
+
 def _resolve_model_spec(model: str):
     if model not in MODEL_SPECS:
         raise ValueError(f"Unsupported model: {model}. Choose from: {sorted(MODEL_SPECS)}")
@@ -108,88 +106,15 @@ def _resolve_dataset_config_path(dataset_name: str) -> Path:
     )
 
 
-def _load_pipeline_spec(spec):
-    if isinstance(spec, (list, tuple)):
-        return list(spec)
-    path = Path(spec)
-    if not path.exists():
-        raise FileNotFoundError(f"Pipeline spec file not found: {path}")
-    if path.suffix.lower() == ".json":
-        return json.loads(path.read_text())
-    if path.suffix.lower() in {".yml", ".yaml"}:
-        try:
-            import yaml
-        except Exception as exc:
-            raise RuntimeError("YAML spec requested but PyYAML is not installed.") from exc
-        return yaml.safe_load(path.read_text())
-    raise ValueError(f"Unsupported spec format: {path.suffix}")
-
-
-# ---------------------------------------------------------------------------
-# Public utility: run one pipeline on a dataset (no search)
-# ---------------------------------------------------------------------------
-
-def run_pipeline_on_dataset(
-    dataset,
-    pipeline_spec,
-    *,
-    test_size=0.2,
-    val_size=0.2,
-    random_state=42,
-    cat_imputation="mode",
-    cat_encoding="onehot",
-):
-    spec = _load_pipeline_spec(pipeline_spec)
-    dataset = _resolve_dataset_path(dataset)
-
-    Xtr, Xval, Xte, ytr, yval, yte = load_and_prepare(
-        dataset,
-        test_size=test_size,
-        val_size=val_size,
-        random_state=random_state,
-        return_feature_parts=False,
-        cat_imputation=cat_imputation,
-        cat_encoding=cat_encoding,
-    )
-
-    pipe = build_pipeline(spec, random_state=random_state)
-    out = pipe.fit_transform(np.asarray(Xtr), ytr)
-    if out is None:
-        return None
-
-    Xtr_t, ytr_t = out
-    Xval_t = pipe.transform(np.asarray(Xval))
-    Xte_t = pipe.transform(np.asarray(Xte))
-
-    return (
-        Xtr_t,
-        Xval_t,
-        Xte_t,
-        ytr_t, yval, yte,
-    )
-
-
 # ---------------------------------------------------------------------------
 # Search space / config loading
 # ---------------------------------------------------------------------------
 
-# Optional code-level defaults for running alternate baselines without changing
-# your existing dataset JSON configs or CLI workflow.
 DEFAULT_DATASET_NAMES = [
-    # "../baselines/DiffPrep/data/obesity/data.csv",
     "../baselines/DiffPrep/data/wall-robot-navigation/data.csv",
-    # "../baselines/DiffPrep/data/ada_prior/data.csv",
     "../baselines/DiffPrep/data/abalone/data.csv",
     "../baselines/DiffPrep/data/pbcseq/data.csv",
-    # "../baselines/DiffPrep/data/eeg/data.csv",
-    # "../baselines/DiffPrep/data/google/data.csv",
     "../baselines/DiffPrep/data/house_prices/data.csv",
-    # "../baselines/DiffPrep/data/page-blocks/data.csv",
-    # "../baselines/DiffPrep/data/mozilla4/data.csv",
-    # "../baselines/DiffPrep/data/microaggregation2/data.csv",
-    # "../baselines/DiffPrep/data/pol/data.csv",
-    # "../baselines/DiffPrep/data/avila/data.csv",
-
 ]
 DEFAULT_MODEL = "logreg"
 DEFAULT_METRIC = "accuracy"
@@ -198,28 +123,12 @@ DEFAULT_VAL_SIZE = 0.2
 DEFAULT_CAT_IMPUTATION = "mode"
 DEFAULT_CAT_ENCODING = "onehot"
 
-
-def build_default_search_space():
-    imputation_vals = ["median"]
-    normalization_vals = ["standard"]
-    return [
-        [("imputation", "mean"),("polynomialfeatures", 2),("feature_selection", 40)
-        #  ,("polynomialfeatures", 2),
-        #  ,("kbins", {"n_bins": 15, "strategy": "quantile"})
-        #  ,("feature_selection", fs), ("scaler", "standard"),("kbins", {"n_bins": kb, "strategy": "uniform"})
-         ]
-        # for im in imputation_vals
-        # for fs in range(5, 500, 10)
-        # for kb in range(5, 30, 5)
-        # for nr in normalization_vals
-    ]
+DEFAULT_SEARCH_SPACE = [
+    [("imputation", "mean"), ("polynomialfeatures", 2), ("feature_selection", 40)],
+]
 
 
-DEFAULT_SEARCH_SPACE = build_default_search_space()
-
-
-def _build_default_dataset_config(dataset_entry: str):
-    dataset_path = _resolve_dataset_path(dataset_entry)
+def _build_default_dataset_config(dataset_path: str):
     return {
         "dataset": dataset_path,
         "search_space": DEFAULT_SEARCH_SPACE,
@@ -253,12 +162,9 @@ def load_dataset_configs(args):
 
 
 def _resolve_dataset_run(dataset_config):
-    """Build a normalized run-config from a dataset config dict."""
     dataset_path = _resolve_dataset_path(dataset_config["dataset"])
-    search_space = dataset_config.get("search_space")
-    if search_space is None:
-        search_space = DEFAULT_SEARCH_SPACE
-    if search_space is None:
+    search_space = dataset_config.get("search_space") or DEFAULT_SEARCH_SPACE
+    if not search_space:
         raise KeyError(
             "Dataset config is missing 'search_space'. Set it in the dataset JSON or "
             "set DEFAULT_SEARCH_SPACE in runner.py."
@@ -276,38 +182,17 @@ def _resolve_dataset_run(dataset_config):
     }
 
 
-# ---------------------------------------------------------------------------
-# Search dispatch
-# ---------------------------------------------------------------------------
-
-def _run_ucb(dataset_run, *, random_state, budget, ucb_kwargs):
-    print(f"Running UCB search on dataset: {dataset_run['dataset_path']}")
-    return run_ucb_search(
-        dataset_run["dataset_path"], dataset_run["search_space"], dataset_run["model_spec"],
-        test_size=dataset_run["test_size"],
-        val_size=dataset_run["val_size"],
-        random_state=random_state,
-        budget=budget,
-        cat_imputation=dataset_run["cat_imputation"],
-        cat_encoding=dataset_run["cat_encoding"],
-        metric=dataset_run["metric"],
-        **ucb_kwargs,
-    )
-
-
-def _run_bo(dataset_run, *, random_state, split_random_state, budget, bo_kwargs):
-    print(f"Running BO search on dataset: {dataset_run['dataset_path']}")
-    return run_bayes_search(
-        dataset_run["dataset_path"], dataset_run["search_space"], dataset_run["model_spec"],
+def _build_evaluator(dataset_run, *, random_state, split_random_state=None):
+    """Load splits once and return a SearchEvaluator that owns them."""
+    return SearchEvaluator.from_dataset(
+        dataset_run["dataset_path"], dataset_run["model_spec"],
         test_size=dataset_run["test_size"],
         val_size=dataset_run["val_size"],
         random_state=random_state,
         split_random_state=split_random_state,
-        budget=budget,
         cat_imputation=dataset_run["cat_imputation"],
         cat_encoding=dataset_run["cat_encoding"],
         metric=dataset_run["metric"],
-        **bo_kwargs,
     )
 
 
@@ -348,6 +233,84 @@ def _write_history_csv(history, csv_path):
 
 
 # ---------------------------------------------------------------------------
+# Method runners (work off a pre-built evaluator)
+# ---------------------------------------------------------------------------
+
+def _run_ucb_for_dataset(dataset_run, evaluator, *, random_state, budget, ucb_kwargs):
+    from HPO_feb.experiments.sensitivity import filter_search_space_by_adjacent_sensitivity
+
+    print(f"Running UCB search on dataset: {dataset_run['dataset_path']}")
+    total_materialization_budget = int(max(ucb_kwargs["materialization_budget"], 1))
+    if total_materialization_budget <= 1:
+        sensitivity_budget = 1
+        search_budget = 1
+    else:
+        sensitivity_budget = max(1, min(total_materialization_budget - 1, int(np.floor(0.75 * total_materialization_budget))))
+        search_budget = max(1, total_materialization_budget - sensitivity_budget)
+
+    print(
+        f"[MaterializationBudget] total={total_materialization_budget} | "
+        f"sensitivity={sensitivity_budget} | ucb_search={search_budget}"
+    )
+    filter_result = filter_search_space_by_adjacent_sensitivity(
+        dataset_run["search_space"], evaluator,
+        random_state=random_state,
+        emd_threshold=0.1,
+        beam_width=ucb_kwargs["beam_width"],
+        materialization_budget=sensitivity_budget,
+    )
+    filtered_space = filter_result["search_space"]
+    print(
+        f"[SensitivityFilter] dataset={dataset_run['dataset_path']} | "
+        f"metric={filter_result['metric_name']} | "
+        f"beam_width={filter_result.get('beam_width', 'n/a')} | "
+        f"sensitivity_budget={filter_result.get('sensitivity_materialization_budget', 'n/a')} | "
+        f"estimated_materializations={filter_result.get('estimated_sensitivity_materializations', 'n/a')} | "
+        f"search_space {filter_result['original_size']} -> {filter_result['filtered_size']}"
+    )
+    if filter_result.get("filter_skipped_reason"):
+        print(
+            "[SensitivityFilter] skipped adjacent sensitivity filtering: "
+            f"{filter_result['filter_skipped_reason']}"
+        )
+    if filter_result["used_original_space"]:
+        print("[SensitivityFilter] warning: filtered space was empty, using original search space.")
+    for row in filter_result["selected_by_operator"]:
+        print(
+            f"[SensitivityFilter] op#{row['operator_index']} {row['operator']} | "
+            f"selected {row['selected_count']}/{row['num_total_values']} values | "
+            f"planned={row.get('planned_num_values', row['num_total_values'])} | "
+            f"beam={row.get('beam_size_after_selection', 'n/a')} | "
+            f"values: {row['selected_values']}"
+        )
+
+    return ucb_cluster_search(
+        filtered_space, evaluator,
+        budget=budget,
+        random_state=random_state,
+        materialization_budget=search_budget,
+        initial_clusters=ucb_kwargs["initial_clusters"],
+        initial_per_cluster=ucb_kwargs["initial_per_cluster"],
+        refine_clusters=ucb_kwargs["refine_clusters"],
+        refine_per_cluster=ucb_kwargs["refine_per_cluster"],
+        ucb_c=ucb_kwargs["ucb_c"],
+    )
+
+
+def _run_bo_for_dataset(dataset_run, evaluator, *, random_state, budget, bo_kwargs):
+    print(f"Running BO search on dataset: {dataset_run['dataset_path']}")
+    evaluator.random_state = random_state
+    evaluator.reset_caches()
+    start = time.perf_counter()
+    best_point, best_score, history = bayes_rf_search(
+        dataset_run["search_space"], evaluator,
+        budget=budget, random_state=random_state, **bo_kwargs,
+    )
+    runtime = time.perf_counter() - start
+    return best_point, best_score, history, runtime
+
+
+# ---------------------------------------------------------------------------
 # Main experiment loop
 # ---------------------------------------------------------------------------
 
@@ -357,7 +320,7 @@ def run_default_experiment(
     method="ucb",
     random_state=42,
     budget=30,
-    initial_sample=120,
+    materialization_budget=120,
     initial_clusters=3,
     initial_per_cluster=2,
     refine_clusters=2,
@@ -374,7 +337,8 @@ def run_default_experiment(
     out_dir.mkdir(parents=True, exist_ok=True)
 
     ucb_kwargs = dict(
-        initial_sample=initial_sample,
+        materialization_budget=materialization_budget,
+        beam_width=10,
         initial_clusters=initial_clusters,
         initial_per_cluster=initial_per_cluster,
         refine_clusters=refine_clusters,
@@ -387,54 +351,21 @@ def run_default_experiment(
         rf_estimators=bo_rf_estimators,
         rf_max_depth=bo_rf_max_depth,
     )
-    bo_split_random_state = int(random_state)
 
     summary_rows = []
     for dataset_config in dataset_configs:
         dataset_run = _resolve_dataset_run(dataset_config)
         tag = dataset_run["tag"]
+
         if method == "ucb":
-            from HPO_feb.experiments.sensitivity import filter_search_space_by_adjacent_sensitivity
-
-            filter_result = filter_search_space_by_adjacent_sensitivity(
-                dataset_run["dataset_path"],
-                dataset_run["search_space"],
-                model_spec=dataset_run["model_spec"],
-                test_size=dataset_run["test_size"],
-                val_size=dataset_run["val_size"],
-                random_state=random_state,
-                cat_imputation=dataset_run["cat_imputation"],
-                cat_encoding=dataset_run["cat_encoding"],
-                metric=dataset_run["metric"],
-                emd_threshold=0.5,
-                random_extra_min=2,
-                random_extra_max=3,
-            )
-            dataset_run["search_space"] = filter_result["search_space"]
-            print(
-                f"[SensitivityFilter] dataset={dataset_run['dataset_path']} | "
-                f"metric={filter_result['metric_name']} | "
-                f"base_point_index={filter_result['base_point_index']} | "
-                f"search_space {filter_result['original_size']} -> {filter_result['filtered_size']}"
-            )
-            if filter_result.get("filter_skipped_reason"):
-                print(
-                    "[SensitivityFilter] skipped adjacent sensitivity filtering: "
-                    f"{filter_result['filter_skipped_reason']}"
+            if int(materialization_budget) < 2:
+                raise ValueError(
+                    f"materialization_budget must be >= 2 for UCB, got {materialization_budget}"
                 )
-            if filter_result["used_original_space"]:
-                print("[SensitivityFilter] warning: filtered space was empty, using original search space.")
-            for row in filter_result["selected_by_operator"]:
-                print(
-                    f"[SensitivityFilter] op#{row['operator_index']} {row['operator']} | "
-                    f"selected {row['selected_count']}/{row['num_total_values']} values: {row['selected_values']}"
-                )
-
-            best_point, best_score, history = _run_ucb(
-                dataset_run,
-                random_state=random_state,
-                budget=budget,
-                ucb_kwargs=ucb_kwargs,
+            evaluator = _build_evaluator(dataset_run, random_state=random_state)
+            best_point, best_score, history = _run_ucb_for_dataset(
+                dataset_run, evaluator,
+                random_state=random_state, budget=budget, ucb_kwargs=ucb_kwargs,
             )
             best = _best_history_metrics(history)
             print(
@@ -457,6 +388,7 @@ def run_default_experiment(
                 "best_point": repr(best_point),
                 "evaluations": len(history),
             })
+
         elif method == "bo":
             if int(bo_runs) < 1:
                 raise ValueError(f"bo_runs must be >= 1, got {bo_runs}")
@@ -466,74 +398,86 @@ def run_default_experiment(
                 rng = np.random.default_rng(int(random_state))
                 run_seeds = [int(s) for s in rng.integers(0, 2_147_483_647, size=int(bo_runs))]
 
+            # Build evaluator once with a fixed split_random_state so train/val/test are stable.
+            evaluator = _build_evaluator(
+                dataset_run, random_state=run_seeds[0], split_random_state=int(random_state),
+            )
+
             run_best_rows = []
             all_best_points = []
-            all_best_scores = []
             all_history_sizes = []
+            all_runtime_seconds = []
             for run_idx, run_seed in enumerate(run_seeds, start=1):
                 print(f"[BO] run {run_idx}/{len(run_seeds)} seed={run_seed}")
-                best_point, best_score, history = _run_bo(
-                    dataset_run,
-                    random_state=run_seed,
-                    split_random_state=bo_split_random_state,
-                    budget=budget,
-                    bo_kwargs=bo_kwargs,
+                best_point, best_score, history, runtime = _run_bo_for_dataset(
+                    dataset_run, evaluator,
+                    random_state=run_seed, budget=budget, bo_kwargs=bo_kwargs,
                 )
                 best = _best_history_metrics(history)
                 run_best_rows.append(best)
                 all_best_points.append(best_point)
-                all_best_scores.append(float(best_score))
                 all_history_sizes.append(len(history))
+                all_runtime_seconds.append(float(runtime))
+                print(f"[BO] search runtime after data load: {runtime:.2f} seconds")
 
-                hist_name = f"{method}_history_{tag}.csv" if len(run_seeds) == 1 else f"{method}_history_{tag}_run{run_idx}.csv"
+                hist_name = (
+                    f"{method}_history_{tag}.csv" if len(run_seeds) == 1
+                    else f"{method}_history_{tag}_run{run_idx}.csv"
+                )
                 _write_history_csv(history, out_dir / hist_name)
 
             metric_name = str(run_best_rows[0]["metric_name"]) if run_best_rows else "accuracy"
-            avg_best_val_score = float(np.mean([r["val_score"] for r in run_best_rows])) if run_best_rows else 0.0
-            avg_best_test_score = float(np.mean([r["test_score"] for r in run_best_rows])) if run_best_rows else 0.0
-            avg_best_val_acc = float(np.mean([r["val_acc"] for r in run_best_rows])) if run_best_rows else 0.0
-            avg_best_test_acc = float(np.mean([r["test_acc"] for r in run_best_rows])) if run_best_rows else 0.0
+            avg = lambda key: float(np.mean([r[key] for r in run_best_rows])) if run_best_rows else 0.0
+            avg_runtime = float(np.mean(all_runtime_seconds)) if all_runtime_seconds else 0.0
 
             print(
                 f"[BO] avg over {len(run_seeds)} runs | "
-                f"best val {metric_name}: {avg_best_val_score:.4f} | "
-                f"best test {metric_name}: {avg_best_test_score:.4f} | "
-                f"avg best val acc: {avg_best_val_acc:.4f} | avg best test acc: {avg_best_test_acc:.4f}"
+                f"best val {metric_name}: {avg('val_score'):.4f} | "
+                f"best test {metric_name}: {avg('test_score'):.4f} | "
+                f"avg runtime after data load: {avg_runtime:.2f}s"
             )
 
             summary_rows.append({
                 "dataset": dataset_run["dataset_path"],
                 "tag": tag,
                 "metric_name": metric_name,
-                "best_val_score": avg_best_val_score,
-                "best_test_score": avg_best_test_score,
-                "best_val_acc": avg_best_val_acc,
-                "best_test_acc": avg_best_test_acc,
-                "best_score": float(np.mean(all_best_scores)) if all_best_scores else 0.0,
+                "best_val_score": avg("val_score"),
+                "best_test_score": avg("test_score"),
                 "best_point": repr(all_best_points[0]) if all_best_points else "None",
                 "evaluations": int(np.mean(all_history_sizes)) if all_history_sizes else 0,
                 "runs": len(run_seeds),
                 "seeds": repr(run_seeds),
-                "best_test_acc_std": float(np.std([r["test_acc"] for r in run_best_rows])) if run_best_rows else 0.0,
+                "runtime_seconds": avg_runtime,
+                "avg_runtime_seconds": avg_runtime,
             })
         else:
             raise ValueError(f"Unsupported method: {method}")
 
     summary_csv = out_dir / f"{method}_summary.csv"
-    with summary_csv.open("w", newline="") as f:
-        writer = csv.DictWriter(f, fieldnames=[
+    if method == "bo":
+        fieldnames = [
+            "dataset", "tag", "metric_name",
+            "best_val_score", "best_test_score",
+            "evaluations", "best_point", "runs", "seeds",
+            "runtime_seconds", "avg_runtime_seconds",
+        ]
+    else:
+        fieldnames = [
             "dataset", "tag", "metric_name",
             "best_val_score", "best_test_score", "best_val_acc", "best_test_acc",
             "best_score", "evaluations", "best_point", "runs", "seeds", "best_test_acc_std",
-        ])
+            "runtime_seconds", "avg_runtime_seconds",
+        ]
+    with summary_csv.open("w", newline="") as f:
+        writer = csv.DictWriter(f, fieldnames=fieldnames)
         writer.writeheader()
         for row in summary_rows:
-            if "runs" not in row:
-                row["runs"] = 1
-            if "seeds" not in row:
-                row["seeds"] = repr([int(random_state)])
-            if "best_test_acc_std" not in row:
-                row["best_test_acc_std"] = 0.0
+            row.setdefault("runs", 1)
+            row.setdefault("seeds", repr([int(random_state)]))
+            row.setdefault("runtime_seconds", "")
+            row.setdefault("avg_runtime_seconds", "")
+            if method != "bo":
+                row.setdefault("best_test_acc_std", 0.0)
             writer.writerow(row)
     print(f"Saved summary CSV: {summary_csv}")
 
@@ -549,18 +493,14 @@ def _run_sensitivity(args, dataset_run):
     )
 
     print(f"Running operator sensitivity on dataset: {dataset_run['dataset_path']}")
+    evaluator = _build_evaluator(dataset_run, random_state=args.seed)
     run_operator_sensitivity(
         dataset_run["dataset_path"],
         dataset_run["search_space"],
-        model_spec=dataset_run["model_spec"],
-        test_size=dataset_run["test_size"],
-        val_size=dataset_run["val_size"],
+        evaluator,
         random_state=args.seed,
-        cat_imputation=dataset_run["cat_imputation"],
-        cat_encoding=dataset_run["cat_encoding"],
         output_dir=args.sensitivity_output_dir,
         distance_mode=args.sensitivity_distance_mode,
-        metric=dataset_run["metric"],
     )
 
     if args.sensitivity_sample_top_k > 0:
@@ -588,25 +528,19 @@ def parse_args(argv=None):
         ),
     )
     parser.add_argument("--method", choices=["ucb", "bo"], default="ucb", help="Search baseline to run.")
-    # Shared/UCB search hyper-parameters
     parser.add_argument("--budget", type=int, default=10, help="Total evaluations for the selected method.")
     parser.add_argument(
-        "--initial-sample",
-        type=int,
-        default=50,
-        help="Initial sampled points. Used by UCB and also by BO unless --bo-initial-sample is set.",
+        "--materialization-budget", type=int, default=150,
+        help="Total UCB materialization budget. The runner splits it 75% to sensitivity filtering and 25% to UCB search.",
     )
     parser.add_argument("--initial-clusters", type=int, default=2)
     parser.add_argument("--initial-per-cluster", type=int, default=3)
     parser.add_argument("--refine-clusters", type=int, default=2)
     parser.add_argument("--refine-per-cluster", type=int, default=2)
     parser.add_argument("--ucb-c", type=float, default=1.0)
-    # BO hyper-parameters
     parser.add_argument(
-        "--bo-initial-sample",
-        type=int,
-        default=4,
-        help="BO-only override for initial sampled points. Defaults to --initial-sample when omitted.",
+        "--bo-initial-sample", type=int, default=4,
+        help="BO-only override for initial sampled points.",
     )
     parser.add_argument("--bo-acq-beta", type=float, default=1.0)
     parser.add_argument("--bo-rf-estimators", type=int, default=300)
@@ -614,14 +548,10 @@ def parse_args(argv=None):
     parser.add_argument("--bo-runs", type=int, default=10, help="Number of BO runs with different seeds.")
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--output-dir", default="plots")
-    # Sensitivity analysis flags
     parser.add_argument("--sensitivity-analysis", action="store_true",
                         help="Run operator sensitivity analysis instead of HPO search.")
     parser.add_argument("--sensitivity-output-dir", default="plots/sensitivity")
     parser.add_argument("--sensitivity-distance-mode", choices=["base", "adjacent"], default="adjacent")
-    parser.add_argument("--sensitivity-op-indices", nargs=2, type=int, default=None,
-                        metavar=("OP_I", "OP_J"))
-    parser.add_argument("--sensitivity-max-values-per-operator", type=int, default=None)
     parser.add_argument("--sensitivity-sample-top-k", type=int, default=0,
                         help="Select top-K parameter values from existing adjacent-distance CSVs.")
     return parser.parse_args(argv)
@@ -630,6 +560,7 @@ def parse_args(argv=None):
 def main(argv=None):
     args = parse_args(argv)
     dataset_configs = load_dataset_configs(args)
+    start_time = time.perf_counter()
 
     if args.sensitivity_analysis:
         print("Running sensitivity analysis instead of HPO search.")
@@ -646,26 +577,27 @@ def main(argv=None):
             sample_top_points_from_adjacent_sensitivity(sensitivity_dir, top_k=args.sensitivity_sample_top_k)
         return
 
-    bo_initial_sample = args.bo_initial_sample if args.bo_initial_sample is not None else args.initial_sample
-
     run_default_experiment(
         dataset_configs,
         method=args.method,
         random_state=args.seed,
         budget=args.budget,
-        initial_sample=args.initial_sample,
+        materialization_budget=args.materialization_budget,
         initial_clusters=args.initial_clusters,
         initial_per_cluster=args.initial_per_cluster,
         refine_clusters=args.refine_clusters,
         refine_per_cluster=args.refine_per_cluster,
         ucb_c=args.ucb_c,
-        bo_initial_sample=bo_initial_sample,
+        bo_initial_sample=args.bo_initial_sample,
         bo_acq_beta=args.bo_acq_beta,
         bo_rf_estimators=args.bo_rf_estimators,
         bo_rf_max_depth=args.bo_rf_max_depth,
         bo_runs=args.bo_runs,
         output_dir=args.output_dir,
     )
+
+    elapsed = time.perf_counter() - start_time
+    print(f"Total experiment runtime: {elapsed:.2f} seconds")
 
 
 if __name__ == "__main__":

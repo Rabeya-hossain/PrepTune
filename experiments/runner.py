@@ -23,7 +23,12 @@ except Exception:
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
 from HPO_feb.experiments.dataset_config import load_dataset_config_from_json
-from HPO_feb.search import SearchEvaluator, bayes_rf_search, ucb_cluster_search
+from HPO_feb.search import (
+    SearchEvaluator,
+    bayes_rf_search,
+    guided_ucb_cluster_search,
+    ucb_cluster_search,
+)
 
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
@@ -232,6 +237,28 @@ def _write_history_csv(history, csv_path):
             ])
 
 
+def _write_guided_comparison_csv(rows, csv_path):
+    with csv_path.open("w", newline="") as f:
+        writer = csv.writer(f)
+        writer.writerow([
+            "round_path", "round_depth", "method", "rank", "assigned_cluster",
+            "assigned_distance", "is_good_hit", "score", "was_new_evaluation", "point",
+        ])
+        for row in rows:
+            writer.writerow([
+                row.get("round_path", ""),
+                row.get("round_depth", ""),
+                row.get("method", ""),
+                row.get("rank", ""),
+                row.get("assigned_cluster", ""),
+                f"{float(row.get('assigned_distance', 0.0)):.6f}",
+                row.get("is_good_hit", 0),
+                f"{float(row.get('score', 0.0)):.6f}",
+                row.get("was_new_evaluation", 0),
+                repr(row.get("point")),
+            ])
+
+
 # ---------------------------------------------------------------------------
 # Method runners (work off a pre-built evaluator)
 # ---------------------------------------------------------------------------
@@ -245,7 +272,7 @@ def _run_ucb_for_dataset(dataset_run, evaluator, *, random_state, budget, ucb_kw
         sensitivity_budget = 1
         search_budget = 1
     else:
-        sensitivity_budget = max(1, min(total_materialization_budget - 1, int(np.floor(0.75 * total_materialization_budget))))
+        sensitivity_budget = max(1, min(total_materialization_budget - 1, int(np.floor(0.50 * total_materialization_budget))))
         search_budget = max(1, total_materialization_budget - sensitivity_budget)
 
     print(
@@ -297,6 +324,57 @@ def _run_ucb_for_dataset(dataset_run, evaluator, *, random_state, budget, ucb_kw
     )
 
 
+def _run_guided_ucb_for_dataset(dataset_run, evaluator, *, random_state, budget, ucb_kwargs):
+    from HPO_feb.experiments.sensitivity import filter_search_space_by_adjacent_sensitivity
+
+    print(f"Running guided UCB search on dataset: {dataset_run['dataset_path']}")
+    total_materialization_budget = int(max(ucb_kwargs["materialization_budget"], 1))
+    if total_materialization_budget <= 1:
+        sensitivity_budget = 1
+        search_budget = 1
+    else:
+        sensitivity_budget = max(
+            1,
+            min(total_materialization_budget - 1, int(np.floor(0.50 * total_materialization_budget))),
+        )
+        search_budget = max(1, total_materialization_budget - sensitivity_budget)
+
+    print(
+        f"[MaterializationBudget] total={total_materialization_budget} | "
+        f"sensitivity={sensitivity_budget} | guided_ucb_search={search_budget}"
+    )
+    filter_result = filter_search_space_by_adjacent_sensitivity(
+        dataset_run["search_space"], evaluator,
+        random_state=random_state,
+        emd_threshold=0.1,
+        beam_width=ucb_kwargs["beam_width"],
+        materialization_budget=sensitivity_budget,
+    )
+    filtered_space = filter_result["search_space"]
+    print(
+        f"[SensitivityFilter] dataset={dataset_run['dataset_path']} | "
+        f"search_space {filter_result['original_size']} -> {filter_result['filtered_size']} | "
+        f"sensitivity_budget={filter_result.get('sensitivity_materialization_budget', 'n/a')}"
+    )
+    if filter_result["used_original_space"]:
+        print("[SensitivityFilter] warning: filtered space was empty, using original search space.")
+
+    return guided_ucb_cluster_search(
+        filtered_space, evaluator,
+        budget=budget,
+        random_state=random_state,
+        materialization_budget=search_budget,
+        initial_clusters=ucb_kwargs["initial_clusters"],
+        initial_per_cluster=ucb_kwargs["initial_per_cluster"],
+        refine_clusters=ucb_kwargs["refine_clusters"],
+        refine_per_cluster=ucb_kwargs["refine_per_cluster"],
+        ucb_c=ucb_kwargs["ucb_c"],
+        acq_beta=ucb_kwargs["acq_beta"],
+        rf_estimators=ucb_kwargs["rf_estimators"],
+        rf_max_depth=ucb_kwargs["rf_max_depth"],
+    )
+
+
 def _run_bo_for_dataset(dataset_run, evaluator, *, random_state, budget, bo_kwargs):
     print(f"Running BO search on dataset: {dataset_run['dataset_path']}")
     evaluator.random_state = random_state
@@ -344,6 +422,9 @@ def run_default_experiment(
         refine_clusters=refine_clusters,
         refine_per_cluster=refine_per_cluster,
         ucb_c=ucb_c,
+        acq_beta=bo_acq_beta,
+        rf_estimators=bo_rf_estimators,
+        rf_max_depth=bo_rf_max_depth,
     )
     bo_kwargs = dict(
         initial_sample=bo_initial_sample,
@@ -387,6 +468,53 @@ def run_default_experiment(
                 "best_score": float(best_score),
                 "best_point": repr(best_point),
                 "evaluations": len(history),
+            })
+
+        elif method == "guided_ucb":
+            if int(materialization_budget) < 2:
+                raise ValueError(
+                    f"materialization_budget must be >= 2 for guided UCB, got {materialization_budget}"
+                )
+            evaluator = _build_evaluator(dataset_run, random_state=random_state)
+            best_point, best_score, history, comparison_rows = _run_guided_ucb_for_dataset(
+                dataset_run, evaluator,
+                random_state=random_state, budget=budget, ucb_kwargs=ucb_kwargs,
+            )
+            best = _best_history_metrics(history)
+            _write_history_csv(history, out_dir / f"{method}_history_{tag}.csv")
+            _write_guided_comparison_csv(comparison_rows, out_dir / f"{method}_comparison_{tag}.csv")
+
+            method_hits = {}
+            method_totals = {}
+            for row in comparison_rows:
+                method_name = str(row.get("method", ""))
+                method_hits[method_name] = method_hits.get(method_name, 0) + int(row.get("is_good_hit", 0))
+                method_totals[method_name] = method_totals.get(method_name, 0) + 1
+
+            rf_hits = method_hits.get("rf", 0)
+            rf_total = method_totals.get("rf", 0)
+            rf_hit_rate = float(rf_hits / rf_total) if rf_total else 0.0
+
+            print(
+                f"[GuidedUCB] Best val {best['metric_name']}: {best['val_score']:.4f} | "
+                f"best test {best['metric_name']}: {best['test_score']:.4f} | "
+                f"RF hit-rate: {rf_hits}/{rf_total} ({rf_hit_rate:.3f})"
+            )
+
+            summary_rows.append({
+                "dataset": dataset_run["dataset_path"],
+                "tag": tag,
+                "metric_name": best["metric_name"],
+                "best_val_score": best["val_score"],
+                "best_test_score": best["test_score"],
+                "best_val_acc": best["val_acc"],
+                "best_test_acc": best["test_acc"],
+                "best_score": float(best_score),
+                "best_point": repr(best_point),
+                "evaluations": len(history),
+                "rf_hit_rate": rf_hit_rate,
+                "rf_hits": rf_hits,
+                "rf_suggestions": rf_total,
             })
 
         elif method == "bo":
@@ -461,6 +589,14 @@ def run_default_experiment(
             "evaluations", "best_point", "runs", "seeds",
             "runtime_seconds", "avg_runtime_seconds",
         ]
+    elif method == "guided_ucb":
+        fieldnames = [
+            "dataset", "tag", "metric_name",
+            "best_val_score", "best_test_score", "best_val_acc", "best_test_acc",
+            "best_score", "evaluations", "best_point", "runs", "seeds",
+            "rf_hit_rate", "rf_hits", "rf_suggestions",
+            "runtime_seconds", "avg_runtime_seconds",
+        ]
     else:
         fieldnames = [
             "dataset", "tag", "metric_name",
@@ -476,7 +612,7 @@ def run_default_experiment(
             row.setdefault("seeds", repr([int(random_state)]))
             row.setdefault("runtime_seconds", "")
             row.setdefault("avg_runtime_seconds", "")
-            if method != "bo":
+            if method not in {"bo", "guided_ucb"}:
                 row.setdefault("best_test_acc_std", 0.0)
             writer.writerow(row)
     print(f"Saved summary CSV: {summary_csv}")
@@ -527,10 +663,13 @@ def parse_args(argv=None):
             "accepted and will use the code-level defaults in runner.py."
         ),
     )
-    parser.add_argument("--method", choices=["ucb", "bo"], default="ucb", help="Search baseline to run.")
-    parser.add_argument("--budget", type=int, default=10, help="Total evaluations for the selected method.")
     parser.add_argument(
-        "--materialization-budget", type=int, default=150,
+        "--method", choices=["ucb", "guided_ucb", "bo"], default="ucb",
+        help="Search baseline to run.",
+    )
+    parser.add_argument("--budget", type=int, default=20, help="Total evaluations for the selected method.")
+    parser.add_argument(
+        "--materialization-budget", type=int, default=140,
         help="Total UCB materialization budget. The runner splits it 75% to sensitivity filtering and 25% to UCB search.",
     )
     parser.add_argument("--initial-clusters", type=int, default=2)

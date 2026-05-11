@@ -5,6 +5,8 @@ from collections import defaultdict
 from time import time
 
 import numpy as np
+from sklearn.ensemble import RandomForestClassifier
+from sklearn.cluster import KMeans
 from sklearn.manifold import MDS
 
 from HPO_feb.metrics.emd import max_feature_emd
@@ -235,3 +237,557 @@ def ucb_cluster_search(
 
     best_key = max(score_cache, key=lambda k: score_cache[k])
     return point_map[best_key], score_cache[best_key], history
+
+
+def guided_ucb_cluster_search(
+    search_space,
+    evaluator,
+    *,
+    budget: int,
+    random_state: int = 42,
+    materialization_budget: int = 100,
+    initial_clusters: int = 2,
+    initial_per_cluster: int = 2,
+    refine_clusters: int = 2,
+    refine_per_cluster: int = 2,
+    ucb_c: float = 2.0,
+    acq_beta: float = 1.0,
+    rf_estimators: int = 300,
+    rf_max_depth=None,
+):
+    warnings.filterwarnings("ignore")
+
+    rng = np.random.default_rng(random_state)
+    all_points = list(search_space)
+    if budget <= 0 or not all_points:
+        return None, 0.0, [], []
+
+    if int(initial_clusters) != 2 or int(refine_clusters) != 2:
+        raise ValueError(
+            "guided_ucb_cluster_search currently requires exactly 2 clusters per split."
+        )
+    def point_key(point):
+        return tuple((op, repr(param)) for op, param in point)
+
+    def point_score(metrics):
+        return float(metrics.get("val_score", metrics.get("val_acc", 0.0)))
+
+    score_cache = {}
+    point_map = {}
+    history = []
+    comparison_rows = []
+    repr_cache = {}
+    distance_cache = {}
+    transform_cache = {}
+    cumulative_training_rows = {}
+
+    ops = [op for op, _ in all_points[0]]
+    value_maps = {}
+    for stage_idx, op in enumerate(ops):
+        seen = {}
+        for point in all_points:
+            token = repr(point[stage_idx][1])
+            if token not in seen:
+                seen[token] = len(seen)
+        value_maps[op] = seen
+
+    def encode_point(point):
+        feats = []
+        for op, value in point:
+            feats.append(float(value_maps[op][repr(value)]))
+        return np.asarray(feats, dtype=float)
+
+    def _get_or_build_rep(point):
+        p_key = point_key(point)
+        if p_key in repr_cache:
+            return repr_cache[p_key], p_key
+
+        ctx = evaluator.transform(point)
+        transform_cache[p_key] = ctx
+        if ctx is None:
+            repr_cache[p_key] = None
+            return None, p_key
+
+        rep = (
+            np.asarray(ctx["Xtr"], dtype=float),
+            np.asarray(ctx["ytr"]),
+        )
+        repr_cache[p_key] = rep
+        return rep, p_key
+
+    def _pair_key(k1, k2):
+        return (k1, k2) if k1 <= k2 else (k2, k1)
+
+    def _point_distance(point_a, point_b):
+        rep_a, key_a = _get_or_build_rep(point_a)
+        rep_b, key_b = _get_or_build_rep(point_b)
+        if rep_a is None or rep_b is None:
+            return float("inf")
+        key = _pair_key(key_a, key_b)
+        if key in distance_cache:
+            return float(distance_cache[key])
+        Xa, ya = rep_a
+        Xb, yb = rep_b
+        d = float(max_feature_emd(Xa, Xb, y1=ya, y2=yb))
+        distance_cache[key] = d
+        return d
+
+    def _distance_matrix(point_keys, datasets):
+        n = len(datasets)
+        D = np.zeros((n, n), dtype=float)
+        for i in range(n):
+            Xi, yi = datasets[i]
+            for j in range(i + 1, n):
+                key = _pair_key(point_keys[i], point_keys[j])
+                if key in distance_cache:
+                    d = distance_cache[key]
+                else:
+                    Xj, yj = datasets[j]
+                    d = float(max_feature_emd(Xi, Xj, y1=yi, y2=yj))
+                    distance_cache[key] = d
+                D[i, j] = D[j, i] = d
+        return D
+
+    def select_cluster_points(points, n_select):
+        n_select = int(min(max(n_select, 0), len(points)))
+        if n_select == 0:
+            return []
+        if n_select == len(points):
+            return list(points)
+
+        valid_points, point_keys, datasets = [], [], []
+        for point in points:
+            rep, p_key = _get_or_build_rep(point)
+            if rep is None:
+                continue
+            valid_points.append(point)
+            point_keys.append(p_key)
+            datasets.append(rep)
+
+        if not valid_points:
+            return []
+        n_select = min(n_select, len(valid_points))
+        if n_select == len(valid_points):
+            return list(valid_points)
+
+        D = _distance_matrix(point_keys, datasets)
+        seed_idx = int(rng.integers(len(valid_points)))
+        selected_idx = [seed_idx]
+        selected_set = {seed_idx}
+
+        if n_select >= 2 and len(valid_points) > 1:
+            farthest_idx = int(np.argmax(D[seed_idx]))
+            if farthest_idx not in selected_set:
+                selected_idx.append(farthest_idx)
+                selected_set.add(farthest_idx)
+
+        while len(selected_idx) < n_select:
+            best_idx, best_min_dist = None, -np.inf
+            for idx in range(len(valid_points)):
+                if idx in selected_set:
+                    continue
+                min_dist = float(np.min(D[idx, selected_idx]))
+                if min_dist > best_min_dist:
+                    best_min_dist = min_dist
+                    best_idx = idx
+            if best_idx is None:
+                break
+            selected_idx.append(best_idx)
+            selected_set.add(best_idx)
+
+        return [valid_points[i] for i in selected_idx]
+
+    def cluster_points(points, k):
+        valid_points, valid_keys, datasets = [], [], []
+        t0 = time()
+        for point in points:
+            rep, p_key = _get_or_build_rep(point)
+            if rep is None:
+                continue
+            valid_points.append(point)
+            valid_keys.append(p_key)
+            datasets.append(rep)
+        print(f"[GuidedUCB] Prepared {len(valid_points)} valid points in {time() - t0:.2f}s")
+        if len(valid_points) <= 1:
+            return {0: valid_points}
+
+        t0 = time()
+        D = _distance_matrix(valid_keys, datasets)
+        print(
+            f"[GuidedUCB] Distance matrix ({len(valid_points)}x{len(valid_points)}) "
+            f"in {time() - t0:.2f}s"
+        )
+
+        t0 = time()
+        embedded = MDS(
+            n_components=min(5, len(valid_points) - 1),
+            dissimilarity="precomputed",
+            random_state=random_state,
+        ).fit_transform(D)
+        print(f"[GuidedUCB] MDS embedding in {time() - t0:.2f}s")
+
+        t0 = time()
+        labels = KMeans(
+            n_clusters=min(k, len(valid_points)),
+            random_state=random_state,
+        ).fit_predict(embedded)
+        print(f"[GuidedUCB] KMeans in {time() - t0:.2f}s")
+
+        clusters = defaultdict(list)
+        for point, label in zip(valid_points, labels):
+            clusters[int(label)].append(point)
+        return clusters
+
+    def cluster_stats(points):
+        scores = [score_cache[point_key(p)] for p in points if point_key(p) in score_cache]
+        if not scores:
+            return 0.0, 0
+        return float(np.mean(scores)), len(scores)
+
+    def ucb(mean, n, total):
+        if n == 0:
+            return float("inf")
+        return mean + ucb_c * np.sqrt(np.log(total + 1) / n)
+
+    total_evals = 0
+
+    def _ensure_evaluated(point, stage):
+        nonlocal budget, total_evals
+        key = point_key(point)
+        if key in score_cache:
+            return score_cache[key], evaluator.evaluate(point), False
+        if budget <= 0:
+            return None, None, False
+        metrics = evaluator.evaluate(point)
+        score = point_score(metrics)
+        score_cache[key] = score
+        point_map[key] = point
+        history.append({"stage": stage, "point": point, "score": score, "metrics": metrics})
+        budget -= 1
+        total_evals += 1
+        return score, metrics, True
+
+    def _ensure_materialized(point):
+        rep, key = _get_or_build_rep(point)
+        return rep is not None, key
+
+    def _label_points_for_split(split_clusters):
+        rows = []
+        for cluster_idx, cluster in enumerate(split_clusters):
+            cluster_value = float(cluster["mean"])
+            cluster_label = int(cluster_idx == 0)
+            for point in cluster["materialized_points"]:
+                key = point_key(point)
+                if key not in score_cache:
+                    continue
+                rows.append({
+                    "point": point,
+                    "is_good": cluster_label,
+                    "cluster_value": cluster_value,
+                })
+        return rows
+
+    def _update_cumulative_training_rows(rows):
+        for row in rows:
+            cumulative_training_rows[point_key(row["point"])] = row
+        return list(cumulative_training_rows.values())
+
+    def _cluster_centroid_point(cluster):
+        anchors = cluster["materialized_points"] or cluster["points"]
+        if not anchors:
+            return None
+        if len(anchors) == 1:
+            return anchors[0]
+
+        best_point = None
+        best_total_dist = float("inf")
+        for candidate in anchors:
+            total_dist = 0.0
+            for other in anchors:
+                if point_key(candidate) == point_key(other):
+                    continue
+                total_dist += _point_distance(candidate, other)
+            if total_dist < best_total_dist:
+                best_total_dist = total_dist
+                best_point = candidate
+        return best_point if best_point is not None else anchors[0]
+
+    def _assign_point_to_cluster(point, split_clusters):
+        best_idx = None
+        best_dist = float("inf")
+        for cluster_idx, cluster in enumerate(split_clusters):
+            centroid = _cluster_centroid_point(cluster)
+            if centroid is None:
+                dist = float("inf")
+            elif point_key(centroid) == point_key(point):
+                dist = 0.0
+            else:
+                dist = float(_point_distance(point, centroid))
+            if dist < best_dist:
+                best_dist = dist
+                best_idx = cluster_idx
+        return int(best_idx if best_idx is not None else 0), float(best_dist)
+
+    def _partition_points(parent_points, split_clusters):
+        cluster_points_map = {idx: list(cluster["materialized_points"]) for idx, cluster in enumerate(split_clusters)}
+        assigned_keys = {
+            point_key(point)
+            for cluster in split_clusters
+            for point in cluster["materialized_points"]
+        }
+        for point in parent_points:
+            key = point_key(point)
+            if key in assigned_keys:
+                continue
+            cluster_idx, _ = _assign_point_to_cluster(point, split_clusters)
+            cluster_points_map[cluster_idx].append(point)
+        for cluster_idx, cluster in enumerate(split_clusters):
+            unique = {}
+            for point in cluster_points_map[cluster_idx]:
+                unique[point_key(point)] = point
+            cluster["candidate_pool"] = list(unique.values())
+            cluster["points"] = list(cluster["materialized_points"])
+
+    def _evaluate_representatives(cluster, stage, n_points):
+        for point in select_cluster_points(cluster["materialized_points"], n_points):
+            if budget <= 0:
+                break
+            _ensure_evaluated(point, stage)
+        cluster["mean"], cluster["n"] = cluster_stats(cluster["materialized_points"])
+
+    def _split_leaf(parent_leaf, split_count, stage_prefix, sample_size, eval_reps):
+        seed_source = parent_leaf["candidate_pool"]
+        if parent_leaf["path"] != "root" and parent_leaf["materialized_points"]:
+            seed_source = parent_leaf["materialized_points"]
+        sample_size = min(len(seed_source), max(int(sample_size), int(split_count)))
+        seed_points = lhs_like_sample(seed_source, sample_size, rng)
+        seed_clusters_map = cluster_points(seed_points, split_count)
+
+        split_clusters = []
+        for points in seed_clusters_map.values():
+            split_clusters.append({
+                "points": list(points),
+                "candidate_pool": list(points),
+                "materialized_points": list(points),
+                "mean": 0.0,
+                "n": 0,
+                "depth": parent_leaf["depth"] + 1,
+                "path": "",
+            })
+        split_clusters.sort(key=lambda c: min((point_key(p) for p in c["materialized_points"]), default=()))
+        _partition_points(parent_leaf["candidate_pool"], split_clusters)
+
+        for idx, cluster in enumerate(split_clusters):
+            cluster["path"] = f"{parent_leaf['path']}.{idx}"
+            _evaluate_representatives(cluster, stage_prefix, eval_reps)
+
+        split_clusters.sort(key=lambda c: (c["mean"], c["n"]), reverse=True)
+        return split_clusters
+
+    def _rf_suggest(training_rows, candidate_points, n_suggest):
+        if not training_rows or not candidate_points:
+            return []
+        X_train = np.vstack([encode_point(row["point"]) for row in training_rows])
+        y_train = np.asarray([row["is_good"] for row in training_rows], dtype=int)
+        X_cand = np.vstack([encode_point(point) for point in candidate_points])
+
+        if len(np.unique(y_train)) < 2:
+            cand_idx = list(range(len(candidate_points)))
+            rng.shuffle(cand_idx)
+            return [candidate_points[i] for i in cand_idx[:n_suggest]]
+
+        clf = RandomForestClassifier(
+            n_estimators=int(rf_estimators),
+            max_depth=rf_max_depth,
+            random_state=random_state,
+            n_jobs=-1,
+            class_weight="balanced",
+        )
+        print(
+            f"[GuidedUCB] RF model refit | cumulative rows={len(training_rows)} "
+            f"| trees={int(rf_estimators)}"
+        )
+        clf.fit(X_train, y_train)
+        proba = clf.predict_proba(X_cand)
+        good_col = int(np.where(clf.classes_ == 1)[0][0])
+        ranked = np.argsort(proba[:, good_col])[::-1][:n_suggest]
+        return [candidate_points[int(i)] for i in ranked]
+
+        root_leaf = {
+        "points": list(all_points),
+        "candidate_pool": list(all_points),
+        "materialized_points": [],
+        "mean": float("inf"),
+        "n": 0,
+        "depth": -1,
+        "path": "root",
+    }
+    active_clusters = [root_leaf]
+
+    total_materialization_budget = max(int(materialization_budget), 1)
+    materialization_remaining = total_materialization_budget
+    initial_materialization = min(
+        len(all_points),
+        max(int(initial_clusters), int(np.ceil(0.5 * total_materialization_budget))),
+    )
+    materialization_remaining -= initial_materialization
+    print(
+        f"[GuidedUCB] Initial partial materialization: {initial_materialization}/"
+        f"{len(all_points)} candidate points | "
+        f"materialization remaining={materialization_remaining}/{total_materialization_budget}"
+    )
+
+    round_idx = 0
+    while budget > 0 and materialization_remaining > 0 and active_clusters:
+        round_idx += 1
+        best_cluster = max(active_clusters, key=lambda c: ucb(c["mean"], c["n"], total_evals))
+        print(
+            f"[GuidedUCB] Round {round_idx} | eval_budget={budget} | "
+            f"materialization_budget={materialization_remaining} | "
+            f"cluster={best_cluster['path']} | candidates={len(best_cluster['candidate_pool'])}"
+        )
+        if len(best_cluster["candidate_pool"]) <= 1:
+            print("[GuidedUCB] Stopping: selected cluster has <= 1 candidate left.")
+            break
+
+        sample_target = (
+            initial_materialization
+            if best_cluster["path"] == "root"
+            else max(len(best_cluster["materialized_points"]), refine_per_cluster)
+        )
+        split_count = initial_clusters if best_cluster["path"] == "root" else refine_clusters
+        eval_reps = initial_per_cluster if best_cluster["path"] == "root" else refine_per_cluster
+        split_clusters = _split_leaf(
+            best_cluster,
+            split_count,
+            "init" if best_cluster["path"] == "root" else "refine",
+            sample_target,
+            eval_reps,
+        )
+        if len(split_clusters) < 2:
+            print(f"[GuidedUCB] Round {round_idx} | split produced < 2 clusters, stopping.")
+            break
+
+        good_cluster = split_clusters[0]
+        bad_clusters = split_clusters[1:]
+        current_training_rows = _label_points_for_split(split_clusters)
+        training_rows = _update_cumulative_training_rows(current_training_rows)
+        print(
+            f"[GuidedUCB] Round {round_idx} | good cluster path={good_cluster['path']} "
+            f"| good materialized={len(good_cluster['materialized_points'])} "
+            f"| current labeled rows={len(current_training_rows)} "
+            f"| cumulative labeled rows={len(training_rows)}"
+        )
+
+        if best_cluster in active_clusters:
+            active_clusters.remove(best_cluster)
+
+        materialized_seed_keys = {
+            point_key(point)
+            for cluster in split_clusters
+            for point in cluster["materialized_points"]
+        }
+
+        unknown_candidates = [
+            point for point in best_cluster["candidate_pool"]
+            if point_key(point) not in materialized_seed_keys
+        ]
+        unknown_candidates = [
+            point for point in unknown_candidates
+            if point_key(point) not in score_cache
+        ]
+        good_materialized_keys = {point_key(p) for p in good_cluster["materialized_points"]}
+        print(
+            f"[GuidedUCB] Round {round_idx} | unknown candidates remaining after split: "
+            f"{len(unknown_candidates)}"
+        )
+        if not unknown_candidates or budget <= 0:
+            for cluster in split_clusters:
+                if cluster is good_cluster:
+                    unique_points = {}
+                    for point in cluster["points"]:
+                        key = point_key(point)
+                        if key in good_materialized_keys:
+                            unique_points[key] = point
+                    cluster["points"] = list(unique_points.values())
+                active_clusters.append(cluster)
+            continue
+
+        n_suggest = min(
+            max(int(np.floor(materialization_remaining / 4.0)), 1),
+            len(unknown_candidates),
+        )
+        print(
+            f"[GuidedUCB] Round {round_idx} | RF suggesting {n_suggest} points from "
+            f"{len(unknown_candidates)} candidates"
+        )
+        rf_points = _rf_suggest(training_rows, unknown_candidates, n_suggest)
+        planned_new_keys = []
+        seen_planned = set()
+        for point in rf_points:
+            key = point_key(point)
+            if key in score_cache or key in seen_planned:
+                continue
+            seen_planned.add(key)
+            planned_new_keys.append(key)
+        print(
+            f"[GuidedUCB] Round {round_idx} | RF suggestions={len(rf_points)} | "
+            f"new materializations planned={len(planned_new_keys)}"
+        )
+        if len(planned_new_keys) > materialization_remaining:
+            for cluster in split_clusters:
+                active_clusters.append(cluster)
+            break
+        round_materialized_keys = set()
+
+        adopted_rf_keys = set()
+        for rank, point in enumerate(rf_points, start=1):
+            key = point_key(point)
+            valid_rep, _ = _ensure_materialized(point)
+            if not valid_rep:
+                continue
+            assigned_cluster_idx, assigned_distance = _assign_point_to_cluster(point, split_clusters)
+            is_good = assigned_cluster_idx == 0
+            if key not in score_cache:
+                round_materialized_keys.add(key)
+            comparison_rows.append({
+                "round_path": best_cluster["path"],
+                "round_depth": split_clusters[0]["depth"],
+                "method": "rf",
+                "rank": rank,
+                "point": point,
+                "assigned_cluster": assigned_cluster_idx,
+                "assigned_distance": assigned_distance,
+                "is_good_hit": int(is_good),
+                "score": float(score_cache.get(key, float("nan"))) if key in score_cache else float("nan"),
+                "was_new_evaluation": 0,
+            })
+
+            target_cluster = split_clusters[assigned_cluster_idx]
+            if key not in {point_key(p) for p in target_cluster["candidate_pool"]}:
+                target_cluster["candidate_pool"].append(point)
+            if key not in {point_key(p) for p in target_cluster["materialized_points"]}:
+                target_cluster["materialized_points"].append(point)
+            if is_good and key not in {point_key(p) for p in target_cluster["points"]}:
+                target_cluster["points"].append(point)
+            target_cluster["mean"], target_cluster["n"] = cluster_stats(target_cluster["materialized_points"])
+            if is_good:
+                adopted_rf_keys.add(key)
+
+        materialization_spent = len(round_materialized_keys)
+        materialization_remaining = max(materialization_remaining - materialization_spent, 0)
+        for cluster in split_clusters:
+            if cluster is good_cluster:
+                unique_points = {}
+                for point in cluster["points"]:
+                    key = point_key(point)
+                    if key in adopted_rf_keys or key in good_materialized_keys:
+                        unique_points[key] = point
+                cluster["points"] = list(unique_points.values())
+            active_clusters.append(cluster)
+
+    if not score_cache:
+        return None, 0.0, history, comparison_rows
+
+    best_key = max(score_cache, key=lambda k: score_cache[k])
+    return point_map[best_key], score_cache[best_key], history, comparison_rows

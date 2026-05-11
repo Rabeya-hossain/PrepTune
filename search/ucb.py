@@ -613,7 +613,7 @@ def guided_ucb_cluster_search(
         ranked = np.argsort(proba[:, good_col])[::-1][:n_suggest]
         return [candidate_points[int(i)] for i in ranked]
 
-        root_leaf = {
+    root_leaf = {
         "points": list(all_points),
         "candidate_pool": list(all_points),
         "materialized_points": [],

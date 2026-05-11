@@ -221,37 +221,73 @@ def _select_sensitive_keys(
     *,
     emd_threshold: float,
 ) -> Tuple[set, List[float]]:
+    """Select parameter values with adaptive farthest-first EMD spacing.
+
+    ``emd_threshold`` is used as a ratio, not a fixed distance. With the runner's
+    current value of 0.1, selection stops when the best candidate's minimum
+    distance to the selected set is <= one tenth of the initial farthest distance.
+    """
     ordered_idx = _ordered_value_indices(values)
     raw_emd_values = []
-    if not ordered_idx:
+    valid_idx = [idx for idx in ordered_idx if transformed[idx] is not None]
+    if not valid_idx:
         return set(), raw_emd_values
 
-    selected_idx = [ordered_idx[0]]
+    selected_idx = [valid_idx[0]]
+    remaining = set(valid_idx[1:])
+    if not remaining:
+        return {repr(values[idx]) for idx in selected_idx}, raw_emd_values
 
-    for cand_i in ordered_idx[1:]:
-        cand_X = transformed[cand_i]
-        if cand_X is None:
+    min_dists = {}
+    seed_X = transformed[selected_idx[0]]
+    for idx in remaining:
+        dist = float(max_feature_emd(seed_X, transformed[idx]))
+        if math.isnan(dist):
             continue
+        raw_emd_values.append(dist)
+        min_dists[idx] = dist
 
-        keep_candidate = True
-        for kept_i in selected_idx:
-            kept_X = transformed[kept_i]
-            if kept_X is None:
-                keep_candidate = False
-                break
+    if not min_dists:
+        return {repr(values[idx]) for idx in selected_idx}, raw_emd_values
 
-            emd = float(max_feature_emd(cand_X, kept_X))
-            if math.isnan(emd):
-                keep_candidate = False
-                break
+    farthest_idx = max(min_dists, key=lambda idx: float(min_dists[idx]))
+    initial_farthest_distance = float(min_dists[farthest_idx])
+    if initial_farthest_distance <= 0.0 or not math.isfinite(initial_farthest_distance):
+        return {repr(values[idx]) for idx in selected_idx}, raw_emd_values
 
-            raw_emd_values.append(emd)
-            if emd <= float(emd_threshold):
-                keep_candidate = False
-                break
+    selected_idx.append(farthest_idx)
+    remaining.remove(farthest_idx)
+    adaptive_stop_distance = float(emd_threshold) * initial_farthest_distance
 
-        if keep_candidate:
-            selected_idx.append(cand_i)
+    for idx in list(remaining):
+        dist = float(max_feature_emd(transformed[farthest_idx], transformed[idx]))
+        if math.isnan(dist):
+            continue
+        raw_emd_values.append(dist)
+        min_dists[idx] = min(float(min_dists.get(idx, math.inf)), dist)
+
+    while remaining:
+        finite_candidates = [
+            idx for idx in remaining
+            if math.isfinite(float(min_dists.get(idx, -math.inf)))
+        ]
+        if not finite_candidates:
+            break
+
+        next_idx = max(finite_candidates, key=lambda idx: float(min_dists[idx]))
+        best_min_dist = float(min_dists[next_idx])
+        if best_min_dist <= adaptive_stop_distance:
+            break
+
+        selected_idx.append(next_idx)
+        remaining.remove(next_idx)
+
+        for idx in list(remaining):
+            dist = float(max_feature_emd(transformed[next_idx], transformed[idx]))
+            if math.isnan(dist):
+                continue
+            raw_emd_values.append(dist)
+            min_dists[idx] = min(float(min_dists.get(idx, math.inf)), dist)
 
     selected = {repr(values[idx]) for idx in selected_idx}
     return selected, raw_emd_values

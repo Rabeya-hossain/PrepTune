@@ -1,11 +1,11 @@
 from __future__ import annotations
 
 import numpy as np
-from sklearn.decomposition import PCA
-from scipy.stats import wasserstein_distance
 
 
 DEFAULT_EMD_SAMPLE_FRACTION = 0.10
+DEFAULT_SLICED_WASSERSTEIN_PROJECTIONS = 50
+DEFAULT_SLICED_WASSERSTEIN_SEED = 0
 
 
 def _as_2d(X):
@@ -17,20 +17,39 @@ def _as_2d(X):
     return X
 
 
-def _pca_to_common_dim(X1, X2):
-    n_feat_1 = X1.shape[1]
-    n_feat_2 = X2.shape[1]
-    lower_feat = min(n_feat_1, n_feat_2)
-    target_dim = max(1, lower_feat - 1)
-    max_allowed = min(
-        X1.shape[0], X1.shape[1],
-        X2.shape[0], X2.shape[1],
-    )
-    target_dim = max(1, min(target_dim, max_allowed))
+def _pot_sliced_wasserstein_distance(X1, X2):
+    try:
+        from ot.sliced import sliced_wasserstein_distance
+    except ModuleNotFoundError as exc:
+        raise ModuleNotFoundError(
+            "POT is required for sliced Wasserstein EMD. Install it with: pip install POT"
+        ) from exc
 
-    pca_1 = PCA(n_components=target_dim, random_state=0)
-    pca_2 = PCA(n_components=target_dim, random_state=0)
-    return pca_1.fit_transform(X1), pca_2.fit_transform(X2)
+    return sliced_wasserstein_distance(
+        X1,
+        X2,
+        n_projections=DEFAULT_SLICED_WASSERSTEIN_PROJECTIONS,
+        seed=DEFAULT_SLICED_WASSERSTEIN_SEED,
+    )
+
+
+def _zero_pad_to_common_dim(X1, X2):
+    target_dim = max(X1.shape[1], X2.shape[1])
+    if X1.shape[1] < target_dim:
+        X1 = np.pad(
+            X1,
+            ((0, 0), (0, target_dim - X1.shape[1])),
+            mode="constant",
+            constant_values=0.0,
+        )
+    if X2.shape[1] < target_dim:
+        X2 = np.pad(
+            X2,
+            ((0, 0), (0, target_dim - X2.shape[1])),
+            mode="constant",
+            constant_values=0.0,
+        )
+    return X1, X2
 
 
 def _stratified_sample(X, y, sample_fraction=DEFAULT_EMD_SAMPLE_FRACTION):
@@ -110,17 +129,8 @@ def max_feature_emd(X1, X2, y1=None, y2=None):
     X1 = _stratified_sample(X1, y1)
     X2 = _stratified_sample(X2, y2)
 
-    # Old behavior (flatten all values together):
-    # return wasserstein_distance(X1.ravel(), X2.ravel())
-
-    if X1.shape[1] != X2.shape[1]:
-        X1, X2 = _pca_to_common_dim(X1, X2)
-
-    dists = [
-        wasserstein_distance(X1[:, i], X2[:, i])
-        for i in range(X1.shape[1])
-    ]
-    return float(np.mean(dists)) if dists else 0.0
+    X1, X2 = _zero_pad_to_common_dim(X1, X2)
+    return float(_pot_sliced_wasserstein_distance(X1, X2))
 
 
 def compute_emd_distance_matrix(datasets):

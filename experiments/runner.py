@@ -346,7 +346,7 @@ def _run_guided_ucb_for_dataset(dataset_run, evaluator, *, random_state, budget,
     filter_result = filter_search_space_by_adjacent_sensitivity(
         dataset_run["search_space"], evaluator,
         random_state=random_state,
-        emd_threshold=0.1,
+        emd_threshold=0.2,
         beam_width=ucb_kwargs["beam_width"],
         materialization_budget=sensitivity_budget,
     )

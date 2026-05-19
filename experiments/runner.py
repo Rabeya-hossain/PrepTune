@@ -27,8 +27,11 @@ from HPO_feb.search import (
     SearchEvaluator,
     bayes_rf_search,
     guided_ucb_cluster_search,
+    smac3_search,
     ucb_cluster_search,
+    vanilla_gp_bo_search,
 )
+from HPO_feb.search.models import normalize_metric_name
 
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
@@ -49,7 +52,7 @@ MODEL_SPECS = {
     "rf": {
         "name": "rf",
         "params": {
-            "n_estimators": 300, "max_depth": None,
+            "n_estimators": 50, "max_depth": None,
             "min_samples_split": 2, "min_samples_leaf": 1, "n_jobs": -1,
             "class_weight": "balanced",
         },
@@ -59,10 +62,22 @@ MODEL_SPECS = {
         "name": "mlp2_relu100",
         "params": {"hidden_layer_sizes": (100,), "activation": "relu", "max_iter": 300},
     },
+    "categoricalNB": {"name": "categoricalNB", "params": {}},
+}
+
+
+MODEL_ALIASES = {
+    "categoricalnb": "categoricalNB",
+    "categorical_nb": "categoricalNB",
+    "categorical-naive-bayes": "categoricalNB",
+    "categorical_naive_bayes": "categoricalNB",
+    "nb": "categoricalNB",
 }
 
 
 def _resolve_model_spec(model: str):
+    model = str(model).strip()
+    model = MODEL_ALIASES.get(model.lower(), model)
     if model not in MODEL_SPECS:
         raise ValueError(f"Unsupported model: {model}. Choose from: {sorted(MODEL_SPECS)}")
     return MODEL_SPECS[model]
@@ -174,17 +189,36 @@ def _resolve_dataset_run(dataset_config):
             "Dataset config is missing 'search_space'. Set it in the dataset JSON or "
             "set DEFAULT_SEARCH_SPACE in runner.py."
         )
+    metrics = _normalize_metric_list(dataset_config.get("metric", DEFAULT_METRIC))
     return {
         "dataset_path": dataset_path,
         "tag": _dataset_tag(dataset_path),
+        "name": str(dataset_config.get("name", _dataset_tag(dataset_path))),
         "search_space": search_space,
         "model_spec": _resolve_model_spec(str(dataset_config["model"]).strip()),
-        "metric": str(dataset_config["metric"]).strip().lower(),
+        "metric": metrics[0],
+        "metrics": metrics,
         "test_size": float(dataset_config["test_size"]),
         "val_size": float(dataset_config["val_size"]),
         "cat_imputation": str(dataset_config["cat_imputation"]),
         "cat_encoding": str(dataset_config.get("cat_encoding", DEFAULT_CAT_ENCODING)),
     }
+
+
+def _normalize_metric_list(metric_config):
+    if isinstance(metric_config, (list, tuple)):
+        raw_metrics = metric_config
+    else:
+        raw_metrics = [metric_config]
+
+    metrics = []
+    for metric in raw_metrics:
+        normalized = normalize_metric_name(str(metric))
+        if normalized not in metrics:
+            metrics.append(normalized)
+    if not metrics:
+        metrics.append(normalize_metric_name(DEFAULT_METRIC))
+    return metrics
 
 
 def _build_evaluator(dataset_run, *, random_state, split_random_state=None):
@@ -257,6 +291,183 @@ def _write_guided_comparison_csv(rows, csv_path):
                 row.get("was_new_evaluation", 0),
                 repr(row.get("point")),
             ])
+
+
+def _safe_file_stem(name):
+    cleaned = []
+    for ch in str(name):
+        if ch.isalnum() or ch in {"-", "_"}:
+            cleaned.append(ch)
+        else:
+            cleaned.append("_")
+    stem = "".join(cleaned).strip("_")
+    return stem or "dataset"
+
+
+def _write_guided_dataset_report(
+    dataset_run,
+    metric_results,
+    output_dir="results",
+    *,
+    method="guided_ucb",
+    file_suffix="guideducb",
+):
+    out_dir = Path(output_dir)
+    out_dir.mkdir(parents=True, exist_ok=True)
+    dataset_name = _safe_file_stem(dataset_run.get("name") or dataset_run["tag"])
+    report_path = out_dir / f"{dataset_name}_{file_suffix}_summary.txt"
+
+    with report_path.open("w") as f:
+        f.write(f"Dataset: {dataset_run['dataset_path']}\n")
+        f.write(f"Name: {dataset_run.get('name', dataset_run['tag'])}\n")
+        f.write(f"Method: {method}\n")
+        f.write(f"Metrics: {', '.join(result['metric'] for result in metric_results)}\n")
+
+        for result_idx, result in enumerate(metric_results, start=1):
+            best = result["best"]
+            history = result["history"]
+            comparison_rows = result["comparison_rows"]
+            f.write("\n\n")
+            f.write("=" * 88 + "\n")
+            f.write(f"Metric {result_idx}: {result['metric']}\n")
+            f.write("=" * 88 + "\n")
+            f.write(f"Runtime seconds: {result['runtime_seconds']:.6f}\n")
+            f.write(f"Evaluations: {len(history)}\n")
+            f.write(
+                f"Best validation score ({best['metric_name']}): {best['val_score']:.6f}\n"
+            )
+            f.write(
+                f"Best test score ({best['metric_name']}): {best['test_score']:.6f}\n"
+            )
+            f.write(f"Best validation accuracy: {best['val_acc']:.6f}\n")
+            f.write(f"Best test accuracy: {best['test_acc']:.6f}\n")
+            f.write(f"Best point: {repr(result['best_point'])}\n")
+            f.write(
+                f"RF hit-rate: {result['rf_hits']}/{result['rf_suggestions']} "
+                f"({result['rf_hit_rate']:.6f})\n"
+            )
+
+            f.write("\nEvaluated Points History\n")
+            f.write(
+                "rank,stage,score,metric_name,val_score,test_score,val_acc,test_acc,point\n"
+            )
+            for rank, row in enumerate(history, start=1):
+                m = row.get("metrics", {})
+                f.write(
+                    ",".join([
+                        str(rank),
+                        str(row.get("stage", "")),
+                        f"{float(row.get('score', 0.0)):.6f}",
+                        str(m.get("metric_name", result["metric"])),
+                        f"{float(m.get('val_score', 0.0)):.6f}",
+                        f"{float(m.get('test_score', 0.0)):.6f}",
+                        f"{float(m.get('val_acc', 0.0)):.6f}",
+                        f"{float(m.get('test_acc', 0.0)):.6f}",
+                        repr(row.get("point")),
+                    ])
+                    + "\n"
+                )
+
+            f.write("\nGuided RF Suggestion Log\n")
+            f.write(
+                "round_path,round_depth,method,rank,assigned_cluster,"
+                "assigned_distance,is_good_hit,score,was_new_evaluation,point\n"
+            )
+            for row in comparison_rows:
+                f.write(
+                    ",".join([
+                        str(row.get("round_path", "")),
+                        str(row.get("round_depth", "")),
+                        str(row.get("method", "")),
+                        str(row.get("rank", "")),
+                        str(row.get("assigned_cluster", "")),
+                        f"{float(row.get('assigned_distance', 0.0)):.6f}",
+                        str(row.get("is_good_hit", 0)),
+                        f"{float(row.get('score', 0.0)):.6f}",
+                        str(row.get("was_new_evaluation", 0)),
+                        repr(row.get("point")),
+                    ])
+                    + "\n"
+                )
+
+    return report_path
+
+
+def _write_bo_dataset_report(dataset_run, metric_results, output_dir="results", method="bo"):
+    out_dir = Path(output_dir)
+    out_dir.mkdir(parents=True, exist_ok=True)
+    dataset_name = _safe_file_stem(dataset_run.get("name") or dataset_run["tag"])
+    report_path = out_dir / f"{dataset_name}_{method}_summary.txt"
+
+    with report_path.open("w") as f:
+        f.write(f"Dataset: {dataset_run['dataset_path']}\n")
+        f.write(f"Name: {dataset_run.get('name', dataset_run['tag'])}\n")
+        f.write(f"Method: {method}\n")
+        f.write(f"Metrics: {', '.join(result['metric'] for result in metric_results)}\n")
+
+        for result_idx, result in enumerate(metric_results, start=1):
+            run_rows = result["runs"]
+            avg = result["average"]
+            f.write("\n\n")
+            f.write("=" * 88 + "\n")
+            f.write(f"Metric {result_idx}: {result['metric']}\n")
+            f.write("=" * 88 + "\n")
+            f.write(f"Runs: {len(run_rows)}\n")
+            f.write(f"Seeds: {repr(result['seeds'])}\n")
+            f.write(f"Average validation score ({avg['metric_name']}): {avg['val_score']:.6f}\n")
+            f.write(f"Average test score ({avg['metric_name']}): {avg['test_score']:.6f}\n")
+            f.write(f"Average validation accuracy: {avg['val_acc']:.6f}\n")
+            f.write(f"Average test accuracy: {avg['test_acc']:.6f}\n")
+            f.write(f"Average evaluations: {avg['evaluations']:.2f}\n")
+            f.write(f"Average runtime seconds: {avg['runtime_seconds']:.6f}\n")
+
+            f.write("\nBest Result Per Run\n")
+            f.write(
+                "run,seed,runtime_seconds,evaluations,metric_name,"
+                "best_val_score,best_test_score,best_val_acc,best_test_acc,best_point\n"
+            )
+            for row in run_rows:
+                best = row["best"]
+                f.write(
+                    ",".join([
+                        str(row["run"]),
+                        str(row["seed"]),
+                        f"{row['runtime_seconds']:.6f}",
+                        str(row["evaluations"]),
+                        str(best["metric_name"]),
+                        f"{best['val_score']:.6f}",
+                        f"{best['test_score']:.6f}",
+                        f"{best['val_acc']:.6f}",
+                        f"{best['test_acc']:.6f}",
+                        repr(row["best_point"]),
+                    ])
+                    + "\n"
+                )
+
+            f.write("\nEvaluated Points History By Run\n")
+            for row in run_rows:
+                f.write(f"\nRun {row['run']} | seed={row['seed']}\n")
+                f.write(
+                    "rank,stage,score,metric_name,val_score,test_score,val_acc,test_acc,point\n"
+                )
+                for rank, hist_row in enumerate(row["history"], start=1):
+                    m = hist_row.get("metrics", {})
+                    f.write(
+                        ",".join([
+                            str(rank),
+                            str(hist_row.get("stage", "")),
+                            f"{float(hist_row.get('score', 0.0)):.6f}",
+                            str(m.get("metric_name", result["metric"])),
+                            f"{float(m.get('val_score', 0.0)):.6f}",
+                            f"{float(m.get('test_score', 0.0)):.6f}",
+                            f"{float(m.get('val_acc', 0.0)):.6f}",
+                            f"{float(m.get('test_acc', 0.0)):.6f}",
+                            repr(hist_row.get("point")),
+                        ])
+                        + "\n"
+                    )
+
+    return report_path
 
 
 # ---------------------------------------------------------------------------
@@ -346,7 +557,7 @@ def _run_guided_ucb_for_dataset(dataset_run, evaluator, *, random_state, budget,
     filter_result = filter_search_space_by_adjacent_sensitivity(
         dataset_run["search_space"], evaluator,
         random_state=random_state,
-        emd_threshold=0.2,
+        emd_threshold=0.3,
         beam_width=ucb_kwargs["beam_width"],
         materialization_budget=sensitivity_budget,
     )
@@ -375,6 +586,35 @@ def _run_guided_ucb_for_dataset(dataset_run, evaluator, *, random_state, budget,
     )
 
 
+def _run_guided_ucb_fullspace_for_dataset(dataset_run, evaluator, *, random_state, budget, ucb_kwargs):
+    print(f"Running guided UCB full-space ablation on dataset: {dataset_run['dataset_path']}")
+    total_materialization_budget = int(max(ucb_kwargs["materialization_budget"], 1))
+    print(
+        f"[MaterializationBudget] total={total_materialization_budget} | "
+        "sensitivity=0 | guided_ucb_search="
+        f"{total_materialization_budget}"
+    )
+    print(
+        f"[SensitivityFilter] skipped for ablation | "
+        f"search_space {len(dataset_run['search_space'])} -> {len(dataset_run['search_space'])}"
+    )
+
+    return guided_ucb_cluster_search(
+        dataset_run["search_space"], evaluator,
+        budget=budget,
+        random_state=random_state,
+        materialization_budget=total_materialization_budget,
+        initial_clusters=ucb_kwargs["initial_clusters"],
+        initial_per_cluster=ucb_kwargs["initial_per_cluster"],
+        refine_clusters=ucb_kwargs["refine_clusters"],
+        refine_per_cluster=ucb_kwargs["refine_per_cluster"],
+        ucb_c=ucb_kwargs["ucb_c"],
+        acq_beta=ucb_kwargs["acq_beta"],
+        rf_estimators=ucb_kwargs["rf_estimators"],
+        rf_max_depth=ucb_kwargs["rf_max_depth"],
+    )
+
+
 def _run_bo_for_dataset(dataset_run, evaluator, *, random_state, budget, bo_kwargs):
     print(f"Running BO search on dataset: {dataset_run['dataset_path']}")
     evaluator.random_state = random_state
@@ -383,6 +623,35 @@ def _run_bo_for_dataset(dataset_run, evaluator, *, random_state, budget, bo_kwar
     best_point, best_score, history = bayes_rf_search(
         dataset_run["search_space"], evaluator,
         budget=budget, random_state=random_state, **bo_kwargs,
+    )
+    runtime = time.perf_counter() - start
+    return best_point, best_score, history, runtime
+
+
+def _run_smac3_for_dataset(dataset_run, evaluator, *, random_state, budget):
+    print(f"Running SMAC3 search on dataset: {dataset_run['dataset_path']}")
+    evaluator.random_state = random_state
+    evaluator.reset_caches()
+    start = time.perf_counter()
+    best_point, best_score, history = smac3_search(
+        dataset_run["search_space"], evaluator,
+        budget=budget, random_state=random_state,
+    )
+    runtime = time.perf_counter() - start
+    return best_point, best_score, history, runtime
+
+
+def _run_vanilla_bo_for_dataset(dataset_run, evaluator, *, random_state, budget, initial_sample, xi):
+    print(f"Running vanilla GP-BO search on dataset: {dataset_run['dataset_path']}")
+    evaluator.random_state = random_state
+    evaluator.reset_caches()
+    start = time.perf_counter()
+    best_point, best_score, history = vanilla_gp_bo_search(
+        dataset_run["search_space"], evaluator,
+        budget=budget,
+        random_state=random_state,
+        initial_sample=initial_sample,
+        xi=xi,
     )
     runtime = time.perf_counter() - start
     return best_point, best_score, history, runtime
@@ -409,6 +678,7 @@ def run_default_experiment(
     bo_rf_estimators=300,
     bo_rf_max_depth=None,
     bo_runs=1,
+    vanilla_bo_xi=0.01,
     output_dir="plots",
 ):
     out_dir = Path(output_dir)
@@ -470,126 +740,224 @@ def run_default_experiment(
                 "evaluations": len(history),
             })
 
-        elif method == "guided_ucb":
+        elif method in {"guided_ucb", "guided_ucb_fullspace"}:
             if int(materialization_budget) < 2:
                 raise ValueError(
-                    f"materialization_budget must be >= 2 for guided UCB, got {materialization_budget}"
+                    f"materialization_budget must be >= 2 for {method}, got {materialization_budget}"
                 )
-            evaluator = _build_evaluator(dataset_run, random_state=random_state)
-            best_point, best_score, history, comparison_rows = _run_guided_ucb_for_dataset(
-                dataset_run, evaluator,
-                random_state=random_state, budget=budget, ucb_kwargs=ucb_kwargs,
+            metric_results = []
+            for metric in dataset_run["metrics"]:
+                metric_run = dict(dataset_run)
+                metric_run["metric"] = metric
+                log_label = "GuidedUCBFullSpace" if method == "guided_ucb_fullspace" else "GuidedUCB"
+                print(f"[{log_label}] Starting metric: {metric}")
+                evaluator = _build_evaluator(metric_run, random_state=random_state)
+                metric_start = time.perf_counter()
+                if method == "guided_ucb_fullspace":
+                    best_point, best_score, history, comparison_rows = _run_guided_ucb_fullspace_for_dataset(
+                        metric_run, evaluator,
+                        random_state=random_state, budget=budget, ucb_kwargs=ucb_kwargs,
+                    )
+                else:
+                    best_point, best_score, history, comparison_rows = _run_guided_ucb_for_dataset(
+                        metric_run, evaluator,
+                        random_state=random_state, budget=budget, ucb_kwargs=ucb_kwargs,
+                    )
+                runtime = time.perf_counter() - metric_start
+                best = _best_history_metrics(history)
+
+                method_hits = {}
+                method_totals = {}
+                for row in comparison_rows:
+                    method_name = str(row.get("method", ""))
+                    method_hits[method_name] = method_hits.get(method_name, 0) + int(row.get("is_good_hit", 0))
+                    method_totals[method_name] = method_totals.get(method_name, 0) + 1
+
+                rf_hits = method_hits.get("rf", 0)
+                rf_total = method_totals.get("rf", 0)
+                rf_hit_rate = float(rf_hits / rf_total) if rf_total else 0.0
+
+                print(
+                    f"[{log_label}] metric={metric} | "
+                    f"best val {best['metric_name']}: {best['val_score']:.4f} | "
+                    f"best test {best['metric_name']}: {best['test_score']:.4f} | "
+                    f"RF hit-rate: {rf_hits}/{rf_total} ({rf_hit_rate:.3f}) | "
+                    f"runtime: {runtime:.2f}s"
+                )
+
+                metric_results.append({
+                    "metric": metric,
+                    "best": best,
+                    "best_point": best_point,
+                    "best_score": float(best_score),
+                    "history": history,
+                    "comparison_rows": comparison_rows,
+                    "rf_hit_rate": rf_hit_rate,
+                    "rf_hits": rf_hits,
+                    "rf_suggestions": rf_total,
+                    "runtime_seconds": runtime,
+                })
+
+            report_method = "guided_ucb_fullspace" if method == "guided_ucb_fullspace" else "guided_ucb"
+            report_suffix = "guideducb_fullspace" if method == "guided_ucb_fullspace" else "guideducb"
+            report_path = _write_guided_dataset_report(
+                dataset_run,
+                metric_results,
+                output_dir="results",
+                method=report_method,
+                file_suffix=report_suffix,
             )
-            best = _best_history_metrics(history)
-            _write_history_csv(history, out_dir / f"{method}_history_{tag}.csv")
-            _write_guided_comparison_csv(comparison_rows, out_dir / f"{method}_comparison_{tag}.csv")
+            print(f"[{log_label}] Saved combined dataset report: {report_path}")
 
-            method_hits = {}
-            method_totals = {}
-            for row in comparison_rows:
-                method_name = str(row.get("method", ""))
-                method_hits[method_name] = method_hits.get(method_name, 0) + int(row.get("is_good_hit", 0))
-                method_totals[method_name] = method_totals.get(method_name, 0) + 1
-
-            rf_hits = method_hits.get("rf", 0)
-            rf_total = method_totals.get("rf", 0)
-            rf_hit_rate = float(rf_hits / rf_total) if rf_total else 0.0
-
-            print(
-                f"[GuidedUCB] Best val {best['metric_name']}: {best['val_score']:.4f} | "
-                f"best test {best['metric_name']}: {best['test_score']:.4f} | "
-                f"RF hit-rate: {rf_hits}/{rf_total} ({rf_hit_rate:.3f})"
-            )
-
-            summary_rows.append({
-                "dataset": dataset_run["dataset_path"],
-                "tag": tag,
-                "metric_name": best["metric_name"],
-                "best_val_score": best["val_score"],
-                "best_test_score": best["test_score"],
-                "best_val_acc": best["val_acc"],
-                "best_test_acc": best["test_acc"],
-                "best_score": float(best_score),
-                "best_point": repr(best_point),
-                "evaluations": len(history),
-                "rf_hit_rate": rf_hit_rate,
-                "rf_hits": rf_hits,
-                "rf_suggestions": rf_total,
-            })
-
-        elif method == "bo":
+        elif method in {"bo", "smac3", "vanilla_bo"}:
             if int(bo_runs) < 1:
-                raise ValueError(f"bo_runs must be >= 1, got {bo_runs}")
+                raise ValueError(f"bo_runs must be >= 1 for {method}, got {bo_runs}")
             if int(bo_runs) == 1:
                 run_seeds = [int(random_state)]
             else:
                 rng = np.random.default_rng(int(random_state))
                 run_seeds = [int(s) for s in rng.integers(0, 2_147_483_647, size=int(bo_runs))]
 
-            # Build evaluator once with a fixed split_random_state so train/val/test are stable.
-            evaluator = _build_evaluator(
-                dataset_run, random_state=run_seeds[0], split_random_state=int(random_state),
-            )
+            metric_results = []
+            for metric in dataset_run["metrics"]:
+                metric_run = dict(dataset_run)
+                metric_run["metric"] = metric
+                log_label = method.upper()
+                print(f"[{log_label}] Starting metric: {metric}")
 
-            run_best_rows = []
-            all_best_points = []
-            all_history_sizes = []
-            all_runtime_seconds = []
-            for run_idx, run_seed in enumerate(run_seeds, start=1):
-                print(f"[BO] run {run_idx}/{len(run_seeds)} seed={run_seed}")
-                best_point, best_score, history, runtime = _run_bo_for_dataset(
-                    dataset_run, evaluator,
-                    random_state=run_seed, budget=budget, bo_kwargs=bo_kwargs,
+                # Build evaluator once per metric with a fixed split_random_state so train/val/test are stable.
+                evaluator = _build_evaluator(
+                    metric_run, random_state=run_seeds[0], split_random_state=int(random_state),
                 )
-                best = _best_history_metrics(history)
-                run_best_rows.append(best)
-                all_best_points.append(best_point)
-                all_history_sizes.append(len(history))
-                all_runtime_seconds.append(float(runtime))
-                print(f"[BO] search runtime after data load: {runtime:.2f} seconds")
 
-                hist_name = (
-                    f"{method}_history_{tag}.csv" if len(run_seeds) == 1
-                    else f"{method}_history_{tag}_run{run_idx}.csv"
+                run_result_rows = []
+                run_best_rows = []
+                all_history_sizes = []
+                all_runtime_seconds = []
+                for run_idx, run_seed in enumerate(run_seeds, start=1):
+                    print(f"[{log_label}] metric={metric} | run {run_idx}/{len(run_seeds)} seed={run_seed}")
+                    if method == "bo":
+                        best_point, best_score, history, runtime = _run_bo_for_dataset(
+                            metric_run, evaluator,
+                            random_state=run_seed, budget=budget, bo_kwargs=bo_kwargs,
+                        )
+                    elif method == "smac3":
+                        best_point, best_score, history, runtime = _run_smac3_for_dataset(
+                            metric_run, evaluator,
+                            random_state=run_seed, budget=budget,
+                        )
+                    else:
+                        best_point, best_score, history, runtime = _run_vanilla_bo_for_dataset(
+                            metric_run, evaluator,
+                            random_state=run_seed,
+                            budget=budget,
+                            initial_sample=bo_initial_sample,
+                            xi=vanilla_bo_xi,
+                        )
+                    best = _best_history_metrics(history)
+                    run_best_rows.append(best)
+                    all_history_sizes.append(len(history))
+                    all_runtime_seconds.append(float(runtime))
+                    run_result_rows.append({
+                        "run": run_idx,
+                        "seed": run_seed,
+                        "best": best,
+                        "best_point": best_point,
+                        "best_score": float(best_score),
+                        "history": history,
+                        "evaluations": len(history),
+                        "runtime_seconds": float(runtime),
+                    })
+                    print(f"[{log_label}] metric={metric} | run {run_idx} runtime after data load: {runtime:.2f} seconds")
+
+                    summary_rows.append({
+                        "dataset": dataset_run["dataset_path"],
+                        "tag": tag,
+                        "row_type": "run",
+                        "run": run_idx,
+                        "seed": run_seed,
+                        "metric_name": best["metric_name"],
+                        "best_val_score": best["val_score"],
+                        "best_test_score": best["test_score"],
+                        "best_test_acc": best["test_acc"],
+                        "best_point": repr(best_point),
+                        "evaluations": len(history),
+                        "runs": len(run_seeds),
+                        "seeds": repr(run_seeds),
+                        "runtime_seconds": float(runtime),
+                        "avg_runtime_seconds": "",
+                    })
+
+                    hist_name = (
+                        f"{method}_history_{tag}_{metric}.csv" if len(run_seeds) == 1
+                        else f"{method}_history_{tag}_{metric}_run{run_idx}.csv"
+                    )
+                    _write_history_csv(history, out_dir / hist_name)
+
+                metric_name = str(run_best_rows[0]["metric_name"]) if run_best_rows else metric
+                avg = lambda key: float(np.mean([r[key] for r in run_best_rows])) if run_best_rows else 0.0
+                avg_evals = float(np.mean(all_history_sizes)) if all_history_sizes else 0.0
+                avg_runtime = float(np.mean(all_runtime_seconds)) if all_runtime_seconds else 0.0
+
+                print(
+                    f"[{log_label}] metric={metric} | avg over {len(run_seeds)} runs | "
+                    f"best val {metric_name}: {avg('val_score'):.4f} | "
+                    f"best test {metric_name}: {avg('test_score'):.4f} | "
+                    f"avg runtime after data load: {avg_runtime:.2f}s"
                 )
-                _write_history_csv(history, out_dir / hist_name)
 
-            metric_name = str(run_best_rows[0]["metric_name"]) if run_best_rows else "accuracy"
-            avg = lambda key: float(np.mean([r[key] for r in run_best_rows])) if run_best_rows else 0.0
-            avg_runtime = float(np.mean(all_runtime_seconds)) if all_runtime_seconds else 0.0
+                summary_rows.append({
+                    "dataset": dataset_run["dataset_path"],
+                    "tag": tag,
+                    "row_type": "average",
+                    "run": "average",
+                    "seed": "",
+                    "metric_name": metric_name,
+                    "best_val_score": avg("val_score"),
+                    "best_test_score": avg("test_score"),
+                    "best_test_acc": avg("test_acc"),
+                    "best_point": "",
+                    "evaluations": int(avg_evals),
+                    "runs": len(run_seeds),
+                    "seeds": repr(run_seeds),
+                    "runtime_seconds": "",
+                    "avg_runtime_seconds": avg_runtime,
+                })
 
-            print(
-                f"[BO] avg over {len(run_seeds)} runs | "
-                f"best val {metric_name}: {avg('val_score'):.4f} | "
-                f"best test {metric_name}: {avg('test_score'):.4f} | "
-                f"avg runtime after data load: {avg_runtime:.2f}s"
+                metric_results.append({
+                    "metric": metric,
+                    "seeds": run_seeds,
+                    "runs": run_result_rows,
+                    "average": {
+                        "metric_name": metric_name,
+                        "val_score": avg("val_score"),
+                        "test_score": avg("test_score"),
+                        "val_acc": avg("val_acc"),
+                        "test_acc": avg("test_acc"),
+                        "evaluations": avg_evals,
+                        "runtime_seconds": avg_runtime,
+                    },
+                })
+
+            report_path = _write_bo_dataset_report(
+                dataset_run, metric_results, output_dir="results", method=method,
             )
-
-            summary_rows.append({
-                "dataset": dataset_run["dataset_path"],
-                "tag": tag,
-                "metric_name": metric_name,
-                "best_val_score": avg("val_score"),
-                "best_test_score": avg("test_score"),
-                "best_point": repr(all_best_points[0]) if all_best_points else "None",
-                "evaluations": int(np.mean(all_history_sizes)) if all_history_sizes else 0,
-                "runs": len(run_seeds),
-                "seeds": repr(run_seeds),
-                "runtime_seconds": avg_runtime,
-                "avg_runtime_seconds": avg_runtime,
-            })
+            print(f"[{method.upper()}] Saved combined dataset report: {report_path}")
         else:
             raise ValueError(f"Unsupported method: {method}")
 
+    if method in {"guided_ucb", "guided_ucb_fullspace"}:
+        return
+
     summary_csv = out_dir / f"{method}_summary.csv"
-    if method == "bo":
+    if method in {"bo", "smac3", "vanilla_bo"}:
         fieldnames = [
-            "dataset", "tag", "metric_name",
-            "best_val_score", "best_test_score",
+            "dataset", "tag", "row_type", "run", "seed", "metric_name",
+            "best_val_score", "best_test_score", "best_test_acc",
             "evaluations", "best_point", "runs", "seeds",
             "runtime_seconds", "avg_runtime_seconds",
         ]
-    elif method == "guided_ucb":
+    elif method in {"guided_ucb", "guided_ucb_fullspace"}:
         fieldnames = [
             "dataset", "tag", "metric_name",
             "best_val_score", "best_test_score", "best_val_acc", "best_test_acc",
@@ -664,13 +1032,19 @@ def parse_args(argv=None):
         ),
     )
     parser.add_argument(
-        "--method", choices=["ucb", "guided_ucb", "bo"], default="ucb",
+        "--method",
+        choices=["ucb", "guided_ucb", "guided_ucb_fullspace", "bo", "smac3", "vanilla_bo"],
+        default="ucb",
         help="Search baseline to run.",
     )
-    parser.add_argument("--budget", type=int, default=20, help="Total evaluations for the selected method.")
+    parser.add_argument("--budget", type=int, default=10, help="Total evaluations for the selected method.")
     parser.add_argument(
         "--materialization-budget", type=int, default=140,
-        help="Total UCB materialization budget. The runner splits it 75% to sensitivity filtering and 25% to UCB search.",
+        help=(
+            "Total UCB materialization budget. UCB/guided_ucb split it between "
+            "adjacent-sensitivity filtering and search; guided_ucb_fullspace skips "
+            "filtering and uses the full budget for guided UCB search."
+        ),
     )
     parser.add_argument("--initial-clusters", type=int, default=2)
     parser.add_argument("--initial-per-cluster", type=int, default=3)
@@ -685,6 +1059,12 @@ def parse_args(argv=None):
     parser.add_argument("--bo-rf-estimators", type=int, default=300)
     parser.add_argument("--bo-rf-max-depth", type=int, default=None)
     parser.add_argument("--bo-runs", type=int, default=10, help="Number of BO runs with different seeds.")
+    parser.add_argument(
+        "--vanilla-bo-xi",
+        type=float,
+        default=0.01,
+        help="Expected-improvement exploration offset for --method vanilla_bo.",
+    )
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--output-dir", default="plots")
     parser.add_argument("--sensitivity-analysis", action="store_true",
@@ -732,6 +1112,7 @@ def main(argv=None):
         bo_rf_estimators=args.bo_rf_estimators,
         bo_rf_max_depth=args.bo_rf_max_depth,
         bo_runs=args.bo_runs,
+        vanilla_bo_xi=args.vanilla_bo_xi,
         output_dir=args.output_dir,
     )
 

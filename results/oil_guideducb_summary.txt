@@ -1,0 +1,41 @@
+Dataset: /uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/data/oil/data.csv
+Name: oil
+Method: guided_ucb
+Metrics: f1
+
+
+========================================================================================
+Metric 1: f1
+========================================================================================
+Runtime seconds: 11.867655
+Evaluations: 10
+Best validation score (f1): 0.521739
+Best test score (f1): 0.333333
+Best validation accuracy: 0.941489
+Best test accuracy: 0.914894
+Best point: [('smote', {'sampling_strategy': 0.6}), ('kbins', 2), ('scaler', 'standard')]
+RF hit-rate: 8/8 (1.000000)
+
+Evaluated Points History
+rank,stage,score,metric_name,val_score,test_score,val_acc,test_acc,point
+1,init,0.352941,f1,0.352941,0.533333,0.941489,0.962766,[('smote', {'sampling_strategy': 0.25}), ('kbins', 11), ('scaler', 'standard')]
+2,init,0.500000,f1,0.500000,0.296296,0.936170,0.898936,[('smote', {'sampling_strategy': 0.6}), ('kbins', 2), ('scaler', 'robust')]
+3,init,0.454545,f1,0.454545,0.352941,0.936170,0.941489,[('smote', {'sampling_strategy': 0.5499999999999999}), ('kbins', 11), ('scaler', 'robust')]
+4,init,0.434783,f1,0.434783,0.333333,0.930851,0.936170,[('smote', {'sampling_strategy': 0.5499999999999999}), ('kbins', 11), ('scaler', 'minmax')]
+5,init,0.444444,f1,0.444444,0.333333,0.946809,0.936170,[('smote', {'sampling_strategy': 0.2}), ('kbins', 2), ('scaler', 'minmax')]
+6,init,0.416667,f1,0.416667,0.320000,0.925532,0.909574,[('smote', {'sampling_strategy': 0.5499999999999999}), ('kbins', 2), ('scaler', 'minmax')]
+7,refine,0.476190,f1,0.476190,0.470588,0.941489,0.952128,[('smote', {'sampling_strategy': 0.6}), ('kbins', 11), ('scaler', 'robust')]
+8,refine,0.333333,f1,0.333333,0.303030,0.893617,0.877660,[('smote', {'sampling_strategy': 0.9500000000000003}), ('kbins', 2), ('scaler', 'robust')]
+9,refine,0.400000,f1,0.400000,0.333333,0.952128,0.936170,[('smote', {'sampling_strategy': 0.35}), ('kbins', 11), ('scaler', 'standard')]
+10,refine,0.521739,f1,0.521739,0.333333,0.941489,0.914894,[('smote', {'sampling_strategy': 0.6}), ('kbins', 2), ('scaler', 'standard')]
+
+Guided RF Suggestion Log
+round_path,round_depth,method,rank,assigned_cluster,assigned_distance,is_good_hit,score,was_new_evaluation,point
+root,0,rf,1,0,0.136998,1,nan,0,[('smote', {'sampling_strategy': 0.9500000000000003}), ('kbins', 20), ('scaler', 'robust')]
+root,0,rf,2,0,0.109856,1,nan,0,[('smote', {'sampling_strategy': 0.9500000000000003}), ('kbins', 11), ('scaler', 'robust')]
+root,0,rf,3,0,0.087100,1,nan,0,[('smote', {'sampling_strategy': 0.35}), ('kbins', 11), ('scaler', 'robust')]
+root,0,rf,4,0,0.521246,1,nan,0,[('smote', {'sampling_strategy': 0.9500000000000003}), ('kbins', 2), ('scaler', 'robust')]
+root,0,rf,5,0,0.406398,1,nan,0,[('smote', {'sampling_strategy': 0.35}), ('kbins', 20), ('scaler', 'standard')]
+root,0,rf,6,0,0.412935,1,nan,0,[('smote', {'sampling_strategy': 0.35}), ('kbins', 11), ('scaler', 'standard')]
+root,0,rf,7,0,0.341925,1,nan,0,[('smote', {'sampling_strategy': 0.5499999999999999}), ('kbins', 2), ('scaler', 'robust')]
+root,0,rf,8,0,0.508387,1,nan,0,[('smote', {'sampling_strategy': 0.35}), ('kbins', 2), ('scaler', 'robust')]

@@ -1,0 +1,11 @@
+stage,score,metric_name,val_score,test_score,val_acc,test_acc,point
+init,0.732363,auc,0.732363,0.742410,0.982200,0.982200,"[('imputation', 'median'), ('outlier_cleaner', {'method': 'ZS', 'param': 4.5}), ('smote', {'sampling_strategy': 0.2}), ('scaler', 'minmax'), ('feature_selection', 190)]"
+init,0.711629,auc,0.711629,0.740647,0.982200,0.982200,"[('imputation', 'median'), ('outlier_cleaner', {'method': 'ZS', 'param': 4.5}), ('smote', {'sampling_strategy': 0.2}), ('scaler', 'robust'), ('feature_selection', 170)]"
+init,0.749239,auc,0.749239,0.761326,0.973400,0.973800,"[('imputation', 'mode'), ('outlier_cleaner', {'method': 'ZS', 'param': 3.0}), ('smote', {'sampling_strategy': 0.5}), ('scaler', 'robust'), ('feature_selection', 12)]"
+init,0.723686,auc,0.723686,0.741280,0.963500,0.964000,"[('imputation', 'median'), ('outlier_cleaner', {'method': 'ZS', 'param': 2.0}), ('smote', {'sampling_strategy': 0.7}), ('scaler', 'standard'), ('feature_selection', 8)]"
+vanilla_bo,0.737964,auc,0.737964,0.751837,0.974800,0.975200,"[('imputation', 'median'), ('outlier_cleaner', {'method': 'ZS', 'param': 2.0}), ('smote', {'sampling_strategy': 0.1}), ('scaler', 'standard'), ('feature_selection', 12)]"
+vanilla_bo,0.757314,auc,0.757314,0.740124,0.974600,0.975200,"[('imputation', 'median'), ('outlier_cleaner', {'method': 'ZS', 'param': 2.0}), ('smote', {'sampling_strategy': 0.1}), ('scaler', 'standard'), ('feature_selection', 14)]"
+vanilla_bo,0.748106,auc,0.748106,0.740932,0.974100,0.975200,"[('imputation', 'median'), ('outlier_cleaner', {'method': 'ZS', 'param': 2.0}), ('smote', {'sampling_strategy': 0.1}), ('scaler', 'standard'), ('feature_selection', 16)]"
+vanilla_bo,0.741349,auc,0.741349,0.757096,0.974200,0.975800,"[('imputation', 'median'), ('outlier_cleaner', {'method': 'ZS', 'param': 2.0}), ('smote', {'sampling_strategy': 0.1}), ('scaler', 'standard'), ('feature_selection', 18)]"
+vanilla_bo,0.749030,auc,0.749030,0.738415,0.974600,0.975900,"[('imputation', 'median'), ('outlier_cleaner', {'method': 'ZS', 'param': 2.0}), ('smote', {'sampling_strategy': 0.1}), ('scaler', 'standard'), ('feature_selection', 20)]"
+vanilla_bo,0.721118,auc,0.721118,0.740557,0.974600,0.976100,"[('imputation', 'median'), ('outlier_cleaner', {'method': 'ZS', 'param': 2.0}), ('smote', {'sampling_strategy': 0.1}), ('scaler', 'standard'), ('feature_selection', 24)]"

@@ -8,6 +8,7 @@ import numpy as np
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import accuracy_score, f1_score, roc_auc_score
+from sklearn.naive_bayes import CategoricalNB
 from sklearn.neural_network import MLPClassifier
 
 
@@ -104,7 +105,7 @@ def _build_metrics(
 # Sklearn models
 # ---------------------------------------------------------------------------
 
-SKLEARN_MODELS = {"logreg", "rf", "mlp2_relu100"}
+SKLEARN_MODELS = {"logreg", "rf", "mlp2_relu100", "categoricalNB"}
 
 
 def _positive_class_index(classes, positive_label=1) -> int:
@@ -140,6 +141,23 @@ def _binary_score_from_estimator(model, X, *, positive_label=1):
     raise ValueError("AUC requires an estimator with predict_proba or decision_function.")
 
 
+def _categorical_nb_matrix(Xtr, Xval, Xte):
+    matrices = [np.asarray(X, dtype=object) for X in (Xtr, Xval, Xte)]
+    Xtr_obj = matrices[0]
+    encoded = [np.zeros(X.shape, dtype=np.int64) for X in matrices]
+
+    for col_idx in range(Xtr_obj.shape[1]):
+        categories = {
+            value: idx + 1
+            for idx, value in enumerate(dict.fromkeys(Xtr_obj[:, col_idx].tolist()))
+            if value == value
+        }
+        for matrix, out in zip(matrices, encoded):
+            out[:, col_idx] = [categories.get(value, 0) for value in matrix[:, col_idx]]
+
+    return tuple(encoded)
+
+
 def evaluate_sklearn_model(ctx, model_spec: Dict, *, random_state: int, metric_name: str) -> Dict:
     name = model_spec["name"]
     params = dict(model_spec.get("params", {}))
@@ -158,6 +176,7 @@ def evaluate_sklearn_model(ctx, model_spec: Dict, *, random_state: int, metric_n
             "random_state": p.get("random_state", random_state),
             "max_iter": p.get("max_iter", 300),
         }),
+        "categoricalNB": lambda p: CategoricalNB(**p),
     }
 
     if name not in model_builders:
@@ -165,20 +184,24 @@ def evaluate_sklearn_model(ctx, model_spec: Dict, *, random_state: int, metric_n
 
     set_seeds(random_state)
     model = model_builders[name](params)
-    model.fit(ctx["Xtr"], ctx["ytr"])
+    Xtr, Xval, Xte = ctx["Xtr"], ctx["Xval"], ctx["Xte"]
+    if name == "categoricalNB":
+        Xtr, Xval, Xte = _categorical_nb_matrix(Xtr, Xval, Xte)
+
+    model.fit(Xtr, ctx["ytr"])
 
     ytr = np.asarray(ctx["ytr"])
     yval = np.asarray(ctx["yval"])
     yte = np.asarray(ctx["yte"])
-    ytr_pred = model.predict(ctx["Xtr"])
-    yval_pred = model.predict(ctx["Xval"])
-    yte_pred = model.predict(ctx["Xte"])
+    ytr_pred = model.predict(Xtr)
+    yval_pred = model.predict(Xval)
+    yte_pred = model.predict(Xte)
 
     ytr_score = yval_score = yte_score = None
     if metric_name == "auc":
-        ytr_score = _binary_score_from_estimator(model, ctx["Xtr"])
-        yval_score = _binary_score_from_estimator(model, ctx["Xval"])
-        yte_score = _binary_score_from_estimator(model, ctx["Xte"])
+        ytr_score = _binary_score_from_estimator(model, Xtr)
+        yval_score = _binary_score_from_estimator(model, Xval)
+        yte_score = _binary_score_from_estimator(model, Xte)
 
     return _build_metrics(
         ytr,

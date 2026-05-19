@@ -1,0 +1,11 @@
+stage,score,metric_name,val_score,test_score,val_acc,test_acc,point
+init,0.872611,accuracy,0.872611,0.882166,0.872611,0.882166,"[('imputation', 'mean'), ('smote', {'sampling_strategy': 0.3}), ('feature_selection', 35)]"
+init,0.828025,accuracy,0.828025,0.869427,0.828025,0.869427,"[('imputation', 'mean'), ('smote', {'sampling_strategy': 0.4}), ('feature_selection', 45)]"
+init,0.802548,accuracy,0.802548,0.869427,0.802548,0.869427,"[('imputation', 'mode'), ('smote', {'sampling_strategy': 0.5}), ('feature_selection', 235)]"
+init,0.828025,accuracy,0.828025,0.840764,0.828025,0.840764,"[('imputation', 'mode'), ('smote', {'sampling_strategy': 0.6}), ('feature_selection', 245)]"
+vanilla_bo,0.882166,accuracy,0.882166,0.894904,0.882166,0.894904,"[('imputation', 'mean'), ('smote', {'sampling_strategy': 0.3}), ('feature_selection', 5)]"
+vanilla_bo,0.863057,accuracy,0.863057,0.882166,0.863057,0.882166,"[('imputation', 'mean'), ('smote', {'sampling_strategy': 0.3}), ('feature_selection', 15)]"
+vanilla_bo,0.859873,accuracy,0.859873,0.878981,0.859873,0.878981,"[('imputation', 'mean'), ('smote', {'sampling_strategy': 0.3}), ('feature_selection', 25)]"
+vanilla_bo,0.878981,accuracy,0.878981,0.891720,0.878981,0.891720,"[('imputation', 'mean'), ('smote', {'sampling_strategy': 0.3}), ('feature_selection', 45)]"
+vanilla_bo,0.875796,accuracy,0.875796,0.885350,0.875796,0.885350,"[('imputation', 'mean'), ('smote', {'sampling_strategy': 0.3}), ('feature_selection', 55)]"
+vanilla_bo,0.856688,accuracy,0.856688,0.882166,0.856688,0.882166,"[('imputation', 'mean'), ('smote', {'sampling_strategy': 0.3}), ('feature_selection', 65)]"

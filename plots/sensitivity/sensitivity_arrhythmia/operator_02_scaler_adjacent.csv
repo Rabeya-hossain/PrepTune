@@ -1,4 +1,0 @@
-dataset,operator_index,operator,left_param_value,left_param_repr,right_param_value,right_param_repr,valid_pair,emd_adjacent
-../baselines/DiffPrep/data/arrhythmia/data.csv,2,scaler,standard,'standard',minmax,'minmax',True,0.5862434355797704
-../baselines/DiffPrep/data/arrhythmia/data.csv,2,scaler,minmax,'minmax',robust,'robust',True,1.0312303474031483
-../baselines/DiffPrep/data/arrhythmia/data.csv,2,scaler,robust,'robust',maxabs,'maxabs',True,0.9323928627075496

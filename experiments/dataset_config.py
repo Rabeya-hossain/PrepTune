@@ -127,6 +127,14 @@ def load_dataset_config_from_json(
     if not isinstance(pipeline_config, list):
         raise ValueError(f"'pipeline' must be a list in: {path}")
 
+    metric = config.get("metric", default_metric)
+    if isinstance(metric, list):
+        if not metric:
+            raise ValueError(f"'metric' list must not be empty in: {path}")
+        metric_value = [str(m) for m in metric]
+    else:
+        metric_value = str(metric)
+
     return {
         "dataset": str(dataset),
         "search_space": build_search_space_from_pipeline_config(pipeline_config),
@@ -135,7 +143,7 @@ def load_dataset_config_from_json(
         "cat_imputation": str(split.get("cat_imputation", default_cat_imputation)),
         "cat_encoding": str(split.get("cat_encoding", default_cat_encoding)),
         "model": str(config.get("model", default_model)),
-        "metric": str(config.get("metric", default_metric)),
+        "metric": metric_value,
         "config_path": str(path),
         "name": str(config.get("name", Path(dataset).stem)),
     }

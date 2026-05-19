@@ -26,7 +26,7 @@ def load_and_prepare(
     return_feature_parts=False,
     cat_imputation="mode",
     cat_encoding="onehot",
-    max_missing_ratio=0.9,
+    max_missing_ratio=1.0,
 ):
     if not str(path).endswith(".csv"):
         raise ValueError(f"Only CSV datasets are supported. Got: {path}")
@@ -88,9 +88,12 @@ def load_and_prepare(
             cat_imputer = SimpleImputer(strategy="most_frequent")
         elif cat_imputation == "dummy":
             cat_imputer = SimpleImputer(strategy="constant", fill_value="dummy")
+        elif cat_imputation in {"nan", "missing"}:
+            cat_imputer = SimpleImputer(strategy="constant", fill_value="nan")
         else:
             raise ValueError(
-                f"Unsupported cat_imputation: {cat_imputation}. Use 'mode' or 'dummy'."
+                f"Unsupported cat_imputation: {cat_imputation}. "
+                "Use 'mode', 'dummy', 'nan', or 'missing'."
             )
         Xtr_cat = cat_imputer.fit_transform(Xtr[cat_cols])
         Xval_cat = cat_imputer.transform(Xval[cat_cols])

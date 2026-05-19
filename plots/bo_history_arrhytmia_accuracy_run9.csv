@@ -1,0 +1,11 @@
+stage,score,metric_name,val_score,test_score,val_acc,test_acc,point
+init,0.703297,accuracy,0.703297,0.769231,0.703297,0.769231,"[('imputation', 7), ('feature_selection', 75), ('scaler', 'maxabs')]"
+init,0.681319,accuracy,0.681319,0.714286,0.681319,0.714286,"[('imputation', 9), ('feature_selection', 195), ('scaler', 'standard')]"
+init,0.681319,accuracy,0.681319,0.802198,0.681319,0.802198,"[('imputation', 'mean'), ('feature_selection', 55), ('scaler', 'maxabs')]"
+init,0.637363,accuracy,0.637363,0.780220,0.637363,0.780220,"[('imputation', 'median'), ('feature_selection', 25), ('scaler', 'robust')]"
+init,0.714286,accuracy,0.714286,0.780220,0.714286,0.780220,"[('imputation', 7), ('feature_selection', 275), ('scaler', 'minmax')]"
+init,0.714286,accuracy,0.714286,0.780220,0.714286,0.780220,"[('imputation', 9), ('feature_selection', 265), ('scaler', 'minmax')]"
+init,0.626374,accuracy,0.626374,0.769231,0.626374,0.769231,"[('imputation', 'mean'), ('feature_selection', 25), ('scaler', 'minmax')]"
+init,0.659341,accuracy,0.659341,0.758242,0.659341,0.758242,"[('imputation', 'mean'), ('feature_selection', 35), ('scaler', 'robust')]"
+init,0.659341,accuracy,0.659341,0.758242,0.659341,0.758242,"[('imputation', 'mode'), ('feature_selection', 15), ('scaler', 'minmax')]"
+bo,0.714286,accuracy,0.714286,0.769231,0.714286,0.769231,"[('imputation', 5), ('feature_selection', 245), ('scaler', 'minmax')]"

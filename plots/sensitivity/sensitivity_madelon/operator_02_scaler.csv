@@ -1,5 +1,0 @@
-dataset,operator_index,operator,param_value,param_repr,valid,emd_to_base_point,val_accuracy,test_accuracy,train_accuracy
-../baselines/DiffPrep/data/madelon/data.csv,2,scaler,standard,'standard',True,0.2064189876967128,0.7230769230769231,0.6903846153846154,1.0
-../baselines/DiffPrep/data/madelon/data.csv,2,scaler,minmax,'minmax',True,0.6371582473545755,0.7326923076923076,0.6923076923076923,1.0
-../baselines/DiffPrep/data/madelon/data.csv,2,scaler,robust,'robust',True,0.0,0.7269230769230769,0.6942307692307692,1.0
-../baselines/DiffPrep/data/madelon/data.csv,2,scaler,maxabs,'maxabs',True,0.9385518445450722,0.7269230769230769,0.6961538461538461,1.0

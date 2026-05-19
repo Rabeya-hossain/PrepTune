@@ -1,0 +1,10 @@
+so i have the results for different datasets and methods and their runtime also, 
+the datasets are arrhytmia, madelon,secom,mammography
+in the result of HPO_feb ther are files like {dataset_name}_guideducb_summary.txt and {dataset_name}_vanilla_bo_summary.txt files.
+for the guided ucb at first there is summary like what are the metrics and then for each metric runtime,best validation and best test scores are reported, i need only those . for each metric the runtime and scores not the individual run summary.
+
+for vanilla_bo  similarly the metrics and for each metric average runtime, average validation and test scores, i only need those.
+
+then in the Tpot folder under baselines, there are {dataset_name}_tpot_summary.json files and there also for resluts there are metric and avg_test_score and avg_runtime_seconds
+
+now collect those all and write in a csv file , for each dataset , in the right the methods and metrics and the results and runtime for this.

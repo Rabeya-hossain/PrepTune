@@ -1,0 +1,11 @@
+stage,score,metric_name,val_score,test_score,val_acc,test_acc,point
+init,0.982200,accuracy,0.982200,0.982200,0.982200,0.982200,"[('imputation', 'median'), ('feature_selection', 130), ('scaler', 'standard')]"
+init,0.961400,accuracy,0.961400,0.962100,0.961400,0.962100,"[('imputation', 'mean'), ('feature_selection', 12), ('scaler', 'minmax')]"
+init,0.982200,accuracy,0.982200,0.982200,0.982200,0.982200,"[('imputation', 'median'), ('feature_selection', 60), ('scaler', 'standard')]"
+init,0.789700,accuracy,0.789700,0.793500,0.789700,0.793500,"[('imputation', 'mean'), ('feature_selection', 3), ('scaler', 'minmax')]"
+init,0.982200,accuracy,0.982200,0.982200,0.982200,0.982200,"[('imputation', 'mean'), ('feature_selection', 55), ('scaler', 'standard')]"
+init,0.962300,accuracy,0.962300,0.963300,0.962300,0.963300,"[('imputation', 'mode'), ('feature_selection', 9), ('scaler', 'robust')]"
+init,0.979700,accuracy,0.979700,0.980600,0.979700,0.980600,"[('imputation', 'mode'), ('feature_selection', 24), ('scaler', 'robust')]"
+init,0.982200,accuracy,0.982200,0.982200,0.982200,0.982200,"[('imputation', 'mode'), ('feature_selection', 70), ('scaler', 'standard')]"
+init,0.790300,accuracy,0.790300,0.794100,0.790300,0.794100,"[('imputation', 'median'), ('feature_selection', 2), ('scaler', 'standard')]"
+bo,0.952900,accuracy,0.952900,0.954400,0.952900,0.954400,"[('imputation', 'median'), ('feature_selection', 8), ('scaler', 'standard')]"

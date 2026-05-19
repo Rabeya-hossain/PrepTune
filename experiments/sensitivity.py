@@ -6,14 +6,19 @@ import math
 from pathlib import Path
 from typing import Any, Dict, Iterable, List, Sequence, Tuple
 
-import matplotlib
 import numpy as np
 
 from HPO_feb.metrics.emd import max_feature_emd
 from HPO_feb.search.eval import SearchEvaluator
 
-matplotlib.use("Agg")
-import matplotlib.pyplot as plt
+try:
+    import matplotlib
+
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+except ModuleNotFoundError:
+    matplotlib = None
+    plt = None
 
 
 def _dataset_tag(path: str) -> str:

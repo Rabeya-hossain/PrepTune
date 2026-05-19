@@ -647,6 +647,8 @@ def guided_ucb_cluster_search(
             f"cluster={best_cluster['path']} | candidates={len(best_cluster['candidate_pool'])}"
         )
         if len(best_cluster["candidate_pool"]) <= 1:
+            for point in best_cluster["candidate_pool"]:
+                _ensure_evaluated(point, "single")
             print("[GuidedUCB] Stopping: selected cluster has <= 1 candidate left.")
             break
 

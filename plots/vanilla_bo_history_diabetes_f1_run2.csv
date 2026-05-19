@@ -1,0 +1,11 @@
+stage,score,metric_name,val_score,test_score,val_acc,test_acc,point
+init,0.660377,f1,0.660377,0.588235,0.766234,0.727273,"[('imputation', 'median'), ('outlier_cleaner', {'method': 'ZS', 'param': 4.0}), ('scaler', 'standard'), ('kbins', {'n_bins': 8, 'strategy': 'quantile'})]"
+init,0.613861,f1,0.613861,0.600000,0.746753,0.740260,"[('imputation', 'mean'), ('outlier_cleaner', {'method': 'ZS', 'param': 2.25}), ('scaler', 'minmax'), ('kbins', {'n_bins': 17, 'strategy': 'quantile'})]"
+init,0.627451,f1,0.627451,0.610526,0.753247,0.759740,"[('imputation', 'mean'), ('outlier_cleaner', {'method': 'ZS', 'param': 2.25}), ('scaler', 'robust'), ('kbins', {'n_bins': 20, 'strategy': 'quantile'})]"
+init,0.634615,f1,0.634615,0.609524,0.753247,0.733766,"[('imputation', 'mode'), ('outlier_cleaner', {'method': 'ZS', 'param': 3.0}), ('scaler', 'minmax'), ('kbins', {'n_bins': 8, 'strategy': 'quantile'})]"
+vanilla_bo,0.590476,f1,0.590476,0.536082,0.720779,0.707792,"[('imputation', 'median'), ('outlier_cleaner', {'method': 'ZS', 'param': 2.0}), ('scaler', 'standard'), ('kbins', {'n_bins': 2, 'strategy': 'quantile'})]"
+vanilla_bo,0.660377,f1,0.660377,0.574257,0.766234,0.720779,"[('imputation', 'median'), ('outlier_cleaner', {'method': 'ZS', 'param': 4.0}), ('scaler', 'minmax'), ('kbins', {'n_bins': 20, 'strategy': 'quantile'})]"
+vanilla_bo,0.545455,f1,0.545455,0.591837,0.707792,0.740260,"[('imputation', 'mode'), ('outlier_cleaner', {'method': 'ZS', 'param': 4.0}), ('scaler', 'minmax'), ('kbins', {'n_bins': 2, 'strategy': 'quantile'})]"
+vanilla_bo,0.666667,f1,0.666667,0.574257,0.772727,0.720779,"[('imputation', 'median'), ('outlier_cleaner', {'method': 'ZS', 'param': 4.5}), ('scaler', 'standard'), ('kbins', {'n_bins': 20, 'strategy': 'quantile'})]"
+vanilla_bo,0.632653,f1,0.632653,0.559140,0.766234,0.733766,"[('imputation', 'median'), ('outlier_cleaner', {'method': 'ZS', 'param': 2.0}), ('scaler', 'standard'), ('kbins', {'n_bins': 5, 'strategy': 'quantile'})]"
+vanilla_bo,0.607843,f1,0.607843,0.565657,0.740260,0.720779,"[('imputation', 'median'), ('outlier_cleaner', {'method': 'ZS', 'param': 2.0}), ('scaler', 'standard'), ('kbins', {'n_bins': 11, 'strategy': 'quantile'})]"

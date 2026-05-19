@@ -1,0 +1,33 @@
+Dataset: /uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/data/winequality/data.csv
+Name: winequality
+Method: guided_ucb
+Metrics: accuracy
+
+
+========================================================================================
+Metric 1: accuracy
+========================================================================================
+Runtime seconds: 9.605170
+Evaluations: 10
+Best validation score (accuracy): 0.596875
+Best test score (accuracy): 0.571875
+Best validation accuracy: 0.596875
+Best test accuracy: 0.571875
+Best point: [('outlier_cleaner', {'method': 'ZS', 'param': 2.0}), ('kbins', 20)]
+RF hit-rate: 0/0 (0.000000)
+
+Evaluated Points History
+rank,stage,score,metric_name,val_score,test_score,val_acc,test_acc,point
+1,init,0.590625,accuracy,0.590625,0.587500,0.590625,0.587500,[('outlier_cleaner', {'method': 'ZS', 'param': 1.5}), ('kbins', 20)]
+2,init,0.553125,accuracy,0.553125,0.550000,0.553125,0.550000,[('outlier_cleaner', {'method': 'ZS', 'param': 1.5}), ('kbins', 11)]
+3,init,0.575000,accuracy,0.575000,0.584375,0.575000,0.584375,[('outlier_cleaner', {'method': 'ZS', 'param': 4.0}), ('kbins', 20)]
+4,init,0.546875,accuracy,0.546875,0.546875,0.546875,0.546875,[('outlier_cleaner', {'method': 'ZS', 'param': 3.0}), ('kbins', 2)]
+5,init,0.531250,accuracy,0.531250,0.531250,0.531250,0.531250,[('outlier_cleaner', {'method': 'ZS', 'param': 1.5}), ('kbins', 2)]
+6,init,0.540625,accuracy,0.540625,0.531250,0.540625,0.531250,[('outlier_cleaner', {'method': 'ZS', 'param': 1.75}), ('kbins', 2)]
+7,refine,0.565625,accuracy,0.565625,0.537500,0.565625,0.537500,[('outlier_cleaner', {'method': 'ZS', 'param': 2.25}), ('kbins', 11)]
+8,refine,0.596875,accuracy,0.596875,0.571875,0.596875,0.571875,[('outlier_cleaner', {'method': 'ZS', 'param': 2.0}), ('kbins', 20)]
+9,refine,0.571875,accuracy,0.571875,0.543750,0.571875,0.543750,[('outlier_cleaner', {'method': 'ZS', 'param': 1.75}), ('kbins', 11)]
+10,refine,0.571875,accuracy,0.571875,0.531250,0.571875,0.531250,[('outlier_cleaner', {'method': 'ZS', 'param': 3.0}), ('kbins', 11)]
+
+Guided RF Suggestion Log
+round_path,round_depth,method,rank,assigned_cluster,assigned_distance,is_good_hit,score,was_new_evaluation,point

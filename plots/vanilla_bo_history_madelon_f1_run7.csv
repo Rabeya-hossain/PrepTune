@@ -1,0 +1,11 @@
+stage,score,metric_name,val_score,test_score,val_acc,test_acc,point
+init,0.621622,f1,0.621622,0.670757,0.623077,0.690385,"[('outlier_cleaner', {'method': 'ZS', 'param': 1.5}), ('feature_selection', 455), ('scaler', 'standard')]"
+init,0.699620,f1,0.699620,0.686047,0.696154,0.688462,"[('outlier_cleaner', {'method': 'ZS', 'param': 2.0}), ('feature_selection', 455), ('scaler', 'standard')]"
+init,0.711027,f1,0.711027,0.746615,0.707692,0.748077,"[('outlier_cleaner', {'method': 'ZS', 'param': 2.25}), ('feature_selection', 105), ('scaler', 'standard')]"
+init,0.740602,f1,0.740602,0.733840,0.734615,0.730769,"[('outlier_cleaner', {'method': 'ZS', 'param': 3.0}), ('feature_selection', 105), ('scaler', 'standard')]"
+vanilla_bo,0.664062,f1,0.664062,0.679764,0.669231,0.686538,"[('outlier_cleaner', {'method': 'ZS', 'param': 3.0}), ('feature_selection', 475), ('scaler', 'minmax')]"
+vanilla_bo,0.691262,f1,0.691262,0.670565,0.694231,0.675000,"[('outlier_cleaner', {'method': 'ZS', 'param': 1.5}), ('feature_selection', 5), ('scaler', 'minmax')]"
+vanilla_bo,0.687379,f1,0.687379,0.667961,0.690385,0.671154,"[('outlier_cleaner', {'method': 'ZS', 'param': 1.5}), ('feature_selection', 5), ('scaler', 'standard')]"
+vanilla_bo,0.686160,f1,0.686160,0.671845,0.690385,0.675000,"[('outlier_cleaner', {'method': 'ZS', 'param': 1.5}), ('feature_selection', 5), ('scaler', 'robust')]"
+vanilla_bo,0.782946,f1,0.782946,0.749529,0.784615,0.744231,"[('outlier_cleaner', {'method': 'ZS', 'param': 1.5}), ('feature_selection', 15), ('scaler', 'standard')]"
+vanilla_bo,0.775194,f1,0.775194,0.749529,0.776923,0.744231,"[('outlier_cleaner', {'method': 'ZS', 'param': 1.5}), ('feature_selection', 15), ('scaler', 'minmax')]"

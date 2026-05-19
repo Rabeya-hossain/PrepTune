@@ -1,2 +1,0 @@
-stage,score,metric_name,val_score,test_score,val_acc,test_acc,point
-init,0.833516,accuracy,0.833516,0.828039,0.833516,0.828039,"[('imputation', 'median'), ('randomtreesembedding', 300), ('variancethreshold', 0.0), ('pca', 100), ('scaler', 'robust')]"

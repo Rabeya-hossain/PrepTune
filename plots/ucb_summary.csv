@@ -1,2 +1,2 @@
 dataset,tag,metric_name,best_val_score,best_test_score,best_val_acc,best_test_acc,best_score,evaluations,best_point,runs,seeds,best_test_acc_std,runtime_seconds,avg_runtime_seconds
-/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/data/madelon/data.csv,madelon,accuracy,0.8173076923076923,0.7903846153846154,0.8173076923076923,0.7903846153846154,0.8173076923076923,10,"[('feature_selection', 15), ('outlier_cleaner', {'method': 'ZS', 'param': 1.75}), ('scaler', 'minmax')]",1,[42],0.0,,
+/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/data/winequality/data.csv,winequality,accuracy,0.5875,0.546875,0.5875,0.546875,0.5875,9,"[('kbins', 5)]",1,[42],0.0,,

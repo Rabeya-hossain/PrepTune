@@ -1,0 +1,203 @@
+{
+  "stats": {
+    "submitted": 10,
+    "finished": 10,
+    "running": 0
+  },
+  "data": [
+    {
+      "config_id": 1,
+      "instance": null,
+      "seed": 1277437455,
+      "budget": null,
+      "cost": 0.7081081081081081,
+      "time": 2.324157238006592,
+      "cpu_time": 1.2229033889999998,
+      "status": 1,
+      "starttime": 1779160780.7080722,
+      "endtime": 1779160783.0329714,
+      "additional_info": {}
+    },
+    {
+      "config_id": 2,
+      "instance": null,
+      "seed": 1277437455,
+      "budget": null,
+      "cost": 0.6514522821576764,
+      "time": 0.017457246780395508,
+      "cpu_time": 0.017361543999999896,
+      "status": 1,
+      "starttime": 1779160783.0515225,
+      "endtime": 1779160783.0696256,
+      "additional_info": {}
+    },
+    {
+      "config_id": 3,
+      "instance": null,
+      "seed": 1277437455,
+      "budget": null,
+      "cost": 0.5833333333333333,
+      "time": 0.015114784240722656,
+      "cpu_time": 0.015039269999999938,
+      "status": 1,
+      "starttime": 1779160783.3377848,
+      "endtime": 1779160783.3535032,
+      "additional_info": {}
+    },
+    {
+      "config_id": 4,
+      "instance": null,
+      "seed": 1277437455,
+      "budget": null,
+      "cost": 0.5238095238095238,
+      "time": 0.013983964920043945,
+      "cpu_time": 0.01389541300000019,
+      "status": 1,
+      "starttime": 1779160783.3758316,
+      "endtime": 1779160783.3903947,
+      "additional_info": {}
+    },
+    {
+      "config_id": 5,
+      "instance": null,
+      "seed": 1277437455,
+      "budget": null,
+      "cost": 0.6371681415929203,
+      "time": 0.01522684097290039,
+      "cpu_time": 0.01513589400000015,
+      "status": 1,
+      "starttime": 1779160783.4054854,
+      "endtime": 1779160783.4212885,
+      "additional_info": {}
+    },
+    {
+      "config_id": 6,
+      "instance": null,
+      "seed": 1277437455,
+      "budget": null,
+      "cost": 0.5411764705882354,
+      "time": 0.013461828231811523,
+      "cpu_time": 0.013383604000000382,
+      "status": 1,
+      "starttime": 1779160783.4344842,
+      "endtime": 1779160783.4485118,
+      "additional_info": {}
+    },
+    {
+      "config_id": 7,
+      "instance": null,
+      "seed": 1277437455,
+      "budget": null,
+      "cost": 0.6571428571428571,
+      "time": 0.015323400497436523,
+      "cpu_time": 0.015237912999999992,
+      "status": 1,
+      "starttime": 1779160783.4629524,
+      "endtime": 1779160783.4788506,
+      "additional_info": {}
+    },
+    {
+      "config_id": 8,
+      "instance": null,
+      "seed": 1277437455,
+      "budget": null,
+      "cost": 0.5494505494505495,
+      "time": 0.013993978500366211,
+      "cpu_time": 0.01390162100000003,
+      "status": 1,
+      "starttime": 1779160783.4964929,
+      "endtime": 1779160783.5110652,
+      "additional_info": {}
+    },
+    {
+      "config_id": 9,
+      "instance": null,
+      "seed": 1277437455,
+      "budget": null,
+      "cost": 0.5209580838323353,
+      "time": 0.015909910202026367,
+      "cpu_time": 0.01581361800000014,
+      "status": 1,
+      "starttime": 1779160783.5316315,
+      "endtime": 1779160783.5481153,
+      "additional_info": {}
+    },
+    {
+      "config_id": 10,
+      "instance": null,
+      "seed": 1277437455,
+      "budget": null,
+      "cost": 0.6306306306306306,
+      "time": 0.015427827835083008,
+      "cpu_time": 0.015317474000000164,
+      "status": 1,
+      "starttime": 1779160783.5699487,
+      "endtime": 1779160783.5859404,
+      "additional_info": {}
+    }
+  ],
+  "configs": {
+    "1": {
+      "x0_smote": "{'sampling_strategy': 0.2}",
+      "x1_kbins": "2",
+      "x2_scaler": "'standard'"
+    },
+    "2": {
+      "x0_smote": "{'sampling_strategy': 0.7999999999999999}",
+      "x1_kbins": "26",
+      "x2_scaler": "'maxabs'"
+    },
+    "3": {
+      "x0_smote": "{'sampling_strategy': 0.5}",
+      "x1_kbins": "8",
+      "x2_scaler": "'maxabs'"
+    },
+    "4": {
+      "x0_smote": "{'sampling_strategy': 0.4}",
+      "x1_kbins": "26",
+      "x2_scaler": "'maxabs'"
+    },
+    "5": {
+      "x0_smote": "{'sampling_strategy': 0.7}",
+      "x1_kbins": "8",
+      "x2_scaler": "'maxabs'"
+    },
+    "6": {
+      "x0_smote": "{'sampling_strategy': 0.4}",
+      "x1_kbins": "11",
+      "x2_scaler": "'maxabs'"
+    },
+    "7": {
+      "x0_smote": "{'sampling_strategy': 0.7999999999999999}",
+      "x1_kbins": "8",
+      "x2_scaler": "'maxabs'"
+    },
+    "8": {
+      "x0_smote": "{'sampling_strategy': 0.5}",
+      "x1_kbins": "26",
+      "x2_scaler": "'maxabs'"
+    },
+    "9": {
+      "x0_smote": "{'sampling_strategy': 0.4}",
+      "x1_kbins": "29",
+      "x2_scaler": "'robust'"
+    },
+    "10": {
+      "x0_smote": "{'sampling_strategy': 0.7}",
+      "x1_kbins": "11",
+      "x2_scaler": "'maxabs'"
+    }
+  },
+  "config_origins": {
+    "1": "Initial Design: Sobol",
+    "2": "Initial Design: Sobol",
+    "3": "Acquisition Function Maximizer: Local Search",
+    "4": "Acquisition Function Maximizer: Local Search",
+    "5": "Acquisition Function Maximizer: Local Search",
+    "6": "Acquisition Function Maximizer: Local Search",
+    "7": "Acquisition Function Maximizer: Local Search",
+    "8": "Acquisition Function Maximizer: Local Search",
+    "9": "Random Search",
+    "10": "Acquisition Function Maximizer: Local Search"
+  }
+}

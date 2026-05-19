@@ -1,0 +1,11 @@
+stage,score,metric_name,val_score,test_score,val_acc,test_acc,point
+init,0.973178,accuracy,0.973178,0.970943,0.973178,0.970943,"[('smote', {'sampling_strategy': 0.25}), ('kbins', 20), ('scaler', 'standard')]"
+init,0.958873,accuracy,0.958873,0.957085,0.958873,0.957085,"[('smote', {'sampling_strategy': 0.35}), ('kbins', 5), ('scaler', 'robust')]"
+init,0.945910,accuracy,0.945910,0.945016,0.945910,0.945016,"[('smote', {'sampling_strategy': 0.6}), ('kbins', 11), ('scaler', 'minmax')]"
+init,0.907912,accuracy,0.907912,0.909700,0.907912,0.909700,"[('smote', {'sampling_strategy': 0.9500000000000003}), ('kbins', 23), ('scaler', 'maxabs')]"
+vanilla_bo,0.976755,accuracy,0.976755,0.976755,0.976755,0.976755,"[('smote', {'sampling_strategy': 0.05}), ('kbins', 2), ('scaler', 'standard')]"
+vanilla_bo,0.984354,accuracy,0.984354,0.984801,0.984354,0.984801,"[('smote', {'sampling_strategy': 0.05}), ('kbins', 29), ('scaler', 'maxabs')]"
+vanilla_bo,0.984354,accuracy,0.984354,0.980778,0.984354,0.980778,"[('smote', {'sampling_strategy': 0.1}), ('kbins', 29), ('scaler', 'maxabs')]"
+vanilla_bo,0.962450,accuracy,0.962450,0.957979,0.962450,0.957979,"[('smote', {'sampling_strategy': 0.39999999999999997}), ('kbins', 29), ('scaler', 'maxabs')]"
+vanilla_bo,0.940098,accuracy,0.940098,0.935628,0.940098,0.935628,"[('smote', {'sampling_strategy': 0.15000000000000002}), ('kbins', 2), ('scaler', 'standard')]"
+vanilla_bo,0.978990,accuracy,0.978990,0.978990,0.978990,0.978990,"[('smote', {'sampling_strategy': 0.15000000000000002}), ('kbins', 29), ('scaler', 'standard')]"

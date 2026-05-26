@@ -113,7 +113,7 @@ def _resolve_dataset_config_path(dataset_name: str) -> Path:
         candidates.extend([p, (REPO_ROOT / p).resolve()])
     candidates.extend([
         Path("data") / name / "info.json",
-        (REPO_ROOT / "data" / name / "info.json").resolve(),
+        (REPO_ROOT /"data" / name / "info.json").resolve(),
     ])
 
     for candidate in candidates:
@@ -493,7 +493,7 @@ def _run_ucb_for_dataset(dataset_run, evaluator, *, random_state, budget, ucb_kw
     filter_result = filter_search_space_by_adjacent_sensitivity(
         dataset_run["search_space"], evaluator,
         random_state=random_state,
-        emd_threshold=0.1,
+        emd_threshold=0.05,
         beam_width=ucb_kwargs["beam_width"],
         materialization_budget=sensitivity_budget,
     )

@@ -1,0 +1,11 @@
+stage,score,metric_name,val_score,test_score,val_acc,test_acc,point
+init,0.315789,f1,0.315789,0.421053,0.956229,0.962963,"[('smote', {'sampling_strategy': 0.1}), ('scaler', 'robust')]"
+init,0.240000,f1,0.240000,0.307692,0.872054,0.878788,"[('smote', {'sampling_strategy': 0.7000000000000001}), ('scaler', 'minmax')]"
+init,0.276923,f1,0.276923,0.246154,0.841751,0.835017,"[('smote', {'sampling_strategy': 0.9500000000000003}), ('scaler', 'standard')]"
+init,0.416667,f1,0.416667,0.357143,0.952862,0.939394,"[('smote', {'sampling_strategy': 0.15000000000000002}), ('scaler', 'robust')]"
+bo,0.235294,f1,0.235294,0.333333,0.956229,0.959596,"[('smote', {'sampling_strategy': 0.15000000000000002}), ('scaler', 'maxabs')]"
+bo,0.344828,f1,0.344828,0.312500,0.936027,0.925926,"[('smote', {'sampling_strategy': 0.2}), ('scaler', 'robust')]"
+bo,0.303030,f1,0.303030,0.333333,0.922559,0.919192,"[('smote', {'sampling_strategy': 0.25}), ('scaler', 'robust')]"
+bo,0.200000,f1,0.200000,0.400000,0.946128,0.959596,"[('smote', {'sampling_strategy': 0.15000000000000002}), ('scaler', 'minmax')]"
+bo,0.285714,f1,0.285714,0.307692,0.915825,0.909091,"[('smote', {'sampling_strategy': 0.3}), ('scaler', 'robust')]"
+bo,0.400000,f1,0.400000,0.344828,0.949495,0.936027,"[('smote', {'sampling_strategy': 0.15000000000000002}), ('scaler', 'standard')]"

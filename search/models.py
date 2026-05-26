@@ -64,7 +64,8 @@ def _metric_score(y_true, y_pred, metric_name: str) -> float:
             raise ValueError("AUC is currently supported only for binary classification datasets.")
         return float(roc_auc_score(y_true, y_pred))
     if metric_name == "f1":
-        return float(f1_score(y_true, y_pred, zero_division=0))
+        average = "binary" if len(np.unique(y_true)) <= 2 else "macro"
+        return float(f1_score(y_true, y_pred, average=average))
     if metric_name == "f1_macro":
         return float(f1_score(y_true, y_pred, average="macro", zero_division=0))
     if metric_name == "f1_weighted":

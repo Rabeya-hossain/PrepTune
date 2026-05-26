@@ -1,0 +1,47 @@
+Dataset: /uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/baselines/DiffPrep/data/ada_prior/data.csv
+Name: ada_prior
+Method: guided_ucb
+Metrics: accuracy
+
+
+========================================================================================
+Metric 1: accuracy
+========================================================================================
+Runtime seconds: 314.424652
+Evaluations: 10
+Best validation score (accuracy): 0.822563
+Best test score (accuracy): 0.830230
+Best validation accuracy: 0.822563
+Best test accuracy: 0.830230
+Best point: [('imputation', 'median'), ('randomtreesembedding', 250), ('feature_selection', 90), ('scaler', 'NQT')]
+RF hit-rate: 14/14 (1.000000)
+
+Evaluated Points History
+rank,stage,score,metric_name,val_score,test_score,val_acc,test_acc,point
+1,init,0.813801,accuracy,0.813801,0.837897,0.813801,0.837897,[('imputation', 'median'), ('randomtreesembedding', 250), ('feature_selection', 80), ('scaler', 'MM')]
+2,init,0.819277,accuracy,0.819277,0.833516,0.819277,0.833516,[('imputation', 'median'), ('randomtreesembedding', 150), ('feature_selection', 240), ('scaler', 'ZS')]
+3,init,0.808324,accuracy,0.808324,0.824754,0.808324,0.824754,[('imputation', 'median'), ('randomtreesembedding', 150), ('feature_selection', 40), ('scaler', 'ZS')]
+4,init,0.822563,accuracy,0.822563,0.830230,0.822563,0.830230,[('imputation', 'median'), ('randomtreesembedding', 250), ('feature_selection', 90), ('scaler', 'NQT')]
+5,init,0.807229,accuracy,0.807229,0.823658,0.807229,0.823658,[('imputation', 'median'), ('randomtreesembedding', 200), ('feature_selection', 380), ('scaler', 'NQT')]
+6,init,0.808324,accuracy,0.808324,0.821468,0.808324,0.821468,[('imputation', 'median'), ('randomtreesembedding', 50), ('feature_selection', 40), ('scaler', 'NQT')]
+7,refine,0.800657,accuracy,0.800657,0.812705,0.800657,0.812705,[('imputation', 'median'), ('randomtreesembedding', 150), ('feature_selection', 30), ('scaler', 'ZS')]
+8,refine,0.801752,accuracy,0.801752,0.812705,0.801752,0.812705,[('imputation', 'median'), ('randomtreesembedding', 250), ('feature_selection', 30), ('scaler', 'RS')]
+9,refine,0.808324,accuracy,0.808324,0.821468,0.808324,0.821468,[('imputation', 'median'), ('randomtreesembedding', 50), ('feature_selection', 40), ('scaler', 'ZS')]
+10,refine,0.803943,accuracy,0.803943,0.824754,0.803943,0.824754,[('imputation', 'median'), ('randomtreesembedding', 150), ('feature_selection', 500), ('scaler', 'ZS')]
+
+Guided RF Suggestion Log
+round_path,round_depth,method,rank,assigned_cluster,assigned_distance,is_good_hit,score,was_new_evaluation,point
+root,0,rf,1,0,0.244129,1,nan,0,[('imputation', 'median'), ('randomtreesembedding', 150), ('feature_selection', 80), ('scaler', 'ZS')]
+root,0,rf,2,0,0.224422,1,nan,0,[('imputation', 'median'), ('randomtreesembedding', 150), ('feature_selection', 80), ('scaler', 'RS')]
+root,0,rf,3,0,0.225708,1,nan,0,[('imputation', 'median'), ('randomtreesembedding', 150), ('feature_selection', 70), ('scaler', 'RS')]
+root,0,rf,4,0,0.227074,1,nan,0,[('imputation', 'median'), ('randomtreesembedding', 150), ('feature_selection', 70), ('scaler', 'ZS')]
+root,0,rf,5,0,0.214590,1,nan,0,[('imputation', 'median'), ('randomtreesembedding', 150), ('feature_selection', 20), ('scaler', 'ZS')]
+root,0,rf,6,0,0.241254,1,nan,0,[('imputation', 'median'), ('randomtreesembedding', 150), ('feature_selection', 30), ('scaler', 'RS')]
+root,0,rf,7,0,0.198400,1,nan,0,[('imputation', 'median'), ('randomtreesembedding', 150), ('feature_selection', 30), ('scaler', 'ZS')]
+root,0,rf,8,0,0.236863,1,nan,0,[('imputation', 'median'), ('randomtreesembedding', 150), ('feature_selection', 40), ('scaler', 'RS')]
+root.0,1,rf,1,0,0.415333,1,nan,0,[('imputation', 'median'), ('randomtreesembedding', 150), ('feature_selection', 190), ('scaler', 'ZS')]
+root.0,1,rf,2,0,0.331413,1,nan,0,[('imputation', 'median'), ('randomtreesembedding', 150), ('feature_selection', 150), ('scaler', 'ZS')]
+root.0,1,rf,3,0,0.123220,1,nan,0,[('imputation', 'median'), ('randomtreesembedding', 150), ('feature_selection', 170), ('scaler', 'ZS')]
+root.0,1,rf,4,0,0.265382,1,nan,0,[('imputation', 'median'), ('randomtreesembedding', 150), ('feature_selection', 230), ('scaler', 'ZS')]
+root.0,1,rf,5,0,0.093243,1,nan,0,[('imputation', 'median'), ('randomtreesembedding', 150), ('feature_selection', 140), ('scaler', 'ZS')]
+root.0,1,rf,6,0,0.472227,1,nan,0,[('imputation', 'median'), ('randomtreesembedding', 150), ('feature_selection', 500), ('scaler', 'ZS')]

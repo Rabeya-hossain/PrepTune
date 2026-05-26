@@ -26,7 +26,7 @@ def load_and_prepare(
     return_feature_parts=False,
     cat_imputation="mode",
     cat_encoding="onehot",
-    max_missing_ratio=1.0,
+    max_missing_ratio=0.9,
 ):
     if not str(path).endswith(".csv"):
         raise ValueError(f"Only CSV datasets are supported. Got: {path}")

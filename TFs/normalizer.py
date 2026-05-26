@@ -1,6 +1,13 @@
 from __future__ import annotations
 
-from sklearn.preprocessing import MaxAbsScaler, MinMaxScaler, RobustScaler, StandardScaler
+from sklearn.preprocessing import (
+    MaxAbsScaler,
+    MinMaxScaler,
+    PowerTransformer,
+    QuantileTransformer,
+    RobustScaler,
+    StandardScaler,
+)
 
 from .base import BaseTF
 
@@ -19,6 +26,20 @@ class StandardScalerTF(BaseTF):
             "ma": "MA",
             "robust": "RS",
             "rs": "RS",
+            "power": "PT",
+            "powertransformer": "PT",
+            "power_transformer": "PT",
+            "pt": "PT",
+            "quantile": "QT",
+            "quantiletransformer": "QT",
+            "quantile_transformer": "QT",
+            "qt": "QT",
+            "uniformquantile": "QT",
+            "uniform_quantile": "QT",
+            "uqt": "QT",
+            "normalquantile": "NQT",
+            "normal_quantile": "NQT",
+            "nqt": "NQT",
         }
         key = str(method).strip().lower()
         self.method = aliases.get(key, str(method).strip().upper())
@@ -30,6 +51,12 @@ class StandardScalerTF(BaseTF):
             self.scaler = MaxAbsScaler()
         elif self.method == "RS":
             self.scaler = RobustScaler()
+        elif self.method == "PT":
+            self.scaler = PowerTransformer()
+        elif self.method == "QT":
+            self.scaler = QuantileTransformer(random_state=42)
+        elif self.method == "NQT":
+            self.scaler = QuantileTransformer(output_distribution="normal", random_state=42)
         else:
             raise ValueError(f"Invalid normalization method: {self.method}")
 

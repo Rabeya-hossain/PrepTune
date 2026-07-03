@@ -17,6 +17,12 @@ from HPO_feb.TFs import (
     StandardScalerTF,
     VarianceThresholdTF,
     ZScoreOutlierTF,
+    NystroemTF,
+    RBFSamplerTF,
+    WoEBinningTF,
+    PolyAppendTF,
+    SkewLogTF,
+    HardWinsorTF,
 )
 from .pipeline import Pipeline
 
@@ -40,6 +46,20 @@ TF_REGISTRY = {
     "randomtrees": RandomTreesEmbeddingTF,
     "variancethreshold": VarianceThresholdTF,
     "variance_threshold": VarianceThresholdTF,
+    "nystroem": NystroemTF,
+    "rbf_sampler": RBFSamplerTF,
+    "rbfsampler": RBFSamplerTF,
+    "woe": WoEBinningTF,
+    "woe_binning": WoEBinningTF,
+    "supervised_woe": WoEBinningTF,
+    "poly_append": PolyAppendTF,
+    "polyappend": PolyAppendTF,
+    "skewlog": SkewLogTF,
+    "skew_log": SkewLogTF,
+    "signed_log": SkewLogTF,
+    "hard_winsor": HardWinsorTF,
+    "winsor": HardWinsorTF,
+    "hardwinsor": HardWinsorTF,
 }
 
 
@@ -141,14 +161,66 @@ def _build_tf(name: str, param=None, extra: Dict[str, Any] | None = None):
                 min_samples_leaf=param.get("min_samples_leaf", 1),
                 random_state=param.get("random_state", extra.get("random_state", 42)),
                 sparse_output=param.get("sparse_output", False),
+                concat_original=param.get("concat_original", False),
             )
         if param is None:
             return cls(random_state=extra.get("random_state", 42))
         return cls(n_estimators=param, random_state=extra.get("random_state", 42))
+    if name in {"woe", "woe_binning", "supervised_woe"}:
+        if isinstance(param, dict):
+            return cls(
+                n_bins=param.get("n_bins", 10),
+                smoothing=param.get("smoothing", 0.5),
+                strategy=param.get("strategy", "quantile"),
+                clip=param.get("clip"),
+                keep_original=param.get("keep_original", False),
+            )
+        if param is None:
+            return cls()
+        return cls(n_bins=param)
+    if name in {"skewlog", "skew_log", "signed_log"}:
+        if isinstance(param, dict):
+            return cls(
+                skew_threshold=param.get("skew_threshold", param.get("threshold", 1.0)),
+                min_unique=param.get("min_unique", 12),
+            )
+        if param is None:
+            return cls()
+        return cls(skew_threshold=param)
+    if name in {"hard_winsor", "winsor", "hardwinsor"}:
+        if isinstance(param, dict):
+            return cls(q=param.get("q", param.get("threshold", 0.05)),
+                       min_unique=param.get("min_unique", 12))
+        if param is None:
+            return cls()
+        return cls(q=param)
+    if name in {"poly_append", "polyappend"}:
+        if isinstance(param, dict):
+            return cls(
+                degree=param.get("degree", 2),
+                top_k=param.get("top_k", 20),
+                interaction_only=param.get("interaction_only", False),
+            )
+        if param is None:
+            return cls()
+        return cls(degree=param)
     if name in {"variancethreshold", "variance_threshold"}:
         if isinstance(param, dict):
             return cls(threshold=param.get("threshold", 0.0))
         return cls(threshold=param if param is not None else 0.0)
+    if name in {"nystroem", "rbf_sampler", "rbfsampler"}:
+        if isinstance(param, dict):
+            kw = dict(
+                n_components=param.get("n_components", param.get("n", 200)),
+                gamma=param.get("gamma", "scale"),
+                random_state=param.get("random_state", extra.get("random_state", 42)),
+            )
+            if name == "nystroem":
+                kw["concat_original"] = param.get("concat_original", False)
+            return cls(**kw)
+        if param is None:
+            return cls(random_state=extra.get("random_state", 42))
+        return cls(n_components=param, random_state=extra.get("random_state", 42))
 
     return cls(param)
 

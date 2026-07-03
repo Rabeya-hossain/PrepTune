@@ -255,6 +255,7 @@ def guided_ucb_cluster_search(
     rf_estimators: int = 300,
     rf_max_depth=None,
 ):
+    ucb_c = 0.4
     warnings.filterwarnings("ignore")
 
     rng = np.random.default_rng(random_state)
@@ -447,6 +448,7 @@ def guided_ucb_cluster_search(
     def ucb(mean, n, total):
         if n == 0:
             return float("inf")
+        # print("ucb_c:",ucb_c,"mean:",mean,"n:",n,"total:",total)
         return mean + ucb_c * np.sqrt(np.log(total + 1) / n)
 
     total_evals = 0
@@ -628,7 +630,7 @@ def guided_ucb_cluster_search(
     materialization_remaining = total_materialization_budget
     initial_materialization = min(
         len(all_points),
-        max(int(initial_clusters), int(np.ceil(0.5 * total_materialization_budget))),
+        max(int(initial_clusters), int(np.ceil(0.30 * total_materialization_budget))),
     )
     materialization_remaining -= initial_materialization
     print(

@@ -1,0 +1,7 @@
+stage,score,metric_name,val_score,test_score,val_acc,test_acc,point
+smac3,0.663284,accuracy,0.663284,0.673432,0.663284,0.673432,"[('outlier_cleaner', {'method': 'IQR', 'param': 2.5}), ('feature_selection', 1636), ('scaler', 'standard')]"
+smac3,0.706642,accuracy,0.706642,0.722325,0.706642,0.722325,"[('outlier_cleaner', {'method': 'IQR', 'param': 2.0}), ('feature_selection', 836), ('scaler', 'standard')]"
+smac3,0.652214,accuracy,0.652214,0.678967,0.652214,0.678967,"[('outlier_cleaner', {'method': 'IQR', 'param': 4.0}), ('feature_selection', 1636), ('scaler', 'power')]"
+smac3,0.736162,accuracy,0.736162,0.759225,0.736162,0.759225,"[('outlier_cleaner', {'method': 'IQR', 'param': 5.0}), ('feature_selection', 436), ('scaler', 'maxabs')]"
+smac3,0.687269,accuracy,0.687269,0.702030,0.687269,0.702030,"[('outlier_cleaner', {'method': 'IQR', 'param': 4.5}), ('feature_selection', 1436), ('scaler', 'maxabs')]"
+smac3,0.702030,accuracy,0.702030,0.721402,0.702030,0.721402,"[('outlier_cleaner', {'method': 'IQR', 'param': 3.5}), ('feature_selection', 836), ('scaler', 'standard')]"

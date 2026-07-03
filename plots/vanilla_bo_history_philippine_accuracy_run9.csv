@@ -1,0 +1,7 @@
+stage,score,metric_name,val_score,test_score,val_acc,test_acc,point
+init,0.744644,accuracy,0.744644,0.749786,0.744644,0.749786,"[('scaler', 'minmax'), ('feature_selection', 210), ('woe', {'n_bins': 20, 'keep_original': True})]"
+init,0.738646,accuracy,0.738646,0.733505,0.738646,0.733505,"[('scaler', 'standard'), ('feature_selection', 10), ('woe', {'n_bins': 40, 'keep_original': True})]"
+init,0.743787,accuracy,0.743787,0.753213,0.743787,0.753213,"[('scaler', 'standard'), ('feature_selection', 210), ('woe', {'n_bins': 20, 'keep_original': True})]"
+vanilla_bo,0.739503,accuracy,0.739503,0.745501,0.739503,0.745501,"[('scaler', 'robust'), ('feature_selection', 210), ('woe', {'n_bins': 60, 'keep_original': True})]"
+vanilla_bo,0.736075,accuracy,0.736075,0.751500,0.736075,0.751500,"[('scaler', 'robust'), ('feature_selection', 260), ('woe', {'n_bins': 20, 'keep_original': True})]"
+vanilla_bo,0.751500,accuracy,0.751500,0.757498,0.751500,0.757498,"[('scaler', 'minmax'), ('feature_selection', 160), ('woe', {'n_bins': 60, 'keep_original': True})]"

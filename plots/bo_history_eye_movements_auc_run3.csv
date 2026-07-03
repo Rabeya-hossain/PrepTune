@@ -1,0 +1,11 @@
+stage,score,metric_name,val_score,test_score,val_acc,test_acc,point
+init,0.703916,auc,0.703916,0.700819,0.515775,0.509598,"[('quantile', 4), ('scaler', 'standard')]"
+init,0.718704,auc,0.718704,0.713176,0.524005,0.508227,"[('quantile', 7), ('scaler', 'robust')]"
+init,0.716947,auc,0.716947,0.715493,0.523548,0.518282,"[('quantile', 9), ('scaler', 'robust')]"
+init,0.716442,auc,0.716442,0.715314,0.522176,0.514625,"[('quantile', 14), ('scaler', 'robust')]"
+bo,0.712948,auc,0.712948,0.710791,0.518976,0.519196,"[('quantile', 6), ('scaler', 'robust')]"
+bo,0.717972,auc,0.717972,0.712257,0.531779,0.513254,"[('quantile', 8), ('scaler', 'robust')]"
+bo,0.718082,auc,0.718082,0.712240,0.530864,0.512797,"[('quantile', 8), ('scaler', 'standard')]"
+bo,0.718685,auc,0.718685,0.713133,0.524920,0.509141,"[('quantile', 7), ('scaler', 'standard')]"
+bo,0.717112,auc,0.717112,0.715721,0.521719,0.517824,"[('quantile', 9), ('scaler', 'standard')]"
+bo,0.716679,auc,0.716679,0.713131,0.518976,0.510512,"[('quantile', 10), ('scaler', 'standard')]"

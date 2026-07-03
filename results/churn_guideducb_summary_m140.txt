@@ -1,0 +1,28 @@
+Dataset: /uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/data/churn/data.csv
+Name: churn
+Method: guided_ucb
+Materialization budget: 140
+Metrics: accuracy
+
+
+========================================================================================
+Metric 1: accuracy
+========================================================================================
+Runtime seconds: 29.867380
+Evaluations: 4
+Best validation score (accuracy): 0.916000
+Best test score (accuracy): 0.923000
+Best validation accuracy: 0.916000
+Best test accuracy: 0.923000
+Best point: [('feature_selection', 18), ('scaler', 'standard'), ('poly_append', {'degree': 2, 'top_k': 15, 'interaction_only': True}), ('scaler', 'standard')]
+RF hit-rate: 0/0 (0.000000)
+
+Evaluated Points History
+rank,stage,score,metric_name,val_score,test_score,val_acc,test_acc,point
+1,init,0.903000,accuracy,0.903000,0.903000,0.903000,0.903000,[('feature_selection', 15), ('scaler', 'quantile'), ('poly_append', {'degree': 2, 'top_k': 15, 'interaction_only': True}), ('scaler', 'standard')]
+2,init,0.901000,accuracy,0.901000,0.902000,0.901000,0.902000,[('feature_selection', 18), ('scaler', 'quantile'), ('poly_append', {'degree': 2, 'top_k': 15, 'interaction_only': True}), ('scaler', 'standard')]
+3,init,0.915000,accuracy,0.915000,0.922000,0.915000,0.922000,[('feature_selection', 15), ('scaler', 'standard'), ('poly_append', {'degree': 2, 'top_k': 15, 'interaction_only': True}), ('scaler', 'standard')]
+4,init,0.916000,accuracy,0.916000,0.923000,0.916000,0.923000,[('feature_selection', 18), ('scaler', 'standard'), ('poly_append', {'degree': 2, 'top_k': 15, 'interaction_only': True}), ('scaler', 'standard')]
+
+Guided RF Suggestion Log
+round_path,round_depth,method,rank,assigned_cluster,assigned_distance,is_good_hit,score,was_new_evaluation,point

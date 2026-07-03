@@ -1,0 +1,44 @@
+Dataset: /uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/data/gina/data.csv
+Name: gina
+Method: guided_ucb
+Materialization budget: 200
+Metrics: accuracy
+
+
+========================================================================================
+Metric 1: accuracy
+========================================================================================
+Runtime seconds: 42.729974
+Evaluations: 3
+Best validation score (accuracy): 0.874640
+Best test score (accuracy): 0.857349
+Best validation accuracy: 0.874640
+Best test accuracy: 0.857349
+Best point: [('feature_selection', 50), ('scaler', 'robust'), ('poly_append', {'degree': 2, 'top_k': 15, 'interaction_only': False})]
+RF hit-rate: 17/17 (1.000000)
+
+Evaluated Points History
+rank,stage,score,metric_name,val_score,test_score,val_acc,test_acc,point
+1,init,0.841499,accuracy,0.841499,0.831412,0.841499,0.831412,[('feature_selection', 26), ('scaler', 'standard'), ('poly_append', {'degree': 2, 'top_k': 15, 'interaction_only': True})]
+2,init,0.874640,accuracy,0.874640,0.857349,0.874640,0.857349,[('feature_selection', 50), ('scaler', 'robust'), ('poly_append', {'degree': 2, 'top_k': 15, 'interaction_only': False})]
+3,init,0.815562,accuracy,0.815562,0.842939,0.815562,0.842939,[('feature_selection', 38), ('scaler', 'robust'), ('poly_append', {'degree': 2, 'top_k': 25, 'interaction_only': True})]
+
+Guided RF Suggestion Log
+round_path,round_depth,method,rank,assigned_cluster,assigned_distance,is_good_hit,score,was_new_evaluation,point
+root,0,rf,1,0,8.918922,1,nan,0,[('feature_selection', 338), ('scaler', 'nqt'), ('poly_append', {'degree': 2, 'top_k': 15, 'interaction_only': True})]
+root,0,rf,2,0,9.348534,1,nan,0,[('feature_selection', 338), ('scaler', 'nqt'), ('poly_append', {'degree': 2, 'top_k': 15, 'interaction_only': False})]
+root,0,rf,3,0,2.699327,1,nan,0,[('feature_selection', 338), ('scaler', 'nqt'), ('poly_append', {'degree': 1, 'top_k': 15, 'interaction_only': True})]
+root,0,rf,4,0,2.243377,1,nan,0,[('feature_selection', 230), ('scaler', 'nqt'), ('poly_append', {'degree': 1, 'top_k': 15, 'interaction_only': True})]
+root,0,rf,5,0,0.613242,1,nan,0,[('feature_selection', 230), ('scaler', 'standard'), ('poly_append', {'degree': 2, 'top_k': 15, 'interaction_only': False})]
+root,0,rf,6,0,0.640112,1,nan,0,[('feature_selection', 230), ('scaler', 'standard'), ('poly_append', {'degree': 1, 'top_k': 15, 'interaction_only': True})]
+root,0,rf,7,0,0.538886,1,nan,0,[('feature_selection', 338), ('scaler', 'standard'), ('poly_append', {'degree': 1, 'top_k': 15, 'interaction_only': True})]
+root,0,rf,8,0,0.438024,1,nan,0,[('feature_selection', 338), ('scaler', 'standard'), ('poly_append', {'degree': 2, 'top_k': 15, 'interaction_only': True})]
+root,0,rf,9,0,0.413359,1,nan,0,[('feature_selection', 338), ('scaler', 'standard'), ('poly_append', {'degree': 2, 'top_k': 15, 'interaction_only': False})]
+root,0,rf,10,0,0.600873,1,nan,0,[('feature_selection', 230), ('scaler', 'standard'), ('poly_append', {'degree': 2, 'top_k': 15, 'interaction_only': True})]
+root,0,rf,11,0,0.660594,1,nan,0,[('feature_selection', 134), ('scaler', 'standard'), ('poly_append', {'degree': 2, 'top_k': 15, 'interaction_only': True})]
+root,0,rf,12,0,7.851921,1,nan,0,[('feature_selection', 134), ('scaler', 'nqt'), ('poly_append', {'degree': 2, 'top_k': 15, 'interaction_only': True})]
+root,0,rf,13,0,0.746131,1,nan,0,[('feature_selection', 134), ('scaler', 'standard'), ('poly_append', {'degree': 1, 'top_k': 15, 'interaction_only': True})]
+root,0,rf,14,0,0.674389,1,nan,0,[('feature_selection', 134), ('scaler', 'standard'), ('poly_append', {'degree': 2, 'top_k': 15, 'interaction_only': False})]
+root,0,rf,15,0,8.510733,1,nan,0,[('feature_selection', 134), ('scaler', 'nqt'), ('poly_append', {'degree': 2, 'top_k': 15, 'interaction_only': False})]
+root,0,rf,16,0,7.510313,1,nan,0,[('feature_selection', 230), ('scaler', 'nqt'), ('poly_append', {'degree': 2, 'top_k': 15, 'interaction_only': True})]
+root,0,rf,17,0,8.190655,1,nan,0,[('feature_selection', 230), ('scaler', 'nqt'), ('poly_append', {'degree': 2, 'top_k': 15, 'interaction_only': False})]

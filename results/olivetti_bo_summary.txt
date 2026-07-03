@@ -1,0 +1,162 @@
+Dataset: /uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/data/olivetti/data.csv
+Name: olivetti
+Method: bo
+Metrics: accuracy
+
+
+========================================================================================
+Metric 1: accuracy
+========================================================================================
+Runs: 10
+Seeds: [191664963, 1662057957, 1405681631, 942484272, 929893137, 1843824992, 184566854, 1497586438, 432652533, 202244314]
+Average validation score (accuracy): 0.973750
+Average test score (accuracy): 0.961250
+Average validation accuracy: 0.973750
+Average test accuracy: 0.961250
+Average evaluations: 10.00
+Average runtime seconds: 21.962429
+
+Best Result Per Run
+run,seed,runtime_seconds,evaluations,metric_name,best_val_score,best_test_score,best_val_acc,best_test_acc,best_point
+1,191664963,22.861231,10,accuracy,0.962500,0.950000,0.962500,0.950000,[('scaler', 'standard'), ('pca', 0.95)]
+2,1662057957,22.293689,10,accuracy,0.975000,0.962500,0.975000,0.962500,[('scaler', 'maxabs'), ('pca', 0.99)]
+3,1405681631,20.106110,10,accuracy,0.975000,0.962500,0.975000,0.962500,[('scaler', 'maxabs'), ('pca', 0.99)]
+4,942484272,19.151996,10,accuracy,0.975000,0.962500,0.975000,0.962500,[('scaler', 'maxabs'), ('pca', 0.99)]
+5,929893137,20.632515,10,accuracy,0.975000,0.962500,0.975000,0.962500,[('scaler', 'minmax'), ('pca', 0.99)]
+6,1843824992,24.915087,10,accuracy,0.975000,0.962500,0.975000,0.962500,[('scaler', 'nqt'), ('pca', 0.99)]
+7,184566854,23.705764,10,accuracy,0.975000,0.962500,0.975000,0.962500,[('scaler', 'nqt'), ('pca', 0.99)]
+8,1497586438,19.068099,10,accuracy,0.975000,0.962500,0.975000,0.962500,[('scaler', 'maxabs'), ('pca', 0.99)]
+9,432652533,22.130743,10,accuracy,0.975000,0.962500,0.975000,0.962500,[('scaler', 'nqt'), ('pca', 0.99)]
+10,202244314,24.759056,10,accuracy,0.975000,0.962500,0.975000,0.962500,[('scaler', 'maxabs'), ('pca', 0.99)]
+
+Evaluated Points History By Run
+
+Run 1 | seed=191664963
+rank,stage,score,metric_name,val_score,test_score,val_acc,test_acc,point
+1,init,0.962500,accuracy,0.962500,0.950000,0.962500,0.950000,[('scaler', 'standard'), ('pca', 0.95)]
+2,init,0.937500,accuracy,0.937500,0.950000,0.937500,0.950000,[('scaler', 'standard'), ('pca', 0.99)]
+3,init,0.962500,accuracy,0.962500,0.937500,0.962500,0.937500,[('scaler', 'quantile'), ('pca', 0.9)]
+4,init,0.962500,accuracy,0.962500,0.950000,0.962500,0.950000,[('scaler', 'quantile'), ('pca', 0.95)]
+5,bo,0.950000,accuracy,0.950000,0.925000,0.950000,0.925000,[('scaler', 'standard'), ('pca', 0.9)]
+6,bo,0.962500,accuracy,0.962500,0.950000,0.962500,0.950000,[('scaler', 'minmax'), ('pca', 0.95)]
+7,bo,0.937500,accuracy,0.937500,0.950000,0.937500,0.950000,[('scaler', 'maxabs'), ('pca', 0.9)]
+8,bo,0.962500,accuracy,0.962500,0.950000,0.962500,0.950000,[('scaler', 'robust'), ('pca', 0.95)]
+9,bo,0.962500,accuracy,0.962500,0.950000,0.962500,0.950000,[('scaler', 'maxabs'), ('pca', 0.95)]
+10,bo,0.950000,accuracy,0.950000,0.962500,0.950000,0.962500,[('scaler', 'power'), ('pca', 0.95)]
+
+Run 2 | seed=1662057957
+rank,stage,score,metric_name,val_score,test_score,val_acc,test_acc,point
+1,init,0.950000,accuracy,0.950000,0.925000,0.950000,0.925000,[('scaler', 'standard'), ('pca', 0.9)]
+2,init,0.937500,accuracy,0.937500,0.950000,0.937500,0.950000,[('scaler', 'maxabs'), ('pca', 0.9)]
+3,init,0.950000,accuracy,0.950000,0.950000,0.950000,0.950000,[('scaler', 'robust'), ('pca', 0.9)]
+4,init,0.962500,accuracy,0.962500,0.950000,0.962500,0.950000,[('scaler', 'maxabs'), ('pca', 0.95)]
+5,bo,0.975000,accuracy,0.975000,0.962500,0.975000,0.962500,[('scaler', 'maxabs'), ('pca', 0.99)]
+6,bo,0.962500,accuracy,0.962500,0.962500,0.962500,0.962500,[('scaler', 'power'), ('pca', 0.99)]
+7,bo,0.962500,accuracy,0.962500,0.950000,0.962500,0.950000,[('scaler', 'robust'), ('pca', 0.99)]
+8,bo,0.962500,accuracy,0.962500,0.950000,0.962500,0.950000,[('scaler', 'quantile'), ('pca', 0.99)]
+9,bo,0.937500,accuracy,0.937500,0.950000,0.937500,0.950000,[('scaler', 'standard'), ('pca', 0.99)]
+10,bo,0.950000,accuracy,0.950000,0.962500,0.950000,0.962500,[('scaler', 'power'), ('pca', 0.95)]
+
+Run 3 | seed=1405681631
+rank,stage,score,metric_name,val_score,test_score,val_acc,test_acc,point
+1,init,0.962500,accuracy,0.962500,0.950000,0.962500,0.950000,[('scaler', 'minmax'), ('pca', 0.95)]
+2,init,0.962500,accuracy,0.962500,0.950000,0.962500,0.950000,[('scaler', 'standard'), ('pca', 0.95)]
+3,init,0.950000,accuracy,0.950000,0.950000,0.950000,0.950000,[('scaler', 'robust'), ('pca', 0.9)]
+4,init,0.962500,accuracy,0.962500,0.950000,0.962500,0.950000,[('scaler', 'maxabs'), ('pca', 0.95)]
+5,bo,0.975000,accuracy,0.975000,0.962500,0.975000,0.962500,[('scaler', 'maxabs'), ('pca', 0.99)]
+6,bo,0.962500,accuracy,0.962500,0.962500,0.962500,0.962500,[('scaler', 'power'), ('pca', 0.99)]
+7,bo,0.962500,accuracy,0.962500,0.950000,0.962500,0.950000,[('scaler', 'robust'), ('pca', 0.99)]
+8,bo,0.962500,accuracy,0.962500,0.950000,0.962500,0.950000,[('scaler', 'quantile'), ('pca', 0.99)]
+9,bo,0.937500,accuracy,0.937500,0.950000,0.937500,0.950000,[('scaler', 'standard'), ('pca', 0.99)]
+10,bo,0.975000,accuracy,0.975000,0.962500,0.975000,0.962500,[('scaler', 'minmax'), ('pca', 0.99)]
+
+Run 4 | seed=942484272
+rank,stage,score,metric_name,val_score,test_score,val_acc,test_acc,point
+1,init,0.950000,accuracy,0.950000,0.925000,0.950000,0.925000,[('scaler', 'standard'), ('pca', 0.9)]
+2,init,0.950000,accuracy,0.950000,0.950000,0.950000,0.950000,[('scaler', 'robust'), ('pca', 0.9)]
+3,init,0.962500,accuracy,0.962500,0.950000,0.962500,0.950000,[('scaler', 'robust'), ('pca', 0.95)]
+4,init,0.962500,accuracy,0.962500,0.950000,0.962500,0.950000,[('scaler', 'maxabs'), ('pca', 0.95)]
+5,bo,0.962500,accuracy,0.962500,0.950000,0.962500,0.950000,[('scaler', 'robust'), ('pca', 0.99)]
+6,bo,0.937500,accuracy,0.937500,0.950000,0.937500,0.950000,[('scaler', 'standard'), ('pca', 0.99)]
+7,bo,0.975000,accuracy,0.975000,0.962500,0.975000,0.962500,[('scaler', 'maxabs'), ('pca', 0.99)]
+8,bo,0.962500,accuracy,0.962500,0.962500,0.962500,0.962500,[('scaler', 'power'), ('pca', 0.99)]
+9,bo,0.962500,accuracy,0.962500,0.950000,0.962500,0.950000,[('scaler', 'quantile'), ('pca', 0.99)]
+10,bo,0.950000,accuracy,0.950000,0.962500,0.950000,0.962500,[('scaler', 'power'), ('pca', 0.95)]
+
+Run 5 | seed=929893137
+rank,stage,score,metric_name,val_score,test_score,val_acc,test_acc,point
+1,init,0.962500,accuracy,0.962500,0.950000,0.962500,0.950000,[('scaler', 'minmax'), ('pca', 0.95)]
+2,init,0.962500,accuracy,0.962500,0.950000,0.962500,0.950000,[('scaler', 'minmax'), ('pca', 0.9)]
+3,init,0.937500,accuracy,0.937500,0.950000,0.937500,0.950000,[('scaler', 'maxabs'), ('pca', 0.9)]
+4,init,0.950000,accuracy,0.950000,0.962500,0.950000,0.962500,[('scaler', 'power'), ('pca', 0.95)]
+5,bo,0.950000,accuracy,0.950000,0.925000,0.950000,0.925000,[('scaler', 'standard'), ('pca', 0.9)]
+6,bo,0.950000,accuracy,0.950000,0.950000,0.950000,0.950000,[('scaler', 'robust'), ('pca', 0.9)]
+7,bo,0.975000,accuracy,0.975000,0.962500,0.975000,0.962500,[('scaler', 'minmax'), ('pca', 0.99)]
+8,bo,0.937500,accuracy,0.937500,0.950000,0.937500,0.950000,[('scaler', 'standard'), ('pca', 0.99)]
+9,bo,0.962500,accuracy,0.962500,0.950000,0.962500,0.950000,[('scaler', 'robust'), ('pca', 0.99)]
+10,bo,0.975000,accuracy,0.975000,0.962500,0.975000,0.962500,[('scaler', 'maxabs'), ('pca', 0.99)]
+
+Run 6 | seed=1843824992
+rank,stage,score,metric_name,val_score,test_score,val_acc,test_acc,point
+1,init,0.937500,accuracy,0.937500,0.937500,0.937500,0.937500,[('scaler', 'power'), ('pca', 0.9)]
+2,init,0.962500,accuracy,0.962500,0.950000,0.962500,0.950000,[('scaler', 'minmax'), ('pca', 0.9)]
+3,init,0.950000,accuracy,0.950000,0.962500,0.950000,0.962500,[('scaler', 'power'), ('pca', 0.95)]
+4,init,0.962500,accuracy,0.962500,0.950000,0.962500,0.950000,[('scaler', 'quantile'), ('pca', 0.99)]
+5,bo,0.950000,accuracy,0.950000,0.925000,0.950000,0.925000,[('scaler', 'standard'), ('pca', 0.9)]
+6,bo,0.975000,accuracy,0.975000,0.962500,0.975000,0.962500,[('scaler', 'nqt'), ('pca', 0.99)]
+7,bo,0.950000,accuracy,0.950000,0.950000,0.950000,0.950000,[('scaler', 'nqt'), ('pca', 0.9)]
+8,bo,0.975000,accuracy,0.975000,0.962500,0.975000,0.962500,[('scaler', 'maxabs'), ('pca', 0.99)]
+9,bo,0.962500,accuracy,0.962500,0.962500,0.962500,0.962500,[('scaler', 'power'), ('pca', 0.99)]
+10,bo,0.937500,accuracy,0.937500,0.950000,0.937500,0.950000,[('scaler', 'standard'), ('pca', 0.99)]
+
+Run 7 | seed=184566854
+rank,stage,score,metric_name,val_score,test_score,val_acc,test_acc,point
+1,init,0.962500,accuracy,0.962500,0.950000,0.962500,0.950000,[('scaler', 'robust'), ('pca', 0.95)]
+2,init,0.937500,accuracy,0.937500,0.937500,0.937500,0.937500,[('scaler', 'power'), ('pca', 0.9)]
+3,init,0.950000,accuracy,0.950000,0.962500,0.950000,0.962500,[('scaler', 'power'), ('pca', 0.95)]
+4,init,0.962500,accuracy,0.962500,0.950000,0.962500,0.950000,[('scaler', 'quantile'), ('pca', 0.95)]
+5,bo,0.962500,accuracy,0.962500,0.950000,0.962500,0.950000,[('scaler', 'quantile'), ('pca', 0.99)]
+6,bo,0.975000,accuracy,0.975000,0.962500,0.975000,0.962500,[('scaler', 'nqt'), ('pca', 0.99)]
+7,bo,0.962500,accuracy,0.962500,0.950000,0.962500,0.950000,[('scaler', 'nqt'), ('pca', 0.95)]
+8,bo,0.937500,accuracy,0.937500,0.950000,0.937500,0.950000,[('scaler', 'standard'), ('pca', 0.99)]
+9,bo,0.950000,accuracy,0.950000,0.950000,0.950000,0.950000,[('scaler', 'nqt'), ('pca', 0.9)]
+10,bo,0.975000,accuracy,0.975000,0.962500,0.975000,0.962500,[('scaler', 'maxabs'), ('pca', 0.99)]
+
+Run 8 | seed=1497586438
+rank,stage,score,metric_name,val_score,test_score,val_acc,test_acc,point
+1,init,0.937500,accuracy,0.937500,0.950000,0.937500,0.950000,[('scaler', 'maxabs'), ('pca', 0.9)]
+2,init,0.950000,accuracy,0.950000,0.925000,0.950000,0.925000,[('scaler', 'standard'), ('pca', 0.9)]
+3,init,0.937500,accuracy,0.937500,0.950000,0.937500,0.950000,[('scaler', 'standard'), ('pca', 0.99)]
+4,init,0.962500,accuracy,0.962500,0.950000,0.962500,0.950000,[('scaler', 'minmax'), ('pca', 0.95)]
+5,bo,0.962500,accuracy,0.962500,0.950000,0.962500,0.950000,[('scaler', 'robust'), ('pca', 0.95)]
+6,bo,0.962500,accuracy,0.962500,0.950000,0.962500,0.950000,[('scaler', 'maxabs'), ('pca', 0.95)]
+7,bo,0.950000,accuracy,0.950000,0.962500,0.950000,0.962500,[('scaler', 'power'), ('pca', 0.95)]
+8,bo,0.962500,accuracy,0.962500,0.950000,0.962500,0.950000,[('scaler', 'standard'), ('pca', 0.95)]
+9,bo,0.962500,accuracy,0.962500,0.950000,0.962500,0.950000,[('scaler', 'robust'), ('pca', 0.99)]
+10,bo,0.975000,accuracy,0.975000,0.962500,0.975000,0.962500,[('scaler', 'maxabs'), ('pca', 0.99)]
+
+Run 9 | seed=432652533
+rank,stage,score,metric_name,val_score,test_score,val_acc,test_acc,point
+1,init,0.962500,accuracy,0.962500,0.950000,0.962500,0.950000,[('scaler', 'quantile'), ('pca', 0.99)]
+2,init,0.962500,accuracy,0.962500,0.950000,0.962500,0.950000,[('scaler', 'minmax'), ('pca', 0.9)]
+3,init,0.950000,accuracy,0.950000,0.950000,0.950000,0.950000,[('scaler', 'robust'), ('pca', 0.9)]
+4,init,0.937500,accuracy,0.937500,0.937500,0.937500,0.937500,[('scaler', 'power'), ('pca', 0.9)]
+5,bo,0.975000,accuracy,0.975000,0.962500,0.975000,0.962500,[('scaler', 'nqt'), ('pca', 0.99)]
+6,bo,0.950000,accuracy,0.950000,0.950000,0.950000,0.950000,[('scaler', 'nqt'), ('pca', 0.9)]
+7,bo,0.962500,accuracy,0.962500,0.962500,0.962500,0.962500,[('scaler', 'power'), ('pca', 0.99)]
+8,bo,0.975000,accuracy,0.975000,0.962500,0.975000,0.962500,[('scaler', 'maxabs'), ('pca', 0.99)]
+9,bo,0.962500,accuracy,0.962500,0.950000,0.962500,0.950000,[('scaler', 'robust'), ('pca', 0.99)]
+10,bo,0.937500,accuracy,0.937500,0.950000,0.937500,0.950000,[('scaler', 'standard'), ('pca', 0.99)]
+
+Run 10 | seed=202244314
+rank,stage,score,metric_name,val_score,test_score,val_acc,test_acc,point
+1,init,0.962500,accuracy,0.962500,0.950000,0.962500,0.950000,[('scaler', 'robust'), ('pca', 0.99)]
+2,init,0.962500,accuracy,0.962500,0.950000,0.962500,0.950000,[('scaler', 'maxabs'), ('pca', 0.95)]
+3,init,0.962500,accuracy,0.962500,0.937500,0.962500,0.937500,[('scaler', 'quantile'), ('pca', 0.9)]
+4,init,0.962500,accuracy,0.962500,0.950000,0.962500,0.950000,[('scaler', 'standard'), ('pca', 0.95)]
+5,bo,0.950000,accuracy,0.950000,0.925000,0.950000,0.925000,[('scaler', 'standard'), ('pca', 0.9)]
+6,bo,0.937500,accuracy,0.937500,0.950000,0.937500,0.950000,[('scaler', 'maxabs'), ('pca', 0.9)]
+7,bo,0.950000,accuracy,0.950000,0.962500,0.950000,0.962500,[('scaler', 'power'), ('pca', 0.95)]
+8,bo,0.975000,accuracy,0.975000,0.962500,0.975000,0.962500,[('scaler', 'maxabs'), ('pca', 0.99)]
+9,bo,0.962500,accuracy,0.962500,0.950000,0.962500,0.950000,[('scaler', 'quantile'), ('pca', 0.99)]
+10,bo,0.962500,accuracy,0.962500,0.962500,0.962500,0.962500,[('scaler', 'power'), ('pca', 0.99)]

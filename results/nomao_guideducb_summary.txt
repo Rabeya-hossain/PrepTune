@@ -1,0 +1,52 @@
+Dataset: /uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/data/nomao/data.csv
+Name: nomao
+Method: guided_ucb
+Metrics: auc, accuracy
+
+
+========================================================================================
+Metric 1: auc
+========================================================================================
+Runtime seconds: 19.508080
+Evaluations: 5
+Best validation score (auc): 0.961082
+Best test score (auc): 0.961144
+Best validation accuracy: 0.909183
+Best test accuracy: 0.911795
+Best point: [('outlier_cleaner', {'method': 'ZS', 'param': 2.25}), ('kbins', {'n_bins': 10, 'strategy': 'uniform'}), ('scaler', 'robust')]
+RF hit-rate: 0/0 (0.000000)
+
+Evaluated Points History
+rank,stage,score,metric_name,val_score,test_score,val_acc,test_acc,point
+1,init,0.873225,auc,0.873225,0.872811,0.728565,0.730306,[('outlier_cleaner', {'method': 'ZS', 'param': 1.5}), ('kbins', {'n_bins': 2, 'strategy': 'quantile'}), ('scaler', 'robust')]
+2,init,0.956529,auc,0.956529,0.961867,0.892935,0.901059,[('outlier_cleaner', {'method': 'ZS', 'param': 1.5}), ('kbins', {'n_bins': 20, 'strategy': 'uniform'}), ('scaler', 'robust')]
+3,init,0.961082,auc,0.961082,0.961144,0.909183,0.911795,[('outlier_cleaner', {'method': 'ZS', 'param': 2.25}), ('kbins', {'n_bins': 10, 'strategy': 'uniform'}), ('scaler', 'robust')]
+4,init,0.951167,auc,0.951167,0.949109,0.908313,0.909909,[('outlier_cleaner', {'method': 'ZS', 'param': 2.25}), ('kbins', {'n_bins': 20, 'strategy': 'uniform'}), ('scaler', 'robust')]
+5,init,0.960556,auc,0.960556,0.965020,0.917743,0.923981,[('outlier_cleaner', {'method': 'ZS', 'param': 4.0}), ('kbins', {'n_bins': 20, 'strategy': 'uniform'}), ('scaler', 'robust')]
+
+Guided RF Suggestion Log
+round_path,round_depth,method,rank,assigned_cluster,assigned_distance,is_good_hit,score,was_new_evaluation,point
+
+
+========================================================================================
+Metric 2: accuracy
+========================================================================================
+Runtime seconds: 8.859437
+Evaluations: 5
+Best validation score (accuracy): 0.917743
+Best test score (accuracy): 0.923981
+Best validation accuracy: 0.917743
+Best test accuracy: 0.923981
+Best point: [('outlier_cleaner', {'method': 'ZS', 'param': 4.0}), ('kbins', {'n_bins': 20, 'strategy': 'uniform'}), ('scaler', 'robust')]
+RF hit-rate: 0/0 (0.000000)
+
+Evaluated Points History
+rank,stage,score,metric_name,val_score,test_score,val_acc,test_acc,point
+1,init,0.728565,accuracy,0.728565,0.730306,0.728565,0.730306,[('outlier_cleaner', {'method': 'ZS', 'param': 1.5}), ('kbins', {'n_bins': 2, 'strategy': 'quantile'}), ('scaler', 'robust')]
+2,init,0.892935,accuracy,0.892935,0.901059,0.892935,0.901059,[('outlier_cleaner', {'method': 'ZS', 'param': 1.5}), ('kbins', {'n_bins': 20, 'strategy': 'uniform'}), ('scaler', 'robust')]
+3,init,0.909183,accuracy,0.909183,0.911795,0.909183,0.911795,[('outlier_cleaner', {'method': 'ZS', 'param': 2.25}), ('kbins', {'n_bins': 10, 'strategy': 'uniform'}), ('scaler', 'robust')]
+4,init,0.908313,accuracy,0.908313,0.909909,0.908313,0.909909,[('outlier_cleaner', {'method': 'ZS', 'param': 2.25}), ('kbins', {'n_bins': 20, 'strategy': 'uniform'}), ('scaler', 'robust')]
+5,init,0.917743,accuracy,0.917743,0.923981,0.917743,0.923981,[('outlier_cleaner', {'method': 'ZS', 'param': 4.0}), ('kbins', {'n_bins': 20, 'strategy': 'uniform'}), ('scaler', 'robust')]
+
+Guided RF Suggestion Log
+round_path,round_depth,method,rank,assigned_cluster,assigned_distance,is_good_hit,score,was_new_evaluation,point

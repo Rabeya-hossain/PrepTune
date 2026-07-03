@@ -1,0 +1,11 @@
+stage,score,metric_name,val_score,test_score,val_acc,test_acc,point
+init,0.700000,accuracy,0.700000,0.660000,0.700000,0.660000,"[('outlier_cleaner', {'method': 'ZS', 'param': 3.0}), ('kbins', {'n_bins': 4, 'strategy': 'quantile'}), ('scaler', 'standard')]"
+init,0.735000,accuracy,0.735000,0.700000,0.735000,0.700000,"[('outlier_cleaner', {'method': 'ZS', 'param': 3.0}), ('kbins', {'n_bins': 20, 'strategy': 'uniform'}), ('scaler', 'power')]"
+init,0.740000,accuracy,0.740000,0.700000,0.740000,0.700000,"[('outlier_cleaner', {'method': 'ZS', 'param': 3.0}), ('kbins', {'n_bins': 21, 'strategy': 'quantile'}), ('scaler', 'robust')]"
+init,0.690000,accuracy,0.690000,0.695000,0.690000,0.695000,"[('outlier_cleaner', {'method': 'ZS', 'param': 4.0}), ('kbins', {'n_bins': 4, 'strategy': 'quantile'}), ('scaler', 'standard')]"
+bo,0.675000,accuracy,0.675000,0.680000,0.675000,0.680000,"[('outlier_cleaner', {'method': 'ZS', 'param': 4.0}), ('kbins', {'n_bins': 21, 'strategy': 'quantile'}), ('scaler', 'power')]"
+bo,0.740000,accuracy,0.740000,0.695000,0.740000,0.695000,"[('outlier_cleaner', {'method': 'ZS', 'param': 3.0}), ('kbins', {'n_bins': 21, 'strategy': 'quantile'}), ('scaler', 'power')]"
+bo,0.725000,accuracy,0.725000,0.705000,0.725000,0.705000,"[('outlier_cleaner', {'method': 'ZS', 'param': 3.0}), ('kbins', {'n_bins': 21, 'strategy': 'uniform'}), ('scaler', 'robust')]"
+bo,0.730000,accuracy,0.730000,0.700000,0.730000,0.700000,"[('outlier_cleaner', {'method': 'ZS', 'param': 3.0}), ('kbins', {'n_bins': 21, 'strategy': 'quantile'}), ('scaler', 'quantile')]"
+bo,0.740000,accuracy,0.740000,0.700000,0.740000,0.700000,"[('outlier_cleaner', {'method': 'ZS', 'param': 3.0}), ('kbins', {'n_bins': 12, 'strategy': 'uniform'}), ('scaler', 'power')]"
+bo,0.735000,accuracy,0.735000,0.715000,0.735000,0.715000,"[('outlier_cleaner', {'method': 'ZS', 'param': 3.0}), ('kbins', {'n_bins': 8, 'strategy': 'uniform'}), ('scaler', 'power')]"

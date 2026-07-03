@@ -1,0 +1,42 @@
+Dataset: /uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/data/madeline/data.csv
+Name: madeline
+Method: guided_ucb
+Materialization budget: 140
+Metrics: accuracy
+
+
+========================================================================================
+Metric 1: accuracy
+========================================================================================
+Runtime seconds: 36.419956
+Evaluations: 6
+Best validation score (accuracy): 0.606688
+Best test score (accuracy): 0.609873
+Best validation accuracy: 0.606688
+Best test accuracy: 0.609873
+Best point: [('outlier_cleaner', {'method': 'ZS', 'param': 2.5}), ('feature_selection', 31), ('scaler', 'maxabs')]
+RF hit-rate: 12/12 (1.000000)
+
+Evaluated Points History
+rank,stage,score,metric_name,val_score,test_score,val_acc,test_acc,point
+1,init,0.600318,accuracy,0.600318,0.614650,0.600318,0.614650,[('outlier_cleaner', {'method': 'ZS', 'param': 2.5}), ('feature_selection', 11), ('scaler', 'robust')]
+2,init,0.576433,accuracy,0.576433,0.589172,0.576433,0.589172,[('outlier_cleaner', {'method': 'ZS', 'param': 2.5}), ('feature_selection', 121), ('scaler', 'maxabs')]
+3,init,0.550955,accuracy,0.550955,0.560510,0.550955,0.560510,[('outlier_cleaner', {'method': 'ZS', 'param': 2.0}), ('feature_selection', 71), ('scaler', 'robust')]
+4,init,0.533439,accuracy,0.533439,0.560510,0.533439,0.560510,[('outlier_cleaner', {'method': 'ZS', 'param': 2.25}), ('feature_selection', 201), ('scaler', 'standard')]
+5,refine,0.600318,accuracy,0.600318,0.613057,0.600318,0.613057,[('outlier_cleaner', {'method': 'ZS', 'param': 5.0}), ('feature_selection', 1), ('scaler', 'maxabs')]
+6,refine,0.606688,accuracy,0.606688,0.609873,0.606688,0.609873,[('outlier_cleaner', {'method': 'ZS', 'param': 2.5}), ('feature_selection', 31), ('scaler', 'maxabs')]
+
+Guided RF Suggestion Log
+round_path,round_depth,method,rank,assigned_cluster,assigned_distance,is_good_hit,score,was_new_evaluation,point
+root,0,rf,1,0,0.603752,1,nan,0,[('outlier_cleaner', {'method': 'ZS', 'param': 3.0}), ('feature_selection', 1), ('scaler', 'maxabs')]
+root,0,rf,2,0,0.487953,1,nan,0,[('outlier_cleaner', {'method': 'ZS', 'param': 3.0}), ('feature_selection', 21), ('scaler', 'maxabs')]
+root,0,rf,3,0,0.508504,1,nan,0,[('outlier_cleaner', {'method': 'ZS', 'param': 5.0}), ('feature_selection', 41), ('scaler', 'maxabs')]
+root,0,rf,4,0,0.483870,1,nan,0,[('outlier_cleaner', {'method': 'ZS', 'param': 2.5}), ('feature_selection', 21), ('scaler', 'maxabs')]
+root,0,rf,5,0,0.603930,1,nan,0,[('outlier_cleaner', {'method': 'ZS', 'param': 2.5}), ('feature_selection', 1), ('scaler', 'maxabs')]
+root,0,rf,6,0,0.603752,1,nan,0,[('outlier_cleaner', {'method': 'ZS', 'param': 5.0}), ('feature_selection', 1), ('scaler', 'maxabs')]
+root,0,rf,7,0,0.536179,1,nan,0,[('outlier_cleaner', {'method': 'ZS', 'param': 5.0}), ('feature_selection', 11), ('scaler', 'maxabs')]
+root,0,rf,8,0,0.489474,1,nan,0,[('outlier_cleaner', {'method': 'ZS', 'param': 5.0}), ('feature_selection', 21), ('scaler', 'maxabs')]
+root,0,rf,9,0,0.507054,1,nan,0,[('outlier_cleaner', {'method': 'ZS', 'param': 2.5}), ('feature_selection', 31), ('scaler', 'maxabs')]
+root,0,rf,10,0,0.507343,1,nan,0,[('outlier_cleaner', {'method': 'ZS', 'param': 2.5}), ('feature_selection', 41), ('scaler', 'maxabs')]
+root,0,rf,11,0,0.531937,1,nan,0,[('outlier_cleaner', {'method': 'ZS', 'param': 2.5}), ('feature_selection', 11), ('scaler', 'maxabs')]
+root,0,rf,12,0,0.508725,1,nan,0,[('outlier_cleaner', {'method': 'ZS', 'param': 5.0}), ('feature_selection', 31), ('scaler', 'maxabs')]

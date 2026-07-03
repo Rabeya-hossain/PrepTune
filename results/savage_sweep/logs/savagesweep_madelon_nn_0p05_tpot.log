@@ -1,0 +1,918 @@
+/uufs/chpc.utah.edu/common/home/rezig-group2/Rabeya/conda_envs/env1/lib/python3.11/site-packages/tpot/tpot_estimator/estimator.py:458: UserWarning: Both generations and max_time_mins are set. TPOT will terminate when the first condition is met.
+  warnings.warn("Both generations and max_time_mins are set. TPOT will terminate when the first condition is met.")
+
+[MetricRun] dataset=savagesweep_madelon_nn_0p05 | metric=accuracy
+
+=== TPOT run 1 seed=191664963 ===
+Split shapes -> train: (1560, 500), validation: (520, 500), test: (520, 500)
+Class counts -> train: {0: 780, 1: 780}, validation: {0: 260, 1: 260}, test: {0: 260, 1: 260}
+Final shapes -> train: (1560, 500), validation: (520, 500), test: (520, 500)
+  0%|          | 0/3 [00:00<?, ?it/s]Generation:   0%|          | 0/3 [00:00<?, ?it/s]Generation:  33%|███▎      | 1/3 [00:05<00:11,  5.51s/it]Generation:  67%|██████▋   | 2/3 [00:09<00:04,  4.40s/it]Generation: 100%|██████████| 3/3 [00:14<00:00,  4.77s/it]Generation: 100%|██████████| 3/3 [00:14<00:00,  4.78s/it]
+2026-07-02 12:30:29,401 - distributed.scheduler - ERROR - Removing worker 'inproc://10.242.76.221/333065/4' caused the cluster to lose scattered data, which can't be recovered: {'ndarray-a1721d6a79458bd7c842af0c5c309642', 'ndarray-6fcbe947b9412fb2d47f50a0e90c73fa', 'ndarray-4aa30ca4256383e9b4301afc4eb1c024', 'ndarray-475961dc3435f1f1de4c194ebe6552fc'} (stimulus_id='handle-worker-cleanup-1783017029.4012666')
+/uufs/chpc.utah.edu/common/home/rezig-group2/Rabeya/conda_envs/env1/lib/python3.11/site-packages/tpot/tpot_estimator/estimator.py:458: UserWarning: Both generations and max_time_mins are set. TPOT will terminate when the first condition is met.
+  warnings.warn("Both generations and max_time_mins are set. TPOT will terminate when the first condition is met.")
+Generation:  1
+Best accuracy_score score: 0.5667067307692307
+Generation:  2
+Best accuracy_score score: 0.5667067307692307
+Generation:  3
+Best accuracy_score score: 0.5667067307692307
+Best pipeline: Pipeline(steps=[('imputationswitcher',
+                 ImputationSwitcher(param=np.str_('mean'))),
+                ('outlierclipper', OutlierClipper(threshold=2.5)),
+                ('selectkbest', SelectKBest(k=95)),
+                ('scalerswitcher', ScalerSwitcher(scaler='standard')),
+                ('torchnn2relu100classifier', TorchNN2ReLU100Classifier())])
+accuracy for this run: 0.5884615384615385
+
+Evaluated individuals: 6
+Columns: ['accuracy_score', 'Parents', 'Variation_Function', 'Individual', 'Generation', 'Submitted Timestamp', 'Completed Timestamp', 'Eval Error', 'Pareto_Front', 'Instance', 'validation_accuracy_score', 'validation_start_times', 'validation_end_times', 'validation_eval_errors', 'Validation_Pareto_Front']
+
+[0] index=1 accuracy_score=0.566707
+Pipeline(steps=[('imputationswitcher',
+                 ImputationSwitcher(param=np.str_('mean'))),
+                ('outlierclipper', OutlierClipper(threshold=2.5)),
+                ('selectkbest', SelectKBest(k=95)),
+                ('scalerswitcher', ScalerSwitcher(scaler='standard')),
+                ('torchnn2relu100classifier', TorchNN2ReLU100Classifier())])
+
+[1] index=3 accuracy_score=0.558894
+Pipeline(steps=[('imputationswitcher',
+                 ImputationSwitcher(param=np.str_('median'))),
+                ('outlierclipper', OutlierClipper(threshold=4.5)),
+                ('selectkbest', SelectKBest(k=95)),
+                ('scalerswitcher', ScalerSwitcher(scaler='standard')),
+                ('torchnn2relu100classifier', TorchNN2ReLU100Classifier())])
+
+[2] index=2 accuracy_score=0.558293
+Pipeline(steps=[('imputationswitcher',
+                 ImputationSwitcher(param=np.str_('mean'))),
+                ('outlierclipper', OutlierClipper(threshold=4.5)),
+                ('selectkbest', SelectKBest(k=95)),
+                ('scalerswitcher', ScalerSwitcher(scaler='standard')),
+                ('torchnn2relu100classifier', TorchNN2ReLU100Classifier())])
+
+[3] index=5 accuracy_score=0.551683
+Pipeline(steps=[('imputationswitcher',
+                 ImputationSwitcher(param=np.str_('median'))),
+                ('outlierclipper', OutlierClipper(threshold=4.5)),
+                ('selectkbest', SelectKBest(k=95)),
+                ('scalerswitcher', ScalerSwitcher(scaler='robust')),
+                ('torchnn2relu100classifier', TorchNN2ReLU100Classifier())])
+
+[4] index=4 accuracy_score=0.545673
+Pipeline(steps=[('imputationswitcher',
+                 ImputationSwitcher(param=np.str_('mean'))),
+                ('outlierclipper', OutlierClipper(threshold=2.5)),
+                ('selectkbest', SelectKBest(k=385)),
+                ('scalerswitcher', ScalerSwitcher(scaler='standard')),
+                ('torchnn2relu100classifier', TorchNN2ReLU100Classifier())])
+
+[5] index=0 accuracy_score=0.528245
+Pipeline(steps=[('imputationswitcher',
+                 ImputationSwitcher(param=np.str_('median'))),
+                ('outlierclipper', OutlierClipper(threshold=2.5)),
+                ('selectkbest', SelectKBest(k=365)),
+                ('scalerswitcher', ScalerSwitcher(scaler='minmax')),
+                ('torchnn2relu100classifier', TorchNN2ReLU100Classifier())])
+
+Recomputed score check (same pipeline, different evaluation protocols):
+Columns: idx | TPOT_score | inner_split_score | cv_mean_score | heldout_test_score
+1 | 0.566707 | 0.612981 | 0.581250 | 0.588462
+3 | 0.558894 | 0.593750 | 0.574519 | 0.615385
+2 | 0.558293 | 0.591346 | 0.571635 | 0.628846
+5 | 0.551683 | 0.574519 | 0.569231 | 0.611538
+4 | 0.545673 | 0.557692 | 0.560577 | 0.584615
+0 | 0.528245 | 0.569712 | 0.559615 | 0.582692
+TPOT runtime after data load: 19.57 seconds
+
+=== TPOT run 2 seed=1662057957 ===
+Split shapes -> train: (1560, 500), validation: (520, 500), test: (520, 500)
+Class counts -> train: {0: 780, 1: 780}, validation: {0: 260, 1: 260}, test: {0: 260, 1: 260}
+Final shapes -> train: (1560, 500), validation: (520, 500), test: (520, 500)
+  0%|          | 0/3 [00:00<?, ?it/s]Generation:   0%|          | 0/3 [00:00<?, ?it/s]Generation:  33%|███▎      | 1/3 [00:04<00:09,  4.85s/it]Generation:  67%|██████▋   | 2/3 [00:09<00:04,  4.87s/it]Generation: 100%|██████████| 3/3 [00:14<00:00,  4.85s/it]Generation: 100%|██████████| 3/3 [00:14<00:00,  4.86s/it]
+2026-07-02 12:31:35,689 - distributed.scheduler - ERROR - Removing worker 'inproc://10.242.76.221/333065/13' caused the cluster to lose scattered data, which can't be recovered: {'ndarray-8ba16a2261bd4b9962828783d7c3677a', 'ndarray-89605f1e4c249b8f5563ba5f4810703b', 'ndarray-cdc24d40407fca1b74284049138a80e9', 'ndarray-05bfdfd55158e2382b73edb07d8942c7'} (stimulus_id='handle-worker-cleanup-1783017095.6895847')
+/uufs/chpc.utah.edu/common/home/rezig-group2/Rabeya/conda_envs/env1/lib/python3.11/site-packages/tpot/tpot_estimator/estimator.py:458: UserWarning: Both generations and max_time_mins are set. TPOT will terminate when the first condition is met.
+  warnings.warn("Both generations and max_time_mins are set. TPOT will terminate when the first condition is met.")
+Generation:  1
+Best accuracy_score score: 0.5919471153846154
+Generation:  2
+Best accuracy_score score: 0.5967548076923077
+Generation:  3
+Best accuracy_score score: 0.5967548076923077
+Best pipeline: Pipeline(steps=[('imputationswitcher',
+                 ImputationSwitcher(param=np.str_('mean'))),
+                ('outlierclipper', OutlierClipper(threshold=4.5)),
+                ('selectkbest', SelectKBest(k=85)),
+                ('scalerswitcher', ScalerSwitcher(scaler='standard')),
+                ('torchnn2relu100classifier', TorchNN2ReLU100Classifier())])
+accuracy for this run: 0.6153846153846154
+
+Evaluated individuals: 6
+Columns: ['accuracy_score', 'Parents', 'Variation_Function', 'Individual', 'Generation', 'Submitted Timestamp', 'Completed Timestamp', 'Eval Error', 'Pareto_Front', 'Instance', 'validation_accuracy_score', 'validation_start_times', 'validation_end_times', 'validation_eval_errors', 'Validation_Pareto_Front']
+
+[0] index=2 accuracy_score=0.596755
+Pipeline(steps=[('imputationswitcher',
+                 ImputationSwitcher(param=np.str_('mean'))),
+                ('outlierclipper', OutlierClipper(threshold=4.5)),
+                ('selectkbest', SelectKBest(k=85)),
+                ('scalerswitcher', ScalerSwitcher(scaler='standard')),
+                ('torchnn2relu100classifier', TorchNN2ReLU100Classifier())])
+
+[1] index=1 accuracy_score=0.591947
+Pipeline(steps=[('imputationswitcher',
+                 ImputationSwitcher(param=np.str_('mean'))),
+                ('outlierclipper', OutlierClipper(threshold=5.0)),
+                ('selectkbest', SelectKBest(k=85)),
+                ('scalerswitcher', ScalerSwitcher(scaler='standard')),
+                ('torchnn2relu100classifier', TorchNN2ReLU100Classifier())])
+
+[2] index=4 accuracy_score=0.590745
+Pipeline(steps=[('imputationswitcher',
+                 ImputationSwitcher(param=np.str_('mean'))),
+                ('outlierclipper', OutlierClipper(threshold=4.5)),
+                ('selectkbest', SelectKBest(k=85)),
+                ('scalerswitcher', ScalerSwitcher(scaler='robust')),
+                ('torchnn2relu100classifier', TorchNN2ReLU100Classifier())])
+
+[3] index=3 accuracy_score=0.564904
+Pipeline(steps=[('imputationswitcher',
+                 ImputationSwitcher(param=np.str_('mean'))),
+                ('outlierclipper', OutlierClipper(threshold=5.0)),
+                ('selectkbest', SelectKBest(k=315)),
+                ('scalerswitcher', ScalerSwitcher(scaler='standard')),
+                ('torchnn2relu100classifier', TorchNN2ReLU100Classifier())])
+
+[4] index=0 accuracy_score=0.563702
+Pipeline(steps=[('imputationswitcher',
+                 ImputationSwitcher(param=np.str_('mean'))),
+                ('outlierclipper', OutlierClipper(threshold=3.5)),
+                ('selectkbest', SelectKBest(k=445)),
+                ('scalerswitcher', ScalerSwitcher(scaler='standard')),
+                ('torchnn2relu100classifier', TorchNN2ReLU100Classifier())])
+
+[5] index=5 accuracy_score=0.552885
+Pipeline(steps=[('imputationswitcher',
+                 ImputationSwitcher(param=np.str_('mean'))),
+                ('outlierclipper', OutlierClipper(threshold=4.5)),
+                ('selectkbest', SelectKBest(k=335)),
+                ('scalerswitcher', ScalerSwitcher(scaler='robust')),
+                ('torchnn2relu100classifier', TorchNN2ReLU100Classifier())])
+
+Recomputed score check (same pipeline, different evaluation protocols):
+Columns: idx | TPOT_score | inner_split_score | cv_mean_score | heldout_test_score
+2 | 0.596755 | 0.610577 | 0.608173 | 0.615385
+1 | 0.591947 | 0.598558 | 0.606731 | 0.623077
+4 | 0.590745 | 0.598558 | 0.606250 | 0.607692
+3 | 0.564904 | 0.567308 | 0.564423 | 0.582692
+0 | 0.563702 | 0.562500 | 0.575962 | 0.555769
+5 | 0.552885 | 0.576923 | 0.556731 | 0.576923
+TPOT runtime after data load: 18.82 seconds
+
+=== TPOT run 3 seed=1405681631 ===
+Split shapes -> train: (1560, 500), validation: (520, 500), test: (520, 500)
+Class counts -> train: {0: 780, 1: 780}, validation: {0: 260, 1: 260}, test: {0: 260, 1: 260}
+Final shapes -> train: (1560, 500), validation: (520, 500), test: (520, 500)
+  0%|          | 0/3 [00:00<?, ?it/s]Generation:   0%|          | 0/3 [00:00<?, ?it/s]Generation:  33%|███▎      | 1/3 [00:06<00:12,  6.49s/it]Generation:  67%|██████▋   | 2/3 [00:11<00:05,  5.90s/it]Generation: 100%|██████████| 3/3 [00:18<00:00,  6.17s/it]Generation: 100%|██████████| 3/3 [00:18<00:00,  6.16s/it]
+2026-07-02 12:32:43,270 - distributed.scheduler - ERROR - Removing worker 'inproc://10.242.76.221/333065/22' caused the cluster to lose scattered data, which can't be recovered: {'ndarray-6490a411fb652677f3a1641ded6403ce', 'ndarray-3303bbc37cbfdd539f7263ca1528dd5b', 'ndarray-0d8547e73c405eb5b961ae22b8db3038', 'ndarray-f9eb720ba8e911bdb741c3b53d8eba1d'} (stimulus_id='handle-worker-cleanup-1783017163.2707298')
+/uufs/chpc.utah.edu/common/home/rezig-group2/Rabeya/conda_envs/env1/lib/python3.11/site-packages/tpot/tpot_estimator/estimator.py:458: UserWarning: Both generations and max_time_mins are set. TPOT will terminate when the first condition is met.
+  warnings.warn("Both generations and max_time_mins are set. TPOT will terminate when the first condition is met.")
+Generation:  1
+Best accuracy_score score: 0.6508413461538461
+Generation:  2
+Best accuracy_score score: 0.6508413461538461
+Generation:  3
+Best accuracy_score score: 0.6508413461538461
+Best pipeline: Pipeline(steps=[('imputationswitcher',
+                 ImputationSwitcher(param=np.str_('median'))),
+                ('outlierclipper', OutlierClipper(threshold=5.0)),
+                ('selectkbest', SelectKBest(k=35)),
+                ('scalerswitcher', ScalerSwitcher(scaler='minmax')),
+                ('torchnn2relu100classifier', TorchNN2ReLU100Classifier())])
+accuracy for this run: 0.7461538461538462
+
+Evaluated individuals: 6
+Columns: ['accuracy_score', 'Parents', 'Variation_Function', 'Individual', 'Generation', 'Submitted Timestamp', 'Completed Timestamp', 'Eval Error', 'Pareto_Front', 'Instance', 'validation_accuracy_score', 'validation_start_times', 'validation_end_times', 'validation_eval_errors', 'Validation_Pareto_Front']
+
+[0] index=1 accuracy_score=0.650841
+Pipeline(steps=[('imputationswitcher',
+                 ImputationSwitcher(param=np.str_('median'))),
+                ('outlierclipper', OutlierClipper(threshold=5.0)),
+                ('selectkbest', SelectKBest(k=35)),
+                ('scalerswitcher', ScalerSwitcher(scaler='minmax')),
+                ('torchnn2relu100classifier', TorchNN2ReLU100Classifier())])
+
+[1] index=5 accuracy_score=0.650841
+Pipeline(steps=[('imputationswitcher',
+                 ImputationSwitcher(param=np.str_('mode'))),
+                ('outlierclipper', OutlierClipper(threshold=5.0)),
+                ('selectkbest', SelectKBest(k=35)),
+                ('scalerswitcher', ScalerSwitcher(scaler='minmax')),
+                ('torchnn2relu100classifier', TorchNN2ReLU100Classifier())])
+
+[2] index=2 accuracy_score=0.648438
+Pipeline(steps=[('imputationswitcher',
+                 ImputationSwitcher(param=np.str_('mode'))),
+                ('outlierclipper', OutlierClipper(threshold=2.5)),
+                ('selectkbest', SelectKBest(k=35)),
+                ('scalerswitcher', ScalerSwitcher(scaler='minmax')),
+                ('torchnn2relu100classifier', TorchNN2ReLU100Classifier())])
+
+[3] index=3 accuracy_score=0.621394
+Pipeline(steps=[('imputationswitcher',
+                 ImputationSwitcher(param=np.str_('median'))),
+                ('outlierclipper', OutlierClipper(threshold=5.0)),
+                ('selectkbest', SelectKBest(k=35)),
+                ('scalerswitcher', ScalerSwitcher(scaler='robust')),
+                ('torchnn2relu100classifier', TorchNN2ReLU100Classifier())])
+
+[4] index=4 accuracy_score=0.549279
+Pipeline(steps=[('imputationswitcher',
+                 ImputationSwitcher(param=np.str_('median'))),
+                ('outlierclipper', OutlierClipper(threshold=5.0)),
+                ('selectkbest', SelectKBest(k=465)),
+                ('scalerswitcher', ScalerSwitcher(scaler='minmax')),
+                ('torchnn2relu100classifier', TorchNN2ReLU100Classifier())])
+
+[5] index=0 accuracy_score=0.520433
+Pipeline(steps=[('imputationswitcher',
+                 ImputationSwitcher(param=np.str_('median'))),
+                ('outlierclipper', OutlierClipper(threshold=2.5)),
+                ('selectkbest', SelectKBest(k=455)),
+                ('scalerswitcher', ScalerSwitcher(scaler='minmax')),
+                ('torchnn2relu100classifier', TorchNN2ReLU100Classifier())])
+
+Recomputed score check (same pipeline, different evaluation protocols):
+Columns: idx | TPOT_score | inner_split_score | cv_mean_score | heldout_test_score
+1 | 0.650841 | 0.670673 | 0.682692 | 0.746154
+5 | 0.650841 | 0.670673 | 0.682692 | 0.746154
+2 | 0.648438 | 0.675481 | 0.670192 | 0.728846
+3 | 0.621394 | 0.673077 | 0.639423 | 0.709615
+4 | 0.549279 | 0.581731 | 0.561058 | 0.557692
+0 | 0.520433 | 0.581731 | 0.558654 | 0.588462
+TPOT runtime after data load: 24.85 seconds
+
+=== TPOT run 4 seed=942484272 ===
+Split shapes -> train: (1560, 500), validation: (520, 500), test: (520, 500)
+Class counts -> train: {0: 780, 1: 780}, validation: {0: 260, 1: 260}, test: {0: 260, 1: 260}
+Final shapes -> train: (1560, 500), validation: (520, 500), test: (520, 500)
+  0%|          | 0/3 [00:00<?, ?it/s]Generation:   0%|          | 0/3 [00:00<?, ?it/s]Generation:  33%|███▎      | 1/3 [00:06<00:13,  6.92s/it]Generation:  67%|██████▋   | 2/3 [00:13<00:06,  6.53s/it]Generation: 100%|██████████| 3/3 [00:19<00:00,  6.39s/it]Generation: 100%|██████████| 3/3 [00:19<00:00,  6.47s/it]
+2026-07-02 12:34:09,367 - distributed.scheduler - ERROR - Removing worker 'inproc://10.242.76.221/333065/31' caused the cluster to lose scattered data, which can't be recovered: {'ndarray-76de120261ba204fcc874b8b74ab6b45', 'ndarray-74dde8edfd5df288b2de2d7306253771', 'ndarray-961c54d6930338058cef04b1824d6d5c', 'ndarray-a8730e6e27824b1d98497d6fca0f4bb9'} (stimulus_id='handle-worker-cleanup-1783017249.3670123')
+/uufs/chpc.utah.edu/common/home/rezig-group2/Rabeya/conda_envs/env1/lib/python3.11/site-packages/tpot/tpot_estimator/estimator.py:458: UserWarning: Both generations and max_time_mins are set. TPOT will terminate when the first condition is met.
+  warnings.warn("Both generations and max_time_mins are set. TPOT will terminate when the first condition is met.")
+Generation:  1
+Best accuracy_score score: 0.5631009615384615
+Generation:  2
+Best accuracy_score score: 0.5631009615384615
+Generation:  3
+Best accuracy_score score: 0.5667067307692308
+Best pipeline: Pipeline(steps=[('imputationswitcher',
+                 ImputationSwitcher(param=np.str_('mode'))),
+                ('outlierclipper', OutlierClipper()),
+                ('selectkbest', SelectKBest(k=65)),
+                ('scalerswitcher', ScalerSwitcher(scaler='standard')),
+                ('torchnn2relu100classifier', TorchNN2ReLU100Classifier())])
+accuracy for this run: 0.6288461538461538
+
+Evaluated individuals: 6
+Columns: ['accuracy_score', 'Parents', 'Variation_Function', 'Individual', 'Generation', 'Submitted Timestamp', 'Completed Timestamp', 'Eval Error', 'Pareto_Front', 'Instance', 'validation_accuracy_score', 'validation_start_times', 'validation_end_times', 'validation_eval_errors', 'Validation_Pareto_Front']
+
+[0] index=5 accuracy_score=0.566707
+Pipeline(steps=[('imputationswitcher',
+                 ImputationSwitcher(param=np.str_('mode'))),
+                ('outlierclipper', OutlierClipper()),
+                ('selectkbest', SelectKBest(k=65)),
+                ('scalerswitcher', ScalerSwitcher(scaler='standard')),
+                ('torchnn2relu100classifier', TorchNN2ReLU100Classifier())])
+
+[1] index=1 accuracy_score=0.563101
+Pipeline(steps=[('imputationswitcher',
+                 ImputationSwitcher(param=np.str_('mode'))),
+                ('outlierclipper', OutlierClipper()),
+                ('selectkbest', SelectKBest(k=295)),
+                ('scalerswitcher', ScalerSwitcher(scaler='standard')),
+                ('torchnn2relu100classifier', TorchNN2ReLU100Classifier())])
+
+[2] index=3 accuracy_score=0.563101
+Pipeline(steps=[('imputationswitcher',
+                 ImputationSwitcher(param=np.str_('median'))),
+                ('outlierclipper', OutlierClipper()),
+                ('selectkbest', SelectKBest(k=295)),
+                ('scalerswitcher', ScalerSwitcher(scaler='standard')),
+                ('torchnn2relu100classifier', TorchNN2ReLU100Classifier())])
+
+[3] index=4 accuracy_score=0.562500
+Pipeline(steps=[('imputationswitcher',
+                 ImputationSwitcher(param=np.str_('mode'))),
+                ('outlierclipper', OutlierClipper()),
+                ('selectkbest', SelectKBest(k=295)),
+                ('scalerswitcher', ScalerSwitcher(scaler='robust')),
+                ('torchnn2relu100classifier', TorchNN2ReLU100Classifier())])
+
+[4] index=0 accuracy_score=0.551082
+Pipeline(steps=[('imputationswitcher',
+                 ImputationSwitcher(param=np.str_('median'))),
+                ('outlierclipper', OutlierClipper(threshold=2.5)),
+                ('selectkbest', SelectKBest(k=475)),
+                ('scalerswitcher', ScalerSwitcher(scaler='minmax')),
+                ('torchnn2relu100classifier', TorchNN2ReLU100Classifier())])
+
+[5] index=2 accuracy_score=0.549880
+Pipeline(steps=[('imputationswitcher',
+                 ImputationSwitcher(param=np.str_('median'))),
+                ('outlierclipper', OutlierClipper(threshold=3.5)),
+                ('selectkbest', SelectKBest(k=475)),
+                ('scalerswitcher', ScalerSwitcher(scaler='minmax')),
+                ('torchnn2relu100classifier', TorchNN2ReLU100Classifier())])
+
+Recomputed score check (same pipeline, different evaluation protocols):
+Columns: idx | TPOT_score | inner_split_score | cv_mean_score | heldout_test_score
+5 | 0.566707 | 0.641827 | 0.603365 | 0.628846
+1 | 0.563101 | 0.555288 | 0.563462 | 0.586538
+3 | 0.563101 | 0.555288 | 0.563462 | 0.586538
+4 | 0.562500 | 0.557692 | 0.558173 | 0.559615
+0 | 0.551082 | 0.548077 | 0.563942 | 0.576923
+2 | 0.549880 | 0.555288 | 0.564904 | 0.575000
+TPOT runtime after data load: 23.47 seconds
+
+=== TPOT run 5 seed=929893137 ===
+Split shapes -> train: (1560, 500), validation: (520, 500), test: (520, 500)
+Class counts -> train: {0: 780, 1: 780}, validation: {0: 260, 1: 260}, test: {0: 260, 1: 260}
+Final shapes -> train: (1560, 500), validation: (520, 500), test: (520, 500)
+  0%|          | 0/3 [00:00<?, ?it/s]Generation:   0%|          | 0/3 [00:00<?, ?it/s]Generation:  33%|███▎      | 1/3 [00:04<00:09,  4.72s/it]Generation:  67%|██████▋   | 2/3 [00:08<00:04,  4.36s/it]Generation: 100%|██████████| 3/3 [00:14<00:00,  5.15s/it]Generation: 100%|██████████| 3/3 [00:14<00:00,  4.98s/it]
+2026-07-02 12:35:21,856 - distributed.scheduler - ERROR - Removing worker 'inproc://10.242.76.221/333065/40' caused the cluster to lose scattered data, which can't be recovered: {'ndarray-822a8d65cf634fc55e6226e594b1fc39', 'ndarray-b8b5272fe906bdad337b54d61ebf461e', 'ndarray-619d47160c350c53cbe2ef489896a1b2', 'ndarray-ccdc16a73a5c0884f926b4ff276f248e'} (stimulus_id='handle-worker-cleanup-1783017321.856063')
+/uufs/chpc.utah.edu/common/home/rezig-group2/Rabeya/conda_envs/env1/lib/python3.11/site-packages/tpot/tpot_estimator/estimator.py:458: UserWarning: Both generations and max_time_mins are set. TPOT will terminate when the first condition is met.
+  warnings.warn("Both generations and max_time_mins are set. TPOT will terminate when the first condition is met.")
+Generation:  1
+Best accuracy_score score: 0.609375
+Generation:  2
+Best accuracy_score score: 0.609375
+Generation:  3
+Best accuracy_score score: 0.609375
+Best pipeline: Pipeline(steps=[('imputationswitcher',
+                 ImputationSwitcher(param=np.str_('mode'))),
+                ('outlierclipper', OutlierClipper(threshold=3.5)),
+                ('selectkbest', SelectKBest(k=25)),
+                ('scalerswitcher', ScalerSwitcher(scaler='standard')),
+                ('torchnn2relu100classifier', TorchNN2ReLU100Classifier())])
+accuracy for this run: 0.7442307692307693
+
+Evaluated individuals: 6
+Columns: ['accuracy_score', 'Parents', 'Variation_Function', 'Individual', 'Generation', 'Submitted Timestamp', 'Completed Timestamp', 'Eval Error', 'Pareto_Front', 'Instance', 'validation_accuracy_score', 'validation_start_times', 'validation_end_times', 'validation_eval_errors', 'Validation_Pareto_Front']
+
+[0] index=1 accuracy_score=0.609375
+Pipeline(steps=[('imputationswitcher',
+                 ImputationSwitcher(param=np.str_('mode'))),
+                ('outlierclipper', OutlierClipper(threshold=3.5)),
+                ('selectkbest', SelectKBest(k=25)),
+                ('scalerswitcher', ScalerSwitcher(scaler='standard')),
+                ('torchnn2relu100classifier', TorchNN2ReLU100Classifier())])
+
+[1] index=2 accuracy_score=0.609375
+Pipeline(steps=[('imputationswitcher',
+                 ImputationSwitcher(param=np.str_('median'))),
+                ('outlierclipper', OutlierClipper(threshold=3.5)),
+                ('selectkbest', SelectKBest(k=25)),
+                ('scalerswitcher', ScalerSwitcher(scaler='standard')),
+                ('torchnn2relu100classifier', TorchNN2ReLU100Classifier())])
+
+[2] index=3 accuracy_score=0.609375
+Pipeline(steps=[('imputationswitcher',
+                 ImputationSwitcher(param=np.str_('mean'))),
+                ('outlierclipper', OutlierClipper(threshold=4.0)),
+                ('selectkbest', SelectKBest(k=25)),
+                ('scalerswitcher', ScalerSwitcher(scaler='minmax')),
+                ('torchnn2relu100classifier', TorchNN2ReLU100Classifier())])
+
+[3] index=5 accuracy_score=0.606370
+Pipeline(steps=[('imputationswitcher',
+                 ImputationSwitcher(param=np.str_('mean'))),
+                ('outlierclipper', OutlierClipper(threshold=3.5)),
+                ('selectkbest', SelectKBest(k=25)),
+                ('scalerswitcher', ScalerSwitcher(scaler='standard')),
+                ('torchnn2relu100classifier', TorchNN2ReLU100Classifier())])
+
+[4] index=4 accuracy_score=0.560096
+Pipeline(steps=[('imputationswitcher',
+                 ImputationSwitcher(param=np.str_('mean'))),
+                ('outlierclipper', OutlierClipper(threshold=4.0)),
+                ('selectkbest', SelectKBest(k=445)),
+                ('scalerswitcher', ScalerSwitcher(scaler='minmax')),
+                ('torchnn2relu100classifier', TorchNN2ReLU100Classifier())])
+
+[5] index=0 accuracy_score=0.555889
+Pipeline(steps=[('imputationswitcher',
+                 ImputationSwitcher(param=np.str_('mean'))),
+                ('outlierclipper', OutlierClipper(threshold=4.0)),
+                ('selectkbest', SelectKBest(k=325)),
+                ('scalerswitcher', ScalerSwitcher(scaler='minmax')),
+                ('torchnn2relu100classifier', TorchNN2ReLU100Classifier())])
+
+Recomputed score check (same pipeline, different evaluation protocols):
+Columns: idx | TPOT_score | inner_split_score | cv_mean_score | heldout_test_score
+1 | 0.609375 | 0.730769 | 0.684135 | 0.744231
+2 | 0.609375 | 0.730769 | 0.684135 | 0.744231
+3 | 0.609375 | 0.709135 | 0.671154 | 0.753846
+5 | 0.606370 | 0.730769 | 0.684615 | 0.753846
+4 | 0.560096 | 0.555288 | 0.555288 | 0.594231
+0 | 0.555889 | 0.572115 | 0.556731 | 0.582692
+TPOT runtime after data load: 19.12 seconds
+
+=== TPOT run 6 seed=1843824992 ===
+Split shapes -> train: (1560, 500), validation: (520, 500), test: (520, 500)
+Class counts -> train: {0: 780, 1: 780}, validation: {0: 260, 1: 260}, test: {0: 260, 1: 260}
+Final shapes -> train: (1560, 500), validation: (520, 500), test: (520, 500)
+  0%|          | 0/3 [00:00<?, ?it/s]Generation:   0%|          | 0/3 [00:00<?, ?it/s]Generation:  33%|███▎      | 1/3 [00:06<00:12,  6.16s/it]Generation:  67%|██████▋   | 2/3 [00:12<00:06,  6.34s/it]Generation: 100%|██████████| 3/3 [00:17<00:00,  5.88s/it]Generation: 100%|██████████| 3/3 [00:17<00:00,  5.99s/it]
+2026-07-02 12:36:40,006 - distributed.scheduler - ERROR - Removing worker 'inproc://10.242.76.221/333065/49' caused the cluster to lose scattered data, which can't be recovered: {'ndarray-37a62ffefb547cf61f7c394c5bb1a1a8', 'ndarray-822d0e336a9da4d48e3f1d767ea0ecfe', 'ndarray-448e264e8898d2805f1e6a4f1ac5a31b', 'ndarray-3eb4e0c8c62f74488e64d6ccb785e120'} (stimulus_id='handle-worker-cleanup-1783017400.0062811')
+/uufs/chpc.utah.edu/common/home/rezig-group2/Rabeya/conda_envs/env1/lib/python3.11/site-packages/tpot/tpot_estimator/estimator.py:458: UserWarning: Both generations and max_time_mins are set. TPOT will terminate when the first condition is met.
+  warnings.warn("Both generations and max_time_mins are set. TPOT will terminate when the first condition is met.")
+Generation:  1
+Best accuracy_score score: 0.5582932692307693
+Generation:  2
+Best accuracy_score score: 0.5588942307692308
+Generation:  3
+Best accuracy_score score: 0.5745192307692307
+Best pipeline: Pipeline(steps=[('imputationswitcher',
+                 ImputationSwitcher(param=np.str_('mode'))),
+                ('outlierclipper', OutlierClipper(threshold=5.0)),
+                ('selectkbest', SelectKBest(k=85)),
+                ('scalerswitcher', ScalerSwitcher(scaler='robust')),
+                ('torchnn2relu100classifier', TorchNN2ReLU100Classifier())])
+accuracy for this run: 0.6115384615384616
+
+Evaluated individuals: 6
+Columns: ['accuracy_score', 'Parents', 'Variation_Function', 'Individual', 'Generation', 'Submitted Timestamp', 'Completed Timestamp', 'Eval Error', 'Pareto_Front', 'Instance', 'validation_accuracy_score', 'validation_start_times', 'validation_end_times', 'validation_eval_errors', 'Validation_Pareto_Front']
+
+[0] index=5 accuracy_score=0.574519
+Pipeline(steps=[('imputationswitcher',
+                 ImputationSwitcher(param=np.str_('mode'))),
+                ('outlierclipper', OutlierClipper(threshold=5.0)),
+                ('selectkbest', SelectKBest(k=85)),
+                ('scalerswitcher', ScalerSwitcher(scaler='robust')),
+                ('torchnn2relu100classifier', TorchNN2ReLU100Classifier())])
+
+[1] index=4 accuracy_score=0.561298
+Pipeline(steps=[('imputationswitcher',
+                 ImputationSwitcher(param=np.str_('mode'))),
+                ('outlierclipper', OutlierClipper(threshold=4.5)),
+                ('selectkbest', SelectKBest(k=495)),
+                ('scalerswitcher', ScalerSwitcher(scaler='minmax')),
+                ('torchnn2relu100classifier', TorchNN2ReLU100Classifier())])
+
+[2] index=3 accuracy_score=0.558894
+Pipeline(steps=[('imputationswitcher',
+                 ImputationSwitcher(param=np.str_('mode'))),
+                ('outlierclipper', OutlierClipper(threshold=4.5)),
+                ('selectkbest', SelectKBest(k=495)),
+                ('scalerswitcher', ScalerSwitcher(scaler='robust')),
+                ('torchnn2relu100classifier', TorchNN2ReLU100Classifier())])
+
+[3] index=1 accuracy_score=0.558293
+Pipeline(steps=[('imputationswitcher',
+                 ImputationSwitcher(param=np.str_('mode'))),
+                ('outlierclipper', OutlierClipper(threshold=5.0)),
+                ('selectkbest', SelectKBest(k=495)),
+                ('scalerswitcher', ScalerSwitcher(scaler='robust')),
+                ('torchnn2relu100classifier', TorchNN2ReLU100Classifier())])
+
+[4] index=0 accuracy_score=0.552885
+Pipeline(steps=[('imputationswitcher',
+                 ImputationSwitcher(param=np.str_('median'))),
+                ('outlierclipper', OutlierClipper()),
+                ('selectkbest', SelectKBest(k=485)),
+                ('scalerswitcher', ScalerSwitcher(scaler='minmax')),
+                ('torchnn2relu100classifier', TorchNN2ReLU100Classifier())])
+
+[5] index=2 accuracy_score=0.552885
+Pipeline(steps=[('imputationswitcher',
+                 ImputationSwitcher(param=np.str_('mode'))),
+                ('outlierclipper', OutlierClipper()),
+                ('selectkbest', SelectKBest(k=485)),
+                ('scalerswitcher', ScalerSwitcher(scaler='minmax')),
+                ('torchnn2relu100classifier', TorchNN2ReLU100Classifier())])
+
+Recomputed score check (same pipeline, different evaluation protocols):
+Columns: idx | TPOT_score | inner_split_score | cv_mean_score | heldout_test_score
+5 | 0.574519 | 0.617788 | 0.598077 | 0.611538
+4 | 0.561298 | 0.536058 | 0.556731 | 0.578846
+3 | 0.558894 | 0.572115 | 0.558654 | 0.557692
+1 | 0.558293 | 0.569712 | 0.561058 | 0.544231
+0 | 0.552885 | 0.555288 | 0.547596 | 0.563462
+2 | 0.552885 | 0.555288 | 0.547596 | 0.563462
+TPOT runtime after data load: 21.86 seconds
+
+=== TPOT run 7 seed=184566854 ===
+Split shapes -> train: (1560, 500), validation: (520, 500), test: (520, 500)
+Class counts -> train: {0: 780, 1: 780}, validation: {0: 260, 1: 260}, test: {0: 260, 1: 260}
+Final shapes -> train: (1560, 500), validation: (520, 500), test: (520, 500)
+  0%|          | 0/3 [00:00<?, ?it/s]Generation:   0%|          | 0/3 [00:00<?, ?it/s]Generation:  33%|███▎      | 1/3 [00:06<00:12,  6.09s/it]Generation:  67%|██████▋   | 2/3 [00:11<00:05,  5.75s/it]Generation: 100%|██████████| 3/3 [00:16<00:00,  5.47s/it]Generation: 100%|██████████| 3/3 [00:16<00:00,  5.58s/it]
+2026-07-02 12:37:56,847 - distributed.scheduler - ERROR - Removing worker 'inproc://10.242.76.221/333065/58' caused the cluster to lose scattered data, which can't be recovered: {'ndarray-7853ffd51b4d9553159e618f5f204993', 'ndarray-5c304036e11070afbe92b9168c446d8e', 'ndarray-7fb5f36e70ae8e7e54428c1dce992b8a', 'ndarray-89d4cd4be784c0c86b946c07e850f5e2'} (stimulus_id='handle-worker-cleanup-1783017476.8475711')
+/uufs/chpc.utah.edu/common/home/rezig-group2/Rabeya/conda_envs/env1/lib/python3.11/site-packages/tpot/tpot_estimator/estimator.py:458: UserWarning: Both generations and max_time_mins are set. TPOT will terminate when the first condition is met.
+  warnings.warn("Both generations and max_time_mins are set. TPOT will terminate when the first condition is met.")
+Generation:  1
+Best accuracy_score score: 0.5685096153846154
+Generation:  2
+Best accuracy_score score: 0.5715144230769231
+Generation:  3
+Best accuracy_score score: 0.5715144230769231
+Best pipeline: Pipeline(steps=[('imputationswitcher',
+                 ImputationSwitcher(param=np.str_('mean'))),
+                ('outlierclipper', OutlierClipper(threshold=4.0)),
+                ('selectkbest', SelectKBest(k=295)),
+                ('scalerswitcher', ScalerSwitcher(scaler='robust')),
+                ('torchnn2relu100classifier', TorchNN2ReLU100Classifier())])
+accuracy for this run: 0.5692307692307692
+
+Evaluated individuals: 6
+Columns: ['accuracy_score', 'Parents', 'Variation_Function', 'Individual', 'Generation', 'Submitted Timestamp', 'Completed Timestamp', 'Eval Error', 'Pareto_Front', 'Instance', 'validation_accuracy_score', 'validation_start_times', 'validation_end_times', 'validation_eval_errors', 'Validation_Pareto_Front']
+
+[0] index=3 accuracy_score=0.571514
+Pipeline(steps=[('imputationswitcher',
+                 ImputationSwitcher(param=np.str_('mean'))),
+                ('outlierclipper', OutlierClipper(threshold=4.0)),
+                ('selectkbest', SelectKBest(k=295)),
+                ('scalerswitcher', ScalerSwitcher(scaler='robust')),
+                ('torchnn2relu100classifier', TorchNN2ReLU100Classifier())])
+
+[1] index=2 accuracy_score=0.569111
+Pipeline(steps=[('imputationswitcher',
+                 ImputationSwitcher(param=np.str_('mean'))),
+                ('outlierclipper', OutlierClipper(threshold=2.5)),
+                ('selectkbest', SelectKBest(k=195)),
+                ('scalerswitcher', ScalerSwitcher(scaler='robust')),
+                ('torchnn2relu100classifier', TorchNN2ReLU100Classifier())])
+
+[2] index=0 accuracy_score=0.568510
+Pipeline(steps=[('imputationswitcher',
+                 ImputationSwitcher(param=np.str_('mode'))),
+                ('outlierclipper', OutlierClipper(threshold=4.0)),
+                ('selectkbest', SelectKBest(k=295)),
+                ('scalerswitcher', ScalerSwitcher(scaler='robust')),
+                ('torchnn2relu100classifier', TorchNN2ReLU100Classifier())])
+
+[3] index=4 accuracy_score=0.566707
+Pipeline(steps=[('imputationswitcher',
+                 ImputationSwitcher(param=np.str_('mean'))),
+                ('outlierclipper', OutlierClipper(threshold=2.5)),
+                ('selectkbest', SelectKBest(k=295)),
+                ('scalerswitcher', ScalerSwitcher(scaler='robust')),
+                ('torchnn2relu100classifier', TorchNN2ReLU100Classifier())])
+
+[4] index=1 accuracy_score=0.563702
+Pipeline(steps=[('imputationswitcher',
+                 ImputationSwitcher(param=np.str_('mean'))),
+                ('outlierclipper', OutlierClipper(threshold=2.5)),
+                ('selectkbest', SelectKBest(k=195)),
+                ('scalerswitcher', ScalerSwitcher(scaler='minmax')),
+                ('torchnn2relu100classifier', TorchNN2ReLU100Classifier())])
+
+[5] index=5 accuracy_score=0.563702
+Pipeline(steps=[('imputationswitcher',
+                 ImputationSwitcher(param=np.str_('mean'))),
+                ('outlierclipper', OutlierClipper(threshold=4.0)),
+                ('selectkbest', SelectKBest(k=195)),
+                ('scalerswitcher', ScalerSwitcher(scaler='robust')),
+                ('torchnn2relu100classifier', TorchNN2ReLU100Classifier())])
+
+Recomputed score check (same pipeline, different evaluation protocols):
+Columns: idx | TPOT_score | inner_split_score | cv_mean_score | heldout_test_score
+3 | 0.571514 | 0.576923 | 0.541827 | 0.569231
+2 | 0.569111 | 0.564904 | 0.552404 | 0.575000
+0 | 0.568510 | 0.572115 | 0.539904 | 0.582692
+4 | 0.566707 | 0.557692 | 0.544231 | 0.569231
+1 | 0.563702 | 0.562500 | 0.545673 | 0.598077
+5 | 0.563702 | 0.557692 | 0.561058 | 0.603846
+TPOT runtime after data load: 20.88 seconds
+
+=== TPOT run 8 seed=1497586438 ===
+Split shapes -> train: (1560, 500), validation: (520, 500), test: (520, 500)
+Class counts -> train: {0: 780, 1: 780}, validation: {0: 260, 1: 260}, test: {0: 260, 1: 260}
+Final shapes -> train: (1560, 500), validation: (520, 500), test: (520, 500)
+  0%|          | 0/3 [00:00<?, ?it/s]Generation:   0%|          | 0/3 [00:00<?, ?it/s]Generation:  33%|███▎      | 1/3 [00:05<00:11,  5.85s/it]Generation:  67%|██████▋   | 2/3 [00:12<00:06,  6.14s/it]Generation: 100%|██████████| 3/3 [00:18<00:00,  6.10s/it]Generation: 100%|██████████| 3/3 [00:18<00:00,  6.08s/it]
+2026-07-02 12:39:09,490 - distributed.scheduler - ERROR - Removing worker 'inproc://10.242.76.221/333065/67' caused the cluster to lose scattered data, which can't be recovered: {'ndarray-07819888b1fad5432db39737da13ef46', 'ndarray-9ad0d9fbfae88e0780cad80d0c386f2e', 'ndarray-a96ee6baca0405a47ed21c1dda0014a5', 'ndarray-36c9767a7725a5f9ba64869d2461bacd'} (stimulus_id='handle-worker-cleanup-1783017549.4903984')
+/uufs/chpc.utah.edu/common/home/rezig-group2/Rabeya/conda_envs/env1/lib/python3.11/site-packages/tpot/tpot_estimator/estimator.py:458: UserWarning: Both generations and max_time_mins are set. TPOT will terminate when the first condition is met.
+  warnings.warn("Both generations and max_time_mins are set. TPOT will terminate when the first condition is met.")
+Generation:  1
+Best accuracy_score score: 0.5450721153846154
+Generation:  2
+Best accuracy_score score: 0.5450721153846154
+Generation:  3
+Best accuracy_score score: 0.5618990384615385
+Best pipeline: Pipeline(steps=[('imputationswitcher',
+                 ImputationSwitcher(param=np.str_('mode'))),
+                ('outlierclipper', OutlierClipper(threshold=2.5)),
+                ('selectkbest', SelectKBest(k=145)),
+                ('scalerswitcher', ScalerSwitcher(scaler='minmax')),
+                ('torchnn2relu100classifier', TorchNN2ReLU100Classifier())])
+accuracy for this run: 0.6057692307692307
+
+Evaluated individuals: 6
+Columns: ['accuracy_score', 'Parents', 'Variation_Function', 'Individual', 'Generation', 'Submitted Timestamp', 'Completed Timestamp', 'Eval Error', 'Pareto_Front', 'Instance', 'validation_accuracy_score', 'validation_start_times', 'validation_end_times', 'validation_eval_errors', 'Validation_Pareto_Front']
+
+[0] index=5 accuracy_score=0.561899
+Pipeline(steps=[('imputationswitcher',
+                 ImputationSwitcher(param=np.str_('mode'))),
+                ('outlierclipper', OutlierClipper(threshold=2.5)),
+                ('selectkbest', SelectKBest(k=145)),
+                ('scalerswitcher', ScalerSwitcher(scaler='minmax')),
+                ('torchnn2relu100classifier', TorchNN2ReLU100Classifier())])
+
+[1] index=0 accuracy_score=0.545072
+Pipeline(steps=[('imputationswitcher',
+                 ImputationSwitcher(param=np.str_('mean'))),
+                ('outlierclipper', OutlierClipper(threshold=2.5)),
+                ('selectkbest', SelectKBest(k=295)),
+                ('scalerswitcher', ScalerSwitcher(scaler='minmax')),
+                ('torchnn2relu100classifier', TorchNN2ReLU100Classifier())])
+
+[2] index=3 accuracy_score=0.543870
+Pipeline(steps=[('imputationswitcher',
+                 ImputationSwitcher(param=np.str_('mode'))),
+                ('outlierclipper', OutlierClipper(threshold=2.5)),
+                ('selectkbest', SelectKBest(k=295)),
+                ('scalerswitcher', ScalerSwitcher(scaler='minmax')),
+                ('torchnn2relu100classifier', TorchNN2ReLU100Classifier())])
+
+[3] index=2 accuracy_score=0.539062
+Pipeline(steps=[('imputationswitcher',
+                 ImputationSwitcher(param=np.str_('median'))),
+                ('outlierclipper', OutlierClipper()),
+                ('selectkbest', SelectKBest(k=295)),
+                ('scalerswitcher', ScalerSwitcher(scaler='minmax')),
+                ('torchnn2relu100classifier', TorchNN2ReLU100Classifier())])
+
+[4] index=1 accuracy_score=0.535457
+Pipeline(steps=[('imputationswitcher',
+                 ImputationSwitcher(param=np.str_('median'))),
+                ('outlierclipper', OutlierClipper()),
+                ('selectkbest', SelectKBest(k=275)),
+                ('scalerswitcher', ScalerSwitcher(scaler='robust')),
+                ('torchnn2relu100classifier', TorchNN2ReLU100Classifier())])
+
+[5] index=4 accuracy_score=0.532452
+Pipeline(steps=[('imputationswitcher',
+                 ImputationSwitcher(param=np.str_('mode'))),
+                ('outlierclipper', OutlierClipper(threshold=4.5)),
+                ('selectkbest', SelectKBest(k=295)),
+                ('scalerswitcher', ScalerSwitcher(scaler='minmax')),
+                ('torchnn2relu100classifier', TorchNN2ReLU100Classifier())])
+
+Recomputed score check (same pipeline, different evaluation protocols):
+Columns: idx | TPOT_score | inner_split_score | cv_mean_score | heldout_test_score
+5 | 0.561899 | 0.596154 | 0.587019 | 0.605769
+0 | 0.545072 | 0.596154 | 0.560577 | 0.576923
+3 | 0.543870 | 0.596154 | 0.555288 | 0.598077
+2 | 0.539062 | 0.608173 | 0.561538 | 0.557692
+1 | 0.535457 | 0.564904 | 0.560577 | 0.569231
+4 | 0.532452 | 0.569712 | 0.569231 | 0.573077
+TPOT runtime after data load: 24.85 seconds
+
+=== TPOT run 9 seed=432652533 ===
+Split shapes -> train: (1560, 500), validation: (520, 500), test: (520, 500)
+Class counts -> train: {0: 780, 1: 780}, validation: {0: 260, 1: 260}, test: {0: 260, 1: 260}
+Final shapes -> train: (1560, 500), validation: (520, 500), test: (520, 500)
+  0%|          | 0/3 [00:00<?, ?it/s]Generation:   0%|          | 0/3 [00:00<?, ?it/s]Generation:  33%|███▎      | 1/3 [00:05<00:11,  5.52s/it]Generation:  67%|██████▋   | 2/3 [00:12<00:06,  6.33s/it]Generation: 100%|██████████| 3/3 [00:18<00:00,  6.02s/it]Generation: 100%|██████████| 3/3 [00:18<00:00,  6.02s/it]
+2026-07-02 12:40:39,727 - distributed.scheduler - ERROR - Removing worker 'inproc://10.242.76.221/333065/76' caused the cluster to lose scattered data, which can't be recovered: {'ndarray-10fb9d12131487962080095b8c75e702', 'ndarray-dd04ce05eb4457d112088ade1a4b2a51', 'ndarray-c327fdb47555c93e83d9cdea79e9bb37', 'ndarray-6bd3961100d0f3305b1611a3f29947a2'} (stimulus_id='handle-worker-cleanup-1783017639.72744')
+/uufs/chpc.utah.edu/common/home/rezig-group2/Rabeya/conda_envs/env1/lib/python3.11/site-packages/tpot/tpot_estimator/estimator.py:458: UserWarning: Both generations and max_time_mins are set. TPOT will terminate when the first condition is met.
+  warnings.warn("Both generations and max_time_mins are set. TPOT will terminate when the first condition is met.")
+Generation:  1
+Best accuracy_score score: 0.5799278846153846
+Generation:  2
+Best accuracy_score score: 0.5799278846153846
+Generation:  3
+Best accuracy_score score: 0.5799278846153846
+Best pipeline: Pipeline(steps=[('imputationswitcher',
+                 ImputationSwitcher(param=np.str_('median'))),
+                ('outlierclipper', OutlierClipper(threshold=4.5)),
+                ('selectkbest', SelectKBest(k=295)),
+                ('scalerswitcher', ScalerSwitcher(scaler='standard')),
+                ('torchnn2relu100classifier', TorchNN2ReLU100Classifier())])
+accuracy for this run: 0.5769230769230769
+
+Evaluated individuals: 6
+Columns: ['accuracy_score', 'Parents', 'Variation_Function', 'Individual', 'Generation', 'Submitted Timestamp', 'Completed Timestamp', 'Eval Error', 'Pareto_Front', 'Instance', 'validation_accuracy_score', 'validation_start_times', 'validation_end_times', 'validation_eval_errors', 'Validation_Pareto_Front']
+
+[0] index=0 accuracy_score=0.579928
+Pipeline(steps=[('imputationswitcher',
+                 ImputationSwitcher(param=np.str_('median'))),
+                ('outlierclipper', OutlierClipper(threshold=4.5)),
+                ('selectkbest', SelectKBest(k=295)),
+                ('scalerswitcher', ScalerSwitcher(scaler='standard')),
+                ('torchnn2relu100classifier', TorchNN2ReLU100Classifier())])
+
+[1] index=5 accuracy_score=0.579327
+Pipeline(steps=[('imputationswitcher',
+                 ImputationSwitcher(param=np.str_('median'))),
+                ('outlierclipper', OutlierClipper()),
+                ('selectkbest', SelectKBest(k=295)),
+                ('scalerswitcher', ScalerSwitcher(scaler='standard')),
+                ('torchnn2relu100classifier', TorchNN2ReLU100Classifier())])
+
+[2] index=2 accuracy_score=0.575120
+Pipeline(steps=[('imputationswitcher',
+                 ImputationSwitcher(param=np.str_('median'))),
+                ('outlierclipper', OutlierClipper(threshold=4.5)),
+                ('selectkbest', SelectKBest(k=295)),
+                ('scalerswitcher', ScalerSwitcher(scaler='robust')),
+                ('torchnn2relu100classifier', TorchNN2ReLU100Classifier())])
+
+[3] index=1 accuracy_score=0.574519
+Pipeline(steps=[('imputationswitcher',
+                 ImputationSwitcher(param=np.str_('mean'))),
+                ('outlierclipper', OutlierClipper(threshold=4.0)),
+                ('selectkbest', SelectKBest(k=445)),
+                ('scalerswitcher', ScalerSwitcher(scaler='minmax')),
+                ('torchnn2relu100classifier', TorchNN2ReLU100Classifier())])
+
+[4] index=4 accuracy_score=0.573317
+Pipeline(steps=[('imputationswitcher',
+                 ImputationSwitcher(param=np.str_('median'))),
+                ('outlierclipper', OutlierClipper(threshold=5.0)),
+                ('selectkbest', SelectKBest(k=295)),
+                ('scalerswitcher', ScalerSwitcher(scaler='robust')),
+                ('torchnn2relu100classifier', TorchNN2ReLU100Classifier())])
+
+[5] index=3 accuracy_score=0.564303
+Pipeline(steps=[('imputationswitcher',
+                 ImputationSwitcher(param=np.str_('median'))),
+                ('outlierclipper', OutlierClipper(threshold=4.5)),
+                ('selectkbest', SelectKBest(k=295)),
+                ('scalerswitcher', ScalerSwitcher(scaler='minmax')),
+                ('torchnn2relu100classifier', TorchNN2ReLU100Classifier())])
+
+Recomputed score check (same pipeline, different evaluation protocols):
+Columns: idx | TPOT_score | inner_split_score | cv_mean_score | heldout_test_score
+0 | 0.579928 | 0.586538 | 0.559135 | 0.576923
+5 | 0.579327 | 0.586538 | 0.550481 | 0.586538
+2 | 0.575120 | 0.574519 | 0.554808 | 0.586538
+1 | 0.574519 | 0.584135 | 0.555288 | 0.594231
+4 | 0.573317 | 0.579327 | 0.554327 | 0.580769
+3 | 0.564303 | 0.605769 | 0.558173 | 0.573077
+TPOT runtime after data load: 21.70 seconds
+
+=== TPOT run 10 seed=202244314 ===
+Split shapes -> train: (1560, 500), validation: (520, 500), test: (520, 500)
+Class counts -> train: {0: 780, 1: 780}, validation: {0: 260, 1: 260}, test: {0: 260, 1: 260}
+Final shapes -> train: (1560, 500), validation: (520, 500), test: (520, 500)
+  0%|          | 0/3 [00:00<?, ?it/s]Generation:   0%|          | 0/3 [00:00<?, ?it/s]Generation:  33%|███▎      | 1/3 [00:05<00:11,  5.56s/it]Generation:  67%|██████▋   | 2/3 [00:11<00:05,  5.73s/it]Generation: 100%|██████████| 3/3 [00:16<00:00,  5.42s/it]Generation: 100%|██████████| 3/3 [00:16<00:00,  5.48s/it]
+2026-07-02 12:41:51,102 - distributed.scheduler - ERROR - Removing worker 'inproc://10.242.76.221/333065/85' caused the cluster to lose scattered data, which can't be recovered: {'ndarray-d75aec5cb1b3dfdf0feba044ea19042e', 'ndarray-ebffd6f13ba4d633a713622307776bd3', 'ndarray-3207d6863d0b3ba96b999de9ff878279', 'ndarray-8366a0bd367fa09e3c65ae41ad6c2a42'} (stimulus_id='handle-worker-cleanup-1783017711.1024034')
+Generation:  1
+Best accuracy_score score: 0.5841346153846154
+Generation:  2
+Best accuracy_score score: 0.5841346153846154
+Generation:  3
+Best accuracy_score score: 0.5895432692307693
+Best pipeline: Pipeline(steps=[('imputationswitcher',
+                 ImputationSwitcher(param=np.str_('mean'))),
+                ('outlierclipper', OutlierClipper(threshold=5.0)),
+                ('selectkbest', SelectKBest(k=65)),
+                ('scalerswitcher', ScalerSwitcher(scaler='robust')),
+                ('torchnn2relu100classifier', TorchNN2ReLU100Classifier())])
+accuracy for this run: 0.6403846153846153
+
+Evaluated individuals: 6
+Columns: ['accuracy_score', 'Parents', 'Variation_Function', 'Individual', 'Generation', 'Submitted Timestamp', 'Completed Timestamp', 'Eval Error', 'Pareto_Front', 'Instance', 'validation_accuracy_score', 'validation_start_times', 'validation_end_times', 'validation_eval_errors', 'Validation_Pareto_Front']
+
+[0] index=5 accuracy_score=0.589543
+Pipeline(steps=[('imputationswitcher',
+                 ImputationSwitcher(param=np.str_('mean'))),
+                ('outlierclipper', OutlierClipper(threshold=5.0)),
+                ('selectkbest', SelectKBest(k=65)),
+                ('scalerswitcher', ScalerSwitcher(scaler='robust')),
+                ('torchnn2relu100classifier', TorchNN2ReLU100Classifier())])
+
+[1] index=1 accuracy_score=0.584135
+Pipeline(steps=[('imputationswitcher',
+                 ImputationSwitcher(param=np.str_('mean'))),
+                ('outlierclipper', OutlierClipper(threshold=4.5)),
+                ('selectkbest', SelectKBest(k=65)),
+                ('scalerswitcher', ScalerSwitcher(scaler='robust')),
+                ('torchnn2relu100classifier', TorchNN2ReLU100Classifier())])
+
+[2] index=4 accuracy_score=0.579928
+Pipeline(steps=[('imputationswitcher',
+                 ImputationSwitcher(param=np.str_('mean'))),
+                ('outlierclipper', OutlierClipper(threshold=3.5)),
+                ('selectkbest', SelectKBest(k=65)),
+                ('scalerswitcher', ScalerSwitcher(scaler='robust')),
+                ('torchnn2relu100classifier', TorchNN2ReLU100Classifier())])
+
+[3] index=3 accuracy_score=0.536058
+Pipeline(steps=[('imputationswitcher',
+                 ImputationSwitcher(param=np.str_('mode'))),
+                ('outlierclipper', OutlierClipper(threshold=4.5)),
+                ('selectkbest', SelectKBest(k=385)),
+                ('scalerswitcher', ScalerSwitcher(scaler='minmax')),
+                ('torchnn2relu100classifier', TorchNN2ReLU100Classifier())])
+
+[4] index=2 accuracy_score=0.528846
+Pipeline(steps=[('imputationswitcher',
+                 ImputationSwitcher(param=np.str_('mean'))),
+                ('outlierclipper', OutlierClipper()),
+                ('selectkbest', SelectKBest(k=385)),
+                ('scalerswitcher', ScalerSwitcher(scaler='minmax')),
+                ('torchnn2relu100classifier', TorchNN2ReLU100Classifier())])
+
+[5] index=0 accuracy_score=0.526442
+Pipeline(steps=[('imputationswitcher',
+                 ImputationSwitcher(param=np.str_('mode'))),
+                ('outlierclipper', OutlierClipper()),
+                ('selectkbest', SelectKBest(k=385)),
+                ('scalerswitcher', ScalerSwitcher(scaler='minmax')),
+                ('torchnn2relu100classifier', TorchNN2ReLU100Classifier())])
+
+Recomputed score check (same pipeline, different evaluation protocols):
+Columns: idx | TPOT_score | inner_split_score | cv_mean_score | heldout_test_score
+5 | 0.589543 | 0.622596 | 0.583173 | 0.640385
+1 | 0.584135 | 0.632212 | 0.583654 | 0.621154
+4 | 0.579928 | 0.627404 | 0.586058 | 0.650000
+3 | 0.536058 | 0.641827 | 0.553846 | 0.569231
+2 | 0.528846 | 0.598558 | 0.562981 | 0.576923
+0 | 0.526442 | 0.610577 | 0.558173 | 0.578846
+TPOT runtime after data load: 20.09 seconds
+{
+  "dataset": "savagesweep_madelon_nn_0p05",
+  "results": [
+    {
+      "dataset": "savagesweep_madelon_nn_0p05",
+      "metric": "accuracy",
+      "runs": 10,
+      "avg_train_score": 0.9728365384615385,
+      "avg_test_score": 0.6326923076923077,
+      "best_train_score": 0.8052884615384616,
+      "best_test_score": 0.7461538461538462,
+      "best_run_index": 3,
+      "best_seed": 1405681631,
+      "best_pipeline": "Pipeline(steps=[('imputationswitcher',\n                 ImputationSwitcher(param=np.str_('median'))),\n                ('outlierclipper', OutlierClipper(threshold=5.0)),\n                ('selectkbest', SelectKBest(k=35)),\n                ('scalerswitcher', ScalerSwitcher(scaler='minmax')),\n                ('torchnn2relu100classifier', TorchNN2ReLU100Classifier())])",
+      "test_score_std": 0.059961772832225646,
+      "train_score_std": 0.059638739997018304,
+      "avg_runtime_seconds": 21.521578540187328,
+      "runtime_seconds": [
+        19.57243659067899,
+        18.815763437189162,
+        24.849624344147742,
+        23.473182324320078,
+        19.119323507882655,
+        21.863593485206366,
+        20.882351653650403,
+        24.84773197118193,
+        21.697994682006538,
+        20.09378340560943
+      ],
+      "test_scores": [
+        0.5884615384615385,
+        0.6153846153846154,
+        0.7461538461538462,
+        0.6288461538461538,
+        0.7442307692307693,
+        0.6115384615384616,
+        0.5692307692307692,
+        0.6057692307692307,
+        0.5769230769230769,
+        0.6403846153846153
+      ],
+      "train_scores": [
+        1.0,
+        1.0,
+        0.8052884615384616,
+        1.0,
+        0.9293269230769231,
+        1.0,
+        1.0,
+        0.99375,
+        1.0,
+        1.0
+      ],
+      "seeds": [
+        191664963,
+        1662057957,
+        1405681631,
+        942484272,
+        929893137,
+        1843824992,
+        184566854,
+        1497586438,
+        432652533,
+        202244314
+      ],
+      "split_seed": 42,
+      "model": "nn",
+      "tpot_settings": {
+        "scorer": "accuracy",
+        "tpot_scorer": "accuracy",
+        "generations": 3,
+        "population_size": 2,
+        "cv": 2,
+        "validation_strategy": "split",
+        "validation_fraction": 0.2,
+        "split_random_state": 42,
+        "max_time_mins": null,
+        "max_eval_time_mins": null,
+        "processes": false,
+        "n_jobs": 1
+      }
+    }
+  ]
+}
+
+Saved results to: /uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/savage_sweep/tpot/savagesweep_madelon_nn_0p05_tpot.json

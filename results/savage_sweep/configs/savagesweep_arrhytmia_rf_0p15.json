@@ -1,0 +1,44 @@
+{
+  "name": "savagesweep_arrhytmia_rf_0p15",
+  "dataset": "/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/data/arrhytmia/arrhytmia_missing_savage_rf_budget_0p15.csv",
+  "label": "y",
+  "model": "rf",
+  "metric": [
+    "acc"
+  ],
+  "split": {
+    "test_size": 0.2,
+    "val_size": 0.2,
+    "cat_imputation": "mode"
+  },
+  "pipeline": [
+    {
+      "name": "imputation",
+      "space": [
+        "mean",
+        "mode",
+        "median",
+        5,
+        7,
+        9
+      ]
+    },
+    {
+      "name": "feature_selection",
+      "space": {
+        "start": 279,
+        "stop": 10,
+        "step": -20
+      }
+    },
+    {
+      "name": "scaler",
+      "space": [
+        "standard",
+        "minmax",
+        "robust",
+        "maxabs"
+      ]
+    }
+  ]
+}

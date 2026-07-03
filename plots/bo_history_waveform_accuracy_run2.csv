@@ -1,0 +1,11 @@
+stage,score,metric_name,val_score,test_score,val_acc,test_acc,point
+init,0.869000,accuracy,0.869000,0.859000,0.869000,0.859000,"[('scaler', 'standard'), ('feature_selection', 22)]"
+init,0.858000,accuracy,0.858000,0.857000,0.858000,0.857000,"[('scaler', 'standard'), ('feature_selection', 40)]"
+init,0.810000,accuracy,0.810000,0.826000,0.810000,0.826000,"[('scaler', 'standard'), ('feature_selection', 9)]"
+init,0.855000,accuracy,0.855000,0.858000,0.855000,0.858000,"[('scaler', 'standard'), ('feature_selection', 31)]"
+bo,0.865000,accuracy,0.865000,0.860000,0.865000,0.860000,"[('scaler', 'standard'), ('feature_selection', 16)]"
+bo,0.868000,accuracy,0.868000,0.859000,0.868000,0.859000,"[('scaler', 'standard'), ('feature_selection', 20)]"
+bo,0.860000,accuracy,0.860000,0.863000,0.860000,0.863000,"[('scaler', 'standard'), ('feature_selection', 13)]"
+bo,0.861000,accuracy,0.861000,0.858000,0.861000,0.858000,"[('scaler', 'standard'), ('feature_selection', 24)]"
+bo,0.861000,accuracy,0.861000,0.861000,0.861000,0.861000,"[('scaler', 'standard'), ('feature_selection', 14)]"
+bo,0.855000,accuracy,0.855000,0.848000,0.855000,0.848000,"[('scaler', 'standard'), ('feature_selection', 12)]"

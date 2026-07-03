@@ -1,0 +1,11 @@
+stage,score,metric_name,val_score,test_score,val_acc,test_acc,point
+init,0.973684,accuracy,0.973684,0.964912,0.973684,0.964912,"[('scaler', 'minmax'), ('polynomialfeatures', {'degree': 2})]"
+init,0.964912,accuracy,0.964912,0.964912,0.964912,0.964912,"[('scaler', 'robust'), ('polynomialfeatures', {'degree': 3})]"
+init,0.973684,accuracy,0.973684,0.956140,0.973684,0.956140,"[('scaler', 'power'), ('polynomialfeatures', {'degree': 2})]"
+init,0.973684,accuracy,0.973684,0.956140,0.973684,0.956140,"[('scaler', 'quantile'), ('polynomialfeatures', {'degree': 3})]"
+bo,0.973684,accuracy,0.973684,0.956140,0.973684,0.956140,"[('scaler', 'power'), ('polynomialfeatures', {'degree': 3})]"
+bo,0.991228,accuracy,0.991228,0.982456,0.991228,0.982456,"[('scaler', 'standard'), ('polynomialfeatures', {'degree': 1})]"
+bo,0.947368,accuracy,0.947368,0.964912,0.947368,0.964912,"[('scaler', 'minmax'), ('polynomialfeatures', {'degree': 1})]"
+bo,0.973684,accuracy,0.973684,0.938596,0.973684,0.938596,"[('scaler', 'standard'), ('polynomialfeatures', {'degree': 2})]"
+bo,0.964912,accuracy,0.964912,0.964912,0.964912,0.964912,"[('scaler', 'standard'), ('polynomialfeatures', {'degree': 3})]"
+bo,0.956140,accuracy,0.956140,0.964912,0.956140,0.964912,"[('scaler', 'power'), ('polynomialfeatures', {'degree': 1})]"

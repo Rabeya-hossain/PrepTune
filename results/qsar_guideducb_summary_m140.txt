@@ -1,0 +1,32 @@
+Dataset: /uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/data/qsar/data.csv
+Name: qsar
+Method: guided_ucb
+Materialization budget: 140
+Metrics: accuracy
+
+
+========================================================================================
+Metric 1: accuracy
+========================================================================================
+Runtime seconds: 23.388378
+Evaluations: 5
+Best validation score (accuracy): 0.857820
+Best test score (accuracy): 0.848341
+Best validation accuracy: 0.857820
+Best test accuracy: 0.848341
+Best point: [('scaler', 'nqt'), ('feature_selection', 41)]
+RF hit-rate: 0/3 (0.000000)
+
+Evaluated Points History
+rank,stage,score,metric_name,val_score,test_score,val_acc,test_acc,point
+1,init,0.786730,accuracy,0.786730,0.819905,0.786730,0.819905,[('scaler', 'nqt'), ('feature_selection', 13)]
+2,init,0.857820,accuracy,0.857820,0.848341,0.857820,0.848341,[('scaler', 'nqt'), ('feature_selection', 41)]
+3,init,0.772512,accuracy,0.772512,0.748815,0.772512,0.748815,[('scaler', 'robust'), ('feature_selection', 9)]
+4,init,0.763033,accuracy,0.763033,0.763033,0.763033,0.763033,[('scaler', 'nqt'), ('feature_selection', 9)]
+5,refine,0.857820,accuracy,0.857820,0.862559,0.857820,0.862559,[('scaler', 'robust'), ('feature_selection', 41)]
+
+Guided RF Suggestion Log
+round_path,round_depth,method,rank,assigned_cluster,assigned_distance,is_good_hit,score,was_new_evaluation,point
+root,0,rf,1,1,0.340785,0,nan,0,[('scaler', 'standard'), ('feature_selection', 13)]
+root,0,rf,2,1,0.563480,0,nan,0,[('scaler', 'standard'), ('feature_selection', 6)]
+root,0,rf,3,1,0.691084,0,nan,0,[('scaler', 'standard'), ('feature_selection', 3)]

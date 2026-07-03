@@ -1,0 +1,52 @@
+Dataset: /uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/data/theorem/data.csv
+Name: theorem
+Method: guided_ucb
+Metrics: accuracy, auc
+
+
+========================================================================================
+Metric 1: accuracy
+========================================================================================
+Runtime seconds: 9.195755
+Evaluations: 5
+Best validation score (accuracy): 0.505719
+Best test score (accuracy): 0.513889
+Best validation accuracy: 0.505719
+Best test accuracy: 0.513889
+Best point: [('discretizer', {'n_bins': 21, 'strategy': 'quantile'}), ('scaler', 'robust')]
+RF hit-rate: 0/0 (0.000000)
+
+Evaluated Points History
+rank,stage,score,metric_name,val_score,test_score,val_acc,test_acc,point
+1,init,0.436275,accuracy,0.436275,0.439542,0.436275,0.439542,[('discretizer', {'n_bins': 3, 'strategy': 'uniform'}), ('scaler', 'standard')]
+2,init,0.436275,accuracy,0.436275,0.439542,0.436275,0.439542,[('discretizer', {'n_bins': 3, 'strategy': 'uniform'}), ('scaler', 'robust')]
+3,init,0.505719,accuracy,0.505719,0.513889,0.505719,0.513889,[('discretizer', {'n_bins': 21, 'strategy': 'quantile'}), ('scaler', 'robust')]
+4,init,0.477124,accuracy,0.477124,0.465686,0.477124,0.465686,[('discretizer', {'n_bins': 11, 'strategy': 'uniform'}), ('scaler', 'robust')]
+5,init,0.473039,accuracy,0.473039,0.487745,0.473039,0.487745,[('discretizer', {'n_bins': 19, 'strategy': 'uniform'}), ('scaler', 'robust')]
+
+Guided RF Suggestion Log
+round_path,round_depth,method,rank,assigned_cluster,assigned_distance,is_good_hit,score,was_new_evaluation,point
+
+
+========================================================================================
+Metric 2: auc
+========================================================================================
+Runtime seconds: 2.001046
+Evaluations: 5
+Best validation score (auc): 0.734419
+Best test score (auc): 0.733726
+Best validation accuracy: 0.505719
+Best test accuracy: 0.513889
+Best point: [('discretizer', {'n_bins': 21, 'strategy': 'quantile'}), ('scaler', 'robust')]
+RF hit-rate: 0/0 (0.000000)
+
+Evaluated Points History
+rank,stage,score,metric_name,val_score,test_score,val_acc,test_acc,point
+1,init,0.673449,auc,0.673449,0.675377,0.436275,0.439542,[('discretizer', {'n_bins': 3, 'strategy': 'uniform'}), ('scaler', 'standard')]
+2,init,0.671805,auc,0.671805,0.673177,0.436275,0.439542,[('discretizer', {'n_bins': 3, 'strategy': 'uniform'}), ('scaler', 'robust')]
+3,init,0.734419,auc,0.734419,0.733726,0.505719,0.513889,[('discretizer', {'n_bins': 21, 'strategy': 'quantile'}), ('scaler', 'robust')]
+4,init,0.687788,auc,0.687788,0.700608,0.477124,0.465686,[('discretizer', {'n_bins': 11, 'strategy': 'uniform'}), ('scaler', 'robust')]
+5,init,0.703467,auc,0.703467,0.705641,0.473039,0.487745,[('discretizer', {'n_bins': 19, 'strategy': 'uniform'}), ('scaler', 'robust')]
+
+Guided RF Suggestion Log
+round_path,round_depth,method,rank,assigned_cluster,assigned_distance,is_good_hit,score,was_new_evaluation,point

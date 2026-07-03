@@ -1,0 +1,6 @@
+stage,score,metric_name,val_score,test_score,val_acc,test_acc,point
+init,0.813270,auc,0.813270,0.820105,0.748744,0.755444,"[('scaler', 'minmax')]"
+init,0.825773,auc,0.825773,0.822002,0.758794,0.768844,"[('scaler', 'power')]"
+init,0.814258,auc,0.814258,0.820532,0.740369,0.755444,"[('scaler', 'robust')]"
+vanilla_bo,0.814258,auc,0.814258,0.820520,0.740369,0.755444,"[('scaler', 'standard')]"
+vanilla_bo,0.824583,auc,0.824583,0.822664,0.760469,0.767169,"[('scaler', 'quantile')]"

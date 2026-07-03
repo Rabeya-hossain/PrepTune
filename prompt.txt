@@ -8,3 +8,10 @@ for vanilla_bo  similarly the metrics and for each metric average runtime, avera
 then in the Tpot folder under baselines, there are {dataset_name}_tpot_summary.json files and there also for resluts there are metric and avg_test_score and avg_runtime_seconds
 
 now collect those all and write in a csv file , for each dataset , in the right the methods and metrics and the results and runtime for this.
+
+
+
+you have to find 5 datasets that beat the diffprep and ctx accuracy by 2% atleast, find dataset that has 2k row atleast and other than the
+  diffprep and madelon,arrhytmia and christine dataset,write pipeline for the dataset so that their feture names doesn't changes in
+  transformation, the number of features can differ but common ones should have same name. also do not utne the randomtrees embeddings
+  estimator or depth find datasets where pipeline gu=enuinely change the accuracy. you can write any custom operator with tunable parameter

@@ -126,18 +126,25 @@ def max_feature_emd(X1, X2, y1=None, y2=None):
     if X1.size == 0 or X2.size == 0:
         return 0.0
 
-    X1 = _stratified_sample(X1, y1)
-    X2 = _stratified_sample(X2, y2)
+    X1 = _stratified_sample(X1, None)
+    X2 = _stratified_sample(X2, None)
 
     X1, X2 = _zero_pad_to_common_dim(X1, X2)
     return float(_pot_sliced_wasserstein_distance(X1, X2))
 
 
 def compute_emd_distance_matrix(datasets):
+    def _split_dataset(dataset):
+        if isinstance(dataset, tuple) and len(dataset) == 2:
+            return dataset
+        return dataset, None
+
     n = len(datasets)
     D = np.zeros((n, n))
     for i in range(n):
+        Xi, yi = _split_dataset(datasets[i])
         for j in range(i + 1, n):
-            d = max_feature_emd(datasets[i], datasets[j])
+            Xj, yj = _split_dataset(datasets[j])
+            d = max_feature_emd(Xi, Xj, y1=yi, y2=yj)
             D[i, j] = D[j, i] = d
     return D

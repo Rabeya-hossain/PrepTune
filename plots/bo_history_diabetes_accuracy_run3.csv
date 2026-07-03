@@ -1,0 +1,11 @@
+stage,score,metric_name,val_score,test_score,val_acc,test_acc,point
+init,0.746753,accuracy,0.746753,0.727273,0.746753,0.727273,"[('imputation', 'median'), ('outlier_cleaner', {'method': 'ZS', 'param': 1.5}), ('scaler', 'robust')]"
+init,0.733766,accuracy,0.733766,0.727273,0.733766,0.727273,"[('imputation', 'median'), ('outlier_cleaner', {'method': 'ZS', 'param': 1.75}), ('scaler', 'robust')]"
+init,0.818182,accuracy,0.818182,0.720779,0.818182,0.720779,"[('imputation', 'median'), ('outlier_cleaner', {'method': 'ZS', 'param': 3.5}), ('scaler', 'minmax')]"
+init,0.753247,accuracy,0.753247,0.733766,0.753247,0.733766,"[('imputation', 'mean'), ('outlier_cleaner', {'method': 'ZS', 'param': 1.5}), ('scaler', 'robust')]"
+bo,0.766234,accuracy,0.766234,0.740260,0.766234,0.740260,"[('imputation', 'median'), ('outlier_cleaner', {'method': 'ZS', 'param': 2.5}), ('scaler', 'standard')]"
+bo,0.785714,accuracy,0.785714,0.733766,0.785714,0.733766,"[('imputation', 'median'), ('outlier_cleaner', {'method': 'ZS', 'param': 3.5}), ('scaler', 'standard')]"
+bo,0.792208,accuracy,0.792208,0.733766,0.792208,0.733766,"[('imputation', 'median'), ('outlier_cleaner', {'method': 'ZS', 'param': 3.5}), ('scaler', 'robust')]"
+bo,0.818182,accuracy,0.818182,0.720779,0.818182,0.720779,"[('imputation', 'mean'), ('outlier_cleaner', {'method': 'ZS', 'param': 3.5}), ('scaler', 'minmax')]"
+bo,0.818182,accuracy,0.818182,0.727273,0.818182,0.727273,"[('imputation', 'mean'), ('outlier_cleaner', {'method': 'ZS', 'param': 4.0}), ('scaler', 'minmax')]"
+bo,0.818182,accuracy,0.818182,0.733766,0.818182,0.733766,"[('imputation', 'median'), ('outlier_cleaner', {'method': 'ZS', 'param': 4.0}), ('scaler', 'minmax')]"

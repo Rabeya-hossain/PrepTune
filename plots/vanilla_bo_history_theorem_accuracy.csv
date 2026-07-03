@@ -1,0 +1,7 @@
+stage,score,metric_name,val_score,test_score,val_acc,test_acc,point
+init,0.418301,accuracy,0.418301,0.426471,0.418301,0.426471,"[('feature_selection', 10), ('scaler', 'minmax')]"
+init,0.475490,accuracy,0.475490,0.492647,0.475490,0.492647,"[('feature_selection', 40), ('scaler', 'robust')]"
+init,0.474673,accuracy,0.474673,0.493464,0.474673,0.493464,"[('feature_selection', 55), ('scaler', 'standard')]"
+vanilla_bo,0.468137,accuracy,0.468137,0.489379,0.468137,0.489379,"[('feature_selection', 45), ('scaler', 'standard')]"
+vanilla_bo,0.455065,accuracy,0.455065,0.466503,0.455065,0.466503,"[('feature_selection', 30), ('scaler', 'robust')]"
+vanilla_bo,0.472222,accuracy,0.472222,0.491013,0.472222,0.491013,"[('feature_selection', 60), ('scaler', 'robust')]"

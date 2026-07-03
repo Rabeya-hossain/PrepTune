@@ -1,0 +1,39 @@
+Dataset: /uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/data/dermatology/data.csv
+Name: dermatology
+Method: guided_ucb
+Materialization budget: 140
+Metrics: accuracy
+
+
+========================================================================================
+Metric 1: accuracy
+========================================================================================
+Runtime seconds: 5.190569
+Evaluations: 10
+Best validation score (accuracy): 0.986301
+Best test score (accuracy): 0.972973
+Best validation accuracy: 0.986301
+Best test accuracy: 0.972973
+Best point: [('imputation', 'mean'), ('scaler', 'nqt'), ('feature_selection', 26)]
+RF hit-rate: 2/5 (0.400000)
+
+Evaluated Points History
+rank,stage,score,metric_name,val_score,test_score,val_acc,test_acc,point
+1,init,0.986301,accuracy,0.986301,0.972973,0.986301,0.972973,[('imputation', 'mean'), ('scaler', 'nqt'), ('feature_selection', 26)]
+2,init,0.684932,accuracy,0.684932,0.689189,0.684932,0.689189,[('imputation', 'mean'), ('scaler', 'nqt'), ('feature_selection', 6)]
+3,init,0.849315,accuracy,0.849315,0.837838,0.849315,0.837838,[('imputation', 'mean'), ('scaler', 'nqt'), ('feature_selection', 12)]
+4,init,0.904110,accuracy,0.904110,0.851351,0.904110,0.851351,[('imputation', 'mean'), ('scaler', 'standard'), ('feature_selection', 18)]
+5,init,0.684932,accuracy,0.684932,0.702703,0.684932,0.702703,[('imputation', 'mean'), ('scaler', 'nqt'), ('feature_selection', 4)]
+6,init,0.534247,accuracy,0.534247,0.567568,0.534247,0.567568,[('imputation', 'mean'), ('scaler', 'standard'), ('feature_selection', 2)]
+7,refine,0.684932,accuracy,0.684932,0.689189,0.684932,0.689189,[('imputation', 'mean'), ('scaler', 'nqt'), ('feature_selection', 10)]
+8,refine,0.958904,accuracy,0.958904,0.959459,0.958904,0.959459,[('imputation', 'mean'), ('scaler', 'nqt'), ('feature_selection', 32)]
+9,refine,0.863014,accuracy,0.863014,0.851351,0.863014,0.851351,[('imputation', 'mean'), ('scaler', 'nqt'), ('feature_selection', 18)]
+10,refine,0.958904,accuracy,0.958904,0.959459,0.958904,0.959459,[('imputation', 'mean'), ('scaler', 'nqt'), ('feature_selection', 34)]
+
+Guided RF Suggestion Log
+round_path,round_depth,method,rank,assigned_cluster,assigned_distance,is_good_hit,score,was_new_evaluation,point
+root,0,rf,1,0,2.763062,1,nan,0,[('imputation', 'mean'), ('scaler', 'nqt'), ('feature_selection', 10)]
+root,0,rf,2,0,1.904267,1,nan,0,[('imputation', 'mean'), ('scaler', 'nqt'), ('feature_selection', 34)]
+root,0,rf,3,1,0.455443,0,nan,0,[('imputation', 'mean'), ('scaler', 'standard'), ('feature_selection', 34)]
+root,0,rf,4,1,0.270126,0,nan,0,[('imputation', 'mean'), ('scaler', 'standard'), ('feature_selection', 26)]
+root,0,rf,5,1,1.580673,0,nan,0,[('imputation', 'mean'), ('scaler', 'nqt'), ('feature_selection', 2)]

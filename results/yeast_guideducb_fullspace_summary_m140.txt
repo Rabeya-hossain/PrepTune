@@ -1,0 +1,160 @@
+Dataset: /uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/data/yeast/data.csv
+Name: yeast
+Method: guided_ucb_fullspace
+Materialization budget: 140
+Metrics: accuracy, f1, auc
+
+
+========================================================================================
+Metric 1: accuracy
+========================================================================================
+Runtime seconds: 15.588170
+Evaluations: 10
+Best validation score (accuracy): 0.956229
+Best test score (accuracy): 0.952862
+Best validation accuracy: 0.956229
+Best test accuracy: 0.952862
+Best point: [('outlier_cleaner', {'method': 'IQR', 'param': 3.0}), ('scaler', 'standard'), ('smote', {'sampling_strategy': 0.1})]
+RF hit-rate: 22/24 (0.916667)
+
+Evaluated Points History
+rank,stage,score,metric_name,val_score,test_score,val_acc,test_acc,point
+1,init,0.922559,accuracy,0.922559,0.922559,0.922559,0.922559,[('outlier_cleaner', {'method': 'IQR', 'param': 2.5}), ('scaler', 'standard'), ('smote', {'sampling_strategy': 0.25})]
+2,init,0.956229,accuracy,0.956229,0.952862,0.956229,0.952862,[('outlier_cleaner', {'method': 'IQR', 'param': 3.0}), ('scaler', 'standard'), ('smote', {'sampling_strategy': 0.1})]
+3,init,0.848485,accuracy,0.848485,0.818182,0.848485,0.818182,[('outlier_cleaner', {'method': 'IQR', 'param': 1.0}), ('scaler', 'standard'), ('smote', {'sampling_strategy': 0.6})]
+4,init,0.875421,accuracy,0.875421,0.872054,0.875421,0.872054,[('outlier_cleaner', {'method': 'IQR', 'param': 2.0}), ('scaler', 'standard'), ('smote', {'sampling_strategy': 0.7000000000000001})]
+5,init,0.861953,accuracy,0.861953,0.818182,0.861953,0.818182,[('outlier_cleaner', {'method': 'IQR', 'param': 1.25}), ('scaler', 'standard'), ('smote', {'sampling_strategy': 0.7500000000000001})]
+6,init,0.895623,accuracy,0.895623,0.892256,0.895623,0.892256,[('outlier_cleaner', {'method': 'IQR', 'param': 4.5}), ('scaler', 'standard'), ('smote', {'sampling_strategy': 0.5499999999999999})]
+7,refine,0.946128,accuracy,0.946128,0.942761,0.946128,0.942761,[('outlier_cleaner', {'method': 'IQR', 'param': 3.5}), ('scaler', 'standard'), ('smote', {'sampling_strategy': 0.15000000000000002})]
+8,refine,0.888889,accuracy,0.888889,0.895623,0.888889,0.895623,[('outlier_cleaner', {'method': 'IQR', 'param': 3.0}), ('scaler', 'standard'), ('smote', {'sampling_strategy': 0.49999999999999994})]
+9,refine,0.865320,accuracy,0.865320,0.848485,0.865320,0.848485,[('outlier_cleaner', {'method': 'IQR', 'param': 1.0}), ('scaler', 'standard'), ('smote', {'sampling_strategy': 0.35})]
+10,refine,0.895623,accuracy,0.895623,0.912458,0.895623,0.912458,[('outlier_cleaner', {'method': 'IQR', 'param': 1.0}), ('scaler', 'standard'), ('smote', {'sampling_strategy': 0.1})]
+
+Guided RF Suggestion Log
+round_path,round_depth,method,rank,assigned_cluster,assigned_distance,is_good_hit,score,was_new_evaluation,point
+root,0,rf,1,0,0.209649,1,nan,0,[('outlier_cleaner', {'method': 'IQR', 'param': 2.5}), ('scaler', 'standard'), ('smote', {'sampling_strategy': 0.15000000000000002})]
+root,0,rf,2,0,0.183073,1,nan,0,[('outlier_cleaner', {'method': 'IQR', 'param': 2.5}), ('scaler', 'standard'), ('smote', {'sampling_strategy': 0.2})]
+root,0,rf,3,0,0.256247,1,nan,0,[('outlier_cleaner', {'method': 'IQR', 'param': 3.5}), ('scaler', 'standard'), ('smote', {'sampling_strategy': 0.15000000000000002})]
+root,0,rf,4,0,0.247182,1,nan,0,[('outlier_cleaner', {'method': 'IQR', 'param': 3.0}), ('scaler', 'standard'), ('smote', {'sampling_strategy': 0.3})]
+root,0,rf,5,0,0.244923,1,nan,0,[('outlier_cleaner', {'method': 'IQR', 'param': 3.0}), ('scaler', 'standard'), ('smote', {'sampling_strategy': 0.25})]
+root,0,rf,6,0,0.237201,1,nan,0,[('outlier_cleaner', {'method': 'IQR', 'param': 3.0}), ('scaler', 'standard'), ('smote', {'sampling_strategy': 0.2})]
+root,0,rf,7,0,0.261815,1,nan,0,[('outlier_cleaner', {'method': 'IQR', 'param': 3.0}), ('scaler', 'standard'), ('smote', {'sampling_strategy': 0.15000000000000002})]
+root,0,rf,8,0,0.213254,1,nan,0,[('outlier_cleaner', {'method': 'IQR', 'param': 3.5}), ('scaler', 'standard'), ('smote', {'sampling_strategy': 0.25})]
+root,0,rf,9,0,0.093763,1,nan,0,[('outlier_cleaner', {'method': 'IQR', 'param': 3.5}), ('scaler', 'standard'), ('smote', {'sampling_strategy': 0.2})]
+root,0,rf,10,1,0.241414,0,nan,0,[('outlier_cleaner', {'method': 'IQR', 'param': 2.5}), ('scaler', 'standard'), ('smote', {'sampling_strategy': 0.3})]
+root,0,rf,11,0,0.296234,1,nan,0,[('outlier_cleaner', {'method': 'IQR', 'param': 1.0}), ('scaler', 'standard'), ('smote', {'sampling_strategy': 0.3})]
+root,0,rf,12,0,0.296234,1,nan,0,[('outlier_cleaner', {'method': 'IQR', 'param': 1.0}), ('scaler', 'standard'), ('smote', {'sampling_strategy': 0.1})]
+root,0,rf,13,0,0.210787,1,nan,0,[('outlier_cleaner', {'method': 'IQR', 'param': 1.0}), ('scaler', 'standard'), ('smote', {'sampling_strategy': 0.25})]
+root,0,rf,14,0,0.209695,1,nan,0,[('outlier_cleaner', {'method': 'IQR', 'param': 1.0}), ('scaler', 'standard'), ('smote', {'sampling_strategy': 0.15000000000000002})]
+root,0,rf,15,0,0.302418,1,nan,0,[('outlier_cleaner', {'method': 'IQR', 'param': 1.0}), ('scaler', 'standard'), ('smote', {'sampling_strategy': 0.2})]
+root,0,rf,16,0,0.221367,1,nan,0,[('outlier_cleaner', {'method': 'IQR', 'param': 3.0}), ('scaler', 'standard'), ('smote', {'sampling_strategy': 0.39999999999999997})]
+root,0,rf,17,1,0.204811,0,nan,0,[('outlier_cleaner', {'method': 'IQR', 'param': 2.5}), ('scaler', 'standard'), ('smote', {'sampling_strategy': 0.39999999999999997})]
+root,0,rf,18,0,0.148555,1,nan,0,[('outlier_cleaner', {'method': 'IQR', 'param': 3.5}), ('scaler', 'standard'), ('smote', {'sampling_strategy': 0.35})]
+root,0,rf,19,0,0.149573,1,nan,0,[('outlier_cleaner', {'method': 'IQR', 'param': 3.5}), ('scaler', 'standard'), ('smote', {'sampling_strategy': 0.39999999999999997})]
+root,0,rf,20,0,0.214161,1,nan,0,[('outlier_cleaner', {'method': 'IQR', 'param': 3.0}), ('scaler', 'standard'), ('smote', {'sampling_strategy': 0.35})]
+root,0,rf,21,0,0.316057,1,nan,0,[('outlier_cleaner', {'method': 'IQR', 'param': 1.0}), ('scaler', 'standard'), ('smote', {'sampling_strategy': 0.39999999999999997})]
+root,0,rf,22,0,0.222123,1,nan,0,[('outlier_cleaner', {'method': 'IQR', 'param': 1.0}), ('scaler', 'standard'), ('smote', {'sampling_strategy': 0.35})]
+root,0,rf,23,0,0.185347,1,nan,0,[('outlier_cleaner', {'method': 'IQR', 'param': 4.0}), ('scaler', 'standard'), ('smote', {'sampling_strategy': 0.15000000000000002})]
+root,0,rf,24,0,0.201055,1,nan,0,[('outlier_cleaner', {'method': 'IQR', 'param': 4.0}), ('scaler', 'standard'), ('smote', {'sampling_strategy': 0.3})]
+
+
+========================================================================================
+Metric 2: f1
+========================================================================================
+Runtime seconds: 5.131789
+Evaluations: 10
+Best validation score (f1): 0.380952
+Best test score (f1): 0.300000
+Best validation accuracy: 0.956229
+Best test accuracy: 0.952862
+Best point: [('outlier_cleaner', {'method': 'IQR', 'param': 3.0}), ('scaler', 'standard'), ('smote', {'sampling_strategy': 0.1})]
+RF hit-rate: 22/24 (0.916667)
+
+Evaluated Points History
+rank,stage,score,metric_name,val_score,test_score,val_acc,test_acc,point
+1,init,0.303030,f1,0.303030,0.303030,0.922559,0.922559,[('outlier_cleaner', {'method': 'IQR', 'param': 2.5}), ('scaler', 'standard'), ('smote', {'sampling_strategy': 0.25})]
+2,init,0.380952,f1,0.380952,0.300000,0.956229,0.952862,[('outlier_cleaner', {'method': 'IQR', 'param': 3.0}), ('scaler', 'standard'), ('smote', {'sampling_strategy': 0.1})]
+3,init,0.210526,f1,0.210526,0.156250,0.848485,0.818182,[('outlier_cleaner', {'method': 'IQR', 'param': 1.0}), ('scaler', 'standard'), ('smote', {'sampling_strategy': 0.6})]
+4,init,0.244898,f1,0.244898,0.269231,0.875421,0.872054,[('outlier_cleaner', {'method': 'IQR', 'param': 2.0}), ('scaler', 'standard'), ('smote', {'sampling_strategy': 0.7000000000000001})]
+5,init,0.280702,f1,0.280702,0.156250,0.861953,0.818182,[('outlier_cleaner', {'method': 'IQR', 'param': 1.25}), ('scaler', 'standard'), ('smote', {'sampling_strategy': 0.7500000000000001})]
+6,init,0.279070,f1,0.279070,0.333333,0.895623,0.892256,[('outlier_cleaner', {'method': 'IQR', 'param': 4.5}), ('scaler', 'standard'), ('smote', {'sampling_strategy': 0.5499999999999999})]
+7,refine,0.333333,f1,0.333333,0.370370,0.946128,0.942761,[('outlier_cleaner', {'method': 'IQR', 'param': 3.5}), ('scaler', 'standard'), ('smote', {'sampling_strategy': 0.15000000000000002})]
+8,refine,0.232558,f1,0.232558,0.311111,0.888889,0.895623,[('outlier_cleaner', {'method': 'IQR', 'param': 3.0}), ('scaler', 'standard'), ('smote', {'sampling_strategy': 0.49999999999999994})]
+9,refine,0.200000,f1,0.200000,0.150943,0.865320,0.848485,[('outlier_cleaner', {'method': 'IQR', 'param': 1.0}), ('scaler', 'standard'), ('smote', {'sampling_strategy': 0.35})]
+10,refine,0.114286,f1,0.114286,0.071429,0.895623,0.912458,[('outlier_cleaner', {'method': 'IQR', 'param': 1.0}), ('scaler', 'standard'), ('smote', {'sampling_strategy': 0.1})]
+
+Guided RF Suggestion Log
+round_path,round_depth,method,rank,assigned_cluster,assigned_distance,is_good_hit,score,was_new_evaluation,point
+root,0,rf,1,0,0.209649,1,nan,0,[('outlier_cleaner', {'method': 'IQR', 'param': 2.5}), ('scaler', 'standard'), ('smote', {'sampling_strategy': 0.15000000000000002})]
+root,0,rf,2,0,0.183073,1,nan,0,[('outlier_cleaner', {'method': 'IQR', 'param': 2.5}), ('scaler', 'standard'), ('smote', {'sampling_strategy': 0.2})]
+root,0,rf,3,0,0.256247,1,nan,0,[('outlier_cleaner', {'method': 'IQR', 'param': 3.5}), ('scaler', 'standard'), ('smote', {'sampling_strategy': 0.15000000000000002})]
+root,0,rf,4,0,0.247182,1,nan,0,[('outlier_cleaner', {'method': 'IQR', 'param': 3.0}), ('scaler', 'standard'), ('smote', {'sampling_strategy': 0.3})]
+root,0,rf,5,0,0.244923,1,nan,0,[('outlier_cleaner', {'method': 'IQR', 'param': 3.0}), ('scaler', 'standard'), ('smote', {'sampling_strategy': 0.25})]
+root,0,rf,6,0,0.237201,1,nan,0,[('outlier_cleaner', {'method': 'IQR', 'param': 3.0}), ('scaler', 'standard'), ('smote', {'sampling_strategy': 0.2})]
+root,0,rf,7,0,0.261815,1,nan,0,[('outlier_cleaner', {'method': 'IQR', 'param': 3.0}), ('scaler', 'standard'), ('smote', {'sampling_strategy': 0.15000000000000002})]
+root,0,rf,8,0,0.213254,1,nan,0,[('outlier_cleaner', {'method': 'IQR', 'param': 3.5}), ('scaler', 'standard'), ('smote', {'sampling_strategy': 0.25})]
+root,0,rf,9,0,0.093763,1,nan,0,[('outlier_cleaner', {'method': 'IQR', 'param': 3.5}), ('scaler', 'standard'), ('smote', {'sampling_strategy': 0.2})]
+root,0,rf,10,1,0.241414,0,nan,0,[('outlier_cleaner', {'method': 'IQR', 'param': 2.5}), ('scaler', 'standard'), ('smote', {'sampling_strategy': 0.3})]
+root,0,rf,11,0,0.296234,1,nan,0,[('outlier_cleaner', {'method': 'IQR', 'param': 1.0}), ('scaler', 'standard'), ('smote', {'sampling_strategy': 0.3})]
+root,0,rf,12,0,0.296234,1,nan,0,[('outlier_cleaner', {'method': 'IQR', 'param': 1.0}), ('scaler', 'standard'), ('smote', {'sampling_strategy': 0.1})]
+root,0,rf,13,0,0.210787,1,nan,0,[('outlier_cleaner', {'method': 'IQR', 'param': 1.0}), ('scaler', 'standard'), ('smote', {'sampling_strategy': 0.25})]
+root,0,rf,14,0,0.209695,1,nan,0,[('outlier_cleaner', {'method': 'IQR', 'param': 1.0}), ('scaler', 'standard'), ('smote', {'sampling_strategy': 0.15000000000000002})]
+root,0,rf,15,0,0.302418,1,nan,0,[('outlier_cleaner', {'method': 'IQR', 'param': 1.0}), ('scaler', 'standard'), ('smote', {'sampling_strategy': 0.2})]
+root,0,rf,16,0,0.221367,1,nan,0,[('outlier_cleaner', {'method': 'IQR', 'param': 3.0}), ('scaler', 'standard'), ('smote', {'sampling_strategy': 0.39999999999999997})]
+root,0,rf,17,1,0.204811,0,nan,0,[('outlier_cleaner', {'method': 'IQR', 'param': 2.5}), ('scaler', 'standard'), ('smote', {'sampling_strategy': 0.39999999999999997})]
+root,0,rf,18,0,0.148555,1,nan,0,[('outlier_cleaner', {'method': 'IQR', 'param': 3.5}), ('scaler', 'standard'), ('smote', {'sampling_strategy': 0.35})]
+root,0,rf,19,0,0.149573,1,nan,0,[('outlier_cleaner', {'method': 'IQR', 'param': 3.5}), ('scaler', 'standard'), ('smote', {'sampling_strategy': 0.39999999999999997})]
+root,0,rf,20,0,0.214161,1,nan,0,[('outlier_cleaner', {'method': 'IQR', 'param': 3.0}), ('scaler', 'standard'), ('smote', {'sampling_strategy': 0.35})]
+root,0,rf,21,0,0.316057,1,nan,0,[('outlier_cleaner', {'method': 'IQR', 'param': 1.0}), ('scaler', 'standard'), ('smote', {'sampling_strategy': 0.39999999999999997})]
+root,0,rf,22,0,0.222123,1,nan,0,[('outlier_cleaner', {'method': 'IQR', 'param': 1.0}), ('scaler', 'standard'), ('smote', {'sampling_strategy': 0.35})]
+root,0,rf,23,0,0.185347,1,nan,0,[('outlier_cleaner', {'method': 'IQR', 'param': 4.0}), ('scaler', 'standard'), ('smote', {'sampling_strategy': 0.15000000000000002})]
+root,0,rf,24,0,0.201055,1,nan,0,[('outlier_cleaner', {'method': 'IQR', 'param': 4.0}), ('scaler', 'standard'), ('smote', {'sampling_strategy': 0.3})]
+
+
+========================================================================================
+Metric 3: auc
+========================================================================================
+Runtime seconds: 5.724433
+Evaluations: 10
+Best validation score (auc): 0.916376
+Best test score (auc): 0.890941
+Best validation accuracy: 0.892256
+Best test accuracy: 0.888889
+Best point: [('outlier_cleaner', {'method': 'IQR', 'param': 4.5}), ('scaler', 'standard'), ('smote', {'sampling_strategy': 0.6})]
+RF hit-rate: 20/20 (1.000000)
+
+Evaluated Points History
+rank,stage,score,metric_name,val_score,test_score,val_acc,test_acc,point
+1,init,0.908014,auc,0.908014,0.859582,0.922559,0.922559,[('outlier_cleaner', {'method': 'IQR', 'param': 2.5}), ('scaler', 'standard'), ('smote', {'sampling_strategy': 0.25})]
+2,init,0.907666,auc,0.907666,0.859233,0.956229,0.952862,[('outlier_cleaner', {'method': 'IQR', 'param': 3.0}), ('scaler', 'standard'), ('smote', {'sampling_strategy': 0.1})]
+3,init,0.852265,auc,0.852265,0.581533,0.848485,0.818182,[('outlier_cleaner', {'method': 'IQR', 'param': 1.0}), ('scaler', 'standard'), ('smote', {'sampling_strategy': 0.6})]
+4,init,0.914634,auc,0.914634,0.861672,0.875421,0.872054,[('outlier_cleaner', {'method': 'IQR', 'param': 2.0}), ('scaler', 'standard'), ('smote', {'sampling_strategy': 0.7000000000000001})]
+5,init,0.859233,auc,0.859233,0.612544,0.861953,0.818182,[('outlier_cleaner', {'method': 'IQR', 'param': 1.25}), ('scaler', 'standard'), ('smote', {'sampling_strategy': 0.7500000000000001})]
+6,init,0.913937,auc,0.913937,0.900348,0.895623,0.892256,[('outlier_cleaner', {'method': 'IQR', 'param': 4.5}), ('scaler', 'standard'), ('smote', {'sampling_strategy': 0.5499999999999999})]
+7,refine,0.916376,auc,0.916376,0.890941,0.892256,0.888889,[('outlier_cleaner', {'method': 'IQR', 'param': 4.5}), ('scaler', 'standard'), ('smote', {'sampling_strategy': 0.6})]
+8,refine,0.856098,auc,0.856098,0.610801,0.858586,0.811448,[('outlier_cleaner', {'method': 'IQR', 'param': 1.25}), ('scaler', 'standard'), ('smote', {'sampling_strategy': 0.9000000000000002})]
+9,refine,0.911847,auc,0.911847,0.858537,0.878788,0.868687,[('outlier_cleaner', {'method': 'IQR', 'param': 2.25}), ('scaler', 'standard'), ('smote', {'sampling_strategy': 0.7000000000000001})]
+10,refine,0.915679,auc,0.915679,0.893728,0.888889,0.888889,[('outlier_cleaner', {'method': 'IQR', 'param': 4.0}), ('scaler', 'standard'), ('smote', {'sampling_strategy': 0.5499999999999999})]
+
+Guided RF Suggestion Log
+round_path,round_depth,method,rank,assigned_cluster,assigned_distance,is_good_hit,score,was_new_evaluation,point
+root,0,rf,1,0,0.195788,1,nan,0,[('outlier_cleaner', {'method': 'IQR', 'param': 1.5}), ('scaler', 'standard'), ('smote', {'sampling_strategy': 0.9000000000000002})]
+root,0,rf,2,0,0.197052,1,nan,0,[('outlier_cleaner', {'method': 'IQR', 'param': 1.5}), ('scaler', 'standard'), ('smote', {'sampling_strategy': 0.7000000000000001})]
+root,0,rf,3,0,0.185708,1,nan,0,[('outlier_cleaner', {'method': 'IQR', 'param': 1.5}), ('scaler', 'standard'), ('smote', {'sampling_strategy': 0.7500000000000001})]
+root,0,rf,4,0,0.187355,1,nan,0,[('outlier_cleaner', {'method': 'IQR', 'param': 2.0}), ('scaler', 'standard'), ('smote', {'sampling_strategy': 0.8000000000000002})]
+root,0,rf,5,0,0.164072,1,nan,0,[('outlier_cleaner', {'method': 'IQR', 'param': 2.0}), ('scaler', 'standard'), ('smote', {'sampling_strategy': 0.7500000000000001})]
+root,0,rf,6,0,0.220034,1,nan,0,[('outlier_cleaner', {'method': 'IQR', 'param': 1.5}), ('scaler', 'standard'), ('smote', {'sampling_strategy': 0.9500000000000003})]
+root,0,rf,9,0,0.192069,1,nan,0,[('outlier_cleaner', {'method': 'IQR', 'param': 2.0}), ('scaler', 'standard'), ('smote', {'sampling_strategy': 0.9500000000000003})]
+root,0,rf,10,0,0.200677,1,nan,0,[('outlier_cleaner', {'method': 'IQR', 'param': 2.0}), ('scaler', 'standard'), ('smote', {'sampling_strategy': 0.9000000000000002})]
+root,0,rf,11,0,0.214910,1,nan,0,[('outlier_cleaner', {'method': 'IQR', 'param': 2.0}), ('scaler', 'standard'), ('smote', {'sampling_strategy': 0.8500000000000002})]
+root,0,rf,12,0,0.199750,1,nan,0,[('outlier_cleaner', {'method': 'IQR', 'param': 1.5}), ('scaler', 'standard'), ('smote', {'sampling_strategy': 0.8500000000000002})]
+root,0,rf,13,0,0.205639,1,nan,0,[('outlier_cleaner', {'method': 'IQR', 'param': 2.25}), ('scaler', 'standard'), ('smote', {'sampling_strategy': 0.9500000000000003})]
+root,0,rf,14,0,0.214922,1,nan,0,[('outlier_cleaner', {'method': 'IQR', 'param': 2.25}), ('scaler', 'standard'), ('smote', {'sampling_strategy': 0.9000000000000002})]
+root,0,rf,15,0,0.200811,1,nan,0,[('outlier_cleaner', {'method': 'IQR', 'param': 2.25}), ('scaler', 'standard'), ('smote', {'sampling_strategy': 0.8500000000000002})]
+root,0,rf,17,0,0.176766,1,nan,0,[('outlier_cleaner', {'method': 'IQR', 'param': 2.25}), ('scaler', 'standard'), ('smote', {'sampling_strategy': 0.7000000000000001})]
+root,0,rf,18,0,0.185582,1,nan,0,[('outlier_cleaner', {'method': 'IQR', 'param': 2.25}), ('scaler', 'standard'), ('smote', {'sampling_strategy': 0.7500000000000001})]
+root,0,rf,19,0,0.192883,1,nan,0,[('outlier_cleaner', {'method': 'IQR', 'param': 2.25}), ('scaler', 'standard'), ('smote', {'sampling_strategy': 0.8000000000000002})]
+root,0,rf,20,0,0.277263,1,nan,0,[('outlier_cleaner', {'method': 'IQR', 'param': 1.25}), ('scaler', 'standard'), ('smote', {'sampling_strategy': 0.8000000000000002})]
+root,0,rf,21,0,0.278767,1,nan,0,[('outlier_cleaner', {'method': 'IQR', 'param': 1.25}), ('scaler', 'standard'), ('smote', {'sampling_strategy': 0.7000000000000001})]
+root,0,rf,22,0,0.279039,1,nan,0,[('outlier_cleaner', {'method': 'IQR', 'param': 1.25}), ('scaler', 'standard'), ('smote', {'sampling_strategy': 0.9000000000000002})]
+root,0,rf,23,0,0.283509,1,nan,0,[('outlier_cleaner', {'method': 'IQR', 'param': 1.25}), ('scaler', 'standard'), ('smote', {'sampling_strategy': 0.8500000000000002})]

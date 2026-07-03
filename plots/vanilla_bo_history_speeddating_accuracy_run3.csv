@@ -1,0 +1,7 @@
+stage,score,metric_name,val_score,test_score,val_acc,test_acc,point
+init,0.848449,accuracy,0.848449,0.854415,0.848449,0.854415,"[('outlier_cleaner', {'method': 'IQR', 'param': 4.0}), ('imputation', 'median'), ('scaler', 'nqt'), ('feature_selection', 84)]"
+init,0.856205,accuracy,0.856205,0.852625,0.856205,0.852625,"[('outlier_cleaner', {'method': 'IQR', 'param': 2.0}), ('imputation', 'mean'), ('scaler', 'robust'), ('feature_selection', 64)]"
+init,0.847852,accuracy,0.847852,0.853222,0.847852,0.853222,"[('outlier_cleaner', {'method': 'IQR', 'param': 2.5}), ('imputation', 'mode'), ('scaler', 'power'), ('feature_selection', 20)]"
+vanilla_bo,0.838902,accuracy,0.838902,0.843079,0.838902,0.843079,"[('outlier_cleaner', {'method': 'IQR', 'param': 3.0}), ('imputation', 'mean'), ('scaler', 'power'), ('feature_selection', 2)]"
+vanilla_bo,0.838902,accuracy,0.838902,0.843079,0.838902,0.843079,"[('outlier_cleaner', {'method': 'IQR', 'param': 2.0}), ('imputation', 'median'), ('scaler', 'standard'), ('feature_selection', 2)]"
+vanilla_bo,0.858592,accuracy,0.858592,0.859189,0.858592,0.859189,"[('outlier_cleaner', {'method': 'IQR', 'param': 2.0}), ('imputation', 'mean'), ('scaler', 'standard'), ('feature_selection', 62)]"

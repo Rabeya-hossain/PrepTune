@@ -1,0 +1,162 @@
+Dataset: /uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/data/Satellite/data.csv
+Name: Satellite
+Method: bo
+Metrics: accuracy
+
+
+========================================================================================
+Metric 1: accuracy
+========================================================================================
+Runs: 10
+Seeds: [191664963, 1662057957, 1405681631, 942484272, 929893137, 1843824992, 184566854, 1497586438, 432652533, 202244314]
+Average validation score (accuracy): 0.995686
+Average test score (accuracy): 0.990588
+Average validation accuracy: 0.995686
+Average test accuracy: 0.990588
+Average evaluations: 10.00
+Average runtime seconds: 1.726732
+
+Best Result Per Run
+run,seed,runtime_seconds,evaluations,metric_name,best_val_score,best_test_score,best_val_acc,best_test_acc,best_point
+1,191664963,2.980615,10,accuracy,0.995098,0.990196,0.995098,0.990196,[('imputation', 'median'), ('scaler', 'standard'), ('polynomialfeatures', 2), ('feature_selection', 18)]
+2,1662057957,1.554458,10,accuracy,0.995098,0.991176,0.995098,0.991176,[('imputation', 'median'), ('scaler', 'robust'), ('polynomialfeatures', 2), ('feature_selection', 18)]
+3,1405681631,1.169139,10,accuracy,0.996078,0.990196,0.996078,0.990196,[('imputation', 'median'), ('scaler', 'standard'), ('polynomialfeatures', 1), ('feature_selection', 27)]
+4,942484272,2.370386,10,accuracy,0.996078,0.991176,0.996078,0.991176,[('imputation', 'mean'), ('scaler', 'nqt'), ('polynomialfeatures', 1), ('feature_selection', 27)]
+5,929893137,2.078251,10,accuracy,0.995098,0.990196,0.995098,0.990196,[('imputation', 'mean'), ('scaler', 'standard'), ('polynomialfeatures', 2), ('feature_selection', 18)]
+6,1843824992,1.588963,10,accuracy,0.996078,0.992157,0.996078,0.992157,[('imputation', 'median'), ('scaler', 'power'), ('polynomialfeatures', 1), ('feature_selection', 36)]
+7,184566854,1.418757,10,accuracy,0.996078,0.990196,0.996078,0.990196,[('imputation', 'median'), ('scaler', 'standard'), ('polynomialfeatures', 1), ('feature_selection', 27)]
+8,1497586438,1.576380,10,accuracy,0.995098,0.990196,0.995098,0.990196,[('imputation', 'mean'), ('scaler', 'standard'), ('polynomialfeatures', 2), ('feature_selection', 18)]
+9,432652533,1.169599,10,accuracy,0.996078,0.990196,0.996078,0.990196,[('imputation', 'mean'), ('scaler', 'standard'), ('polynomialfeatures', 1), ('feature_selection', 27)]
+10,202244314,1.360775,10,accuracy,0.996078,0.990196,0.996078,0.990196,[('imputation', 'median'), ('scaler', 'standard'), ('polynomialfeatures', 1), ('feature_selection', 27)]
+
+Evaluated Points History By Run
+
+Run 1 | seed=191664963
+rank,stage,score,metric_name,val_score,test_score,val_acc,test_acc,point
+1,init,0.995098,accuracy,0.995098,0.990196,0.995098,0.990196,[('imputation', 'median'), ('scaler', 'standard'), ('polynomialfeatures', 2), ('feature_selection', 18)]
+2,init,0.994118,accuracy,0.994118,0.991176,0.994118,0.991176,[('imputation', 'median'), ('scaler', 'robust'), ('polynomialfeatures', 2), ('feature_selection', 27)]
+3,init,0.993137,accuracy,0.993137,0.991176,0.993137,0.991176,[('imputation', 'median'), ('scaler', 'power'), ('polynomialfeatures', 2), ('feature_selection', 27)]
+4,init,0.991176,accuracy,0.991176,0.990196,0.991176,0.990196,[('imputation', 'mean'), ('scaler', 'maxabs'), ('polynomialfeatures', 2), ('feature_selection', 27)]
+5,bo,0.992157,accuracy,0.992157,0.991176,0.992157,0.991176,[('imputation', 'median'), ('scaler', 'standard'), ('polynomialfeatures', 1), ('feature_selection', 18)]
+6,bo,0.991176,accuracy,0.991176,0.991176,0.991176,0.991176,[('imputation', 'median'), ('scaler', 'minmax'), ('polynomialfeatures', 2), ('feature_selection', 18)]
+7,bo,0.994118,accuracy,0.994118,0.992157,0.994118,0.992157,[('imputation', 'median'), ('scaler', 'standard'), ('polynomialfeatures', 2), ('feature_selection', 27)]
+8,bo,0.995098,accuracy,0.995098,0.990196,0.995098,0.990196,[('imputation', 'mean'), ('scaler', 'standard'), ('polynomialfeatures', 2), ('feature_selection', 18)]
+9,bo,0.994118,accuracy,0.994118,0.992157,0.994118,0.992157,[('imputation', 'mean'), ('scaler', 'standard'), ('polynomialfeatures', 2), ('feature_selection', 27)]
+10,bo,0.994118,accuracy,0.994118,0.992157,0.994118,0.992157,[('imputation', 'mean'), ('scaler', 'standard'), ('polynomialfeatures', 2), ('feature_selection', 36)]
+
+Run 2 | seed=1662057957
+rank,stage,score,metric_name,val_score,test_score,val_acc,test_acc,point
+1,init,0.995098,accuracy,0.995098,0.991176,0.995098,0.991176,[('imputation', 'median'), ('scaler', 'robust'), ('polynomialfeatures', 2), ('feature_selection', 18)]
+2,init,0.994118,accuracy,0.994118,0.992157,0.994118,0.992157,[('imputation', 'median'), ('scaler', 'standard'), ('polynomialfeatures', 2), ('feature_selection', 27)]
+3,init,0.990196,accuracy,0.990196,0.990196,0.990196,0.990196,[('imputation', 'median'), ('scaler', 'maxabs'), ('polynomialfeatures', 1), ('feature_selection', 18)]
+4,init,0.985294,accuracy,0.985294,0.985294,0.985294,0.985294,[('imputation', 'median'), ('scaler', 'quantile'), ('polynomialfeatures', 1), ('feature_selection', 18)]
+5,bo,0.995098,accuracy,0.995098,0.991176,0.995098,0.991176,[('imputation', 'mean'), ('scaler', 'robust'), ('polynomialfeatures', 2), ('feature_selection', 18)]
+6,bo,0.990196,accuracy,0.990196,0.990196,0.990196,0.990196,[('imputation', 'mean'), ('scaler', 'maxabs'), ('polynomialfeatures', 2), ('feature_selection', 18)]
+7,bo,0.992157,accuracy,0.992157,0.991176,0.992157,0.991176,[('imputation', 'median'), ('scaler', 'robust'), ('polynomialfeatures', 1), ('feature_selection', 18)]
+8,bo,0.995098,accuracy,0.995098,0.990196,0.995098,0.990196,[('imputation', 'mean'), ('scaler', 'standard'), ('polynomialfeatures', 2), ('feature_selection', 18)]
+9,bo,0.994118,accuracy,0.994118,0.991176,0.994118,0.991176,[('imputation', 'mean'), ('scaler', 'robust'), ('polynomialfeatures', 2), ('feature_selection', 27)]
+10,bo,0.995098,accuracy,0.995098,0.990196,0.995098,0.990196,[('imputation', 'median'), ('scaler', 'standard'), ('polynomialfeatures', 2), ('feature_selection', 18)]
+
+Run 3 | seed=1405681631
+rank,stage,score,metric_name,val_score,test_score,val_acc,test_acc,point
+1,init,0.996078,accuracy,0.996078,0.990196,0.996078,0.990196,[('imputation', 'median'), ('scaler', 'standard'), ('polynomialfeatures', 1), ('feature_selection', 27)]
+2,init,0.990196,accuracy,0.990196,0.990196,0.990196,0.990196,[('imputation', 'median'), ('scaler', 'minmax'), ('polynomialfeatures', 1), ('feature_selection', 18)]
+3,init,0.993137,accuracy,0.993137,0.991176,0.993137,0.991176,[('imputation', 'median'), ('scaler', 'minmax'), ('polynomialfeatures', 2), ('feature_selection', 27)]
+4,init,0.991176,accuracy,0.991176,0.990196,0.991176,0.990196,[('imputation', 'mean'), ('scaler', 'maxabs'), ('polynomialfeatures', 2), ('feature_selection', 27)]
+5,bo,0.995098,accuracy,0.995098,0.992157,0.995098,0.992157,[('imputation', 'median'), ('scaler', 'standard'), ('polynomialfeatures', 1), ('feature_selection', 36)]
+6,bo,0.996078,accuracy,0.996078,0.990196,0.996078,0.990196,[('imputation', 'mean'), ('scaler', 'standard'), ('polynomialfeatures', 1), ('feature_selection', 27)]
+7,bo,0.992157,accuracy,0.992157,0.991176,0.992157,0.991176,[('imputation', 'mean'), ('scaler', 'standard'), ('polynomialfeatures', 1), ('feature_selection', 18)]
+8,bo,0.994118,accuracy,0.994118,0.992157,0.994118,0.992157,[('imputation', 'mean'), ('scaler', 'standard'), ('polynomialfeatures', 2), ('feature_selection', 27)]
+9,bo,0.995098,accuracy,0.995098,0.992157,0.995098,0.992157,[('imputation', 'mean'), ('scaler', 'standard'), ('polynomialfeatures', 1), ('feature_selection', 36)]
+10,bo,0.992157,accuracy,0.992157,0.991176,0.992157,0.991176,[('imputation', 'median'), ('scaler', 'minmax'), ('polynomialfeatures', 1), ('feature_selection', 27)]
+
+Run 4 | seed=942484272
+rank,stage,score,metric_name,val_score,test_score,val_acc,test_acc,point
+1,init,0.994118,accuracy,0.994118,0.991176,0.994118,0.991176,[('imputation', 'median'), ('scaler', 'power'), ('polynomialfeatures', 2), ('feature_selection', 36)]
+2,init,0.990196,accuracy,0.990196,0.990196,0.990196,0.990196,[('imputation', 'mean'), ('scaler', 'minmax'), ('polynomialfeatures', 1), ('feature_selection', 18)]
+3,init,0.993137,accuracy,0.993137,0.991176,0.993137,0.991176,[('imputation', 'mean'), ('scaler', 'minmax'), ('polynomialfeatures', 2), ('feature_selection', 27)]
+4,init,0.996078,accuracy,0.996078,0.991176,0.996078,0.991176,[('imputation', 'mean'), ('scaler', 'nqt'), ('polynomialfeatures', 1), ('feature_selection', 27)]
+5,bo,0.996078,accuracy,0.996078,0.991176,0.996078,0.991176,[('imputation', 'median'), ('scaler', 'nqt'), ('polynomialfeatures', 1), ('feature_selection', 27)]
+6,bo,0.995098,accuracy,0.995098,0.992157,0.995098,0.992157,[('imputation', 'mean'), ('scaler', 'nqt'), ('polynomialfeatures', 1), ('feature_selection', 36)]
+7,bo,0.993137,accuracy,0.993137,0.992157,0.993137,0.992157,[('imputation', 'median'), ('scaler', 'nqt'), ('polynomialfeatures', 1), ('feature_selection', 18)]
+8,bo,0.996078,accuracy,0.996078,0.990196,0.996078,0.990196,[('imputation', 'mean'), ('scaler', 'power'), ('polynomialfeatures', 1), ('feature_selection', 27)]
+9,bo,0.991176,accuracy,0.991176,0.991176,0.991176,0.991176,[('imputation', 'mean'), ('scaler', 'maxabs'), ('polynomialfeatures', 1), ('feature_selection', 27)]
+10,bo,0.994118,accuracy,0.994118,0.991176,0.994118,0.991176,[('imputation', 'mean'), ('scaler', 'quantile'), ('polynomialfeatures', 1), ('feature_selection', 27)]
+
+Run 5 | seed=929893137
+rank,stage,score,metric_name,val_score,test_score,val_acc,test_acc,point
+1,init,0.994118,accuracy,0.994118,0.992157,0.994118,0.992157,[('imputation', 'mean'), ('scaler', 'standard'), ('polynomialfeatures', 2), ('feature_selection', 27)]
+2,init,0.992157,accuracy,0.992157,0.991176,0.992157,0.991176,[('imputation', 'median'), ('scaler', 'minmax'), ('polynomialfeatures', 1), ('feature_selection', 27)]
+3,init,0.994118,accuracy,0.994118,0.991176,0.994118,0.991176,[('imputation', 'mean'), ('scaler', 'quantile'), ('polynomialfeatures', 1), ('feature_selection', 27)]
+4,init,0.985294,accuracy,0.985294,0.985294,0.985294,0.985294,[('imputation', 'mean'), ('scaler', 'quantile'), ('polynomialfeatures', 2), ('feature_selection', 36)]
+5,bo,0.995098,accuracy,0.995098,0.990196,0.995098,0.990196,[('imputation', 'mean'), ('scaler', 'standard'), ('polynomialfeatures', 2), ('feature_selection', 18)]
+6,bo,0.992157,accuracy,0.992157,0.990196,0.992157,0.990196,[('imputation', 'mean'), ('scaler', 'power'), ('polynomialfeatures', 2), ('feature_selection', 18)]
+7,bo,0.985294,accuracy,0.985294,0.985294,0.985294,0.985294,[('imputation', 'mean'), ('scaler', 'quantile'), ('polynomialfeatures', 2), ('feature_selection', 27)]
+8,bo,0.995098,accuracy,0.995098,0.990196,0.995098,0.990196,[('imputation', 'median'), ('scaler', 'standard'), ('polynomialfeatures', 2), ('feature_selection', 18)]
+9,bo,0.994118,accuracy,0.994118,0.992157,0.994118,0.992157,[('imputation', 'median'), ('scaler', 'standard'), ('polynomialfeatures', 2), ('feature_selection', 27)]
+10,bo,0.992157,accuracy,0.992157,0.991176,0.992157,0.991176,[('imputation', 'median'), ('scaler', 'standard'), ('polynomialfeatures', 1), ('feature_selection', 18)]
+
+Run 6 | seed=1843824992
+rank,stage,score,metric_name,val_score,test_score,val_acc,test_acc,point
+1,init,0.985294,accuracy,0.985294,0.985294,0.985294,0.985294,[('imputation', 'median'), ('scaler', 'quantile'), ('polynomialfeatures', 1), ('feature_selection', 18)]
+2,init,0.995098,accuracy,0.995098,0.992157,0.995098,0.992157,[('imputation', 'mean'), ('scaler', 'standard'), ('polynomialfeatures', 1), ('feature_selection', 36)]
+3,init,0.992157,accuracy,0.992157,0.990196,0.992157,0.990196,[('imputation', 'mean'), ('scaler', 'power'), ('polynomialfeatures', 2), ('feature_selection', 18)]
+4,init,0.992157,accuracy,0.992157,0.991176,0.992157,0.991176,[('imputation', 'median'), ('scaler', 'minmax'), ('polynomialfeatures', 1), ('feature_selection', 27)]
+5,bo,0.995098,accuracy,0.995098,0.992157,0.995098,0.992157,[('imputation', 'median'), ('scaler', 'standard'), ('polynomialfeatures', 1), ('feature_selection', 36)]
+6,bo,0.994118,accuracy,0.994118,0.992157,0.994118,0.992157,[('imputation', 'median'), ('scaler', 'standard'), ('polynomialfeatures', 2), ('feature_selection', 36)]
+7,bo,0.996078,accuracy,0.996078,0.992157,0.996078,0.992157,[('imputation', 'median'), ('scaler', 'power'), ('polynomialfeatures', 1), ('feature_selection', 36)]
+8,bo,0.996078,accuracy,0.996078,0.992157,0.996078,0.992157,[('imputation', 'mean'), ('scaler', 'power'), ('polynomialfeatures', 1), ('feature_selection', 36)]
+9,bo,0.991176,accuracy,0.991176,0.991176,0.991176,0.991176,[('imputation', 'mean'), ('scaler', 'maxabs'), ('polynomialfeatures', 1), ('feature_selection', 36)]
+10,bo,0.994118,accuracy,0.994118,0.991176,0.994118,0.991176,[('imputation', 'median'), ('scaler', 'power'), ('polynomialfeatures', 2), ('feature_selection', 36)]
+
+Run 7 | seed=184566854
+rank,stage,score,metric_name,val_score,test_score,val_acc,test_acc,point
+1,init,0.992157,accuracy,0.992157,0.991176,0.992157,0.991176,[('imputation', 'median'), ('scaler', 'standard'), ('polynomialfeatures', 1), ('feature_selection', 18)]
+2,init,0.985294,accuracy,0.985294,0.985294,0.985294,0.985294,[('imputation', 'median'), ('scaler', 'quantile'), ('polynomialfeatures', 2), ('feature_selection', 18)]
+3,init,0.990196,accuracy,0.990196,0.990196,0.990196,0.990196,[('imputation', 'mean'), ('scaler', 'minmax'), ('polynomialfeatures', 1), ('feature_selection', 18)]
+4,init,0.990196,accuracy,0.990196,0.990196,0.990196,0.990196,[('imputation', 'median'), ('scaler', 'minmax'), ('polynomialfeatures', 1), ('feature_selection', 18)]
+5,bo,0.996078,accuracy,0.996078,0.990196,0.996078,0.990196,[('imputation', 'median'), ('scaler', 'standard'), ('polynomialfeatures', 1), ('feature_selection', 27)]
+6,bo,0.994118,accuracy,0.994118,0.992157,0.994118,0.992157,[('imputation', 'median'), ('scaler', 'standard'), ('polynomialfeatures', 2), ('feature_selection', 27)]
+7,bo,0.996078,accuracy,0.996078,0.990196,0.996078,0.990196,[('imputation', 'mean'), ('scaler', 'standard'), ('polynomialfeatures', 1), ('feature_selection', 27)]
+8,bo,0.995098,accuracy,0.995098,0.992157,0.995098,0.992157,[('imputation', 'mean'), ('scaler', 'standard'), ('polynomialfeatures', 1), ('feature_selection', 36)]
+9,bo,0.992157,accuracy,0.992157,0.991176,0.992157,0.991176,[('imputation', 'median'), ('scaler', 'minmax'), ('polynomialfeatures', 1), ('feature_selection', 27)]
+10,bo,0.994118,accuracy,0.994118,0.992157,0.994118,0.992157,[('imputation', 'mean'), ('scaler', 'standard'), ('polynomialfeatures', 2), ('feature_selection', 27)]
+
+Run 8 | seed=1497586438
+rank,stage,score,metric_name,val_score,test_score,val_acc,test_acc,point
+1,init,0.991176,accuracy,0.991176,0.991176,0.991176,0.991176,[('imputation', 'median'), ('scaler', 'minmax'), ('polynomialfeatures', 2), ('feature_selection', 18)]
+2,init,0.994118,accuracy,0.994118,0.991176,0.994118,0.991176,[('imputation', 'median'), ('scaler', 'quantile'), ('polynomialfeatures', 1), ('feature_selection', 27)]
+3,init,0.995098,accuracy,0.995098,0.990196,0.995098,0.990196,[('imputation', 'mean'), ('scaler', 'standard'), ('polynomialfeatures', 2), ('feature_selection', 18)]
+4,init,0.991176,accuracy,0.991176,0.991176,0.991176,0.991176,[('imputation', 'mean'), ('scaler', 'minmax'), ('polynomialfeatures', 1), ('feature_selection', 36)]
+5,bo,0.994118,accuracy,0.994118,0.992157,0.994118,0.992157,[('imputation', 'mean'), ('scaler', 'standard'), ('polynomialfeatures', 2), ('feature_selection', 27)]
+6,bo,0.992157,accuracy,0.992157,0.991176,0.992157,0.991176,[('imputation', 'mean'), ('scaler', 'standard'), ('polynomialfeatures', 1), ('feature_selection', 18)]
+7,bo,0.995098,accuracy,0.995098,0.990196,0.995098,0.990196,[('imputation', 'median'), ('scaler', 'standard'), ('polynomialfeatures', 2), ('feature_selection', 18)]
+8,bo,0.994118,accuracy,0.994118,0.992157,0.994118,0.992157,[('imputation', 'median'), ('scaler', 'standard'), ('polynomialfeatures', 2), ('feature_selection', 36)]
+9,bo,0.992157,accuracy,0.992157,0.991176,0.992157,0.991176,[('imputation', 'median'), ('scaler', 'standard'), ('polynomialfeatures', 1), ('feature_selection', 18)]
+10,bo,0.992157,accuracy,0.992157,0.990196,0.992157,0.990196,[('imputation', 'mean'), ('scaler', 'power'), ('polynomialfeatures', 2), ('feature_selection', 18)]
+
+Run 9 | seed=432652533
+rank,stage,score,metric_name,val_score,test_score,val_acc,test_acc,point
+1,init,0.994118,accuracy,0.994118,0.992157,0.994118,0.992157,[('imputation', 'mean'), ('scaler', 'standard'), ('polynomialfeatures', 2), ('feature_selection', 36)]
+2,init,0.990196,accuracy,0.990196,0.990196,0.990196,0.990196,[('imputation', 'mean'), ('scaler', 'maxabs'), ('polynomialfeatures', 1), ('feature_selection', 18)]
+3,init,0.993137,accuracy,0.993137,0.991176,0.993137,0.991176,[('imputation', 'median'), ('scaler', 'minmax'), ('polynomialfeatures', 2), ('feature_selection', 27)]
+4,init,0.991176,accuracy,0.991176,0.990196,0.991176,0.990196,[('imputation', 'median'), ('scaler', 'maxabs'), ('polynomialfeatures', 2), ('feature_selection', 27)]
+5,bo,0.995098,accuracy,0.995098,0.992157,0.995098,0.992157,[('imputation', 'mean'), ('scaler', 'standard'), ('polynomialfeatures', 1), ('feature_selection', 36)]
+6,bo,0.995098,accuracy,0.995098,0.992157,0.995098,0.992157,[('imputation', 'median'), ('scaler', 'standard'), ('polynomialfeatures', 1), ('feature_selection', 36)]
+7,bo,0.996078,accuracy,0.996078,0.990196,0.996078,0.990196,[('imputation', 'mean'), ('scaler', 'standard'), ('polynomialfeatures', 1), ('feature_selection', 27)]
+8,bo,0.992157,accuracy,0.992157,0.991176,0.992157,0.991176,[('imputation', 'mean'), ('scaler', 'standard'), ('polynomialfeatures', 1), ('feature_selection', 18)]
+9,bo,0.996078,accuracy,0.996078,0.990196,0.996078,0.990196,[('imputation', 'median'), ('scaler', 'standard'), ('polynomialfeatures', 1), ('feature_selection', 27)]
+10,bo,0.992157,accuracy,0.992157,0.991176,0.992157,0.991176,[('imputation', 'mean'), ('scaler', 'minmax'), ('polynomialfeatures', 1), ('feature_selection', 27)]
+
+Run 10 | seed=202244314
+rank,stage,score,metric_name,val_score,test_score,val_acc,test_acc,point
+1,init,0.996078,accuracy,0.996078,0.990196,0.996078,0.990196,[('imputation', 'median'), ('scaler', 'standard'), ('polynomialfeatures', 1), ('feature_selection', 27)]
+2,init,0.992157,accuracy,0.992157,0.991176,0.992157,0.991176,[('imputation', 'median'), ('scaler', 'minmax'), ('polynomialfeatures', 1), ('feature_selection', 27)]
+3,init,0.993137,accuracy,0.993137,0.991176,0.993137,0.991176,[('imputation', 'median'), ('scaler', 'minmax'), ('polynomialfeatures', 2), ('feature_selection', 36)]
+4,init,0.994118,accuracy,0.994118,0.991176,0.994118,0.991176,[('imputation', 'median'), ('scaler', 'quantile'), ('polynomialfeatures', 1), ('feature_selection', 36)]
+5,bo,0.992157,accuracy,0.992157,0.991176,0.992157,0.991176,[('imputation', 'median'), ('scaler', 'standard'), ('polynomialfeatures', 1), ('feature_selection', 18)]
+6,bo,0.996078,accuracy,0.996078,0.990196,0.996078,0.990196,[('imputation', 'mean'), ('scaler', 'standard'), ('polynomialfeatures', 1), ('feature_selection', 27)]
+7,bo,0.994118,accuracy,0.994118,0.992157,0.994118,0.992157,[('imputation', 'mean'), ('scaler', 'standard'), ('polynomialfeatures', 2), ('feature_selection', 27)]
+8,bo,0.995098,accuracy,0.995098,0.992157,0.995098,0.992157,[('imputation', 'mean'), ('scaler', 'standard'), ('polynomialfeatures', 1), ('feature_selection', 36)]
+9,bo,0.992157,accuracy,0.992157,0.991176,0.992157,0.991176,[('imputation', 'mean'), ('scaler', 'standard'), ('polynomialfeatures', 1), ('feature_selection', 18)]
+10,bo,0.995098,accuracy,0.995098,0.992157,0.995098,0.992157,[('imputation', 'median'), ('scaler', 'standard'), ('polynomialfeatures', 1), ('feature_selection', 36)]

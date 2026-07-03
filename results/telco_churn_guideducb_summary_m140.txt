@@ -1,0 +1,42 @@
+Dataset: /uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/data/telco_churn/data.csv
+Name: telco_churn
+Method: guided_ucb
+Materialization budget: 140
+Metrics: accuracy
+
+
+========================================================================================
+Metric 1: accuracy
+========================================================================================
+Runtime seconds: 31.442918
+Evaluations: 6
+Best validation score (accuracy): 0.809794
+Best test score (accuracy): 0.797019
+Best validation accuracy: 0.809794
+Best test accuracy: 0.797019
+Best point: [('outlier_cleaner', {'method': 'IQR', 'param': 1.5}), ('imputation', 'mean'), ('scaler', 'standard'), ('feature_selection', 27)]
+RF hit-rate: 10/12 (0.833333)
+
+Evaluated Points History
+rank,stage,score,metric_name,val_score,test_score,val_acc,test_acc,point
+1,init,0.809794,accuracy,0.809794,0.797019,0.809794,0.797019,[('outlier_cleaner', {'method': 'IQR', 'param': 1.5}), ('imputation', 'mean'), ('scaler', 'standard'), ('feature_selection', 27)]
+2,init,0.805536,accuracy,0.805536,0.795600,0.805536,0.795600,[('outlier_cleaner', {'method': 'IQR', 'param': 1.5}), ('imputation', 'mode'), ('scaler', 'nqt'), ('feature_selection', 6)]
+3,init,0.808375,accuracy,0.808375,0.799858,0.808375,0.799858,[('outlier_cleaner', {'method': 'IQR', 'param': 1.5}), ('imputation', 'mode'), ('scaler', 'nqt'), ('feature_selection', 12)]
+4,init,0.808375,accuracy,0.808375,0.806955,0.808375,0.806955,[('outlier_cleaner', {'method': 'IQR', 'param': 1.5}), ('imputation', 'median'), ('scaler', 'nqt'), ('feature_selection', 36)]
+5,refine,0.807665,accuracy,0.807665,0.806246,0.807665,0.806246,[('outlier_cleaner', {'method': 'IQR', 'param': 1.5}), ('imputation', 'mode'), ('scaler', 'nqt'), ('feature_selection', 27)]
+6,refine,0.808375,accuracy,0.808375,0.805536,0.808375,0.805536,[('outlier_cleaner', {'method': 'IQR', 'param': 1.5}), ('imputation', 'mode'), ('scaler', 'nqt'), ('feature_selection', 36)]
+
+Guided RF Suggestion Log
+round_path,round_depth,method,rank,assigned_cluster,assigned_distance,is_good_hit,score,was_new_evaluation,point
+root,0,rf,1,0,3.347597,1,nan,0,[('outlier_cleaner', {'method': 'IQR', 'param': 1.5}), ('imputation', 'mode'), ('scaler', 'nqt'), ('feature_selection', 42)]
+root,0,rf,2,0,2.786129,1,nan,0,[('outlier_cleaner', {'method': 'IQR', 'param': 1.5}), ('imputation', 'mode'), ('scaler', 'nqt'), ('feature_selection', 39)]
+root,0,rf,3,0,0.008531,1,nan,0,[('outlier_cleaner', {'method': 'IQR', 'param': 1.5}), ('imputation', 'mode'), ('scaler', 'nqt'), ('feature_selection', 36)]
+root,0,rf,4,0,1.512065,1,nan,0,[('outlier_cleaner', {'method': 'IQR', 'param': 1.5}), ('imputation', 'mode'), ('scaler', 'nqt'), ('feature_selection', 33)]
+root,0,rf,5,0,1.807167,1,nan,0,[('outlier_cleaner', {'method': 'IQR', 'param': 1.5}), ('imputation', 'median'), ('scaler', 'nqt'), ('feature_selection', 42)]
+root,0,rf,6,0,1.512084,1,nan,0,[('outlier_cleaner', {'method': 'IQR', 'param': 1.5}), ('imputation', 'median'), ('scaler', 'nqt'), ('feature_selection', 33)]
+root,0,rf,7,0,2.089303,1,nan,0,[('outlier_cleaner', {'method': 'IQR', 'param': 1.5}), ('imputation', 'median'), ('scaler', 'nqt'), ('feature_selection', 39)]
+root,0,rf,8,0,2.825342,1,nan,0,[('outlier_cleaner', {'method': 'IQR', 'param': 1.5}), ('imputation', 'mode'), ('scaler', 'nqt'), ('feature_selection', 27)]
+root,0,rf,9,0,1.791333,1,nan,0,[('outlier_cleaner', {'method': 'IQR', 'param': 1.5}), ('imputation', 'mode'), ('scaler', 'nqt'), ('feature_selection', 30)]
+root,0,rf,10,1,2.521737,0,nan,0,[('outlier_cleaner', {'method': 'IQR', 'param': 1.5}), ('imputation', 'mode'), ('scaler', 'nqt'), ('feature_selection', 15)]
+root,0,rf,11,0,2.136375,1,nan,0,[('outlier_cleaner', {'method': 'IQR', 'param': 1.5}), ('imputation', 'median'), ('scaler', 'nqt'), ('feature_selection', 27)]
+root,0,rf,12,1,2.203136,0,nan,0,[('outlier_cleaner', {'method': 'IQR', 'param': 1.5}), ('imputation', 'median'), ('scaler', 'nqt'), ('feature_selection', 15)]

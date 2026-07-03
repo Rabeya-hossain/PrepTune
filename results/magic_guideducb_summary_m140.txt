@@ -1,0 +1,30 @@
+Dataset: /uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/data/magic/data.csv
+Name: magic
+Method: guided_ucb
+Materialization budget: 140
+Metrics: accuracy
+
+
+========================================================================================
+Metric 1: accuracy
+========================================================================================
+Runtime seconds: 10.586258
+Evaluations: 6
+Best validation score (accuracy): 0.818349
+Best test score (accuracy): 0.837014
+Best validation accuracy: 0.818349
+Best test accuracy: 0.837014
+Best point: [('outlier_cleaner', {'method': 'ZS', 'param': 4.0}), ('woe', {'n_bins': 10, 'smoothing': 1.0}), ('scaler', 'robust')]
+RF hit-rate: 0/0 (0.000000)
+
+Evaluated Points History
+rank,stage,score,metric_name,val_score,test_score,val_acc,test_acc,point
+1,init,0.767087,accuracy,0.767087,0.775499,0.767087,0.775499,[('outlier_cleaner', {'method': 'ZS', 'param': 3.0}), ('woe', {'n_bins': 4, 'smoothing': 0.5}), ('scaler', 'nqt')]
+2,init,0.763933,accuracy,0.763933,0.771556,0.763933,0.771556,[('outlier_cleaner', {'method': 'ZS', 'param': 3.0}), ('woe', {'n_bins': 10, 'smoothing': 1.0}), ('scaler', 'nqt')]
+3,init,0.818349,accuracy,0.818349,0.837014,0.818349,0.837014,[('outlier_cleaner', {'method': 'ZS', 'param': 4.0}), ('woe', {'n_bins': 10, 'smoothing': 1.0}), ('scaler', 'robust')]
+4,init,0.796004,accuracy,0.796004,0.802313,0.796004,0.802313,[('outlier_cleaner', {'method': 'ZS', 'param': 3.0}), ('woe', {'n_bins': 4, 'smoothing': 0.5}), ('scaler', 'standard')]
+5,refine,0.782860,accuracy,0.782860,0.799422,0.782860,0.799422,[('outlier_cleaner', {'method': 'ZS', 'param': 3.0}), ('woe', {'n_bins': 30, 'smoothing': 0.5}), ('scaler', 'nqt')]
+6,refine,0.818349,accuracy,0.818349,0.837014,0.818349,0.837014,[('outlier_cleaner', {'method': 'ZS', 'param': 3.0}), ('woe', {'n_bins': 10, 'smoothing': 1.0}), ('scaler', 'robust')]
+
+Guided RF Suggestion Log
+round_path,round_depth,method,rank,assigned_cluster,assigned_distance,is_good_hit,score,was_new_evaluation,point

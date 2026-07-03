@@ -1,0 +1,84 @@
+{
+  "dataset": "savagesweep_madelon_rf_0p2",
+  "results": [
+    {
+      "dataset": "savagesweep_madelon_rf_0p2",
+      "metric": "accuracy",
+      "runs": 10,
+      "avg_train_score": 1.0,
+      "avg_test_score": 0.65,
+      "best_train_score": 1.0,
+      "best_test_score": 0.6884615384615385,
+      "best_run_index": 5,
+      "best_seed": 929893137,
+      "best_pipeline": "Pipeline(steps=[('imputationswitcher',\n                 ImputationSwitcher(param=np.str_('mean'))),\n                ('outlierclipper', OutlierClipper(threshold=4.0)),\n                ('selectkbest', SelectKBest(k=25)),\n                ('scalerswitcher', ScalerSwitcher(scaler='minmax')),\n                ('randomforestclassifier', RandomForestClassifier())])",
+      "test_score_std": 0.018243909577894495,
+      "train_score_std": 0.0,
+      "avg_runtime_seconds": 8.172085800021886,
+      "runtime_seconds": [
+        7.239523815922439,
+        7.372287977486849,
+        6.185047885403037,
+        8.659837052226067,
+        5.7975961258634925,
+        10.378091908991337,
+        8.843899292871356,
+        9.730123994871974,
+        10.08428429812193,
+        7.430165648460388
+      ],
+      "test_scores": [
+        0.65,
+        0.6288461538461538,
+        0.6692307692307692,
+        0.6596153846153846,
+        0.6884615384615385,
+        0.6384615384615384,
+        0.6365384615384615,
+        0.6442307692307693,
+        0.6269230769230769,
+        0.6576923076923077
+      ],
+      "train_scores": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "seeds": [
+        191664963,
+        1662057957,
+        1405681631,
+        942484272,
+        929893137,
+        1843824992,
+        184566854,
+        1497586438,
+        432652533,
+        202244314
+      ],
+      "split_seed": 42,
+      "model": "rf",
+      "tpot_settings": {
+        "scorer": "accuracy",
+        "tpot_scorer": "accuracy",
+        "generations": 3,
+        "population_size": 2,
+        "cv": 2,
+        "validation_strategy": "split",
+        "validation_fraction": 0.2,
+        "split_random_state": 42,
+        "max_time_mins": null,
+        "max_eval_time_mins": null,
+        "processes": false,
+        "n_jobs": 1
+      }
+    }
+  ]
+}

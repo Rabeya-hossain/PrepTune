@@ -1,0 +1,84 @@
+{
+  "dataset": "savagesweep_arrhytmia_lr_0p1",
+  "results": [
+    {
+      "dataset": "savagesweep_arrhytmia_lr_0p1",
+      "metric": "accuracy",
+      "runs": 10,
+      "avg_train_score": 0.8293628808864266,
+      "avg_test_score": 0.8032967032967033,
+      "best_train_score": 0.8310249307479224,
+      "best_test_score": 0.8351648351648352,
+      "best_run_index": 10,
+      "best_seed": 202244314,
+      "best_pipeline": "Pipeline(steps=[('imputationswitcher', ImputationSwitcher(param=5)),\n                ('selectkbest', SelectKBest(k=159)),\n                ('scalerswitcher', ScalerSwitcher(scaler='maxabs')),\n                ('logisticregression', LogisticRegression())])",
+      "test_score_std": 0.03559150492461898,
+      "train_score_std": 0.02383559530670244,
+      "avg_runtime_seconds": 0.902339119464159,
+      "runtime_seconds": [
+        1.2595996027812362,
+        0.8310275916010141,
+        0.7307902062311769,
+        0.8779389932751656,
+        0.7795493910089135,
+        0.8445451408624649,
+        1.0445388928055763,
+        1.123723411001265,
+        0.7025977279990911,
+        0.8290802370756865
+      ],
+      "test_scores": [
+        0.8021978021978022,
+        0.8241758241758241,
+        0.8021978021978022,
+        0.8131868131868132,
+        0.8131868131868132,
+        0.8241758241758241,
+        0.7032967032967034,
+        0.7912087912087912,
+        0.8241758241758241,
+        0.8351648351648352
+      ],
+      "train_scores": [
+        0.8559556786703602,
+        0.8642659279778393,
+        0.8227146814404432,
+        0.8254847645429363,
+        0.7811634349030471,
+        0.8587257617728532,
+        0.8227146814404432,
+        0.8088642659279779,
+        0.8227146814404432,
+        0.8310249307479224
+      ],
+      "seeds": [
+        191664963,
+        1662057957,
+        1405681631,
+        942484272,
+        929893137,
+        1843824992,
+        184566854,
+        1497586438,
+        432652533,
+        202244314
+      ],
+      "split_seed": 42,
+      "model": "logreg",
+      "tpot_settings": {
+        "scorer": "accuracy",
+        "tpot_scorer": "accuracy",
+        "generations": 3,
+        "population_size": 2,
+        "cv": 2,
+        "validation_strategy": "split",
+        "validation_fraction": 0.2,
+        "split_random_state": 42,
+        "max_time_mins": null,
+        "max_eval_time_mins": null,
+        "processes": false,
+        "n_jobs": 1
+      }
+    }
+  ]
+}

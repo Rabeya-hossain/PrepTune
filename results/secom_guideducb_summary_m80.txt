@@ -1,0 +1,50 @@
+Dataset: /uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/data/secom/data.csv
+Name: secom
+Method: guided_ucb
+Materialization budget: 80
+Metrics: f1
+
+
+========================================================================================
+Metric 1: f1
+========================================================================================
+Runtime seconds: 23.439604
+Evaluations: 10
+Best validation score (f1): 0.228571
+Best test score (f1): 0.147059
+Best validation accuracy: 0.828025
+Best test accuracy: 0.815287
+Best point: [('imputation', 'mode'), ('smote', {'sampling_strategy': 0.7}), ('feature_selection', 325)]
+RF hit-rate: 4/16 (0.250000)
+
+Evaluated Points History
+rank,stage,score,metric_name,val_score,test_score,val_acc,test_acc,point
+1,init,0.156250,f1,0.156250,0.125000,0.828025,0.866242,[('imputation', 'mean'), ('smote', {'sampling_strategy': 0.4}), ('feature_selection', 195)]
+2,init,0.179104,f1,0.179104,0.115385,0.824841,0.853503,[('imputation', 'mode'), ('smote', {'sampling_strategy': 0.4}), ('feature_selection', 195)]
+3,init,0.170732,f1,0.170732,0.096774,0.783439,0.821656,[('imputation', 'mean'), ('smote', {'sampling_strategy': 0.7}), ('feature_selection', 195)]
+4,init,0.128205,f1,0.128205,0.151515,0.783439,0.821656,[('imputation', 'mean'), ('smote', {'sampling_strategy': 0.7}), ('feature_selection', 425)]
+5,init,0.137931,f1,0.137931,0.133333,0.840764,0.875796,[('imputation', 'mode'), ('smote', {'sampling_strategy': 0.4}), ('feature_selection', 325)]
+6,init,0.205128,f1,0.205128,0.222222,0.802548,0.821656,[('imputation', 'mean'), ('smote', {'sampling_strategy': 0.8999999999999999}), ('feature_selection', 325)]
+7,refine,0.078431,f1,0.078431,0.218182,0.850318,0.863057,[('imputation', 'mean'), ('smote', {'sampling_strategy': 0.4}), ('feature_selection', 425)]
+8,refine,0.160000,f1,0.160000,0.235294,0.799363,0.834395,[('imputation', 'mode'), ('smote', {'sampling_strategy': 0.8999999999999999}), ('feature_selection', 425)]
+9,refine,0.228571,f1,0.228571,0.147059,0.828025,0.815287,[('imputation', 'mode'), ('smote', {'sampling_strategy': 0.7}), ('feature_selection', 325)]
+10,refine,0.058824,f1,0.058824,0.173913,0.796178,0.818471,[('imputation', 'mode'), ('smote', {'sampling_strategy': 0.7}), ('feature_selection', 465)]
+
+Guided RF Suggestion Log
+round_path,round_depth,method,rank,assigned_cluster,assigned_distance,is_good_hit,score,was_new_evaluation,point
+root,0,rf,1,1,767.061166,0,nan,0,[('imputation', 'mean'), ('smote', {'sampling_strategy': 0.4}), ('feature_selection', 75)]
+root,0,rf,2,1,727.803394,0,nan,0,[('imputation', 'mean'), ('smote', {'sampling_strategy': 0.4}), ('feature_selection', 5)]
+root,0,rf,3,1,651.395070,0,nan,0,[('imputation', 'mean'), ('smote', {'sampling_strategy': 0.3}), ('feature_selection', 75)]
+root,0,rf,4,1,786.541009,0,nan,0,[('imputation', 'mean'), ('smote', {'sampling_strategy': 0.3}), ('feature_selection', 195)]
+root,0,rf,5,1,273.751591,0,nan,0,[('imputation', 'mean'), ('smote', {'sampling_strategy': 0.3}), ('feature_selection', 5)]
+root,0,rf,6,1,271.190085,0,nan,0,[('imputation', 'mean'), ('smote', {'sampling_strategy': 0.5}), ('feature_selection', 5)]
+root,0,rf,7,1,631.570976,0,nan,0,[('imputation', 'mean'), ('smote', {'sampling_strategy': 0.5}), ('feature_selection', 75)]
+root.0,1,rf,1,0,750.045579,1,nan,0,[('imputation', 'mean'), ('smote', {'sampling_strategy': 0.7}), ('feature_selection', 75)]
+root.0,1,rf,2,1,810.300653,0,nan,0,[('imputation', 'mean'), ('smote', {'sampling_strategy': 0.5}), ('feature_selection', 75)]
+root.0,1,rf,3,1,325.142706,0,nan,0,[('imputation', 'mean'), ('smote', {'sampling_strategy': 0.5}), ('feature_selection', 195)]
+root.0,1,rf,4,1,563.555844,0,nan,0,[('imputation', 'mean'), ('smote', {'sampling_strategy': 0.3}), ('feature_selection', 75)]
+root.0,1,rf,5,1,586.964289,0,nan,0,[('imputation', 'mean'), ('smote', {'sampling_strategy': 0.9999999999999999}), ('feature_selection', 75)]
+root.0.0,2,rf,1,0,657.887217,1,nan,0,[('imputation', 'mode'), ('smote', {'sampling_strategy': 0.7}), ('feature_selection', 75)]
+root.0.0,2,rf,2,1,651.506854,0,nan,0,[('imputation', 'mode'), ('smote', {'sampling_strategy': 0.7}), ('feature_selection', 195)]
+root.0.0,2,rf,3,0,284.153027,1,nan,0,[('imputation', 'mode'), ('smote', {'sampling_strategy': 0.7}), ('feature_selection', 425)]
+root.0.0,2,rf,4,0,517.306753,1,nan,0,[('imputation', 'mode'), ('smote', {'sampling_strategy': 0.7}), ('feature_selection', 465)]

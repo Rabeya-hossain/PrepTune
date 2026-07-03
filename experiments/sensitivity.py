@@ -80,6 +80,26 @@ def _ordered_value_indices(values: Sequence) -> List[int]:
     return list(range(len(values)))
 
 
+def _emd_rep_from_ctx(ctx):
+    if ctx is None:
+        return None
+    return np.asarray(ctx["Xtr"], dtype=float)
+
+
+def _rep_X(rep):
+    if rep is None:
+        return None
+    if isinstance(rep, tuple) and len(rep) == 2:
+        return rep[0]
+    return rep
+
+
+def _emd_between_reps(rep_a, rep_b):
+    if rep_a is None or rep_b is None:
+        return math.nan
+    return float(max_feature_emd(rep_a, rep_b))
+
+
 def _fixed_interval_indices(n_values: int, n_keep: int) -> List[int]:
     n_values = int(max(n_values, 0))
     n_keep = int(max(n_keep, 0))
@@ -244,9 +264,9 @@ def _select_sensitive_keys(
         return {repr(values[idx]) for idx in selected_idx}, raw_emd_values
 
     min_dists = {}
-    seed_X = transformed[selected_idx[0]]
+    seed_rep = transformed[selected_idx[0]]
     for idx in remaining:
-        dist = float(max_feature_emd(seed_X, transformed[idx]))
+        dist = _emd_between_reps(seed_rep, transformed[idx])
         if math.isnan(dist):
             continue
         raw_emd_values.append(dist)
@@ -265,7 +285,7 @@ def _select_sensitive_keys(
     adaptive_stop_distance = float(emd_threshold) * initial_farthest_distance
 
     for idx in list(remaining):
-        dist = float(max_feature_emd(transformed[farthest_idx], transformed[idx]))
+        dist = _emd_between_reps(transformed[farthest_idx], transformed[idx])
         if math.isnan(dist):
             continue
         raw_emd_values.append(dist)
@@ -288,7 +308,7 @@ def _select_sensitive_keys(
         remaining.remove(next_idx)
 
         for idx in list(remaining):
-            dist = float(max_feature_emd(transformed[next_idx], transformed[idx]))
+            dist = _emd_between_reps(transformed[next_idx], transformed[idx])
             if math.isnan(dist):
                 continue
             raw_emd_values.append(dist)
@@ -306,9 +326,9 @@ def _select_farthest_beam(
     rng: np.random.Generator,
 ) -> List[List]:
     valid_candidates = [
-        (list(point), np.asarray(Xtr))
-        for point, Xtr in zip(candidate_points, transformed)
-        if Xtr is not None
+        (list(point), rep)
+        for point, rep in zip(candidate_points, transformed)
+        if rep is not None
     ]
 
     if not valid_candidates:
@@ -322,9 +342,9 @@ def _select_farthest_beam(
     remaining.remove(seed_idx)
 
     min_dists = np.full(len(valid_candidates), -math.inf, dtype=float)
-    seed_X = valid_candidates[seed_idx][1]
+    seed_rep = valid_candidates[seed_idx][1]
     for idx in remaining:
-        dist = float(max_feature_emd(seed_X, valid_candidates[idx][1]))
+        dist = _emd_between_reps(seed_rep, valid_candidates[idx][1])
         min_dists[idx] = dist if not math.isnan(dist) else -math.inf
 
     while remaining and len(selected) < int(beam_width):
@@ -334,9 +354,9 @@ def _select_farthest_beam(
         selected.append(next_idx)
         remaining.remove(next_idx)
 
-        next_X = valid_candidates[next_idx][1]
+        next_rep = valid_candidates[next_idx][1]
         for idx in remaining:
-            dist = float(max_feature_emd(next_X, valid_candidates[idx][1]))
+            dist = _emd_between_reps(next_rep, valid_candidates[idx][1])
             if math.isnan(dist):
                 continue
             if not math.isfinite(float(min_dists[idx])):
@@ -363,7 +383,7 @@ def _select_valid_base_point(
         except Exception:
             continue
         if ctx is not None:
-            return int(idx), point, np.asarray(ctx["Xtr"])
+            return int(idx), point, _emd_rep_from_ctx(ctx)
 
     raise ValueError("No valid base point found in search_space for this dataset/model.")
 
@@ -425,7 +445,7 @@ def filter_search_space_by_adjacent_sensitivity(
             for param in planned_values:
                 prefix = list(beam_point) + [(op_name, param)]
                 ctx = evaluator.transform(prefix)
-                transformed.append(None if ctx is None else np.asarray(ctx["Xtr"]))
+                transformed.append(_emd_rep_from_ctx(ctx))
 
             selected_keys, _ = _select_sensitive_keys(
                 planned_values, transformed, emd_threshold=emd_threshold,
@@ -458,7 +478,7 @@ def filter_search_space_by_adjacent_sensitivity(
         candidate_transformed = []
         for point in candidate_points:
             ctx = evaluator.transform(point)
-            candidate_transformed.append(None if ctx is None else np.asarray(ctx["Xtr"]))
+            candidate_transformed.append(_emd_rep_from_ctx(ctx))
 
         next_beam = _select_farthest_beam(
             candidate_points, candidate_transformed, beam_width=beam_width, rng=rng,
@@ -564,12 +584,12 @@ def run_operator_sensitivity(
         for param in values:
             p = _build_variant_point(base_point, op_idx, param)
             ctx = evaluator.transform(p)
-            Xtr = None if ctx is None else np.asarray(ctx["Xtr"])
+            rep = _emd_rep_from_ctx(ctx)
             metrics = evaluator.evaluate(p)
             points.append((param, p))
-            transformed.append(Xtr)
+            transformed.append(rep)
             metric_rows.append(metrics)
-            if Xtr is not None:
+            if rep is not None:
                 valid_values.append(param)
 
         is_numeric = _is_all_numeric([p[0] for p in points])
@@ -577,8 +597,8 @@ def run_operator_sensitivity(
 
         if distance_mode == "base":
             emd_to_base = [
-                math.nan if (Xi is None or base_Xtr is None) else float(max_feature_emd(base_Xtr, Xi))
-                for Xi in transformed
+                math.nan if (rep is None or base_Xtr is None) else _emd_between_reps(base_Xtr, rep)
+                for rep in transformed
             ]
 
             op_csv = out_dir / f"operator_{op_idx:02d}_{_safe_name(op_name)}.csv"
@@ -591,7 +611,7 @@ def run_operator_sensitivity(
                 ])
                 for i in ordered_idx:
                     param, _ = points[i]
-                    Xi = transformed[i]
+                    Xi = _rep_X(transformed[i])
                     m = metric_rows[i]
                     row = [
                         str(dataset), op_idx, op_name, str(param), repr(param),
@@ -629,18 +649,18 @@ def run_operator_sensitivity(
             for left_i, right_i in zip(ordered_idx[:-1], ordered_idx[1:]):
                 left_param, _ = points[left_i]
                 right_param, _ = points[right_i]
-                left_X = transformed[left_i]
-                right_X = transformed[right_i]
-                if left_X is None or right_X is None:
+                left_rep = transformed[left_i]
+                right_rep = transformed[right_i]
+                if left_rep is None or right_rep is None:
                     emd_adj = math.nan
                 else:
-                    emd_adj = float(max_feature_emd(left_X, right_X))
+                    emd_adj = _emd_between_reps(left_rep, right_rep)
                 y_vals.append(emd_adj)
                 adjacent_rows.append([
                     str(dataset), op_idx, op_name,
                     str(left_param), repr(left_param),
                     str(right_param), repr(right_param),
-                    left_X is not None and right_X is not None, emd_adj,
+                    left_rep is not None and right_rep is not None, emd_adj,
                 ])
 
             op_csv = out_dir / f"operator_{op_idx:02d}_{_safe_name(op_name)}_adjacent.csv"

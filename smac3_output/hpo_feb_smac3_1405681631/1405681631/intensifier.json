@@ -1,45 +1,51 @@
 {
   "incumbent_ids": [
-    2
+    6
   ],
   "rejected_config_ids": [
+    2,
     1,
-    3,
     4,
     5,
-    6,
-    7,
-    8,
-    9,
-    10
+    3
   ],
-  "incumbents_changed": 2,
+  "incumbents_changed": 3,
   "trajectory": [
     {
       "config_ids": [
         1
       ],
       "costs": [
-        0.6779026217228464
+        0.28044280442804426
       ],
       "trial": 1,
-      "walltime": 0.018355846405029297
+      "walltime": 0.6661157608032227
     },
     {
       "config_ids": [
-        2
+        3
       ],
       "costs": [
-        0.5151515151515151
+        0.26476014760147604
       ],
-      "trial": 2,
-      "walltime": 0.08676457405090332
+      "trial": 3,
+      "walltime": 6.127525568008423
+    },
+    {
+      "config_ids": [
+        6
+      ],
+      "costs": [
+        0.26107011070110697
+      ],
+      "trial": 6,
+      "walltime": 14.392492771148682
     }
   ],
   "state": {
     "queue": [
       [
-        10,
+        6,
         1
       ]
     ]

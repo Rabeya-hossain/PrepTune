@@ -1,0 +1,51 @@
+Dataset: /uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/data/japanese_vowels/data.csv
+Name: japanese_vowels
+Method: guided_ucb
+Materialization budget: 140
+Metrics: accuracy
+
+
+========================================================================================
+Metric 1: accuracy
+========================================================================================
+Runtime seconds: 93.286621
+Evaluations: 6
+Best validation score (accuracy): 0.956325
+Best test score (accuracy): 0.966382
+Best validation accuracy: 0.956325
+Best test accuracy: 0.966382
+Best point: [('polynomialfeatures', {'degree': 2}), ('variance_threshold', 0.0), ('outlier_cleaner', {'method': 'iqr', 'param': 5}), ('scaler', 'power'), ('kbins', {'n_bins': 20, 'cols': 5})]
+RF hit-rate: 17/21 (0.809524)
+
+Evaluated Points History
+rank,stage,score,metric_name,val_score,test_score,val_acc,test_acc,point
+1,init,0.956325,accuracy,0.956325,0.966382,0.956325,0.966382,[('polynomialfeatures', {'degree': 2}), ('variance_threshold', 0.0), ('outlier_cleaner', {'method': 'iqr', 'param': 5}), ('scaler', 'power'), ('kbins', {'n_bins': 20, 'cols': 5})]
+2,init,0.936747,accuracy,0.936747,0.932263,0.936747,0.932263,[('polynomialfeatures', {'degree': 2}), ('variance_threshold', 0.05), ('outlier_cleaner', {'method': 'iqr', 'param': 5}), ('scaler', 'power'), ('kbins', {'n_bins': 20, 'cols': 5})]
+3,init,0.931225,accuracy,0.931225,0.953337,0.931225,0.953337,[('polynomialfeatures', {'degree': 2}), ('variance_threshold', 0.0), ('outlier_cleaner', {'method': 'iqr', 'param': 2}), ('scaler', 'standard'), ('kbins', {'n_bins': 5, 'cols': 5})]
+4,init,0.906627,accuracy,0.906627,0.910687,0.906627,0.910687,[('polynomialfeatures', {'degree': 2}), ('variance_threshold', 0.05), ('outlier_cleaner', {'method': 'iqr', 'param': 5}), ('scaler', 'maxabs'), ('kbins', {'n_bins': 5, 'cols': 5})]
+5,refine,0.949799,accuracy,0.949799,0.963372,0.949799,0.963372,[('polynomialfeatures', {'degree': 2}), ('variance_threshold', 0.01), ('outlier_cleaner', {'method': 'iqr', 'param': 2}), ('scaler', 'power'), ('kbins', {'n_bins': 20, 'cols': 5})]
+6,refine,0.955823,accuracy,0.955823,0.966884,0.955823,0.966884,[('polynomialfeatures', {'degree': 2}), ('variance_threshold', 0.0), ('outlier_cleaner', {'method': 'iqr', 'param': 2}), ('scaler', 'minmax'), ('kbins', {'n_bins': 20, 'cols': 5})]
+
+Guided RF Suggestion Log
+round_path,round_depth,method,rank,assigned_cluster,assigned_distance,is_good_hit,score,was_new_evaluation,point
+root,0,rf,1,0,3.414308,1,nan,0,[('polynomialfeatures', {'degree': 2}), ('variance_threshold', 0.02), ('outlier_cleaner', {'method': 'iqr', 'param': 5}), ('scaler', 'power'), ('kbins', {'n_bins': 20, 'cols': 5})]
+root,0,rf,2,0,4.713063,1,nan,0,[('polynomialfeatures', {'degree': 2}), ('variance_threshold', 0.01), ('outlier_cleaner', {'method': 'iqr', 'param': 5}), ('scaler', 'power'), ('kbins', {'n_bins': 20, 'cols': 5})]
+root,0,rf,3,0,5.170785,1,nan,0,[('polynomialfeatures', {'degree': 2}), ('variance_threshold', 0.05), ('outlier_cleaner', {'method': 'iqr', 'param': 5}), ('scaler', 'standard'), ('kbins', {'n_bins': 20, 'cols': 5})]
+root,0,rf,4,0,3.390983,1,nan,0,[('polynomialfeatures', {'degree': 2}), ('variance_threshold', 0.03), ('outlier_cleaner', {'method': 'iqr', 'param': 5}), ('scaler', 'standard'), ('kbins', {'n_bins': 20, 'cols': 5})]
+root,0,rf,5,0,5.783684,1,nan,0,[('polynomialfeatures', {'degree': 2}), ('variance_threshold', 0.01), ('outlier_cleaner', {'method': 'iqr', 'param': 5}), ('scaler', 'standard'), ('kbins', {'n_bins': 20, 'cols': 5})]
+root,0,rf,6,0,7.807851,1,nan,0,[('polynomialfeatures', {'degree': 2}), ('variance_threshold', 0.0), ('outlier_cleaner', {'method': 'iqr', 'param': 5}), ('scaler', 'standard'), ('kbins', {'n_bins': 20, 'cols': 5})]
+root,0,rf,7,0,3.405332,1,nan,0,[('polynomialfeatures', {'degree': 2}), ('variance_threshold', 0.02), ('outlier_cleaner', {'method': 'iqr', 'param': 5}), ('scaler', 'standard'), ('kbins', {'n_bins': 20, 'cols': 5})]
+root,0,rf,8,0,5.160498,1,nan,0,[('polynomialfeatures', {'degree': 2}), ('variance_threshold', 0.05), ('outlier_cleaner', {'method': 'iqr', 'param': 2}), ('scaler', 'power'), ('kbins', {'n_bins': 20, 'cols': 5})]
+root,0,rf,9,0,3.414308,1,nan,0,[('polynomialfeatures', {'degree': 2}), ('variance_threshold', 0.03), ('outlier_cleaner', {'method': 'iqr', 'param': 2}), ('scaler', 'power'), ('kbins', {'n_bins': 20, 'cols': 5})]
+root,0,rf,10,0,3.400524,1,nan,0,[('polynomialfeatures', {'degree': 2}), ('variance_threshold', 0.02), ('outlier_cleaner', {'method': 'iqr', 'param': 2}), ('scaler', 'power'), ('kbins', {'n_bins': 20, 'cols': 5})]
+root,0,rf,11,0,4.700678,1,nan,0,[('polynomialfeatures', {'degree': 2}), ('variance_threshold', 0.01), ('outlier_cleaner', {'method': 'iqr', 'param': 2}), ('scaler', 'power'), ('kbins', {'n_bins': 20, 'cols': 5})]
+root,0,rf,12,0,4.713063,1,nan,0,[('polynomialfeatures', {'degree': 2}), ('variance_threshold', 0.01), ('outlier_cleaner', {'method': 'iqr', 'param': 5}), ('scaler', 'minmax'), ('kbins', {'n_bins': 20, 'cols': 5})]
+root.0,1,rf,1,0,0.000000,1,nan,0,[('polynomialfeatures', {'degree': 2}), ('variance_threshold', 0.0), ('outlier_cleaner', {'method': 'iqr', 'param': 5}), ('scaler', 'minmax'), ('kbins', {'n_bins': 20, 'cols': 5})]
+root.0,1,rf,2,0,0.000000,1,nan,0,[('polynomialfeatures', {'degree': 2}), ('variance_threshold', 0.0), ('outlier_cleaner', {'method': 'iqr', 'param': 5}), ('scaler', 'maxabs'), ('kbins', {'n_bins': 20, 'cols': 5})]
+root.0,1,rf,3,1,0.141908,0,nan,0,[('polynomialfeatures', {'degree': 2}), ('variance_threshold', 0.02), ('outlier_cleaner', {'method': 'iqr', 'param': 5}), ('scaler', 'minmax'), ('kbins', {'n_bins': 20, 'cols': 5})]
+root.0,1,rf,4,1,0.000000,0,nan,0,[('polynomialfeatures', {'degree': 2}), ('variance_threshold', 0.02), ('outlier_cleaner', {'method': 'iqr', 'param': 5}), ('scaler', 'maxabs'), ('kbins', {'n_bins': 20, 'cols': 5})]
+root.0,1,rf,5,0,0.127026,1,nan,0,[('polynomialfeatures', {'degree': 2}), ('variance_threshold', 0.0), ('outlier_cleaner', {'method': 'iqr', 'param': 2}), ('scaler', 'minmax'), ('kbins', {'n_bins': 20, 'cols': 5})]
+root.0,1,rf,6,0,0.127026,1,nan,0,[('polynomialfeatures', {'degree': 2}), ('variance_threshold', 0.0), ('outlier_cleaner', {'method': 'iqr', 'param': 2}), ('scaler', 'maxabs'), ('kbins', {'n_bins': 20, 'cols': 5})]
+root.0,1,rf,7,0,0.127026,1,nan,0,[('polynomialfeatures', {'degree': 2}), ('variance_threshold', 0.0), ('outlier_cleaner', {'method': 'iqr', 'param': 2}), ('scaler', 'standard'), ('kbins', {'n_bins': 20, 'cols': 5})]
+root.0,1,rf,8,1,4.686787,0,nan,0,[('polynomialfeatures', {'degree': 2}), ('variance_threshold', 0.01), ('outlier_cleaner', {'method': 'iqr', 'param': 2}), ('scaler', 'standard'), ('kbins', {'n_bins': 20, 'cols': 5})]
+root.0,1,rf,9,1,0.141908,0,nan,0,[('polynomialfeatures', {'degree': 2}), ('variance_threshold', 0.02), ('outlier_cleaner', {'method': 'iqr', 'param': 2}), ('scaler', 'standard'), ('kbins', {'n_bins': 20, 'cols': 5})]

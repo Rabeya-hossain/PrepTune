@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import numpy as np
 from sklearn.ensemble import RandomTreesEmbedding
 from sklearn.feature_selection import VarianceThreshold
 from sklearn.preprocessing import PolynomialFeatures
@@ -51,6 +52,7 @@ class RandomTreesEmbeddingTF(BaseTF):
         min_samples_leaf=1,
         random_state=42,
         sparse_output=False,
+        concat_original=False,
     ):
         self.n_estimators = int(n_estimators)
         self.max_depth = None if max_depth is None else int(max_depth)
@@ -58,6 +60,10 @@ class RandomTreesEmbeddingTF(BaseTF):
         self.min_samples_leaf = int(min_samples_leaf)
         self.random_state = int(random_state) if random_state is not None else None
         self.sparse_output = bool(sparse_output)
+        # When True, the dense embedding is appended AFTER the original columns,
+        # so the original features keep their position/name and the nonlinear
+        # tree-embedding features are added alongside (common features unchanged).
+        self.concat_original = bool(concat_original)
 
         kwargs = dict(
             n_estimators=self.n_estimators,
@@ -66,13 +72,21 @@ class RandomTreesEmbeddingTF(BaseTF):
             min_samples_leaf=self.min_samples_leaf,
             random_state=self.random_state,
         )
+        # concat path needs dense embedding to hstack with the original matrix.
+        sparse = False if self.concat_original else self.sparse_output
         try:
-            self.embedder = RandomTreesEmbedding(sparse_output=self.sparse_output, **kwargs)
+            self.embedder = RandomTreesEmbedding(sparse_output=sparse, **kwargs)
         except TypeError:
-            self.embedder = RandomTreesEmbedding(sparse=self.sparse_output, **kwargs)
+            self.embedder = RandomTreesEmbedding(sparse=sparse, **kwargs)
 
     def fit_transform(self, X, y=None):
-        return self.embedder.fit_transform(X), y
+        emb = self.embedder.fit_transform(X)
+        if self.concat_original:
+            emb = np.hstack([np.asarray(X, dtype=float), emb])
+        return emb, y
 
     def transform(self, X):
-        return self.embedder.transform(X)
+        emb = self.embedder.transform(X)
+        if self.concat_original:
+            emb = np.hstack([np.asarray(X, dtype=float), emb])
+        return emb

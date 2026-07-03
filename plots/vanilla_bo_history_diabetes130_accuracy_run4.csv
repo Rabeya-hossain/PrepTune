@@ -1,0 +1,7 @@
+stage,score,metric_name,val_score,test_score,val_acc,test_acc,point
+init,0.571562,accuracy,0.571562,0.571534,0.571562,0.571534,"[('imputation', 'mean'), ('outlier_cleaner', {'method': 'ZS', 'param': 4.5}), ('scaler', 'maxabs'), ('kbins', {'n_bins': 17, 'cols': 'time_in_hospital'})]"
+init,0.571071,accuracy,0.571071,0.571583,0.571071,0.571583,"[('imputation', 'median'), ('outlier_cleaner', {'method': 'ZS', 'param': 2.0}), ('scaler', 'power'), ('kbins', {'n_bins': 14, 'cols': 'time_in_hospital'})]"
+init,0.571071,accuracy,0.571071,0.571583,0.571071,0.571583,"[('imputation', 'mean'), ('outlier_cleaner', {'method': 'ZS', 'param': 2.0}), ('scaler', 'power'), ('kbins', {'n_bins': 14, 'cols': 'time_in_hospital'})]"
+vanilla_bo,0.566108,accuracy,0.566108,0.564901,0.566108,0.564901,"[('imputation', 'mean'), ('outlier_cleaner', {'method': 'ZS', 'param': 2.0}), ('scaler', 'standard'), ('kbins', {'n_bins': 5, 'cols': 'time_in_hospital'})]"
+vanilla_bo,0.571562,accuracy,0.571562,0.571534,0.571562,0.571534,"[('imputation', 'mean'), ('outlier_cleaner', {'method': 'ZS', 'param': 4.5}), ('scaler', 'minmax'), ('kbins', {'n_bins': 17, 'cols': 'time_in_hospital'})]"
+vanilla_bo,0.569547,accuracy,0.569547,0.569667,0.569547,0.569667,"[('imputation', 'mean'), ('outlier_cleaner', {'method': 'ZS', 'param': 2.0}), ('scaler', 'standard'), ('kbins', {'n_bins': 8, 'cols': 'time_in_hospital'})]"

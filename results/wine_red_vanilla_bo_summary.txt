@@ -1,0 +1,122 @@
+Dataset: /uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/data/wine_red/data.csv
+Name: wine_red
+Method: vanilla_bo
+Metrics: accuracy
+
+
+========================================================================================
+Metric 1: accuracy
+========================================================================================
+Runs: 10
+Seeds: [191664963, 1662057957, 1405681631, 942484272, 929893137, 1843824992, 184566854, 1497586438, 432652533, 202244314]
+Average validation score (accuracy): 0.667813
+Average test score (accuracy): 0.645000
+Average validation accuracy: 0.667813
+Average test accuracy: 0.645000
+Average evaluations: 6.00
+Average runtime seconds: 7.410784
+
+Best Result Per Run
+run,seed,runtime_seconds,evaluations,metric_name,best_val_score,best_test_score,best_val_acc,best_test_acc,best_point
+1,191664963,8.903649,6,accuracy,0.671875,0.640625,0.671875,0.640625,[('skewlog', {'skew_threshold': 0.75}), ('outlier_cleaner', {'method': 'ZS', 'param': 2.5}), ('hard_winsor', {'q': 0.09, 'min_unique': 1}), ('randomtreesembedding', {'n_estimators': 100})]
+2,1662057957,6.672575,6,accuracy,0.675000,0.653125,0.675000,0.653125,[('skewlog', {'skew_threshold': 0.75}), ('outlier_cleaner', {'method': 'ZS', 'param': 4.5}), ('hard_winsor', {'q': 0.07, 'min_unique': 1}), ('randomtreesembedding', {'n_estimators': 100})]
+3,1405681631,7.462865,6,accuracy,0.678125,0.668750,0.678125,0.668750,[('skewlog', {'skew_threshold': 3.0}), ('outlier_cleaner', {'method': 'ZS', 'param': 2.5}), ('hard_winsor', {'q': 0.1, 'min_unique': 1}), ('randomtreesembedding', {'n_estimators': 100})]
+4,942484272,6.996329,6,accuracy,0.681250,0.656250,0.681250,0.656250,[('skewlog', {'skew_threshold': 0.3}), ('outlier_cleaner', {'method': 'ZS', 'param': 2.0}), ('hard_winsor', {'q': 0.03, 'min_unique': 1}), ('randomtreesembedding', {'n_estimators': 100})]
+5,929893137,7.577925,6,accuracy,0.659375,0.643750,0.659375,0.643750,[('skewlog', {'skew_threshold': 0.75}), ('outlier_cleaner', {'method': 'ZS', 'param': 2.0}), ('hard_winsor', {'q': 0.05, 'min_unique': 1}), ('randomtreesembedding', {'n_estimators': 100})]
+6,1843824992,7.325187,6,accuracy,0.671875,0.659375,0.671875,0.659375,[('skewlog', {'skew_threshold': 2.0}), ('outlier_cleaner', {'method': 'ZS', 'param': 3.0}), ('hard_winsor', {'q': 0.06, 'min_unique': 1}), ('randomtreesembedding', {'n_estimators': 100})]
+7,184566854,7.488705,6,accuracy,0.656250,0.621875,0.656250,0.621875,[('skewlog', {'skew_threshold': 0.3}), ('outlier_cleaner', {'method': 'ZS', 'param': 2.0}), ('hard_winsor', {'q': 0.01, 'min_unique': 1}), ('randomtreesembedding', {'n_estimators': 100})]
+8,1497586438,6.746666,6,accuracy,0.659375,0.631250,0.659375,0.631250,[('skewlog', {'skew_threshold': 5.0}), ('outlier_cleaner', {'method': 'ZS', 'param': 2.0}), ('hard_winsor', {'q': 0.09, 'min_unique': 1}), ('randomtreesembedding', {'n_estimators': 100})]
+9,432652533,6.960693,6,accuracy,0.650000,0.634375,0.650000,0.634375,[('skewlog', {'skew_threshold': 0.3}), ('outlier_cleaner', {'method': 'ZS', 'param': 4.5}), ('hard_winsor', {'q': 0.1, 'min_unique': 1}), ('randomtreesembedding', {'n_estimators': 100})]
+10,202244314,7.973251,6,accuracy,0.675000,0.640625,0.675000,0.640625,[('skewlog', {'skew_threshold': 0.75}), ('outlier_cleaner', {'method': 'ZS', 'param': 2.5}), ('hard_winsor', {'q': 0.03, 'min_unique': 1}), ('randomtreesembedding', {'n_estimators': 100})]
+
+Evaluated Points History By Run
+
+Run 1 | seed=191664963
+rank,stage,score,metric_name,val_score,test_score,val_acc,test_acc,point
+1,init,0.668750,accuracy,0.668750,0.646875,0.668750,0.646875,[('skewlog', {'skew_threshold': 0.3}), ('outlier_cleaner', {'method': 'ZS', 'param': 2.5}), ('hard_winsor', {'q': 0.09, 'min_unique': 1}), ('randomtreesembedding', {'n_estimators': 100})]
+2,init,0.606250,accuracy,0.606250,0.640625,0.606250,0.640625,[('skewlog', {'skew_threshold': 0.3}), ('outlier_cleaner', {'method': 'ZS', 'param': 3.0}), ('hard_winsor', {'q': 0.08, 'min_unique': 1}), ('randomtreesembedding', {'n_estimators': 100})]
+3,init,0.609375,accuracy,0.609375,0.618750,0.609375,0.618750,[('skewlog', {'skew_threshold': 1.25}), ('outlier_cleaner', {'method': 'ZS', 'param': 4.5}), ('hard_winsor', {'q': 0.01, 'min_unique': 1}), ('randomtreesembedding', {'n_estimators': 100})]
+4,vanilla_bo,0.671875,accuracy,0.671875,0.640625,0.671875,0.640625,[('skewlog', {'skew_threshold': 0.75}), ('outlier_cleaner', {'method': 'ZS', 'param': 2.5}), ('hard_winsor', {'q': 0.09, 'min_unique': 1}), ('randomtreesembedding', {'n_estimators': 100})]
+5,vanilla_bo,0.606250,accuracy,0.606250,0.615625,0.606250,0.615625,[('skewlog', {'skew_threshold': 5.0}), ('outlier_cleaner', {'method': 'ZS', 'param': 2.5}), ('hard_winsor', {'q': 0.09, 'min_unique': 1}), ('randomtreesembedding', {'n_estimators': 100})]
+6,vanilla_bo,0.665625,accuracy,0.665625,0.643750,0.665625,0.643750,[('skewlog', {'skew_threshold': 0.3}), ('outlier_cleaner', {'method': 'ZS', 'param': 2.0}), ('hard_winsor', {'q': 0.01, 'min_unique': 1}), ('randomtreesembedding', {'n_estimators': 100})]
+
+Run 2 | seed=1662057957
+rank,stage,score,metric_name,val_score,test_score,val_acc,test_acc,point
+1,init,0.668750,accuracy,0.668750,0.631250,0.668750,0.631250,[('skewlog', {'skew_threshold': 0.3}), ('outlier_cleaner', {'method': 'ZS', 'param': 5.0}), ('hard_winsor', {'q': 0.07, 'min_unique': 1}), ('randomtreesembedding', {'n_estimators': 100})]
+2,init,0.643750,accuracy,0.643750,0.628125,0.643750,0.628125,[('skewlog', {'skew_threshold': 0.75}), ('outlier_cleaner', {'method': 'ZS', 'param': 2.5}), ('hard_winsor', {'q': 0.01, 'min_unique': 1}), ('randomtreesembedding', {'n_estimators': 100})]
+3,init,0.675000,accuracy,0.675000,0.653125,0.675000,0.653125,[('skewlog', {'skew_threshold': 0.75}), ('outlier_cleaner', {'method': 'ZS', 'param': 4.5}), ('hard_winsor', {'q': 0.07, 'min_unique': 1}), ('randomtreesembedding', {'n_estimators': 100})]
+4,vanilla_bo,0.665625,accuracy,0.665625,0.637500,0.665625,0.637500,[('skewlog', {'skew_threshold': 3.0}), ('outlier_cleaner', {'method': 'ZS', 'param': 3.5}), ('hard_winsor', {'q': 0.07, 'min_unique': 1}), ('randomtreesembedding', {'n_estimators': 100})]
+5,vanilla_bo,0.665625,accuracy,0.665625,0.628125,0.665625,0.628125,[('skewlog', {'skew_threshold': 0.75}), ('outlier_cleaner', {'method': 'ZS', 'param': 4.5}), ('hard_winsor', {'q': 0.06, 'min_unique': 1}), ('randomtreesembedding', {'n_estimators': 100})]
+6,vanilla_bo,0.675000,accuracy,0.675000,0.653125,0.675000,0.653125,[('skewlog', {'skew_threshold': 0.75}), ('outlier_cleaner', {'method': 'ZS', 'param': 4.0}), ('hard_winsor', {'q': 0.07, 'min_unique': 1}), ('randomtreesembedding', {'n_estimators': 100})]
+
+Run 3 | seed=1405681631
+rank,stage,score,metric_name,val_score,test_score,val_acc,test_acc,point
+1,init,0.656250,accuracy,0.656250,0.640625,0.656250,0.640625,[('skewlog', {'skew_threshold': 0.3}), ('outlier_cleaner', {'method': 'ZS', 'param': 4.5}), ('hard_winsor', {'q': 0.03, 'min_unique': 1}), ('randomtreesembedding', {'n_estimators': 100})]
+2,init,0.643750,accuracy,0.643750,0.650000,0.643750,0.650000,[('skewlog', {'skew_threshold': 1.25}), ('outlier_cleaner', {'method': 'ZS', 'param': 3.0}), ('hard_winsor', {'q': 0.06, 'min_unique': 1}), ('randomtreesembedding', {'n_estimators': 100})]
+3,init,0.678125,accuracy,0.678125,0.668750,0.678125,0.668750,[('skewlog', {'skew_threshold': 3.0}), ('outlier_cleaner', {'method': 'ZS', 'param': 2.5}), ('hard_winsor', {'q': 0.1, 'min_unique': 1}), ('randomtreesembedding', {'n_estimators': 100})]
+4,vanilla_bo,0.625000,accuracy,0.625000,0.684375,0.625000,0.684375,[('skewlog', {'skew_threshold': 3.0}), ('outlier_cleaner', {'method': 'ZS', 'param': 2.5}), ('hard_winsor', {'q': 0.09, 'min_unique': 1}), ('randomtreesembedding', {'n_estimators': 100})]
+5,vanilla_bo,0.653125,accuracy,0.653125,0.653125,0.653125,0.653125,[('skewlog', {'skew_threshold': 0.3}), ('outlier_cleaner', {'method': 'ZS', 'param': 2.0}), ('hard_winsor', {'q': 0.01, 'min_unique': 1}), ('randomtreesembedding', {'n_estimators': 100})]
+6,vanilla_bo,0.637500,accuracy,0.637500,0.640625,0.637500,0.640625,[('skewlog', {'skew_threshold': 0.3}), ('outlier_cleaner', {'method': 'ZS', 'param': 2.0}), ('hard_winsor', {'q': 0.02, 'min_unique': 1}), ('randomtreesembedding', {'n_estimators': 100})]
+
+Run 4 | seed=942484272
+rank,stage,score,metric_name,val_score,test_score,val_acc,test_acc,point
+1,init,0.659375,accuracy,0.659375,0.656250,0.659375,0.656250,[('skewlog', {'skew_threshold': 3.0}), ('outlier_cleaner', {'method': 'ZS', 'param': 5.0}), ('hard_winsor', {'q': 0.07, 'min_unique': 1}), ('randomtreesembedding', {'n_estimators': 100})]
+2,init,0.643750,accuracy,0.643750,0.656250,0.643750,0.656250,[('skewlog', {'skew_threshold': 0.75}), ('outlier_cleaner', {'method': 'ZS', 'param': 3.0}), ('hard_winsor', {'q': 0.07, 'min_unique': 1}), ('randomtreesembedding', {'n_estimators': 100})]
+3,init,0.600000,accuracy,0.600000,0.678125,0.600000,0.678125,[('skewlog', {'skew_threshold': 0.75}), ('outlier_cleaner', {'method': 'ZS', 'param': 3.5}), ('hard_winsor', {'q': 0.06, 'min_unique': 1}), ('randomtreesembedding', {'n_estimators': 100})]
+4,vanilla_bo,0.665625,accuracy,0.665625,0.628125,0.665625,0.628125,[('skewlog', {'skew_threshold': 0.3}), ('outlier_cleaner', {'method': 'ZS', 'param': 2.0}), ('hard_winsor', {'q': 0.01, 'min_unique': 1}), ('randomtreesembedding', {'n_estimators': 100})]
+5,vanilla_bo,0.646875,accuracy,0.646875,0.640625,0.646875,0.640625,[('skewlog', {'skew_threshold': 0.3}), ('outlier_cleaner', {'method': 'ZS', 'param': 2.0}), ('hard_winsor', {'q': 0.02, 'min_unique': 1}), ('randomtreesembedding', {'n_estimators': 100})]
+6,vanilla_bo,0.681250,accuracy,0.681250,0.656250,0.681250,0.656250,[('skewlog', {'skew_threshold': 0.3}), ('outlier_cleaner', {'method': 'ZS', 'param': 2.0}), ('hard_winsor', {'q': 0.03, 'min_unique': 1}), ('randomtreesembedding', {'n_estimators': 100})]
+
+Run 5 | seed=929893137
+rank,stage,score,metric_name,val_score,test_score,val_acc,test_acc,point
+1,init,0.650000,accuracy,0.650000,0.637500,0.650000,0.637500,[('skewlog', {'skew_threshold': 0.3}), ('outlier_cleaner', {'method': 'ZS', 'param': 2.0}), ('hard_winsor', {'q': 0.06, 'min_unique': 1}), ('randomtreesembedding', {'n_estimators': 100})]
+2,init,0.650000,accuracy,0.650000,0.662500,0.650000,0.662500,[('skewlog', {'skew_threshold': 0.3}), ('outlier_cleaner', {'method': 'ZS', 'param': 2.5}), ('hard_winsor', {'q': 0.05, 'min_unique': 1}), ('randomtreesembedding', {'n_estimators': 100})]
+3,init,0.659375,accuracy,0.659375,0.643750,0.659375,0.643750,[('skewlog', {'skew_threshold': 0.75}), ('outlier_cleaner', {'method': 'ZS', 'param': 2.0}), ('hard_winsor', {'q': 0.05, 'min_unique': 1}), ('randomtreesembedding', {'n_estimators': 100})]
+4,vanilla_bo,0.659375,accuracy,0.659375,0.637500,0.659375,0.637500,[('skewlog', {'skew_threshold': 0.75}), ('outlier_cleaner', {'method': 'ZS', 'param': 2.5}), ('hard_winsor', {'q': 0.05, 'min_unique': 1}), ('randomtreesembedding', {'n_estimators': 100})]
+5,vanilla_bo,0.615625,accuracy,0.615625,0.659375,0.615625,0.659375,[('skewlog', {'skew_threshold': 1.25}), ('outlier_cleaner', {'method': 'ZS', 'param': 2.0}), ('hard_winsor', {'q': 0.01, 'min_unique': 1}), ('randomtreesembedding', {'n_estimators': 100})]
+6,vanilla_bo,0.631250,accuracy,0.631250,0.634375,0.631250,0.634375,[('skewlog', {'skew_threshold': 0.75}), ('outlier_cleaner', {'method': 'ZS', 'param': 2.0}), ('hard_winsor', {'q': 0.04, 'min_unique': 1}), ('randomtreesembedding', {'n_estimators': 100})]
+
+Run 6 | seed=1843824992
+rank,stage,score,metric_name,val_score,test_score,val_acc,test_acc,point
+1,init,0.637500,accuracy,0.637500,0.625000,0.637500,0.625000,[('skewlog', {'skew_threshold': 0.75}), ('outlier_cleaner', {'method': 'ZS', 'param': 5.0}), ('hard_winsor', {'q': 0.02, 'min_unique': 1}), ('randomtreesembedding', {'n_estimators': 100})]
+2,init,0.646875,accuracy,0.646875,0.678125,0.646875,0.678125,[('skewlog', {'skew_threshold': 1.25}), ('outlier_cleaner', {'method': 'ZS', 'param': 3.5}), ('hard_winsor', {'q': 0.06, 'min_unique': 1}), ('randomtreesembedding', {'n_estimators': 100})]
+3,init,0.671875,accuracy,0.671875,0.659375,0.671875,0.659375,[('skewlog', {'skew_threshold': 2.0}), ('outlier_cleaner', {'method': 'ZS', 'param': 3.0}), ('hard_winsor', {'q': 0.06, 'min_unique': 1}), ('randomtreesembedding', {'n_estimators': 100})]
+4,vanilla_bo,0.646875,accuracy,0.646875,0.628125,0.646875,0.628125,[('skewlog', {'skew_threshold': 2.0}), ('outlier_cleaner', {'method': 'ZS', 'param': 3.0}), ('hard_winsor', {'q': 0.03, 'min_unique': 1}), ('randomtreesembedding', {'n_estimators': 100})]
+5,vanilla_bo,0.621875,accuracy,0.621875,0.625000,0.621875,0.625000,[('skewlog', {'skew_threshold': 0.3}), ('outlier_cleaner', {'method': 'ZS', 'param': 2.0}), ('hard_winsor', {'q': 0.01, 'min_unique': 1}), ('randomtreesembedding', {'n_estimators': 100})]
+6,vanilla_bo,0.628125,accuracy,0.628125,0.643750,0.628125,0.643750,[('skewlog', {'skew_threshold': 0.3}), ('outlier_cleaner', {'method': 'ZS', 'param': 2.0}), ('hard_winsor', {'q': 0.02, 'min_unique': 1}), ('randomtreesembedding', {'n_estimators': 100})]
+
+Run 7 | seed=184566854
+rank,stage,score,metric_name,val_score,test_score,val_acc,test_acc,point
+1,init,0.609375,accuracy,0.609375,0.662500,0.609375,0.662500,[('skewlog', {'skew_threshold': 0.75}), ('outlier_cleaner', {'method': 'ZS', 'param': 2.0}), ('hard_winsor', {'q': 0.07, 'min_unique': 1}), ('randomtreesembedding', {'n_estimators': 100})]
+2,init,0.650000,accuracy,0.650000,0.671875,0.650000,0.671875,[('skewlog', {'skew_threshold': 2.0}), ('outlier_cleaner', {'method': 'ZS', 'param': 3.0}), ('hard_winsor', {'q': 0.04, 'min_unique': 1}), ('randomtreesembedding', {'n_estimators': 100})]
+3,init,0.650000,accuracy,0.650000,0.662500,0.650000,0.662500,[('skewlog', {'skew_threshold': 3.0}), ('outlier_cleaner', {'method': 'ZS', 'param': 5.0}), ('hard_winsor', {'q': 0.03, 'min_unique': 1}), ('randomtreesembedding', {'n_estimators': 100})]
+4,vanilla_bo,0.656250,accuracy,0.656250,0.621875,0.656250,0.621875,[('skewlog', {'skew_threshold': 0.3}), ('outlier_cleaner', {'method': 'ZS', 'param': 2.0}), ('hard_winsor', {'q': 0.01, 'min_unique': 1}), ('randomtreesembedding', {'n_estimators': 100})]
+5,vanilla_bo,0.628125,accuracy,0.628125,0.628125,0.628125,0.628125,[('skewlog', {'skew_threshold': 0.75}), ('outlier_cleaner', {'method': 'ZS', 'param': 3.0}), ('hard_winsor', {'q': 0.01, 'min_unique': 1}), ('randomtreesembedding', {'n_estimators': 100})]
+6,vanilla_bo,0.631250,accuracy,0.631250,0.634375,0.631250,0.634375,[('skewlog', {'skew_threshold': 0.3}), ('outlier_cleaner', {'method': 'ZS', 'param': 2.0}), ('hard_winsor', {'q': 0.02, 'min_unique': 1}), ('randomtreesembedding', {'n_estimators': 100})]
+
+Run 8 | seed=1497586438
+rank,stage,score,metric_name,val_score,test_score,val_acc,test_acc,point
+1,init,0.615625,accuracy,0.615625,0.631250,0.615625,0.631250,[('skewlog', {'skew_threshold': 0.3}), ('outlier_cleaner', {'method': 'ZS', 'param': 4.0}), ('hard_winsor', {'q': 0.06, 'min_unique': 1}), ('randomtreesembedding', {'n_estimators': 100})]
+2,init,0.659375,accuracy,0.659375,0.631250,0.659375,0.631250,[('skewlog', {'skew_threshold': 5.0}), ('outlier_cleaner', {'method': 'ZS', 'param': 2.0}), ('hard_winsor', {'q': 0.09, 'min_unique': 1}), ('randomtreesembedding', {'n_estimators': 100})]
+3,init,0.612500,accuracy,0.612500,0.634375,0.612500,0.634375,[('skewlog', {'skew_threshold': 0.75}), ('outlier_cleaner', {'method': 'ZS', 'param': 3.0}), ('hard_winsor', {'q': 0.03, 'min_unique': 1}), ('randomtreesembedding', {'n_estimators': 100})]
+4,vanilla_bo,0.625000,accuracy,0.625000,0.634375,0.625000,0.634375,[('skewlog', {'skew_threshold': 3.0}), ('outlier_cleaner', {'method': 'ZS', 'param': 5.0}), ('hard_winsor', {'q': 0.01, 'min_unique': 1}), ('randomtreesembedding', {'n_estimators': 100})]
+5,vanilla_bo,0.650000,accuracy,0.650000,0.640625,0.650000,0.640625,[('skewlog', {'skew_threshold': 2.0}), ('outlier_cleaner', {'method': 'ZS', 'param': 5.0}), ('hard_winsor', {'q': 0.1, 'min_unique': 1}), ('randomtreesembedding', {'n_estimators': 100})]
+6,vanilla_bo,0.656250,accuracy,0.656250,0.646875,0.656250,0.646875,[('skewlog', {'skew_threshold': 5.0}), ('outlier_cleaner', {'method': 'ZS', 'param': 5.0}), ('hard_winsor', {'q': 0.1, 'min_unique': 1}), ('randomtreesembedding', {'n_estimators': 100})]
+
+Run 9 | seed=432652533
+rank,stage,score,metric_name,val_score,test_score,val_acc,test_acc,point
+1,init,0.650000,accuracy,0.650000,0.634375,0.650000,0.634375,[('skewlog', {'skew_threshold': 0.3}), ('outlier_cleaner', {'method': 'ZS', 'param': 4.5}), ('hard_winsor', {'q': 0.1, 'min_unique': 1}), ('randomtreesembedding', {'n_estimators': 100})]
+2,init,0.634375,accuracy,0.634375,0.653125,0.634375,0.653125,[('skewlog', {'skew_threshold': 2.0}), ('outlier_cleaner', {'method': 'ZS', 'param': 3.0}), ('hard_winsor', {'q': 0.06, 'min_unique': 1}), ('randomtreesembedding', {'n_estimators': 100})]
+3,init,0.637500,accuracy,0.637500,0.671875,0.637500,0.671875,[('skewlog', {'skew_threshold': 2.0}), ('outlier_cleaner', {'method': 'ZS', 'param': 3.5}), ('hard_winsor', {'q': 0.05, 'min_unique': 1}), ('randomtreesembedding', {'n_estimators': 100})]
+4,vanilla_bo,0.637500,accuracy,0.637500,0.643750,0.637500,0.643750,[('skewlog', {'skew_threshold': 0.3}), ('outlier_cleaner', {'method': 'ZS', 'param': 3.0}), ('hard_winsor', {'q': 0.07, 'min_unique': 1}), ('randomtreesembedding', {'n_estimators': 100})]
+5,vanilla_bo,0.637500,accuracy,0.637500,0.643750,0.637500,0.643750,[('skewlog', {'skew_threshold': 5.0}), ('outlier_cleaner', {'method': 'ZS', 'param': 4.5}), ('hard_winsor', {'q': 0.07, 'min_unique': 1}), ('randomtreesembedding', {'n_estimators': 100})]
+6,vanilla_bo,0.612500,accuracy,0.612500,0.643750,0.612500,0.643750,[('skewlog', {'skew_threshold': 0.3}), ('outlier_cleaner', {'method': 'ZS', 'param': 2.0}), ('hard_winsor', {'q': 0.01, 'min_unique': 1}), ('randomtreesembedding', {'n_estimators': 100})]
+
+Run 10 | seed=202244314
+rank,stage,score,metric_name,val_score,test_score,val_acc,test_acc,point
+1,init,0.656250,accuracy,0.656250,0.656250,0.656250,0.656250,[('skewlog', {'skew_threshold': 0.75}), ('outlier_cleaner', {'method': 'ZS', 'param': 2.0}), ('hard_winsor', {'q': 0.04, 'min_unique': 1}), ('randomtreesembedding', {'n_estimators': 100})]
+2,init,0.675000,accuracy,0.675000,0.640625,0.675000,0.640625,[('skewlog', {'skew_threshold': 0.75}), ('outlier_cleaner', {'method': 'ZS', 'param': 2.5}), ('hard_winsor', {'q': 0.03, 'min_unique': 1}), ('randomtreesembedding', {'n_estimators': 100})]
+3,init,0.650000,accuracy,0.650000,0.678125,0.650000,0.678125,[('skewlog', {'skew_threshold': 1.25}), ('outlier_cleaner', {'method': 'ZS', 'param': 2.0}), ('hard_winsor', {'q': 0.03, 'min_unique': 1}), ('randomtreesembedding', {'n_estimators': 100})]
+4,vanilla_bo,0.609375,accuracy,0.609375,0.621875,0.609375,0.621875,[('skewlog', {'skew_threshold': 0.3}), ('outlier_cleaner', {'method': 'ZS', 'param': 2.0}), ('hard_winsor', {'q': 0.01, 'min_unique': 1}), ('randomtreesembedding', {'n_estimators': 100})]
+5,vanilla_bo,0.621875,accuracy,0.621875,0.628125,0.621875,0.628125,[('skewlog', {'skew_threshold': 0.3}), ('outlier_cleaner', {'method': 'ZS', 'param': 2.0}), ('hard_winsor', {'q': 0.02, 'min_unique': 1}), ('randomtreesembedding', {'n_estimators': 100})]
+6,vanilla_bo,0.628125,accuracy,0.628125,0.640625,0.628125,0.640625,[('skewlog', {'skew_threshold': 0.3}), ('outlier_cleaner', {'method': 'ZS', 'param': 2.0}), ('hard_winsor', {'q': 0.03, 'min_unique': 1}), ('randomtreesembedding', {'n_estimators': 100})]

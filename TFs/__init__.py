@@ -12,9 +12,18 @@ from .feature_engineering import (
     RandomTreesEmbeddingTF,
     VarianceThresholdTF,
 )
+from .kernel_map import NystroemTF, RBFSamplerTF
+from .supervised_woe import WoEBinningTF
+from .poly_append import PolyAppendTF
+from .skew_log import SkewLogTF
+from .hard_winsor import HardWinsorTF
 
 __all__ = [
     "BaseTF",
+    "WoEBinningTF",
+    "PolyAppendTF",
+    "SkewLogTF",
+    "HardWinsorTF",
     "ImputationTF",
     "StandardScalerTF",
     "KBinsTF",
@@ -29,4 +38,6 @@ __all__ = [
     "PolynomialFeaturesTF",
     "RandomTreesEmbeddingTF",
     "VarianceThresholdTF",
+    "NystroemTF",
+    "RBFSamplerTF",
 ]

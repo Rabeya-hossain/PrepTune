@@ -1,0 +1,32 @@
+Dataset: /uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/data/vowel/data.csv
+Name: vowel
+Method: guided_ucb
+Materialization budget: 140
+Metrics: accuracy
+
+
+========================================================================================
+Metric 1: accuracy
+========================================================================================
+Runtime seconds: 8.086840
+Evaluations: 8
+Best validation score (accuracy): 0.631313
+Best test score (accuracy): 0.666667
+Best validation accuracy: 0.631313
+Best test accuracy: 0.666667
+Best point: [('outlier_cleaner', {'method': 'ZS', 'param': 4.0}), ('kbins', {'n_bins': 20, 'strategy': 'uniform'}), ('scaler', 'standard')]
+RF hit-rate: 0/0 (0.000000)
+
+Evaluated Points History
+rank,stage,score,metric_name,val_score,test_score,val_acc,test_acc,point
+1,init,0.318182,accuracy,0.318182,0.237374,0.318182,0.237374,[('outlier_cleaner', {'method': 'ZS', 'param': 3.5}), ('kbins', {'n_bins': 3, 'strategy': 'quantile'}), ('scaler', 'nqt')]
+2,init,0.308081,accuracy,0.308081,0.287879,0.308081,0.287879,[('outlier_cleaner', {'method': 'ZS', 'param': 3.5}), ('kbins', {'n_bins': 20, 'strategy': 'uniform'}), ('scaler', 'nqt')]
+3,init,0.585859,accuracy,0.585859,0.575758,0.585859,0.575758,[('outlier_cleaner', {'method': 'ZS', 'param': 4.0}), ('kbins', {'n_bins': 16, 'strategy': 'quantile'}), ('scaler', 'nqt')]
+4,init,0.585859,accuracy,0.585859,0.560606,0.585859,0.560606,[('outlier_cleaner', {'method': 'ZS', 'param': 4.0}), ('kbins', {'n_bins': 16, 'strategy': 'quantile'}), ('scaler', 'standard')]
+5,init,0.606061,accuracy,0.606061,0.611111,0.606061,0.611111,[('outlier_cleaner', {'method': 'ZS', 'param': 4.0}), ('kbins', {'n_bins': 9, 'strategy': 'uniform'}), ('scaler', 'standard')]
+6,init,0.409091,accuracy,0.409091,0.323232,0.409091,0.323232,[('outlier_cleaner', {'method': 'ZS', 'param': 3.5}), ('kbins', {'n_bins': 9, 'strategy': 'uniform'}), ('scaler', 'standard')]
+7,refine,0.383838,accuracy,0.383838,0.343434,0.383838,0.343434,[('outlier_cleaner', {'method': 'ZS', 'param': 3.5}), ('kbins', {'n_bins': 20, 'strategy': 'uniform'}), ('scaler', 'standard')]
+8,refine,0.631313,accuracy,0.631313,0.666667,0.631313,0.666667,[('outlier_cleaner', {'method': 'ZS', 'param': 4.0}), ('kbins', {'n_bins': 20, 'strategy': 'uniform'}), ('scaler', 'standard')]
+
+Guided RF Suggestion Log
+round_path,round_depth,method,rank,assigned_cluster,assigned_distance,is_good_hit,score,was_new_evaluation,point

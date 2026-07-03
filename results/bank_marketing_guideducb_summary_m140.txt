@@ -1,0 +1,42 @@
+Dataset: /uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/data/bank_marketing/data.csv
+Name: bank_marketing
+Method: guided_ucb
+Materialization budget: 140
+Metrics: accuracy
+
+
+========================================================================================
+Metric 1: accuracy
+========================================================================================
+Runtime seconds: 82.745550
+Evaluations: 6
+Best validation score (accuracy): 0.903229
+Best test score (accuracy): 0.900697
+Best validation accuracy: 0.903229
+Best test accuracy: 0.900697
+Best point: [('outlier_cleaner', {'method': 'IQR', 'param': 3.0}), ('imputation', 'mean'), ('scaler', 'standard'), ('feature_selection', 25)]
+RF hit-rate: 12/12 (1.000000)
+
+Evaluated Points History
+rank,stage,score,metric_name,val_score,test_score,val_acc,test_acc,point
+1,init,0.889405,accuracy,0.889405,0.888864,0.889405,0.888864,[('outlier_cleaner', {'method': 'IQR', 'param': 3.0}), ('imputation', 'mean'), ('scaler', 'nqt'), ('feature_selection', 22)]
+2,init,0.888631,accuracy,0.888631,0.887427,0.888631,0.887427,[('outlier_cleaner', {'method': 'IQR', 'param': 1.5}), ('imputation', 'mean'), ('scaler', 'nqt'), ('feature_selection', 34)]
+3,init,0.903229,accuracy,0.903229,0.900697,0.903229,0.900697,[('outlier_cleaner', {'method': 'IQR', 'param': 3.0}), ('imputation', 'mean'), ('scaler', 'standard'), ('feature_selection', 25)]
+4,init,0.889405,accuracy,0.889405,0.888975,0.889405,0.888975,[('outlier_cleaner', {'method': 'IQR', 'param': 3.0}), ('imputation', 'mean'), ('scaler', 'nqt'), ('feature_selection', 10)]
+5,refine,0.902898,accuracy,0.902898,0.899259,0.902898,0.899259,[('outlier_cleaner', {'method': 'IQR', 'param': 5.0}), ('imputation', 'mean'), ('scaler', 'standard'), ('feature_selection', 4)]
+6,refine,0.889405,accuracy,0.889405,0.888754,0.889405,0.888754,[('outlier_cleaner', {'method': 'IQR', 'param': 3.0}), ('imputation', 'mean'), ('scaler', 'nqt'), ('feature_selection', 13)]
+
+Guided RF Suggestion Log
+round_path,round_depth,method,rank,assigned_cluster,assigned_distance,is_good_hit,score,was_new_evaluation,point
+root,0,rf,1,0,0.573347,1,nan,0,[('outlier_cleaner', {'method': 'IQR', 'param': 5.0}), ('imputation', 'mean'), ('scaler', 'standard'), ('feature_selection', 7)]
+root,0,rf,2,0,0.265093,1,nan,0,[('outlier_cleaner', {'method': 'IQR', 'param': 5.0}), ('imputation', 'mean'), ('scaler', 'standard'), ('feature_selection', 16)]
+root,0,rf,3,0,0.682987,1,nan,0,[('outlier_cleaner', {'method': 'IQR', 'param': 5.0}), ('imputation', 'mean'), ('scaler', 'standard'), ('feature_selection', 4)]
+root,0,rf,4,0,0.454280,1,nan,0,[('outlier_cleaner', {'method': 'IQR', 'param': 5.0}), ('imputation', 'mean'), ('scaler', 'standard'), ('feature_selection', 10)]
+root,0,rf,5,0,0.339801,1,nan,0,[('outlier_cleaner', {'method': 'IQR', 'param': 5.0}), ('imputation', 'mean'), ('scaler', 'standard'), ('feature_selection', 13)]
+root,0,rf,6,0,0.454157,1,nan,0,[('outlier_cleaner', {'method': 'IQR', 'param': 3.0}), ('imputation', 'mean'), ('scaler', 'standard'), ('feature_selection', 10)]
+root,0,rf,7,0,0.680984,1,nan,0,[('outlier_cleaner', {'method': 'IQR', 'param': 3.0}), ('imputation', 'mean'), ('scaler', 'standard'), ('feature_selection', 4)]
+root,0,rf,8,0,0.138256,1,nan,0,[('outlier_cleaner', {'method': 'IQR', 'param': 5.0}), ('imputation', 'mean'), ('scaler', 'standard'), ('feature_selection', 25)]
+root,0,rf,9,0,0.119923,1,nan,0,[('outlier_cleaner', {'method': 'IQR', 'param': 3.0}), ('imputation', 'mean'), ('scaler', 'standard'), ('feature_selection', 28)]
+root,0,rf,10,0,2.704636,1,nan,0,[('outlier_cleaner', {'method': 'IQR', 'param': 3.0}), ('imputation', 'mean'), ('scaler', 'nqt'), ('feature_selection', 13)]
+root,0,rf,11,0,2.695497,1,nan,0,[('outlier_cleaner', {'method': 'IQR', 'param': 5.0}), ('imputation', 'mean'), ('scaler', 'nqt'), ('feature_selection', 13)]
+root,0,rf,12,0,0.925288,1,nan,0,[('outlier_cleaner', {'method': 'IQR', 'param': 5.0}), ('imputation', 'mean'), ('scaler', 'nqt'), ('feature_selection', 4)]

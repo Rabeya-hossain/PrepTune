@@ -1,0 +1,7 @@
+stage,score,metric_name,val_score,test_score,val_acc,test_acc,point
+init,0.915122,accuracy,0.915122,0.915122,0.915122,0.915122,"[('outlier_cleaner', {'method': 'iqr', 'param': 2.5}), ('feature_selection', 20), ('scaler', 'minmax'), ('kbins', {'n_bins': 9, 'cols': 7})]"
+init,0.910244,accuracy,0.910244,0.905366,0.910244,0.905366,"[('outlier_cleaner', {'method': 'iqr', 'param': 3.5}), ('feature_selection', 16), ('scaler', 'power'), ('kbins', {'n_bins': 6, 'cols': 7})]"
+init,0.915122,accuracy,0.915122,0.915122,0.915122,0.915122,"[('outlier_cleaner', {'method': 'iqr', 'param': 2}), ('feature_selection', 20), ('scaler', 'minmax'), ('kbins', {'n_bins': 9, 'cols': 7})]"
+vanilla_bo,0.915122,accuracy,0.915122,0.916098,0.915122,0.916098,"[('outlier_cleaner', {'method': 'iqr', 'param': 2}), ('feature_selection', 18), ('scaler', 'minmax'), ('kbins', {'n_bins': 9, 'cols': 7})]"
+vanilla_bo,0.917073,accuracy,0.917073,0.916098,0.917073,0.916098,"[('outlier_cleaner', {'method': 'iqr', 'param': 2}), ('feature_selection', 18), ('scaler', 'minmax'), ('kbins', {'n_bins': 18, 'cols': 7})]"
+vanilla_bo,0.865366,accuracy,0.865366,0.856585,0.865366,0.856585,"[('outlier_cleaner', {'method': 'iqr', 'param': 2}), ('feature_selection', 10), ('scaler', 'maxabs'), ('kbins', {'n_bins': 3, 'cols': 7})]"

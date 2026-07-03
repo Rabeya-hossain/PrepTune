@@ -1,0 +1,11 @@
+stage,score,metric_name,val_score,test_score,val_acc,test_acc,point
+init,0.524920,accuracy,0.524920,0.521938,0.524920,0.521938,"[('quantile', 17), ('scaler', 'robust')]"
+init,0.513489,accuracy,0.513489,0.522395,0.513489,0.522395,"[('quantile', 23), ('scaler', 'standard')]"
+init,0.513946,accuracy,0.513946,0.510055,0.513946,0.510055,"[('quantile', 12), ('scaler', 'robust')]"
+init,0.515775,accuracy,0.515775,0.509598,0.515775,0.509598,"[('quantile', 4), ('scaler', 'standard')]"
+bo,0.521719,accuracy,0.521719,0.519196,0.521719,0.519196,"[('quantile', 18), ('scaler', 'robust')]"
+bo,0.521719,accuracy,0.521719,0.521481,0.521719,0.521481,"[('quantile', 15), ('scaler', 'robust')]"
+bo,0.513946,accuracy,0.513946,0.522852,0.513946,0.522852,"[('quantile', 20), ('scaler', 'robust')]"
+bo,0.524920,accuracy,0.524920,0.522395,0.524920,0.522395,"[('quantile', 17), ('scaler', 'standard')]"
+bo,0.521719,accuracy,0.521719,0.520567,0.521719,0.520567,"[('quantile', 18), ('scaler', 'standard')]"
+bo,0.521262,accuracy,0.521262,0.519653,0.521262,0.519653,"[('quantile', 15), ('scaler', 'standard')]"

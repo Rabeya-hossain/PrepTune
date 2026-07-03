@@ -1,0 +1,778 @@
+/uufs/chpc.utah.edu/common/home/rezig-group2/Rabeya/conda_envs/env1/lib/python3.11/site-packages/tpot/tpot_estimator/estimator.py:458: UserWarning: Both generations and max_time_mins are set. TPOT will terminate when the first condition is met.
+  warnings.warn("Both generations and max_time_mins are set. TPOT will terminate when the first condition is met.")
+
+[MetricRun] dataset=savagesweep_arrhytmia_rf_0p1 | metric=accuracy
+
+=== TPOT run 1 seed=191664963 ===
+Split shapes -> train: (270, 279), validation: (91, 279), test: (91, 279)
+Class counts -> train: {0: 147, 1: 123}, validation: {0: 49, 1: 42}, test: {0: 49, 1: 42}
+Final shapes -> train: (270, 279), validation: (91, 279), test: (91, 279)
+  0%|          | 0/3 [00:00<?, ?it/s]Generation:   0%|          | 0/3 [00:00<?, ?it/s]Generation:  33%|███▎      | 1/3 [00:00<00:01,  1.81it/s]Generation:  67%|██████▋   | 2/3 [00:01<00:00,  1.60it/s]Generation: 100%|██████████| 3/3 [00:01<00:00,  1.50it/s]Generation: 100%|██████████| 3/3 [00:01<00:00,  1.54it/s]
+2026-07-02 14:08:28,894 - distributed.scheduler - ERROR - Removing worker 'inproc://10.242.76.221/418649/4' caused the cluster to lose scattered data, which can't be recovered: {'ndarray-afb20adf9f9654a0a58ad70402936a90', 'ndarray-9615e18478a12940f4d85e7fbe2e58bf', 'ndarray-b4c8116b6fe3d0068c1d782a309cd80e', 'ndarray-f464bd3a66ff5c69fa1695a5e8ab796d'} (stimulus_id='handle-worker-cleanup-1783022908.8940303')
+/uufs/chpc.utah.edu/common/home/rezig-group2/Rabeya/conda_envs/env1/lib/python3.11/site-packages/tpot/tpot_estimator/estimator.py:458: UserWarning: Both generations and max_time_mins are set. TPOT will terminate when the first condition is met.
+  warnings.warn("Both generations and max_time_mins are set. TPOT will terminate when the first condition is met.")
+Generation:  1
+Best accuracy_score score: 0.7743055555555556
+Generation:  2
+Best accuracy_score score: 0.7743055555555556
+Generation:  3
+Best accuracy_score score: 0.7881944444444444
+Best pipeline: Pipeline(steps=[('imputationswitcher', ImputationSwitcher(param=5)),
+                ('selectkbest', SelectKBest(k=119)),
+                ('scalerswitcher', ScalerSwitcher(scaler='standard')),
+                ('randomforestclassifier', RandomForestClassifier())])
+accuracy for this run: 0.8021978021978022
+
+Evaluated individuals: 6
+Columns: ['accuracy_score', 'Parents', 'Variation_Function', 'Individual', 'Generation', 'Submitted Timestamp', 'Completed Timestamp', 'Eval Error', 'Pareto_Front', 'Instance', 'validation_accuracy_score', 'validation_start_times', 'validation_end_times', 'validation_eval_errors', 'Validation_Pareto_Front']
+
+[0] index=4 accuracy_score=0.788194
+Pipeline(steps=[('imputationswitcher', ImputationSwitcher(param=5)),
+                ('selectkbest', SelectKBest(k=119)),
+                ('scalerswitcher', ScalerSwitcher(scaler='standard')),
+                ('randomforestclassifier', RandomForestClassifier())])
+
+[1] index=1 accuracy_score=0.774306
+Pipeline(steps=[('imputationswitcher', ImputationSwitcher(param=5)),
+                ('selectkbest', SelectKBest(k=119)),
+                ('scalerswitcher', ScalerSwitcher(scaler='maxabs')),
+                ('randomforestclassifier', RandomForestClassifier())])
+
+[2] index=5 accuracy_score=0.774306
+Pipeline(steps=[('imputationswitcher', ImputationSwitcher(param=5)),
+                ('selectkbest', SelectKBest(k=119)),
+                ('scalerswitcher', ScalerSwitcher(scaler='robust')),
+                ('randomforestclassifier', RandomForestClassifier())])
+
+[3] index=3 accuracy_score=0.770833
+Pipeline(steps=[('imputationswitcher', ImputationSwitcher(param=9)),
+                ('selectkbest', SelectKBest(k=119)),
+                ('scalerswitcher', ScalerSwitcher(scaler='maxabs')),
+                ('randomforestclassifier', RandomForestClassifier())])
+
+[4] index=0 accuracy_score=0.767361
+Pipeline(steps=[('imputationswitcher', ImputationSwitcher(param=5)),
+                ('selectkbest', SelectKBest(k=279)),
+                ('scalerswitcher', ScalerSwitcher(scaler='minmax')),
+                ('randomforestclassifier', RandomForestClassifier())])
+
+[5] index=2 accuracy_score=0.760417
+Pipeline(steps=[('imputationswitcher', ImputationSwitcher(param=5)),
+                ('selectkbest', SelectKBest(k=179)),
+                ('scalerswitcher', ScalerSwitcher(scaler='maxabs')),
+                ('randomforestclassifier', RandomForestClassifier())])
+
+Recomputed score check (same pipeline, different evaluation protocols):
+Columns: idx | TPOT_score | inner_split_score | cv_mean_score | heldout_test_score
+4 | 0.788194 | 0.835616 | 0.773005 | 0.780220
+1 | 0.774306 | 0.808219 | 0.781292 | 0.835165
+5 | 0.774306 | 0.808219 | 0.786848 | 0.791209
+3 | 0.770833 | 0.794521 | 0.784101 | 0.758242
+0 | 0.767361 | 0.849315 | 0.789626 | 0.857143
+2 | 0.760417 | 0.821918 | 0.789626 | 0.824176
+TPOT runtime after data load: 3.13 seconds
+
+=== TPOT run 2 seed=1662057957 ===
+Split shapes -> train: (270, 279), validation: (91, 279), test: (91, 279)
+Class counts -> train: {0: 147, 1: 123}, validation: {0: 49, 1: 42}, test: {0: 49, 1: 42}
+Final shapes -> train: (270, 279), validation: (91, 279), test: (91, 279)
+  0%|          | 0/3 [00:00<?, ?it/s]Generation:   0%|          | 0/3 [00:00<?, ?it/s]Generation:  33%|███▎      | 1/3 [00:00<00:00,  2.45it/s]Generation:  67%|██████▋   | 2/3 [00:00<00:00,  2.28it/s]Generation: 100%|██████████| 3/3 [00:01<00:00,  2.39it/s]Generation: 100%|██████████| 3/3 [00:01<00:00,  2.37it/s]
+2026-07-02 14:08:34,563 - distributed.scheduler - ERROR - Removing worker 'inproc://10.242.76.221/418649/13' caused the cluster to lose scattered data, which can't be recovered: {'ndarray-7c887111f5fa2d706f7d89000c5dd000', 'ndarray-63dda149ff5f4b2b5eddc0c655afd950', 'ndarray-391ba1e2e75ec0d1bb21f0b069ad471c', 'ndarray-6cfa272b9b22c240ab56be8dd8598ed3'} (stimulus_id='handle-worker-cleanup-1783022914.563229')
+/uufs/chpc.utah.edu/common/home/rezig-group2/Rabeya/conda_envs/env1/lib/python3.11/site-packages/tpot/tpot_estimator/estimator.py:458: UserWarning: Both generations and max_time_mins are set. TPOT will terminate when the first condition is met.
+  warnings.warn("Both generations and max_time_mins are set. TPOT will terminate when the first condition is met.")
+Generation:  1
+Best accuracy_score score: 0.8055555555555556
+Generation:  2
+Best accuracy_score score: 0.8055555555555556
+Generation:  3
+Best accuracy_score score: 0.8055555555555556
+Best pipeline: Pipeline(steps=[('imputationswitcher', ImputationSwitcher(param='median')),
+                ('selectkbest', SelectKBest(k=119)),
+                ('scalerswitcher', ScalerSwitcher(scaler='minmax')),
+                ('randomforestclassifier', RandomForestClassifier())])
+accuracy for this run: 0.7802197802197802
+
+Evaluated individuals: 6
+Columns: ['accuracy_score', 'Parents', 'Variation_Function', 'Individual', 'Generation', 'Submitted Timestamp', 'Completed Timestamp', 'Eval Error', 'Pareto_Front', 'Instance', 'validation_accuracy_score', 'validation_start_times', 'validation_end_times', 'validation_eval_errors', 'Validation_Pareto_Front']
+
+[0] index=1 accuracy_score=0.805556
+Pipeline(steps=[('imputationswitcher', ImputationSwitcher(param='median')),
+                ('selectkbest', SelectKBest(k=119)),
+                ('scalerswitcher', ScalerSwitcher(scaler='minmax')),
+                ('randomforestclassifier', RandomForestClassifier())])
+
+[1] index=5 accuracy_score=0.798611
+Pipeline(steps=[('imputationswitcher', ImputationSwitcher(param='median')),
+                ('selectkbest', SelectKBest(k=279)),
+                ('scalerswitcher', ScalerSwitcher(scaler='minmax')),
+                ('randomforestclassifier', RandomForestClassifier())])
+
+[2] index=3 accuracy_score=0.781250
+Pipeline(steps=[('imputationswitcher', ImputationSwitcher(param='mode')),
+                ('selectkbest', SelectKBest(k=119)),
+                ('scalerswitcher', ScalerSwitcher(scaler='minmax')),
+                ('randomforestclassifier', RandomForestClassifier())])
+
+[3] index=2 accuracy_score=0.777778
+Pipeline(steps=[('imputationswitcher', ImputationSwitcher()),
+                ('selectkbest', SelectKBest(k=99)),
+                ('scalerswitcher', ScalerSwitcher(scaler='minmax')),
+                ('randomforestclassifier', RandomForestClassifier())])
+
+[4] index=0 accuracy_score=0.774306
+Pipeline(steps=[('imputationswitcher', ImputationSwitcher()),
+                ('selectkbest', SelectKBest(k=239)),
+                ('scalerswitcher', ScalerSwitcher(scaler='minmax')),
+                ('randomforestclassifier', RandomForestClassifier())])
+
+[5] index=4 accuracy_score=0.774306
+Pipeline(steps=[('imputationswitcher', ImputationSwitcher(param='median')),
+                ('selectkbest', SelectKBest(k=119)),
+                ('scalerswitcher', ScalerSwitcher(scaler='maxabs')),
+                ('randomforestclassifier', RandomForestClassifier())])
+
+Recomputed score check (same pipeline, different evaluation protocols):
+Columns: idx | TPOT_score | inner_split_score | cv_mean_score | heldout_test_score
+1 | 0.805556 | 0.849315 | 0.781108 | 0.791209
+5 | 0.798611 | 0.780822 | 0.781154 | 0.813187
+3 | 0.781250 | 0.849315 | 0.753453 | 0.835165
+2 | 0.777778 | 0.794521 | 0.764518 | 0.791209
+0 | 0.774306 | 0.739726 | 0.811664 | 0.857143
+4 | 0.774306 | 0.835616 | 0.783870 | 0.791209
+TPOT runtime after data load: 1.66 seconds
+
+=== TPOT run 3 seed=1405681631 ===
+Split shapes -> train: (270, 279), validation: (91, 279), test: (91, 279)
+Class counts -> train: {0: 147, 1: 123}, validation: {0: 49, 1: 42}, test: {0: 49, 1: 42}
+Final shapes -> train: (270, 279), validation: (91, 279), test: (91, 279)
+  0%|          | 0/3 [00:00<?, ?it/s]Generation:   0%|          | 0/3 [00:00<?, ?it/s]Generation:  33%|███▎      | 1/3 [00:00<00:01,  1.86it/s]Generation:  67%|██████▋   | 2/3 [00:01<00:00,  1.47it/s]Generation: 100%|██████████| 3/3 [00:01<00:00,  1.52it/s]Generation: 100%|██████████| 3/3 [00:01<00:00,  1.54it/s]
+2026-07-02 14:08:40,239 - distributed.scheduler - ERROR - Removing worker 'inproc://10.242.76.221/418649/22' caused the cluster to lose scattered data, which can't be recovered: {'ndarray-d1504018641906cf9eafc97722042a96', 'ndarray-f2f76ce8640d14dbdd58df60ef9c6f3f', 'ndarray-72e365dcb283fd2c3b0086d535b9e022', 'ndarray-a21827e320c816a96616009d33979e4a'} (stimulus_id='handle-worker-cleanup-1783022920.2396238')
+/uufs/chpc.utah.edu/common/home/rezig-group2/Rabeya/conda_envs/env1/lib/python3.11/site-packages/tpot/tpot_estimator/estimator.py:458: UserWarning: Both generations and max_time_mins are set. TPOT will terminate when the first condition is met.
+  warnings.warn("Both generations and max_time_mins are set. TPOT will terminate when the first condition is met.")
+Generation:  1
+Best accuracy_score score: 0.7743055555555556
+Generation:  2
+Best accuracy_score score: 0.7743055555555556
+Generation:  3
+Best accuracy_score score: 0.7743055555555556
+Best pipeline: Pipeline(steps=[('imputationswitcher', ImputationSwitcher(param=9)),
+                ('selectkbest', SelectKBest(k=139)),
+                ('scalerswitcher', ScalerSwitcher(scaler='minmax')),
+                ('randomforestclassifier', RandomForestClassifier())])
+accuracy for this run: 0.7692307692307693
+
+Evaluated individuals: 6
+Columns: ['accuracy_score', 'Parents', 'Variation_Function', 'Individual', 'Generation', 'Submitted Timestamp', 'Completed Timestamp', 'Eval Error', 'Pareto_Front', 'Instance', 'validation_accuracy_score', 'validation_start_times', 'validation_end_times', 'validation_eval_errors', 'Validation_Pareto_Front']
+
+[0] index=1 accuracy_score=0.774306
+Pipeline(steps=[('imputationswitcher', ImputationSwitcher(param=9)),
+                ('selectkbest', SelectKBest(k=139)),
+                ('scalerswitcher', ScalerSwitcher(scaler='minmax')),
+                ('randomforestclassifier', RandomForestClassifier())])
+
+[1] index=0 accuracy_score=0.753472
+Pipeline(steps=[('imputationswitcher', ImputationSwitcher(param=9)),
+                ('selectkbest', SelectKBest(k=279)),
+                ('scalerswitcher', ScalerSwitcher(scaler='standard')),
+                ('randomforestclassifier', RandomForestClassifier())])
+
+[2] index=2 accuracy_score=0.753472
+Pipeline(steps=[('imputationswitcher', ImputationSwitcher(param=9)),
+                ('selectkbest', SelectKBest(k=279)),
+                ('scalerswitcher', ScalerSwitcher(scaler='robust')),
+                ('randomforestclassifier', RandomForestClassifier())])
+
+[3] index=5 accuracy_score=0.746528
+Pipeline(steps=[('imputationswitcher', ImputationSwitcher(param=9)),
+                ('selectkbest', SelectKBest(k=199)),
+                ('scalerswitcher', ScalerSwitcher(scaler='minmax')),
+                ('randomforestclassifier', RandomForestClassifier())])
+
+[4] index=4 accuracy_score=0.736111
+Pipeline(steps=[('imputationswitcher', ImputationSwitcher(param=9)),
+                ('selectkbest', SelectKBest(k=139)),
+                ('scalerswitcher', ScalerSwitcher(scaler='standard')),
+                ('randomforestclassifier', RandomForestClassifier())])
+
+[5] index=3 accuracy_score=0.729167
+Pipeline(steps=[('imputationswitcher', ImputationSwitcher(param=5)),
+                ('selectkbest', SelectKBest(k=139)),
+                ('scalerswitcher', ScalerSwitcher(scaler='minmax')),
+                ('randomforestclassifier', RandomForestClassifier())])
+
+Recomputed score check (same pipeline, different evaluation protocols):
+Columns: idx | TPOT_score | inner_split_score | cv_mean_score | heldout_test_score
+1 | 0.774306 | 0.821918 | 0.764487 | 0.824176
+0 | 0.753472 | 0.821918 | 0.764503 | 0.791209
+2 | 0.753472 | 0.726027 | 0.770058 | 0.813187
+5 | 0.746528 | 0.794521 | 0.767281 | 0.813187
+4 | 0.736111 | 0.821918 | 0.772867 | 0.758242
+3 | 0.729167 | 0.808219 | 0.761771 | 0.802198
+TPOT runtime after data load: 2.64 seconds
+
+=== TPOT run 4 seed=942484272 ===
+Split shapes -> train: (270, 279), validation: (91, 279), test: (91, 279)
+Class counts -> train: {0: 147, 1: 123}, validation: {0: 49, 1: 42}, test: {0: 49, 1: 42}
+Final shapes -> train: (270, 279), validation: (91, 279), test: (91, 279)
+  0%|          | 0/3 [00:00<?, ?it/s]Generation:   0%|          | 0/3 [00:00<?, ?it/s]Generation:  33%|███▎      | 1/3 [00:00<00:01,  1.73it/s]Generation:  67%|██████▋   | 2/3 [00:01<00:00,  1.72it/s]Generation: 100%|██████████| 3/3 [00:01<00:00,  1.90it/s]Generation: 100%|██████████| 3/3 [00:01<00:00,  1.84it/s]
+2026-07-02 14:08:46,495 - distributed.scheduler - ERROR - Removing worker 'inproc://10.242.76.221/418649/31' caused the cluster to lose scattered data, which can't be recovered: {'ndarray-f0c888306ee038700cce7079b54e080f', 'ndarray-cd5ca3e89a2b972d56d66aaaf3c41201', 'ndarray-5eacfe40c0f81deb1b411b06b16a289d', 'ndarray-01bd4d948c728f6348179594c28f1f06'} (stimulus_id='handle-worker-cleanup-1783022926.4957185')
+/uufs/chpc.utah.edu/common/home/rezig-group2/Rabeya/conda_envs/env1/lib/python3.11/site-packages/tpot/tpot_estimator/estimator.py:458: UserWarning: Both generations and max_time_mins are set. TPOT will terminate when the first condition is met.
+  warnings.warn("Both generations and max_time_mins are set. TPOT will terminate when the first condition is met.")
+Generation:  1
+Best accuracy_score score: 0.7222222222222223
+Generation:  2
+Best accuracy_score score: 0.7291666666666667
+Generation:  3
+Best accuracy_score score: 0.7291666666666667
+Best pipeline: Pipeline(steps=[('imputationswitcher', ImputationSwitcher(param='mode')),
+                ('selectkbest', SelectKBest(k=159)),
+                ('scalerswitcher', ScalerSwitcher(scaler='minmax')),
+                ('randomforestclassifier', RandomForestClassifier())])
+accuracy for this run: 0.8241758241758241
+
+Evaluated individuals: 6
+Columns: ['accuracy_score', 'Parents', 'Variation_Function', 'Individual', 'Generation', 'Submitted Timestamp', 'Completed Timestamp', 'Eval Error', 'Pareto_Front', 'Instance', 'validation_accuracy_score', 'validation_start_times', 'validation_end_times', 'validation_eval_errors', 'Validation_Pareto_Front']
+
+[0] index=3 accuracy_score=0.729167
+Pipeline(steps=[('imputationswitcher', ImputationSwitcher(param=5)),
+                ('selectkbest', SelectKBest(k=159)),
+                ('scalerswitcher', ScalerSwitcher(scaler='robust')),
+                ('randomforestclassifier', RandomForestClassifier())])
+
+[1] index=2 accuracy_score=0.729167
+Pipeline(steps=[('imputationswitcher', ImputationSwitcher(param='mode')),
+                ('selectkbest', SelectKBest(k=159)),
+                ('scalerswitcher', ScalerSwitcher(scaler='minmax')),
+                ('randomforestclassifier', RandomForestClassifier())])
+
+[2] index=0 accuracy_score=0.722222
+Pipeline(steps=[('imputationswitcher', ImputationSwitcher(param='mode')),
+                ('selectkbest', SelectKBest(k=159)),
+                ('scalerswitcher', ScalerSwitcher(scaler='robust')),
+                ('randomforestclassifier', RandomForestClassifier())])
+
+[3] index=5 accuracy_score=0.722222
+Pipeline(steps=[('imputationswitcher', ImputationSwitcher()),
+                ('selectkbest', SelectKBest(k=159)),
+                ('scalerswitcher', ScalerSwitcher(scaler='minmax')),
+                ('randomforestclassifier', RandomForestClassifier())])
+
+[4] index=1 accuracy_score=0.711806
+Pipeline(steps=[('imputationswitcher', ImputationSwitcher(param=5)),
+                ('selectkbest', SelectKBest(k=159)),
+                ('scalerswitcher', ScalerSwitcher(scaler='minmax')),
+                ('randomforestclassifier', RandomForestClassifier())])
+
+[5] index=4 accuracy_score=0.704861
+Pipeline(steps=[('imputationswitcher', ImputationSwitcher(param='mode')),
+                ('selectkbest', SelectKBest(k=59)),
+                ('scalerswitcher', ScalerSwitcher(scaler='robust')),
+                ('randomforestclassifier', RandomForestClassifier())])
+
+Recomputed score check (same pipeline, different evaluation protocols):
+Columns: idx | TPOT_score | inner_split_score | cv_mean_score | heldout_test_score
+3 | 0.729167 | 0.904110 | 0.781308 | 0.802198
+2 | 0.729167 | 0.835616 | 0.750813 | 0.769231
+0 | 0.722222 | 0.904110 | 0.764672 | 0.769231
+5 | 0.722222 | 0.863014 | 0.753653 | 0.824176
+1 | 0.711806 | 0.863014 | 0.737063 | 0.758242
+4 | 0.704861 | 0.863014 | 0.764564 | 0.714286
+TPOT runtime after data load: 2.12 seconds
+
+=== TPOT run 5 seed=929893137 ===
+Split shapes -> train: (270, 279), validation: (91, 279), test: (91, 279)
+Class counts -> train: {0: 147, 1: 123}, validation: {0: 49, 1: 42}, test: {0: 49, 1: 42}
+Final shapes -> train: (270, 279), validation: (91, 279), test: (91, 279)
+  0%|          | 0/3 [00:00<?, ?it/s]Generation:   0%|          | 0/3 [00:00<?, ?it/s]Generation:  33%|███▎      | 1/3 [00:00<00:01,  1.72it/s]Generation:  67%|██████▋   | 2/3 [00:01<00:00,  1.73it/s]Generation: 100%|██████████| 3/3 [00:01<00:00,  1.81it/s]Generation: 100%|██████████| 3/3 [00:01<00:00,  1.79it/s]
+2026-07-02 14:08:52,681 - distributed.scheduler - ERROR - Removing worker 'inproc://10.242.76.221/418649/40' caused the cluster to lose scattered data, which can't be recovered: {'ndarray-f102cd85eea6a86ab18f3a0e93081aa8', 'ndarray-ca459511f89ee294c34124b653cdecf4', 'ndarray-e49db2808dfa3176f111463c9fb42c52', 'ndarray-ad97dd879bb1d2e442b1440aa372ca17'} (stimulus_id='handle-worker-cleanup-1783022932.6815987')
+/uufs/chpc.utah.edu/common/home/rezig-group2/Rabeya/conda_envs/env1/lib/python3.11/site-packages/tpot/tpot_estimator/estimator.py:458: UserWarning: Both generations and max_time_mins are set. TPOT will terminate when the first condition is met.
+  warnings.warn("Both generations and max_time_mins are set. TPOT will terminate when the first condition is met.")
+Generation:  1
+Best accuracy_score score: 0.7881944444444444
+Generation:  2
+Best accuracy_score score: 0.7881944444444444
+Generation:  3
+Best accuracy_score score: 0.7881944444444444
+Best pipeline: Pipeline(steps=[('imputationswitcher', ImputationSwitcher(param=7)),
+                ('selectkbest', SelectKBest(k=59)),
+                ('scalerswitcher', ScalerSwitcher(scaler='minmax')),
+                ('randomforestclassifier', RandomForestClassifier())])
+accuracy for this run: 0.7362637362637363
+
+Evaluated individuals: 6
+Columns: ['accuracy_score', 'Parents', 'Variation_Function', 'Individual', 'Generation', 'Submitted Timestamp', 'Completed Timestamp', 'Eval Error', 'Pareto_Front', 'Instance', 'validation_accuracy_score', 'validation_start_times', 'validation_end_times', 'validation_eval_errors', 'Validation_Pareto_Front']
+
+[0] index=0 accuracy_score=0.788194
+Pipeline(steps=[('imputationswitcher', ImputationSwitcher(param=7)),
+                ('selectkbest', SelectKBest(k=59)),
+                ('scalerswitcher', ScalerSwitcher(scaler='minmax')),
+                ('randomforestclassifier', RandomForestClassifier())])
+
+[1] index=1 accuracy_score=0.781250
+Pipeline(steps=[('imputationswitcher', ImputationSwitcher(param=7)),
+                ('selectkbest', SelectKBest(k=239)),
+                ('scalerswitcher', ScalerSwitcher(scaler='robust')),
+                ('randomforestclassifier', RandomForestClassifier())])
+
+[2] index=5 accuracy_score=0.770833
+Pipeline(steps=[('imputationswitcher', ImputationSwitcher(param='median')),
+                ('selectkbest', SelectKBest(k=59)),
+                ('scalerswitcher', ScalerSwitcher(scaler='minmax')),
+                ('randomforestclassifier', RandomForestClassifier())])
+
+[3] index=2 accuracy_score=0.770833
+Pipeline(steps=[('imputationswitcher', ImputationSwitcher(param=7)),
+                ('selectkbest', SelectKBest(k=59)),
+                ('scalerswitcher', ScalerSwitcher(scaler='maxabs')),
+                ('randomforestclassifier', RandomForestClassifier())])
+
+[4] index=3 accuracy_score=0.760417
+Pipeline(steps=[('imputationswitcher', ImputationSwitcher(param='mode')),
+                ('selectkbest', SelectKBest(k=59)),
+                ('scalerswitcher', ScalerSwitcher(scaler='minmax')),
+                ('randomforestclassifier', RandomForestClassifier())])
+
+[5] index=4 accuracy_score=0.760417
+Pipeline(steps=[('imputationswitcher', ImputationSwitcher(param=7)),
+                ('selectkbest', SelectKBest(k=219)),
+                ('scalerswitcher', ScalerSwitcher(scaler='minmax')),
+                ('randomforestclassifier', RandomForestClassifier())])
+
+Recomputed score check (same pipeline, different evaluation protocols):
+Columns: idx | TPOT_score | inner_split_score | cv_mean_score | heldout_test_score
+0 | 0.788194 | 0.808219 | 0.817158 | 0.747253
+1 | 0.781250 | 0.849315 | 0.830939 | 0.846154
+5 | 0.770833 | 0.794521 | 0.817173 | 0.714286
+2 | 0.770833 | 0.808219 | 0.811602 | 0.725275
+3 | 0.760417 | 0.849315 | 0.808855 | 0.725275
+4 | 0.760417 | 0.767123 | 0.806031 | 0.835165
+TPOT runtime after data load: 2.33 seconds
+
+=== TPOT run 6 seed=1843824992 ===
+Split shapes -> train: (270, 279), validation: (91, 279), test: (91, 279)
+Class counts -> train: {0: 147, 1: 123}, validation: {0: 49, 1: 42}, test: {0: 49, 1: 42}
+Final shapes -> train: (270, 279), validation: (91, 279), test: (91, 279)
+  0%|          | 0/3 [00:00<?, ?it/s]Generation:   0%|          | 0/3 [00:00<?, ?it/s]Generation:  33%|███▎      | 1/3 [00:00<00:01,  1.44it/s]Generation:  67%|██████▋   | 2/3 [00:01<00:00,  1.61it/s]Generation: 100%|██████████| 3/3 [00:01<00:00,  1.78it/s]Generation: 100%|██████████| 3/3 [00:01<00:00,  1.71it/s]
+2026-07-02 14:08:58,707 - distributed.scheduler - ERROR - Removing worker 'inproc://10.242.76.221/418649/49' caused the cluster to lose scattered data, which can't be recovered: {'ndarray-056ae01246481b1ce53ac755c6765db1', 'ndarray-154aaafffe17b9e5a1215b186b0232e0', 'ndarray-4edc51b1d2f6ae86947610482d861d45', 'ndarray-48a1b53172635ec42e3b9390c0fa7dfd'} (stimulus_id='handle-worker-cleanup-1783022938.7078393')
+/uufs/chpc.utah.edu/common/home/rezig-group2/Rabeya/conda_envs/env1/lib/python3.11/site-packages/tpot/tpot_estimator/estimator.py:458: UserWarning: Both generations and max_time_mins are set. TPOT will terminate when the first condition is met.
+  warnings.warn("Both generations and max_time_mins are set. TPOT will terminate when the first condition is met.")
+Generation:  1
+Best accuracy_score score: 0.7708333333333334
+Generation:  2
+Best accuracy_score score: 0.7916666666666667
+Generation:  3
+Best accuracy_score score: 0.7916666666666667
+Best pipeline: Pipeline(steps=[('imputationswitcher', ImputationSwitcher(param='median')),
+                ('selectkbest', SelectKBest(k=259)),
+                ('scalerswitcher', ScalerSwitcher(scaler='robust')),
+                ('randomforestclassifier', RandomForestClassifier())])
+accuracy for this run: 0.7912087912087912
+
+Evaluated individuals: 6
+Columns: ['accuracy_score', 'Parents', 'Variation_Function', 'Individual', 'Generation', 'Submitted Timestamp', 'Completed Timestamp', 'Eval Error', 'Pareto_Front', 'Instance', 'validation_accuracy_score', 'validation_start_times', 'validation_end_times', 'validation_eval_errors', 'Validation_Pareto_Front']
+
+[0] index=3 accuracy_score=0.791667
+Pipeline(steps=[('imputationswitcher', ImputationSwitcher(param=9)),
+                ('selectkbest', SelectKBest(k=259)),
+                ('scalerswitcher', ScalerSwitcher(scaler='robust')),
+                ('randomforestclassifier', RandomForestClassifier())])
+
+[1] index=2 accuracy_score=0.791667
+Pipeline(steps=[('imputationswitcher', ImputationSwitcher(param='median')),
+                ('selectkbest', SelectKBest(k=259)),
+                ('scalerswitcher', ScalerSwitcher(scaler='robust')),
+                ('randomforestclassifier', RandomForestClassifier())])
+
+[2] index=5 accuracy_score=0.781250
+Pipeline(steps=[('imputationswitcher', ImputationSwitcher(param='median')),
+                ('selectkbest', SelectKBest(k=259)),
+                ('scalerswitcher', ScalerSwitcher(scaler='standard')),
+                ('randomforestclassifier', RandomForestClassifier())])
+
+[3] index=0 accuracy_score=0.770833
+Pipeline(steps=[('imputationswitcher', ImputationSwitcher(param='mode')),
+                ('selectkbest', SelectKBest(k=259)),
+                ('scalerswitcher', ScalerSwitcher(scaler='robust')),
+                ('randomforestclassifier', RandomForestClassifier())])
+
+[4] index=4 accuracy_score=0.770833
+Pipeline(steps=[('imputationswitcher', ImputationSwitcher(param=9)),
+                ('selectkbest', SelectKBest(k=259)),
+                ('scalerswitcher', ScalerSwitcher(scaler='standard')),
+                ('randomforestclassifier', RandomForestClassifier())])
+
+[5] index=1 accuracy_score=0.743056
+Pipeline(steps=[('imputationswitcher', ImputationSwitcher(param=5)),
+                ('selectkbest', SelectKBest(k=239)),
+                ('scalerswitcher', ScalerSwitcher(scaler='robust')),
+                ('randomforestclassifier', RandomForestClassifier())])
+
+Recomputed score check (same pipeline, different evaluation protocols):
+Columns: idx | TPOT_score | inner_split_score | cv_mean_score | heldout_test_score
+3 | 0.791667 | 0.808219 | 0.792281 | 0.857143
+2 | 0.791667 | 0.794521 | 0.794997 | 0.813187
+5 | 0.781250 | 0.835616 | 0.800599 | 0.813187
+0 | 0.770833 | 0.835616 | 0.803346 | 0.813187
+4 | 0.770833 | 0.808219 | 0.781169 | 0.813187
+1 | 0.743056 | 0.808219 | 0.800583 | 0.824176
+TPOT runtime after data load: 2.28 seconds
+
+=== TPOT run 7 seed=184566854 ===
+Split shapes -> train: (270, 279), validation: (91, 279), test: (91, 279)
+Class counts -> train: {0: 147, 1: 123}, validation: {0: 49, 1: 42}, test: {0: 49, 1: 42}
+Final shapes -> train: (270, 279), validation: (91, 279), test: (91, 279)
+  0%|          | 0/3 [00:00<?, ?it/s]Generation:   0%|          | 0/3 [00:00<?, ?it/s]Generation:  33%|███▎      | 1/3 [00:00<00:01,  1.78it/s]Generation:  67%|██████▋   | 2/3 [00:01<00:00,  1.77it/s]Generation: 100%|██████████| 3/3 [00:01<00:00,  1.76it/s]Generation: 100%|██████████| 3/3 [00:01<00:00,  1.76it/s]
+2026-07-02 14:09:05,056 - distributed.scheduler - ERROR - Removing worker 'inproc://10.242.76.221/418649/58' caused the cluster to lose scattered data, which can't be recovered: {'ndarray-e15adbae9f6d33994ca227a3e3c5881f', 'ndarray-ebdc6ce80174160ff555c871edc6e230', 'ndarray-dafa1042c4634d451befbb8d85974509', 'ndarray-80d514a2809fccc7823508584f068f8c'} (stimulus_id='handle-worker-cleanup-1783022945.055977')
+/uufs/chpc.utah.edu/common/home/rezig-group2/Rabeya/conda_envs/env1/lib/python3.11/site-packages/tpot/tpot_estimator/estimator.py:458: UserWarning: Both generations and max_time_mins are set. TPOT will terminate when the first condition is met.
+  warnings.warn("Both generations and max_time_mins are set. TPOT will terminate when the first condition is met.")
+Generation:  1
+Best accuracy_score score: 0.8194444444444444
+Generation:  2
+Best accuracy_score score: 0.8194444444444444
+Generation:  3
+Best accuracy_score score: 0.8194444444444444
+Best pipeline: Pipeline(steps=[('imputationswitcher', ImputationSwitcher(param='mode')),
+                ('selectkbest', SelectKBest(k=139)),
+                ('scalerswitcher', ScalerSwitcher(scaler='robust')),
+                ('randomforestclassifier', RandomForestClassifier())])
+accuracy for this run: 0.7912087912087912
+
+Evaluated individuals: 6
+Columns: ['accuracy_score', 'Parents', 'Variation_Function', 'Individual', 'Generation', 'Submitted Timestamp', 'Completed Timestamp', 'Eval Error', 'Pareto_Front', 'Instance', 'validation_accuracy_score', 'validation_start_times', 'validation_end_times', 'validation_eval_errors', 'Validation_Pareto_Front']
+
+[0] index=1 accuracy_score=0.819444
+Pipeline(steps=[('imputationswitcher', ImputationSwitcher(param='mode')),
+                ('selectkbest', SelectKBest(k=139)),
+                ('scalerswitcher', ScalerSwitcher(scaler='robust')),
+                ('randomforestclassifier', RandomForestClassifier())])
+
+[1] index=4 accuracy_score=0.802083
+Pipeline(steps=[('imputationswitcher', ImputationSwitcher(param='mode')),
+                ('selectkbest', SelectKBest(k=119)),
+                ('scalerswitcher', ScalerSwitcher(scaler='robust')),
+                ('randomforestclassifier', RandomForestClassifier())])
+
+[2] index=5 accuracy_score=0.795139
+Pipeline(steps=[('imputationswitcher', ImputationSwitcher(param='mode')),
+                ('selectkbest', SelectKBest(k=219)),
+                ('scalerswitcher', ScalerSwitcher(scaler='standard')),
+                ('randomforestclassifier', RandomForestClassifier())])
+
+[3] index=2 accuracy_score=0.777778
+Pipeline(steps=[('imputationswitcher', ImputationSwitcher(param='mode')),
+                ('selectkbest', SelectKBest(k=59)),
+                ('scalerswitcher', ScalerSwitcher(scaler='standard')),
+                ('randomforestclassifier', RandomForestClassifier())])
+
+[4] index=0 accuracy_score=0.767361
+Pipeline(steps=[('imputationswitcher', ImputationSwitcher(param=5)),
+                ('selectkbest', SelectKBest(k=59)),
+                ('scalerswitcher', ScalerSwitcher(scaler='standard')),
+                ('randomforestclassifier', RandomForestClassifier())])
+
+[5] index=3 accuracy_score=0.722222
+Pipeline(steps=[('imputationswitcher', ImputationSwitcher(param='mode')),
+                ('selectkbest', SelectKBest(k=19)),
+                ('scalerswitcher', ScalerSwitcher(scaler='robust')),
+                ('randomforestclassifier', RandomForestClassifier())])
+
+Recomputed score check (same pipeline, different evaluation protocols):
+Columns: idx | TPOT_score | inner_split_score | cv_mean_score | heldout_test_score
+1 | 0.819444 | 0.767123 | 0.800568 | 0.802198
+4 | 0.802083 | 0.808219 | 0.792204 | 0.791209
+5 | 0.795139 | 0.767123 | 0.783870 | 0.824176
+2 | 0.777778 | 0.794521 | 0.783886 | 0.747253
+0 | 0.767361 | 0.780822 | 0.781108 | 0.725275
+3 | 0.722222 | 0.821918 | 0.792281 | 0.714286
+TPOT runtime after data load: 2.19 seconds
+
+=== TPOT run 8 seed=1497586438 ===
+Split shapes -> train: (270, 279), validation: (91, 279), test: (91, 279)
+Class counts -> train: {0: 147, 1: 123}, validation: {0: 49, 1: 42}, test: {0: 49, 1: 42}
+Final shapes -> train: (270, 279), validation: (91, 279), test: (91, 279)
+  0%|          | 0/3 [00:00<?, ?it/s]Generation:   0%|          | 0/3 [00:00<?, ?it/s]Generation:  33%|███▎      | 1/3 [00:00<00:01,  1.92it/s]Generation:  67%|██████▋   | 2/3 [00:01<00:00,  1.55it/s]Generation: 100%|██████████| 3/3 [00:01<00:00,  1.48it/s]Generation: 100%|██████████| 3/3 [00:01<00:00,  1.52it/s]
+2026-07-02 14:09:11,511 - distributed.scheduler - ERROR - Removing worker 'inproc://10.242.76.221/418649/67' caused the cluster to lose scattered data, which can't be recovered: {'ndarray-3ff576765fbec167460aa6d5283899ad', 'ndarray-f5a8ec69be6ea7337ab8ea1e82532963', 'ndarray-ecff616c725763af150fcb33f6de57e7', 'ndarray-204cba291c0cf5a684b6439fa02f886d'} (stimulus_id='handle-worker-cleanup-1783022951.511257')
+/uufs/chpc.utah.edu/common/home/rezig-group2/Rabeya/conda_envs/env1/lib/python3.11/site-packages/tpot/tpot_estimator/estimator.py:458: UserWarning: Both generations and max_time_mins are set. TPOT will terminate when the first condition is met.
+  warnings.warn("Both generations and max_time_mins are set. TPOT will terminate when the first condition is met.")
+Generation:  1
+Best accuracy_score score: 0.8159722222222223
+Generation:  2
+Best accuracy_score score: 0.8263888888888888
+Generation:  3
+Best accuracy_score score: 0.8263888888888888
+Best pipeline: Pipeline(steps=[('imputationswitcher', ImputationSwitcher(param=9)),
+                ('selectkbest', SelectKBest(k=99)),
+                ('scalerswitcher', ScalerSwitcher(scaler='standard')),
+                ('randomforestclassifier', RandomForestClassifier())])
+accuracy for this run: 0.8241758241758241
+
+Evaluated individuals: 6
+Columns: ['accuracy_score', 'Parents', 'Variation_Function', 'Individual', 'Generation', 'Submitted Timestamp', 'Completed Timestamp', 'Eval Error', 'Pareto_Front', 'Instance', 'validation_accuracy_score', 'validation_start_times', 'validation_end_times', 'validation_eval_errors', 'Validation_Pareto_Front']
+
+[0] index=2 accuracy_score=0.826389
+Pipeline(steps=[('imputationswitcher', ImputationSwitcher(param=9)),
+                ('selectkbest', SelectKBest(k=99)),
+                ('scalerswitcher', ScalerSwitcher(scaler='standard')),
+                ('randomforestclassifier', RandomForestClassifier())])
+
+[1] index=1 accuracy_score=0.815972
+Pipeline(steps=[('imputationswitcher', ImputationSwitcher(param=9)),
+                ('selectkbest', SelectKBest(k=99)),
+                ('scalerswitcher', ScalerSwitcher(scaler='minmax')),
+                ('randomforestclassifier', RandomForestClassifier())])
+
+[2] index=0 accuracy_score=0.802083
+Pipeline(steps=[('imputationswitcher', ImputationSwitcher(param=7)),
+                ('selectkbest', SelectKBest(k=119)),
+                ('scalerswitcher', ScalerSwitcher(scaler='standard')),
+                ('randomforestclassifier', RandomForestClassifier())])
+
+[3] index=4 accuracy_score=0.802083
+Pipeline(steps=[('imputationswitcher', ImputationSwitcher(param=9)),
+                ('selectkbest', SelectKBest(k=99)),
+                ('scalerswitcher', ScalerSwitcher(scaler='robust')),
+                ('randomforestclassifier', RandomForestClassifier())])
+
+[4] index=3 accuracy_score=0.798611
+Pipeline(steps=[('imputationswitcher', ImputationSwitcher(param=9)),
+                ('selectkbest', SelectKBest(k=119)),
+                ('scalerswitcher', ScalerSwitcher(scaler='minmax')),
+                ('randomforestclassifier', RandomForestClassifier())])
+
+[5] index=5 accuracy_score=0.791667
+Pipeline(steps=[('imputationswitcher', ImputationSwitcher(param=9)),
+                ('selectkbest', SelectKBest(k=39)),
+                ('scalerswitcher', ScalerSwitcher(scaler='standard')),
+                ('randomforestclassifier', RandomForestClassifier())])
+
+Recomputed score check (same pipeline, different evaluation protocols):
+Columns: idx | TPOT_score | inner_split_score | cv_mean_score | heldout_test_score
+2 | 0.826389 | 0.835616 | 0.772759 | 0.802198
+1 | 0.815972 | 0.808219 | 0.775552 | 0.824176
+0 | 0.802083 | 0.808219 | 0.756139 | 0.813187
+4 | 0.802083 | 0.849315 | 0.770012 | 0.791209
+3 | 0.798611 | 0.835616 | 0.764426 | 0.802198
+5 | 0.791667 | 0.808219 | 0.758901 | 0.758242
+TPOT runtime after data load: 2.54 seconds
+
+=== TPOT run 9 seed=432652533 ===
+Split shapes -> train: (270, 279), validation: (91, 279), test: (91, 279)
+Class counts -> train: {0: 147, 1: 123}, validation: {0: 49, 1: 42}, test: {0: 49, 1: 42}
+Final shapes -> train: (270, 279), validation: (91, 279), test: (91, 279)
+  0%|          | 0/3 [00:00<?, ?it/s]Generation:   0%|          | 0/3 [00:00<?, ?it/s]Generation:  33%|███▎      | 1/3 [00:00<00:00,  2.12it/s]Generation:  67%|██████▋   | 2/3 [00:00<00:00,  2.08it/s]Generation: 100%|██████████| 3/3 [00:01<00:00,  1.69it/s]Generation: 100%|██████████| 3/3 [00:01<00:00,  1.78it/s]
+2026-07-02 14:09:17,727 - distributed.scheduler - ERROR - Removing worker 'inproc://10.242.76.221/418649/76' caused the cluster to lose scattered data, which can't be recovered: {'ndarray-eef5cd78cb598d942ed3c76cea4b8d57', 'ndarray-30165144e95c799924cd63a59e678da3', 'ndarray-8dc813de779592ec4eaaef847549cbfa', 'ndarray-be55d20f8e9da6f76ba9d2000e4e89ea'} (stimulus_id='handle-worker-cleanup-1783022957.7272947')
+/uufs/chpc.utah.edu/common/home/rezig-group2/Rabeya/conda_envs/env1/lib/python3.11/site-packages/tpot/tpot_estimator/estimator.py:458: UserWarning: Both generations and max_time_mins are set. TPOT will terminate when the first condition is met.
+  warnings.warn("Both generations and max_time_mins are set. TPOT will terminate when the first condition is met.")
+Generation:  1
+Best accuracy_score score: 0.7743055555555556
+Generation:  2
+Best accuracy_score score: 0.78125
+Generation:  3
+Best accuracy_score score: 0.7847222222222222
+Best pipeline: Pipeline(steps=[('imputationswitcher', ImputationSwitcher(param=9)),
+                ('selectkbest', SelectKBest(k=99)),
+                ('scalerswitcher', ScalerSwitcher(scaler='minmax')),
+                ('randomforestclassifier', RandomForestClassifier())])
+accuracy for this run: 0.7692307692307693
+
+Evaluated individuals: 6
+Columns: ['accuracy_score', 'Parents', 'Variation_Function', 'Individual', 'Generation', 'Submitted Timestamp', 'Completed Timestamp', 'Eval Error', 'Pareto_Front', 'Instance', 'validation_accuracy_score', 'validation_start_times', 'validation_end_times', 'validation_eval_errors', 'Validation_Pareto_Front']
+
+[0] index=5 accuracy_score=0.784722
+Pipeline(steps=[('imputationswitcher', ImputationSwitcher(param=9)),
+                ('selectkbest', SelectKBest(k=99)),
+                ('scalerswitcher', ScalerSwitcher(scaler='minmax')),
+                ('randomforestclassifier', RandomForestClassifier())])
+
+[1] index=2 accuracy_score=0.781250
+Pipeline(steps=[('imputationswitcher', ImputationSwitcher(param=9)),
+                ('selectkbest', SelectKBest(k=39)),
+                ('scalerswitcher', ScalerSwitcher(scaler='minmax')),
+                ('randomforestclassifier', RandomForestClassifier())])
+
+[2] index=4 accuracy_score=0.774306
+Pipeline(steps=[('imputationswitcher', ImputationSwitcher(param=9)),
+                ('selectkbest', SelectKBest(k=199)),
+                ('scalerswitcher', ScalerSwitcher(scaler='minmax')),
+                ('randomforestclassifier', RandomForestClassifier())])
+
+[3] index=1 accuracy_score=0.774306
+Pipeline(steps=[('imputationswitcher', ImputationSwitcher()),
+                ('selectkbest', SelectKBest(k=39)),
+                ('scalerswitcher', ScalerSwitcher(scaler='robust')),
+                ('randomforestclassifier', RandomForestClassifier())])
+
+[4] index=0 accuracy_score=0.760417
+Pipeline(steps=[('imputationswitcher', ImputationSwitcher(param=9)),
+                ('selectkbest', SelectKBest(k=39)),
+                ('scalerswitcher', ScalerSwitcher(scaler='standard')),
+                ('randomforestclassifier', RandomForestClassifier())])
+
+[5] index=3 accuracy_score=0.756944
+Pipeline(steps=[('imputationswitcher', ImputationSwitcher()),
+                ('selectkbest', SelectKBest(k=39)),
+                ('scalerswitcher', ScalerSwitcher(scaler='standard')),
+                ('randomforestclassifier', RandomForestClassifier())])
+
+Recomputed score check (same pipeline, different evaluation protocols):
+Columns: idx | TPOT_score | inner_split_score | cv_mean_score | heldout_test_score
+5 | 0.784722 | 0.821918 | 0.769997 | 0.824176
+2 | 0.781250 | 0.767123 | 0.767219 | 0.747253
+4 | 0.774306 | 0.794521 | 0.797683 | 0.758242
+1 | 0.774306 | 0.794521 | 0.772805 | 0.725275
+0 | 0.760417 | 0.780822 | 0.781062 | 0.725275
+3 | 0.756944 | 0.794521 | 0.781139 | 0.714286
+TPOT runtime after data load: 2.36 seconds
+
+=== TPOT run 10 seed=202244314 ===
+Split shapes -> train: (270, 279), validation: (91, 279), test: (91, 279)
+Class counts -> train: {0: 147, 1: 123}, validation: {0: 49, 1: 42}, test: {0: 49, 1: 42}
+Final shapes -> train: (270, 279), validation: (91, 279), test: (91, 279)
+  0%|          | 0/3 [00:00<?, ?it/s]Generation:   0%|          | 0/3 [00:00<?, ?it/s]Generation:  33%|███▎      | 1/3 [00:00<00:01,  1.84it/s]Generation:  67%|██████▋   | 2/3 [00:01<00:00,  1.89it/s]Generation: 100%|██████████| 3/3 [00:01<00:00,  1.71it/s]Generation: 100%|██████████| 3/3 [00:01<00:00,  1.75it/s]
+2026-07-02 14:09:23,451 - distributed.scheduler - ERROR - Removing worker 'inproc://10.242.76.221/418649/85' caused the cluster to lose scattered data, which can't be recovered: {'ndarray-f2b0672f25fb232033838a4556cc9215', 'ndarray-817568c74017de61a54504ea33e6fd1b', 'ndarray-fa085056e03724f7cd7744075af6fed7', 'ndarray-3e500efedbedfc54e21f278e6eae54eb'} (stimulus_id='handle-worker-cleanup-1783022963.451411')
+Generation:  1
+Best accuracy_score score: 0.7986111111111112
+Generation:  2
+Best accuracy_score score: 0.7986111111111112
+Generation:  3
+Best accuracy_score score: 0.7986111111111112
+Best pipeline: Pipeline(steps=[('imputationswitcher', ImputationSwitcher(param=5)),
+                ('selectkbest', SelectKBest(k=139)),
+                ('scalerswitcher', ScalerSwitcher(scaler='standard')),
+                ('randomforestclassifier', RandomForestClassifier())])
+accuracy for this run: 0.8131868131868132
+
+Evaluated individuals: 6
+Columns: ['accuracy_score', 'Parents', 'Variation_Function', 'Individual', 'Generation', 'Submitted Timestamp', 'Completed Timestamp', 'Eval Error', 'Pareto_Front', 'Instance', 'validation_accuracy_score', 'validation_start_times', 'validation_end_times', 'validation_eval_errors', 'Validation_Pareto_Front']
+
+[0] index=1 accuracy_score=0.798611
+Pipeline(steps=[('imputationswitcher', ImputationSwitcher(param=5)),
+                ('selectkbest', SelectKBest(k=139)),
+                ('scalerswitcher', ScalerSwitcher(scaler='standard')),
+                ('randomforestclassifier', RandomForestClassifier())])
+
+[1] index=3 accuracy_score=0.791667
+Pipeline(steps=[('imputationswitcher', ImputationSwitcher(param='median')),
+                ('selectkbest', SelectKBest(k=139)),
+                ('scalerswitcher', ScalerSwitcher(scaler='standard')),
+                ('randomforestclassifier', RandomForestClassifier())])
+
+[2] index=4 accuracy_score=0.791667
+Pipeline(steps=[('imputationswitcher', ImputationSwitcher(param=5)),
+                ('selectkbest', SelectKBest(k=159)),
+                ('scalerswitcher', ScalerSwitcher(scaler='standard')),
+                ('randomforestclassifier', RandomForestClassifier())])
+
+[3] index=5 accuracy_score=0.784722
+Pipeline(steps=[('imputationswitcher', ImputationSwitcher(param=5)),
+                ('selectkbest', SelectKBest(k=139)),
+                ('scalerswitcher', ScalerSwitcher(scaler='maxabs')),
+                ('randomforestclassifier', RandomForestClassifier())])
+
+[4] index=2 accuracy_score=0.781250
+Pipeline(steps=[('imputationswitcher', ImputationSwitcher(param=5)),
+                ('selectkbest', SelectKBest(k=139)),
+                ('scalerswitcher', ScalerSwitcher(scaler='robust')),
+                ('randomforestclassifier', RandomForestClassifier())])
+
+[5] index=0 accuracy_score=0.777778
+Pipeline(steps=[('imputationswitcher', ImputationSwitcher(param=5)),
+                ('selectkbest', SelectKBest(k=259)),
+                ('scalerswitcher', ScalerSwitcher(scaler='maxabs')),
+                ('randomforestclassifier', RandomForestClassifier())])
+
+Recomputed score check (same pipeline, different evaluation protocols):
+Columns: idx | TPOT_score | inner_split_score | cv_mean_score | heldout_test_score
+1 | 0.798611 | 0.780822 | 0.786771 | 0.835165
+3 | 0.791667 | 0.794521 | 0.783963 | 0.802198
+4 | 0.791667 | 0.739726 | 0.778484 | 0.802198
+5 | 0.784722 | 0.821918 | 0.772882 | 0.791209
+2 | 0.781250 | 0.767123 | 0.770058 | 0.791209
+0 | 0.777778 | 0.753425 | 0.761878 | 0.813187
+TPOT runtime after data load: 2.31 seconds
+{
+  "dataset": "savagesweep_arrhytmia_rf_0p1",
+  "results": [
+    {
+      "dataset": "savagesweep_arrhytmia_rf_0p1",
+      "metric": "accuracy",
+      "runs": 10,
+      "avg_train_score": 1.0,
+      "avg_test_score": 0.7901098901098902,
+      "best_train_score": 1.0,
+      "best_test_score": 0.8241758241758241,
+      "best_run_index": 4,
+      "best_seed": 942484272,
+      "best_pipeline": "Pipeline(steps=[('imputationswitcher', ImputationSwitcher(param='mode')),\n                ('selectkbest', SelectKBest(k=159)),\n                ('scalerswitcher', ScalerSwitcher(scaler='minmax')),\n                ('randomforestclassifier', RandomForestClassifier())])",
+      "test_score_std": 0.026212880092036372,
+      "train_score_std": 0.0,
+      "avg_runtime_seconds": 2.3556018491275608,
+      "runtime_seconds": [
+        3.1287338696420193,
+        1.6594649823382497,
+        2.639096148312092,
+        2.118472975678742,
+        2.328240066766739,
+        2.280816021375358,
+        2.1936686215922236,
+        2.538919296115637,
+        2.3636047737672925,
+        2.305001735687256
+      ],
+      "test_scores": [
+        0.8021978021978022,
+        0.7802197802197802,
+        0.7692307692307693,
+        0.8241758241758241,
+        0.7362637362637363,
+        0.7912087912087912,
+        0.7912087912087912,
+        0.8241758241758241,
+        0.7692307692307693,
+        0.8131868131868132
+      ],
+      "train_scores": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "seeds": [
+        191664963,
+        1662057957,
+        1405681631,
+        942484272,
+        929893137,
+        1843824992,
+        184566854,
+        1497586438,
+        432652533,
+        202244314
+      ],
+      "split_seed": 42,
+      "model": "rf",
+      "tpot_settings": {
+        "scorer": "accuracy",
+        "tpot_scorer": "accuracy",
+        "generations": 3,
+        "population_size": 2,
+        "cv": 2,
+        "validation_strategy": "split",
+        "validation_fraction": 0.2,
+        "split_random_state": 42,
+        "max_time_mins": null,
+        "max_eval_time_mins": null,
+        "processes": false,
+        "n_jobs": 1
+      }
+    }
+  ]
+}
+
+Saved results to: /uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/savage_sweep/tpot/savagesweep_arrhytmia_rf_0p1_tpot.json

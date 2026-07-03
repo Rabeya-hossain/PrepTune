@@ -1,0 +1,11 @@
+stage,score,metric_name,val_score,test_score,val_acc,test_acc,point
+init,0.834981,accuracy,0.834981,0.846388,0.834981,0.846388,"[('scaler', 'robust'), ('randomtreesembedding', {'n_estimators': 100, 'max_depth': 5})]"
+init,0.841065,accuracy,0.841065,0.859316,0.841065,0.859316,"[('scaler', 'quantile'), ('randomtreesembedding', {'n_estimators': 50, 'max_depth': 7})]"
+init,0.843346,accuracy,0.843346,0.847148,0.843346,0.847148,"[('scaler', 'standard'), ('randomtreesembedding', {'n_estimators': 50, 'max_depth': 5})]"
+init,0.850951,accuracy,0.850951,0.841065,0.850951,0.841065,"[('scaler', 'standard'), ('randomtreesembedding', {'n_estimators': 200, 'max_depth': 4})]"
+bo,0.847909,accuracy,0.847909,0.841065,0.847909,0.841065,"[('scaler', 'standard'), ('randomtreesembedding', {'n_estimators': 200, 'max_depth': 3})]"
+bo,0.838023,accuracy,0.838023,0.841825,0.838023,0.841825,"[('scaler', 'standard'), ('randomtreesembedding', {'n_estimators': 200, 'max_depth': 5})]"
+bo,0.850951,accuracy,0.850951,0.841065,0.850951,0.841065,"[('scaler', 'minmax'), ('randomtreesembedding', {'n_estimators': 200, 'max_depth': 4})]"
+bo,0.850951,accuracy,0.850951,0.841065,0.850951,0.841065,"[('scaler', 'robust'), ('randomtreesembedding', {'n_estimators': 200, 'max_depth': 4})]"
+bo,0.839544,accuracy,0.839544,0.831179,0.839544,0.831179,"[('scaler', 'power'), ('randomtreesembedding', {'n_estimators': 200, 'max_depth': 4})]"
+bo,0.847909,accuracy,0.847909,0.841065,0.847909,0.841065,"[('scaler', 'robust'), ('randomtreesembedding', {'n_estimators': 200, 'max_depth': 3})]"

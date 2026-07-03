@@ -1,0 +1,32 @@
+Dataset: /uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/data/eye_movements/data.csv
+Name: eye_movements
+Method: vanilla_bo
+Metrics: accuracy
+
+
+========================================================================================
+Metric 1: accuracy
+========================================================================================
+Runs: 1
+Seeds: [42]
+Average validation score (accuracy): 0.514403
+Average test score (accuracy): 0.508684
+Average validation accuracy: 0.514403
+Average test accuracy: 0.508684
+Average evaluations: 6.00
+Average runtime seconds: 2.087012
+
+Best Result Per Run
+run,seed,runtime_seconds,evaluations,metric_name,best_val_score,best_test_score,best_val_acc,best_test_acc,best_point
+1,42,2.087012,6,accuracy,0.514403,0.508684,0.514403,0.508684,[('outlier_cleaner', {'method': 'ZS', 'param': 2.0}), ('scaler', 'minmax')]
+
+Evaluated Points History By Run
+
+Run 1 | seed=42
+rank,stage,score,metric_name,val_score,test_score,val_acc,test_acc,point
+1,init,0.514403,accuracy,0.514403,0.508684,0.514403,0.508684,[('outlier_cleaner', {'method': 'ZS', 'param': 2.0}), ('scaler', 'minmax')]
+2,init,0.508916,accuracy,0.508916,0.503199,0.508916,0.503199,[('outlier_cleaner', {'method': 'ZS', 'param': 3.5}), ('scaler', 'robust')]
+3,init,0.506173,accuracy,0.506173,0.498629,0.506173,0.498629,[('outlier_cleaner', {'method': 'ZS', 'param': 4.5}), ('scaler', 'standard')]
+4,vanilla_bo,0.513032,accuracy,0.513032,0.505027,0.513032,0.505027,[('outlier_cleaner', {'method': 'ZS', 'param': 2.5}), ('scaler', 'standard')]
+5,vanilla_bo,0.505258,accuracy,0.505258,0.499086,0.505258,0.499086,[('outlier_cleaner', {'method': 'ZS', 'param': 5.0}), ('scaler', 'robust')]
+6,vanilla_bo,0.512117,accuracy,0.512117,0.507313,0.512117,0.507313,[('outlier_cleaner', {'method': 'ZS', 'param': 2.0}), ('scaler', 'standard')]

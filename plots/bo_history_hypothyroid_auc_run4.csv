@@ -1,0 +1,11 @@
+stage,score,metric_name,val_score,test_score,val_acc,test_acc,point
+init,0.853686,auc,0.853686,0.869947,0.933687,0.935013,"[('imputation', 3), ('kbins', {'n_bins': 27, 'strategy': 'uniform'}), ('scaler', 'standard')]"
+init,0.979523,auc,0.979523,0.982594,0.948276,0.954907,"[('imputation', 'mean'), ('kbins', {'n_bins': 15, 'strategy': 'quantile'}), ('scaler', 'standard')]"
+init,0.871480,auc,0.871480,0.874223,0.935013,0.938992,"[('imputation', 'mode'), ('kbins', {'n_bins': 27, 'strategy': 'uniform'}), ('scaler', 'standard')]"
+init,0.865668,auc,0.865668,0.878526,0.935013,0.935013,"[('imputation', 5), ('kbins', {'n_bins': 27, 'strategy': 'uniform'}), ('scaler', 'standard')]"
+bo,0.930010,auc,0.930010,0.937488,0.927056,0.925729,"[('imputation', 'mean'), ('kbins', {'n_bins': 3, 'strategy': 'quantile'}), ('scaler', 'standard')]"
+bo,0.846154,auc,0.846154,0.866105,0.935013,0.938992,"[('imputation', 'mean'), ('kbins', {'n_bins': 15, 'strategy': 'uniform'}), ('scaler', 'standard')]"
+bo,0.989421,auc,0.989421,0.989389,0.961538,0.964191,"[('imputation', 'mean'), ('kbins', {'n_bins': 11, 'strategy': 'quantile'}), ('scaler', 'standard')]"
+bo,0.988793,auc,0.988793,0.989719,0.957560,0.962865,"[('imputation', 'mean'), ('kbins', {'n_bins': 11, 'strategy': 'quantile'}), ('scaler', 'robust')]"
+bo,0.985840,auc,0.985840,0.982754,0.953581,0.953581,"[('imputation', 3), ('kbins', {'n_bins': 11, 'strategy': 'quantile'}), ('scaler', 'robust')]"
+bo,0.987675,auc,0.987675,0.983336,0.960212,0.952255,"[('imputation', 5), ('kbins', {'n_bins': 11, 'strategy': 'quantile'}), ('scaler', 'standard')]"

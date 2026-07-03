@@ -1,0 +1,11 @@
+stage,score,metric_name,val_score,test_score,val_acc,test_acc,point
+init,0.722222,auc,0.722222,0.805556,0.675000,0.725000,"[('scaler', 'standard'), ('feature_selection', 50)]"
+init,0.838384,auc,0.838384,0.845960,0.775000,0.825000,"[('scaler', 'standard'), ('feature_selection', 310)]"
+init,0.840909,auc,0.840909,0.851010,0.775000,0.750000,"[('scaler', 'standard'), ('feature_selection', 430)]"
+init,0.797980,auc,0.797980,0.823232,0.725000,0.825000,"[('scaler', 'standard'), ('feature_selection', 170)]"
+bo,0.830808,auc,0.830808,0.853535,0.775000,0.750000,"[('scaler', 'standard'), ('feature_selection', 390)]"
+bo,0.825758,auc,0.825758,0.828283,0.775000,0.775000,"[('scaler', 'standard'), ('feature_selection', 250)]"
+bo,0.840909,auc,0.840909,0.853535,0.750000,0.750000,"[('scaler', 'standard'), ('feature_selection', 450)]"
+bo,0.843434,auc,0.843434,0.833333,0.725000,0.700000,"[('scaler', 'standard'), ('feature_selection', 470)]"
+bo,0.830808,auc,0.830808,0.828283,0.800000,0.675000,"[('scaler', 'standard'), ('feature_selection', 490)]"
+bo,0.823232,auc,0.823232,0.840909,0.775000,0.775000,"[('scaler', 'standard'), ('feature_selection', 290)]"

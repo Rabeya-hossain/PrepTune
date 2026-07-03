@@ -8,7 +8,7 @@
     "cputime_limit": Infinity,
     "trial_walltime_limit": null,
     "trial_memory_limit": null,
-    "n_trials": 10,
+    "n_trials": 6,
     "use_default_config": false,
     "instances": null,
     "instance_features": null,
@@ -27,21 +27,21 @@
         "model": {
             "name": "RandomForest",
             "types": [
-                10,
-                10,
-                4
+                7,
+                8,
+                5
             ],
             "bounds": [
                 [
-                    10,
+                    7,
                     NaN
                 ],
                 [
-                    10,
+                    8,
                     NaN
                 ],
                 [
-                    4,
+                    5,
                     NaN
                 ]
             ],
@@ -103,7 +103,7 @@
         },
         "initial_design": {
             "name": "SobolInitialDesign",
-            "n_configs": 2,
+            "n_configs": 1,
             "n_configs_per_hyperparameter": 10,
             "additional_configs": [],
             "seed": 1405681631

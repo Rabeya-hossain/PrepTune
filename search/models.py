@@ -55,14 +55,42 @@ def normalize_metric_name(metric: str) -> str:
     return aliases[name]
 
 
-def _metric_score(y_true, y_pred, metric_name: str) -> float:
+def _metric_score(y_true, y_pred, metric_name: str, *, labels=None) -> float:
     if metric_name == "accuracy":
         return float(accuracy_score(y_true, y_pred))
     if metric_name == "auc":
-        unique = np.unique(y_true)
-        if len(unique) != 2:
-            raise ValueError("AUC is currently supported only for binary classification datasets.")
-        return float(roc_auc_score(y_true, y_pred))
+        observed = np.unique(y_true)
+        unique = observed if labels is None else np.asarray(labels)
+        y_score = np.asarray(y_pred)
+        if len(observed) < 2:
+            raise ValueError("AUC requires at least two classes in y_true.")
+        if len(unique) <= 2:
+            if y_score.ndim == 2:
+                if y_score.shape[1] < 2:
+                    raise ValueError("Binary AUC requires scores for both classes.")
+                y_score = y_score[:, 1]
+            return float(roc_auc_score(y_true, y_score))
+        if y_score.ndim != 2:
+            raise ValueError("Multiclass AUC requires one score column per class.")
+        if len(observed) < len(unique):
+            label_to_col = {label: idx for idx, label in enumerate(unique)}
+            cols = [label_to_col[label] for label in observed]
+            y_score = y_score[:, cols]
+            if len(observed) == 2:
+                return float(roc_auc_score(y_true, y_score[:, 1]))
+            row_sums = y_score.sum(axis=1, keepdims=True)
+            row_sums = np.where(row_sums == 0.0, 1.0, row_sums)
+            y_score = y_score / row_sums
+            unique = observed
+        return float(
+            roc_auc_score(
+                y_true,
+                y_score,
+                labels=unique,
+                multi_class="ovr",
+                average="macro",
+            )
+        )
     if metric_name == "f1":
         average = "binary" if len(np.unique(y_true)) <= 2 else "macro"
         return float(f1_score(y_true, y_pred, average=average))
@@ -91,14 +119,15 @@ def _build_metrics(
     train_metric_input = ytr_score if metric_name == "auc" else ytr_pred
     val_metric_input = yval_score if metric_name == "auc" else yval_pred
     test_metric_input = yte_score if metric_name == "auc" else yte_pred
+    labels = np.unique(np.concatenate([ytr, yval, yte])) if metric_name == "auc" else None
     return {
         "metric_name": metric_name,
         "train_acc": float(accuracy_score(ytr, ytr_pred)),
         "val_acc": float(accuracy_score(yval, yval_pred)),
         "test_acc": float(accuracy_score(yte, yte_pred)),
-        "train_score": _metric_score(ytr, train_metric_input, metric_name),
-        "val_score": _metric_score(yval, val_metric_input, metric_name),
-        "test_score": _metric_score(yte, test_metric_input, metric_name),
+        "train_score": _metric_score(ytr, train_metric_input, metric_name, labels=labels),
+        "val_score": _metric_score(yval, val_metric_input, metric_name, labels=labels),
+        "test_score": _metric_score(yte, test_metric_input, metric_name, labels=labels),
     }
 
 
@@ -118,27 +147,65 @@ def _positive_class_index(classes, positive_label=1) -> int:
     raise ValueError("Binary score extraction requires exactly two estimator classes.")
 
 
-def _binary_score_from_estimator(model, X, *, positive_label=1):
+def _softmax(scores):
+    scores = np.asarray(scores, dtype=float)
+    shifted = scores - np.max(scores, axis=1, keepdims=True)
+    exp_scores = np.exp(shifted)
+    return exp_scores / np.sum(exp_scores, axis=1, keepdims=True)
+
+
+def _align_class_score_columns(scores, score_classes, labels):
+    scores = np.asarray(scores, dtype=float)
+    if labels is None or scores.ndim != 2:
+        return scores
+
+    labels = np.asarray(labels)
+    score_classes = np.asarray(score_classes)
+    if len(labels) <= 2 or len(score_classes) == 0:
+        return scores
+    if scores.shape[1] == len(labels) and np.array_equal(score_classes, labels):
+        return scores
+
+    aligned = np.zeros((scores.shape[0], len(labels)), dtype=float)
+    label_to_col = {label: idx for idx, label in enumerate(labels)}
+    for src_idx, label in enumerate(score_classes):
+        dst_idx = label_to_col.get(label)
+        if dst_idx is not None:
+            aligned[:, dst_idx] = scores[:, src_idx]
+    return aligned
+
+
+def _auc_score_from_estimator(model, X, *, positive_label=1, labels=None):
+    classes = np.asarray(getattr(model, "classes_", []))
+    auc_labels = np.asarray(labels) if labels is not None else classes
+    is_binary = len(auc_labels) <= 2
+
     if hasattr(model, "predict_proba"):
         scores = np.asarray(model.predict_proba(X))
         if scores.ndim == 2:
             if scores.shape[1] < 2:
-                raise ValueError("Binary AUC requires probability scores for both classes.")
-            if hasattr(model, "classes_"):
+                raise ValueError("AUC requires probability scores for at least two classes.")
+            if not is_binary:
+                return _align_class_score_columns(scores, classes, auc_labels)
+            if len(classes) > 0:
                 return scores[:, _positive_class_index(model.classes_, positive_label)]
             return scores[:, 1]
         return scores
+
     if hasattr(model, "decision_function"):
         scores = np.asarray(model.decision_function(X))
         if scores.ndim == 2:
             if scores.shape[1] < 2:
-                raise ValueError("Binary AUC requires decision scores for both classes.")
-            if hasattr(model, "classes_"):
+                raise ValueError("AUC requires decision scores for at least two classes.")
+            if not is_binary:
+                return _align_class_score_columns(_softmax(scores), classes, auc_labels)
+            if len(classes) > 0:
                 return scores[:, _positive_class_index(model.classes_, positive_label)]
             return scores[:, 1]
-        if hasattr(model, "classes_") and len(model.classes_) == 2 and model.classes_[0] == positive_label:
+        if len(classes) == 2 and classes[0] == positive_label:
             return -scores
         return scores
+
     raise ValueError("AUC requires an estimator with predict_proba or decision_function.")
 
 
@@ -200,9 +267,10 @@ def evaluate_sklearn_model(ctx, model_spec: Dict, *, random_state: int, metric_n
 
     ytr_score = yval_score = yte_score = None
     if metric_name == "auc":
-        ytr_score = _binary_score_from_estimator(model, Xtr)
-        yval_score = _binary_score_from_estimator(model, Xval)
-        yte_score = _binary_score_from_estimator(model, Xte)
+        auc_labels = np.unique(np.concatenate([ytr, yval, yte]))
+        ytr_score = _auc_score_from_estimator(model, Xtr, labels=auc_labels)
+        yval_score = _auc_score_from_estimator(model, Xval, labels=auc_labels)
+        yte_score = _auc_score_from_estimator(model, Xte, labels=auc_labels)
 
     return _build_metrics(
         ytr,
@@ -244,15 +312,18 @@ def _torch_predict(model, x):
         return torch.argmax(model(x), dim=1).detach().cpu().numpy()
 
 
-def _torch_binary_score(model, x):
+def _torch_auc_score(model, x):
     import torch
     model.eval()
     with torch.no_grad():
         logits = model(x)
-        if logits.ndim != 2 or logits.shape[1] != 2:
-            raise ValueError("AUC is currently supported only for binary classification torch models.")
+        if logits.ndim != 2 or logits.shape[1] < 2:
+            raise ValueError("AUC requires model outputs for at least two classes.")
         probs = torch.softmax(logits, dim=1)
-        return probs[:, 1].detach().cpu().numpy()
+        probs_np = probs.detach().cpu().numpy()
+        if probs_np.shape[1] == 2:
+            return probs_np[:, 1]
+        return probs_np
 
 
 def _build_torch_model(name: str, params: Dict, input_dim: int, num_classes: int):
@@ -353,9 +424,9 @@ def evaluate_torch_model(ctx, model_spec: Dict, *, random_state: int, metric_nam
 
     ytr_score = yval_score = yte_score = None
     if metric_name == "auc":
-        ytr_score = _torch_binary_score(model, Xtr)
-        yval_score = _torch_binary_score(model, Xval)
-        yte_score = _torch_binary_score(model, Xte)
+        ytr_score = _torch_auc_score(model, Xtr)
+        yval_score = _torch_auc_score(model, Xval)
+        yte_score = _torch_auc_score(model, Xte)
 
     return _build_metrics(
         ytr_np,

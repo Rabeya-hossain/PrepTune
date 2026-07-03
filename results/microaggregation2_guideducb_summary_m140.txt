@@ -1,0 +1,28 @@
+Dataset: /uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/data/microaggregation2/data.csv
+Name: microaggregation2
+Method: guided_ucb
+Materialization budget: 140
+Metrics: accuracy
+
+
+========================================================================================
+Metric 1: accuracy
+========================================================================================
+Runtime seconds: 18.350705
+Evaluations: 4
+Best validation score (accuracy): 0.627000
+Best test score (accuracy): 0.617750
+Best validation accuracy: 0.627000
+Best test accuracy: 0.617750
+Best point: [('imputation', 'median'), ('scaler', 'robust'), ('polynomialfeatures', 2)]
+RF hit-rate: 0/0 (0.000000)
+
+Evaluated Points History
+rank,stage,score,metric_name,val_score,test_score,val_acc,test_acc,point
+1,init,0.566750,accuracy,0.566750,0.572250,0.566750,0.572250,[('imputation', 'median'), ('scaler', 'standard'), ('polynomialfeatures', 1)]
+2,init,0.624500,accuracy,0.624500,0.626750,0.624500,0.626750,[('imputation', 'median'), ('scaler', 'nqt'), ('polynomialfeatures', 2)]
+3,init,0.625750,accuracy,0.625750,0.617750,0.625750,0.617750,[('imputation', 'median'), ('scaler', 'standard'), ('polynomialfeatures', 2)]
+4,init,0.627000,accuracy,0.627000,0.617750,0.627000,0.617750,[('imputation', 'median'), ('scaler', 'robust'), ('polynomialfeatures', 2)]
+
+Guided RF Suggestion Log
+round_path,round_depth,method,rank,assigned_cluster,assigned_distance,is_good_hit,score,was_new_evaluation,point

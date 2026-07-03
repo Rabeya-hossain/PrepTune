@@ -35,6 +35,7 @@ from HPO_feb.search.models import normalize_metric_name
 
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
+FIXED_SPLIT_RANDOM_STATE = 42
 
 
 # ---------------------------------------------------------------------------
@@ -72,6 +73,7 @@ MODEL_ALIASES = {
     "categorical-naive-bayes": "categoricalNB",
     "categorical_naive_bayes": "categoricalNB",
     "nb": "categoricalNB",
+    "nn": "torch_nn2_relu100",
 }
 
 
@@ -223,6 +225,8 @@ def _normalize_metric_list(metric_config):
 
 def _build_evaluator(dataset_run, *, random_state, split_random_state=None):
     """Load splits once and return a SearchEvaluator that owns them."""
+    if split_random_state is None:
+        split_random_state = FIXED_SPLIT_RANDOM_STATE
     return SearchEvaluator.from_dataset(
         dataset_run["dataset_path"], dataset_run["model_spec"],
         test_size=dataset_run["test_size"],
@@ -311,16 +315,22 @@ def _write_guided_dataset_report(
     *,
     method="guided_ucb",
     file_suffix="guideducb",
+    materialization_budget=None,
 ):
     out_dir = Path(output_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
     dataset_name = _safe_file_stem(dataset_run.get("name") or dataset_run["tag"])
-    report_path = out_dir / f"{dataset_name}_{file_suffix}_summary.txt"
+    budget_suffix = (
+        f"_m{int(materialization_budget)}" if materialization_budget is not None else ""
+    )
+    report_path = out_dir / f"{dataset_name}_{file_suffix}_summary{budget_suffix}.txt"
 
     with report_path.open("w") as f:
         f.write(f"Dataset: {dataset_run['dataset_path']}\n")
         f.write(f"Name: {dataset_run.get('name', dataset_run['tag'])}\n")
         f.write(f"Method: {method}\n")
+        if materialization_budget is not None:
+            f.write(f"Materialization budget: {int(materialization_budget)}\n")
         f.write(f"Metrics: {', '.join(result['metric'] for result in metric_results)}\n")
 
         for result_idx, result in enumerate(metric_results, start=1):
@@ -493,7 +503,7 @@ def _run_ucb_for_dataset(dataset_run, evaluator, *, random_state, budget, ucb_kw
     filter_result = filter_search_space_by_adjacent_sensitivity(
         dataset_run["search_space"], evaluator,
         random_state=random_state,
-        emd_threshold=0.05,
+        emd_threshold=0.5,
         beam_width=ucb_kwargs["beam_width"],
         materialization_budget=sensitivity_budget,
     )
@@ -557,7 +567,7 @@ def _run_guided_ucb_for_dataset(dataset_run, evaluator, *, random_state, budget,
     filter_result = filter_search_space_by_adjacent_sensitivity(
         dataset_run["search_space"], evaluator,
         random_state=random_state,
-        emd_threshold=0.3,
+        emd_threshold=0.0,
         beam_width=ucb_kwargs["beam_width"],
         materialization_budget=sensitivity_budget,
     )
@@ -806,6 +816,7 @@ def run_default_experiment(
                 output_dir="results",
                 method=report_method,
                 file_suffix=report_suffix,
+                materialization_budget=materialization_budget,
             )
             print(f"[{log_label}] Saved combined dataset report: {report_path}")
 
@@ -1037,7 +1048,7 @@ def parse_args(argv=None):
         default="ucb",
         help="Search baseline to run.",
     )
-    parser.add_argument("--budget", type=int, default=10, help="Total evaluations for the selected method.")
+    parser.add_argument("--budget", type=int, default=6, help="Total evaluations for the selected method.")
     parser.add_argument(
         "--materialization-budget", type=int, default=140,
         help=(
@@ -1047,12 +1058,12 @@ def parse_args(argv=None):
         ),
     )
     parser.add_argument("--initial-clusters", type=int, default=2)
-    parser.add_argument("--initial-per-cluster", type=int, default=3)
+    parser.add_argument("--initial-per-cluster", type=int, default=2)
     parser.add_argument("--refine-clusters", type=int, default=2)
-    parser.add_argument("--refine-per-cluster", type=int, default=2)
+    parser.add_argument("--refine-per-cluster", type=int, default=1)
     parser.add_argument("--ucb-c", type=float, default=1.0)
     parser.add_argument(
-        "--bo-initial-sample", type=int, default=4,
+        "--bo-initial-sample", type=int, default=3,
         help="BO-only override for initial sampled points.",
     )
     parser.add_argument("--bo-acq-beta", type=float, default=1.0)

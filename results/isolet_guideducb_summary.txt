@@ -1,0 +1,54 @@
+Dataset: /uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/data/isolet/data.csv
+Name: isolet
+Method: guided_ucb
+Metrics: accuracy, f1
+
+
+========================================================================================
+Metric 1: accuracy
+========================================================================================
+Runtime seconds: 23.388614
+Evaluations: 6
+Best validation score (accuracy): 0.951923
+Best test score (accuracy): 0.956410
+Best validation accuracy: 0.951923
+Best test accuracy: 0.956410
+Best point: [('scaler', 'standard'), ('feature_selection', 605)]
+RF hit-rate: 0/0 (0.000000)
+
+Evaluated Points History
+rank,stage,score,metric_name,val_score,test_score,val_acc,test_acc,point
+1,init,0.883333,accuracy,0.883333,0.883974,0.883333,0.883974,[('scaler', 'standard'), ('feature_selection', 125)]
+2,init,0.938462,accuracy,0.938462,0.951282,0.938462,0.951282,[('scaler', 'standard'), ('feature_selection', 260)]
+3,init,0.951923,accuracy,0.951923,0.956410,0.951923,0.956410,[('scaler', 'standard'), ('feature_selection', 605)]
+4,init,0.257051,accuracy,0.257051,0.233974,0.257051,0.233974,[('scaler', 'standard'), ('feature_selection', 5)]
+5,init,0.812179,accuracy,0.812179,0.826923,0.812179,0.826923,[('scaler', 'standard'), ('feature_selection', 65)]
+6,init,0.662821,accuracy,0.662821,0.652564,0.662821,0.652564,[('scaler', 'standard'), ('feature_selection', 20)]
+
+Guided RF Suggestion Log
+round_path,round_depth,method,rank,assigned_cluster,assigned_distance,is_good_hit,score,was_new_evaluation,point
+
+
+========================================================================================
+Metric 2: f1
+========================================================================================
+Runtime seconds: 12.715153
+Evaluations: 6
+Best validation score (f1): 0.952088
+Best test score (f1): 0.956470
+Best validation accuracy: 0.951923
+Best test accuracy: 0.956410
+Best point: [('scaler', 'standard'), ('feature_selection', 605)]
+RF hit-rate: 0/0 (0.000000)
+
+Evaluated Points History
+rank,stage,score,metric_name,val_score,test_score,val_acc,test_acc,point
+1,init,0.883024,f1,0.883024,0.884443,0.883333,0.883974,[('scaler', 'standard'), ('feature_selection', 125)]
+2,init,0.938493,f1,0.938493,0.951397,0.938462,0.951282,[('scaler', 'standard'), ('feature_selection', 260)]
+3,init,0.952088,f1,0.952088,0.956470,0.951923,0.956410,[('scaler', 'standard'), ('feature_selection', 605)]
+4,init,0.213103,f1,0.213103,0.193886,0.257051,0.233974,[('scaler', 'standard'), ('feature_selection', 5)]
+5,init,0.811047,f1,0.811047,0.827011,0.812179,0.826923,[('scaler', 'standard'), ('feature_selection', 65)]
+6,init,0.655669,f1,0.655669,0.647505,0.662821,0.652564,[('scaler', 'standard'), ('feature_selection', 20)]
+
+Guided RF Suggestion Log
+round_path,round_depth,method,rank,assigned_cluster,assigned_distance,is_good_hit,score,was_new_evaluation,point

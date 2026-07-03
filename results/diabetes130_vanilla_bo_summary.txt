@@ -1,0 +1,72 @@
+Dataset: /uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/data/diabetes130/data.csv
+Name: diabetes130
+Method: vanilla_bo
+Metrics: accuracy
+
+
+========================================================================================
+Metric 1: accuracy
+========================================================================================
+Runs: 5
+Seeds: [191664963, 1662057957, 1405681631, 942484272, 929893137]
+Average validation score (accuracy): 0.571886
+Average test score (accuracy): 0.572536
+Average validation accuracy: 0.571886
+Average test accuracy: 0.572536
+Average evaluations: 6.00
+Average runtime seconds: 95.836943
+
+Best Result Per Run
+run,seed,runtime_seconds,evaluations,metric_name,best_val_score,best_test_score,best_val_acc,best_test_acc,best_point
+1,191664963,76.035233,6,accuracy,0.571611,0.573548,0.571611,0.573548,[('imputation', 'mean'), ('outlier_cleaner', {'method': 'ZS', 'param': 3.0}), ('scaler', 'standard'), ('kbins', {'n_bins': 11, 'cols': 'time_in_hospital'})]
+2,1662057957,82.039153,6,accuracy,0.571857,0.571288,0.571857,0.571288,[('imputation', 'mode'), ('outlier_cleaner', {'method': 'ZS', 'param': 2.5}), ('scaler', 'maxabs'), ('kbins', {'n_bins': 14, 'cols': 'time_in_hospital'})]
+3,1405681631,97.295968,6,accuracy,0.572250,0.573646,0.572250,0.573646,[('imputation', 'mean'), ('outlier_cleaner', {'method': 'ZS', 'param': 2.0}), ('scaler', 'standard'), ('kbins', {'n_bins': 11, 'cols': 'time_in_hospital'})]
+4,942484272,100.635176,6,accuracy,0.571562,0.571534,0.571562,0.571534,[('imputation', 'mean'), ('outlier_cleaner', {'method': 'ZS', 'param': 4.5}), ('scaler', 'maxabs'), ('kbins', {'n_bins': 17, 'cols': 'time_in_hospital'})]
+5,929893137,123.179184,6,accuracy,0.572152,0.572664,0.572152,0.572664,[('imputation', 'mean'), ('outlier_cleaner', {'method': 'ZS', 'param': 3.0}), ('scaler', 'robust'), ('kbins', {'n_bins': 20, 'cols': 'time_in_hospital'})]
+
+Evaluated Points History By Run
+
+Run 1 | seed=191664963
+rank,stage,score,metric_name,val_score,test_score,val_acc,test_acc,point
+1,init,0.571611,accuracy,0.571611,0.573548,0.571611,0.573548,[('imputation', 'mean'), ('outlier_cleaner', {'method': 'ZS', 'param': 3.0}), ('scaler', 'standard'), ('kbins', {'n_bins': 11, 'cols': 'time_in_hospital'})]
+2,init,0.571611,accuracy,0.571611,0.573548,0.571611,0.573548,[('imputation', 'mean'), ('outlier_cleaner', {'method': 'ZS', 'param': 2.5}), ('scaler', 'standard'), ('kbins', {'n_bins': 11, 'cols': 'time_in_hospital'})]
+3,init,0.571611,accuracy,0.571611,0.573548,0.571611,0.573548,[('imputation', 'mean'), ('outlier_cleaner', {'method': 'ZS', 'param': 3.0}), ('scaler', 'robust'), ('kbins', {'n_bins': 11, 'cols': 'time_in_hospital'})]
+4,vanilla_bo,0.569744,accuracy,0.569744,0.569913,0.569744,0.569913,[('imputation', 'mode'), ('outlier_cleaner', {'method': 'IQR', 'param': 5.0}), ('scaler', 'maxabs'), ('kbins', {'n_bins': 20, 'cols': 'time_in_hospital'})]
+5,vanilla_bo,0.566108,accuracy,0.566108,0.564901,0.566108,0.564901,[('imputation', 'mean'), ('outlier_cleaner', {'method': 'ZS', 'param': 2.0}), ('scaler', 'standard'), ('kbins', {'n_bins': 5, 'cols': 'time_in_hospital'})]
+6,vanilla_bo,0.569547,accuracy,0.569547,0.569667,0.569547,0.569667,[('imputation', 'mean'), ('outlier_cleaner', {'method': 'ZS', 'param': 2.0}), ('scaler', 'standard'), ('kbins', {'n_bins': 8, 'cols': 'time_in_hospital'})]
+
+Run 2 | seed=1662057957
+rank,stage,score,metric_name,val_score,test_score,val_acc,test_acc,point
+1,init,0.568467,accuracy,0.568467,0.569913,0.568467,0.569913,[('imputation', 'median'), ('outlier_cleaner', {'method': 'IQR', 'param': 5.0}), ('scaler', 'power'), ('kbins', {'n_bins': 8, 'cols': 'time_in_hospital'})]
+2,init,0.571857,accuracy,0.571857,0.571288,0.571857,0.571288,[('imputation', 'mode'), ('outlier_cleaner', {'method': 'ZS', 'param': 2.5}), ('scaler', 'maxabs'), ('kbins', {'n_bins': 14, 'cols': 'time_in_hospital'})]
+3,init,0.569597,accuracy,0.569597,0.568881,0.569597,0.568881,[('imputation', 'mean'), ('outlier_cleaner', {'method': 'IQR', 'param': 2.0}), ('scaler', 'standard'), ('kbins', {'n_bins': 11, 'cols': 'time_in_hospital'})]
+4,vanilla_bo,0.566108,accuracy,0.566108,0.564901,0.566108,0.564901,[('imputation', 'mean'), ('outlier_cleaner', {'method': 'ZS', 'param': 2.0}), ('scaler', 'standard'), ('kbins', {'n_bins': 5, 'cols': 'time_in_hospital'})]
+5,vanilla_bo,0.569744,accuracy,0.569744,0.569913,0.569744,0.569913,[('imputation', 'mean'), ('outlier_cleaner', {'method': 'IQR', 'param': 5.0}), ('scaler', 'standard'), ('kbins', {'n_bins': 20, 'cols': 'time_in_hospital'})]
+6,vanilla_bo,0.571857,accuracy,0.571857,0.571288,0.571857,0.571288,[('imputation', 'mode'), ('outlier_cleaner', {'method': 'ZS', 'param': 2.5}), ('scaler', 'minmax'), ('kbins', {'n_bins': 14, 'cols': 'time_in_hospital'})]
+
+Run 3 | seed=1405681631
+rank,stage,score,metric_name,val_score,test_score,val_acc,test_acc,point
+1,init,0.569547,accuracy,0.569547,0.569667,0.569547,0.569667,[('imputation', 'mean'), ('outlier_cleaner', {'method': 'ZS', 'param': 2.0}), ('scaler', 'standard'), ('kbins', {'n_bins': 8, 'cols': 'time_in_hospital'})]
+2,init,0.572152,accuracy,0.572152,0.572664,0.572152,0.572664,[('imputation', 'median'), ('outlier_cleaner', {'method': 'ZS', 'param': 4.5}), ('scaler', 'power'), ('kbins', {'n_bins': 20, 'cols': 'time_in_hospital'})]
+3,init,0.569547,accuracy,0.569547,0.569667,0.569547,0.569667,[('imputation', 'mean'), ('outlier_cleaner', {'method': 'ZS', 'param': 2.0}), ('scaler', 'robust'), ('kbins', {'n_bins': 8, 'cols': 'time_in_hospital'})]
+4,vanilla_bo,0.572152,accuracy,0.572152,0.572664,0.572152,0.572664,[('imputation', 'median'), ('outlier_cleaner', {'method': 'ZS', 'param': 4.0}), ('scaler', 'power'), ('kbins', {'n_bins': 20, 'cols': 'time_in_hospital'})]
+5,vanilla_bo,0.566108,accuracy,0.566108,0.564901,0.566108,0.564901,[('imputation', 'mean'), ('outlier_cleaner', {'method': 'ZS', 'param': 2.0}), ('scaler', 'standard'), ('kbins', {'n_bins': 5, 'cols': 'time_in_hospital'})]
+6,vanilla_bo,0.572250,accuracy,0.572250,0.573646,0.572250,0.573646,[('imputation', 'mean'), ('outlier_cleaner', {'method': 'ZS', 'param': 2.0}), ('scaler', 'standard'), ('kbins', {'n_bins': 11, 'cols': 'time_in_hospital'})]
+
+Run 4 | seed=942484272
+rank,stage,score,metric_name,val_score,test_score,val_acc,test_acc,point
+1,init,0.571562,accuracy,0.571562,0.571534,0.571562,0.571534,[('imputation', 'mean'), ('outlier_cleaner', {'method': 'ZS', 'param': 4.5}), ('scaler', 'maxabs'), ('kbins', {'n_bins': 17, 'cols': 'time_in_hospital'})]
+2,init,0.571071,accuracy,0.571071,0.571583,0.571071,0.571583,[('imputation', 'median'), ('outlier_cleaner', {'method': 'ZS', 'param': 2.0}), ('scaler', 'power'), ('kbins', {'n_bins': 14, 'cols': 'time_in_hospital'})]
+3,init,0.571071,accuracy,0.571071,0.571583,0.571071,0.571583,[('imputation', 'mean'), ('outlier_cleaner', {'method': 'ZS', 'param': 2.0}), ('scaler', 'power'), ('kbins', {'n_bins': 14, 'cols': 'time_in_hospital'})]
+4,vanilla_bo,0.566108,accuracy,0.566108,0.564901,0.566108,0.564901,[('imputation', 'mean'), ('outlier_cleaner', {'method': 'ZS', 'param': 2.0}), ('scaler', 'standard'), ('kbins', {'n_bins': 5, 'cols': 'time_in_hospital'})]
+5,vanilla_bo,0.571562,accuracy,0.571562,0.571534,0.571562,0.571534,[('imputation', 'mean'), ('outlier_cleaner', {'method': 'ZS', 'param': 4.5}), ('scaler', 'minmax'), ('kbins', {'n_bins': 17, 'cols': 'time_in_hospital'})]
+6,vanilla_bo,0.569547,accuracy,0.569547,0.569667,0.569547,0.569667,[('imputation', 'mean'), ('outlier_cleaner', {'method': 'ZS', 'param': 2.0}), ('scaler', 'standard'), ('kbins', {'n_bins': 8, 'cols': 'time_in_hospital'})]
+
+Run 5 | seed=929893137
+rank,stage,score,metric_name,val_score,test_score,val_acc,test_acc,point
+1,init,0.572152,accuracy,0.572152,0.572664,0.572152,0.572664,[('imputation', 'mean'), ('outlier_cleaner', {'method': 'ZS', 'param': 3.0}), ('scaler', 'robust'), ('kbins', {'n_bins': 20, 'cols': 'time_in_hospital'})]
+2,init,0.566108,accuracy,0.566108,0.564901,0.566108,0.564901,[('imputation', 'mode'), ('outlier_cleaner', {'method': 'IQR', 'param': 3.0}), ('scaler', 'standard'), ('kbins', {'n_bins': 5, 'cols': 'time_in_hospital'})]
+3,init,0.570972,accuracy,0.570972,0.572713,0.570972,0.572713,[('imputation', 'mean'), ('outlier_cleaner', {'method': 'ZS', 'param': 2.5}), ('scaler', 'robust'), ('kbins', {'n_bins': 20, 'cols': 'time_in_hospital'})]
+4,vanilla_bo,0.570776,accuracy,0.570776,0.569323,0.570776,0.569323,[('imputation', 'mean'), ('outlier_cleaner', {'method': 'IQR', 'param': 2.0}), ('scaler', 'robust'), ('kbins', {'n_bins': 20, 'cols': 'time_in_hospital'})]
+5,vanilla_bo,0.566108,accuracy,0.566108,0.564901,0.566108,0.564901,[('imputation', 'mean'), ('outlier_cleaner', {'method': 'ZS', 'param': 2.0}), ('scaler', 'standard'), ('kbins', {'n_bins': 5, 'cols': 'time_in_hospital'})]
+6,vanilla_bo,0.566108,accuracy,0.566108,0.564901,0.566108,0.564901,[('imputation', 'mean'), ('outlier_cleaner', {'method': 'ZS', 'param': 2.0}), ('scaler', 'power'), ('kbins', {'n_bins': 5, 'cols': 'time_in_hospital'})]

@@ -1,0 +1,122 @@
+Dataset: /uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/data/japanese_vowels/data.csv
+Name: japanese_vowels
+Method: bo
+Metrics: accuracy
+
+
+========================================================================================
+Metric 1: accuracy
+========================================================================================
+Runs: 10
+Seeds: [191664963, 1662057957, 1405681631, 942484272, 929893137, 1843824992, 184566854, 1497586438, 432652533, 202244314]
+Average validation score (accuracy): 0.968675
+Average test score (accuracy): 0.965630
+Average validation accuracy: 0.968675
+Average test accuracy: 0.965630
+Average evaluations: 6.00
+Average runtime seconds: 2.504869
+
+Best Result Per Run
+run,seed,runtime_seconds,evaluations,metric_name,best_val_score,best_test_score,best_val_acc,best_test_acc,best_point
+1,191664963,4.660374,6,accuracy,0.975402,0.971400,0.975402,0.971400,[('scaler', 'standard'), ('polynomialfeatures', {'degree': 2}), ('feature_selection', 85)]
+2,1662057957,2.345150,6,accuracy,0.974398,0.970396,0.974398,0.970396,[('scaler', 'robust'), ('polynomialfeatures', {'degree': 2}), ('feature_selection', 85)]
+3,1405681631,1.734241,6,accuracy,0.939759,0.934270,0.939759,0.934270,[('scaler', 'standard'), ('polynomialfeatures', {'degree': 1}), ('feature_selection', 25)]
+4,942484272,2.739676,6,accuracy,0.972892,0.972905,0.972892,0.972905,[('scaler', 'nqt'), ('polynomialfeatures', {'degree': 2}), ('feature_selection', 105)]
+5,929893137,2.060855,6,accuracy,0.975402,0.971400,0.975402,0.971400,[('scaler', 'standard'), ('polynomialfeatures', {'degree': 2}), ('feature_selection', 85)]
+6,1843824992,2.665078,6,accuracy,0.976908,0.976919,0.976908,0.976919,[('scaler', 'standard'), ('polynomialfeatures', {'degree': 2}), ('feature_selection', 95)]
+7,184566854,2.410191,6,accuracy,0.976908,0.976919,0.976908,0.976919,[('scaler', 'standard'), ('polynomialfeatures', {'degree': 2}), ('feature_selection', 95)]
+8,1497586438,1.461706,6,accuracy,0.939759,0.934270,0.939759,0.934270,[('scaler', 'standard'), ('polynomialfeatures', {'degree': 1}), ('feature_selection', 55)]
+9,432652533,2.359629,6,accuracy,0.981928,0.981937,0.981928,0.981937,[('scaler', 'robust'), ('polynomialfeatures', {'degree': 2}), ('feature_selection', 115)]
+10,202244314,2.611789,6,accuracy,0.973394,0.965881,0.973394,0.965881,[('scaler', 'standard'), ('polynomialfeatures', {'degree': 2}), ('feature_selection', 75)]
+
+Evaluated Points History By Run
+
+Run 1 | seed=191664963
+rank,stage,score,metric_name,val_score,test_score,val_acc,test_acc,point
+1,init,0.963353,accuracy,0.963353,0.958856,0.963353,0.958856,[('scaler', 'nqt'), ('polynomialfeatures', {'degree': 2}), ('feature_selection', 65)]
+2,init,0.939759,accuracy,0.939759,0.934270,0.939759,0.934270,[('scaler', 'standard'), ('polynomialfeatures', {'degree': 1}), ('feature_selection', 25)]
+3,init,0.968373,accuracy,0.968373,0.967386,0.968373,0.967386,[('scaler', 'standard'), ('polynomialfeatures', {'degree': 2}), ('feature_selection', 65)]
+4,bo,0.961847,accuracy,0.961847,0.959860,0.961847,0.959860,[('scaler', 'standard'), ('polynomialfeatures', {'degree': 2}), ('feature_selection', 55)]
+5,bo,0.973394,accuracy,0.973394,0.965881,0.973394,0.965881,[('scaler', 'standard'), ('polynomialfeatures', {'degree': 2}), ('feature_selection', 75)]
+6,bo,0.975402,accuracy,0.975402,0.971400,0.975402,0.971400,[('scaler', 'standard'), ('polynomialfeatures', {'degree': 2}), ('feature_selection', 85)]
+
+Run 2 | seed=1662057957
+rank,stage,score,metric_name,val_score,test_score,val_acc,test_acc,point
+1,init,0.949799,accuracy,0.949799,0.952835,0.949799,0.952835,[('scaler', 'quantile'), ('polynomialfeatures', {'degree': 2}), ('feature_selection', 75)]
+2,init,0.938755,accuracy,0.938755,0.932263,0.938755,0.932263,[('scaler', 'robust'), ('polynomialfeatures', {'degree': 1}), ('feature_selection', 25)]
+3,init,0.939759,accuracy,0.939759,0.934270,0.939759,0.934270,[('scaler', 'standard'), ('polynomialfeatures', {'degree': 1}), ('feature_selection', 95)]
+4,bo,0.936747,accuracy,0.936747,0.946814,0.936747,0.946814,[('scaler', 'quantile'), ('polynomialfeatures', {'degree': 2}), ('feature_selection', 55)]
+5,bo,0.950301,accuracy,0.950301,0.954340,0.950301,0.954340,[('scaler', 'quantile'), ('polynomialfeatures', {'degree': 2}), ('feature_selection', 85)]
+6,bo,0.974398,accuracy,0.974398,0.970396,0.974398,0.970396,[('scaler', 'robust'), ('polynomialfeatures', {'degree': 2}), ('feature_selection', 85)]
+
+Run 3 | seed=1405681631
+rank,stage,score,metric_name,val_score,test_score,val_acc,test_acc,point
+1,init,0.881526,accuracy,0.881526,0.882087,0.881526,0.882087,[('scaler', 'standard'), ('polynomialfeatures', {'degree': 2}), ('feature_selection', 25)]
+2,init,0.919679,accuracy,0.919679,0.919719,0.919679,0.919719,[('scaler', 'nqt'), ('polynomialfeatures', {'degree': 1}), ('feature_selection', 105)]
+3,init,0.939759,accuracy,0.939759,0.934270,0.939759,0.934270,[('scaler', 'standard'), ('polynomialfeatures', {'degree': 1}), ('feature_selection', 25)]
+4,bo,0.789157,accuracy,0.789157,0.789764,0.789157,0.789764,[('scaler', 'standard'), ('polynomialfeatures', {'degree': 1}), ('feature_selection', 5)]
+5,bo,0.939759,accuracy,0.939759,0.934270,0.939759,0.934270,[('scaler', 'standard'), ('polynomialfeatures', {'degree': 1}), ('feature_selection', 35)]
+6,bo,0.939759,accuracy,0.939759,0.934270,0.939759,0.934270,[('scaler', 'standard'), ('polynomialfeatures', {'degree': 1}), ('feature_selection', 45)]
+
+Run 4 | seed=942484272
+rank,stage,score,metric_name,val_score,test_score,val_acc,test_acc,point
+1,init,0.950301,accuracy,0.950301,0.954340,0.950301,0.954340,[('scaler', 'quantile'), ('polynomialfeatures', {'degree': 2}), ('feature_selection', 85)]
+2,init,0.939759,accuracy,0.939759,0.934270,0.939759,0.934270,[('scaler', 'standard'), ('polynomialfeatures', {'degree': 1}), ('feature_selection', 65)]
+3,init,0.967871,accuracy,0.967871,0.968891,0.967871,0.968891,[('scaler', 'nqt'), ('polynomialfeatures', {'degree': 2}), ('feature_selection', 85)]
+4,bo,0.969880,accuracy,0.969880,0.970898,0.969880,0.970898,[('scaler', 'nqt'), ('polynomialfeatures', {'degree': 2}), ('feature_selection', 95)]
+5,bo,0.919679,accuracy,0.919679,0.919719,0.919679,0.919719,[('scaler', 'nqt'), ('polynomialfeatures', {'degree': 1}), ('feature_selection', 95)]
+6,bo,0.972892,accuracy,0.972892,0.972905,0.972892,0.972905,[('scaler', 'nqt'), ('polynomialfeatures', {'degree': 2}), ('feature_selection', 105)]
+
+Run 5 | seed=929893137
+rank,stage,score,metric_name,val_score,test_score,val_acc,test_acc,point
+1,init,0.924699,accuracy,0.924699,0.923733,0.924699,0.923733,[('scaler', 'minmax'), ('polynomialfeatures', {'degree': 1}), ('feature_selection', 55)]
+2,init,0.973394,accuracy,0.973394,0.965881,0.973394,0.965881,[('scaler', 'standard'), ('polynomialfeatures', {'degree': 2}), ('feature_selection', 75)]
+3,init,0.781627,accuracy,0.781627,0.789262,0.781627,0.789262,[('scaler', 'nqt'), ('polynomialfeatures', {'degree': 1}), ('feature_selection', 5)]
+4,bo,0.975402,accuracy,0.975402,0.971400,0.975402,0.971400,[('scaler', 'standard'), ('polynomialfeatures', {'degree': 2}), ('feature_selection', 85)]
+5,bo,0.967871,accuracy,0.967871,0.968891,0.967871,0.968891,[('scaler', 'nqt'), ('polynomialfeatures', {'degree': 2}), ('feature_selection', 85)]
+6,bo,0.939759,accuracy,0.939759,0.934270,0.939759,0.934270,[('scaler', 'standard'), ('polynomialfeatures', {'degree': 1}), ('feature_selection', 85)]
+
+Run 6 | seed=1843824992
+rank,stage,score,metric_name,val_score,test_score,val_acc,test_acc,point
+1,init,0.939759,accuracy,0.939759,0.934270,0.939759,0.934270,[('scaler', 'standard'), ('polynomialfeatures', {'degree': 1}), ('feature_selection', 85)]
+2,init,0.917671,accuracy,0.917671,0.919217,0.917671,0.919217,[('scaler', 'quantile'), ('polynomialfeatures', {'degree': 2}), ('feature_selection', 35)]
+3,init,0.924699,accuracy,0.924699,0.923733,0.924699,0.923733,[('scaler', 'minmax'), ('polynomialfeatures', {'degree': 1}), ('feature_selection', 75)]
+4,bo,0.975402,accuracy,0.975402,0.971400,0.975402,0.971400,[('scaler', 'standard'), ('polynomialfeatures', {'degree': 2}), ('feature_selection', 85)]
+5,bo,0.976908,accuracy,0.976908,0.976919,0.976908,0.976919,[('scaler', 'standard'), ('polynomialfeatures', {'degree': 2}), ('feature_selection', 95)]
+6,bo,0.952309,accuracy,0.952309,0.959860,0.952309,0.959860,[('scaler', 'quantile'), ('polynomialfeatures', {'degree': 2}), ('feature_selection', 95)]
+
+Run 7 | seed=184566854
+rank,stage,score,metric_name,val_score,test_score,val_acc,test_acc,point
+1,init,0.846386,accuracy,0.846386,0.840943,0.846386,0.840943,[('scaler', 'quantile'), ('polynomialfeatures', {'degree': 2}), ('feature_selection', 15)]
+2,init,0.924699,accuracy,0.924699,0.923733,0.924699,0.923733,[('scaler', 'minmax'), ('polynomialfeatures', {'degree': 1}), ('feature_selection', 85)]
+3,init,0.939759,accuracy,0.939759,0.934270,0.939759,0.934270,[('scaler', 'standard'), ('polynomialfeatures', {'degree': 1}), ('feature_selection', 95)]
+4,bo,0.939759,accuracy,0.939759,0.934270,0.939759,0.934270,[('scaler', 'standard'), ('polynomialfeatures', {'degree': 1}), ('feature_selection', 105)]
+5,bo,0.917169,accuracy,0.917169,0.925238,0.917169,0.925238,[('scaler', 'quantile'), ('polynomialfeatures', {'degree': 1}), ('feature_selection', 105)]
+6,bo,0.976908,accuracy,0.976908,0.976919,0.976908,0.976919,[('scaler', 'standard'), ('polynomialfeatures', {'degree': 2}), ('feature_selection', 95)]
+
+Run 8 | seed=1497586438
+rank,stage,score,metric_name,val_score,test_score,val_acc,test_acc,point
+1,init,0.939759,accuracy,0.939759,0.934270,0.939759,0.934270,[('scaler', 'standard'), ('polynomialfeatures', {'degree': 1}), ('feature_selection', 55)]
+2,init,0.847892,accuracy,0.847892,0.841445,0.847892,0.841445,[('scaler', 'nqt'), ('polynomialfeatures', {'degree': 2}), ('feature_selection', 15)]
+3,init,0.854920,accuracy,0.854920,0.842950,0.854920,0.842950,[('scaler', 'standard'), ('polynomialfeatures', {'degree': 2}), ('feature_selection', 15)]
+4,bo,0.939759,accuracy,0.939759,0.934270,0.939759,0.934270,[('scaler', 'standard'), ('polynomialfeatures', {'degree': 1}), ('feature_selection', 45)]
+5,bo,0.919679,accuracy,0.919679,0.919719,0.919679,0.919719,[('scaler', 'nqt'), ('polynomialfeatures', {'degree': 1}), ('feature_selection', 45)]
+6,bo,0.939759,accuracy,0.939759,0.934270,0.939759,0.934270,[('scaler', 'standard'), ('polynomialfeatures', {'degree': 1}), ('feature_selection', 35)]
+
+Run 9 | seed=432652533
+rank,stage,score,metric_name,val_score,test_score,val_acc,test_acc,point
+1,init,0.963353,accuracy,0.963353,0.958856,0.963353,0.958856,[('scaler', 'nqt'), ('polynomialfeatures', {'degree': 2}), ('feature_selection', 65)]
+2,init,0.924699,accuracy,0.924699,0.923733,0.924699,0.923733,[('scaler', 'minmax'), ('polynomialfeatures', {'degree': 1}), ('feature_selection', 115)]
+3,init,0.939759,accuracy,0.939759,0.934270,0.939759,0.934270,[('scaler', 'standard'), ('polynomialfeatures', {'degree': 1}), ('feature_selection', 15)]
+4,bo,0.965863,accuracy,0.965863,0.961867,0.965863,0.961867,[('scaler', 'nqt'), ('polynomialfeatures', {'degree': 2}), ('feature_selection', 75)]
+5,bo,0.979418,accuracy,0.979418,0.976919,0.979418,0.976919,[('scaler', 'robust'), ('polynomialfeatures', {'degree': 2}), ('feature_selection', 95)]
+6,bo,0.981928,accuracy,0.981928,0.981937,0.981928,0.981937,[('scaler', 'robust'), ('polynomialfeatures', {'degree': 2}), ('feature_selection', 115)]
+
+Run 10 | seed=202244314
+rank,stage,score,metric_name,val_score,test_score,val_acc,test_acc,point
+1,init,0.939759,accuracy,0.939759,0.934270,0.939759,0.934270,[('scaler', 'standard'), ('polynomialfeatures', {'degree': 1}), ('feature_selection', 65)]
+2,init,0.938755,accuracy,0.938755,0.932263,0.938755,0.932263,[('scaler', 'robust'), ('polynomialfeatures', {'degree': 1}), ('feature_selection', 15)]
+3,init,0.968373,accuracy,0.968373,0.967386,0.968373,0.967386,[('scaler', 'standard'), ('polynomialfeatures', {'degree': 2}), ('feature_selection', 65)]
+4,bo,0.951807,accuracy,0.951807,0.944807,0.951807,0.944807,[('scaler', 'standard'), ('polynomialfeatures', {'degree': 2}), ('feature_selection', 45)]
+5,bo,0.944779,accuracy,0.944779,0.949824,0.944779,0.949824,[('scaler', 'quantile'), ('polynomialfeatures', {'degree': 2}), ('feature_selection', 65)]
+6,bo,0.973394,accuracy,0.973394,0.965881,0.973394,0.965881,[('scaler', 'standard'), ('polynomialfeatures', {'degree': 2}), ('feature_selection', 75)]

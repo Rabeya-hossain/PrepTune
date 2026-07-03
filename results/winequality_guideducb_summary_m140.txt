@@ -1,0 +1,55 @@
+Dataset: /uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/data/winequality/data.csv
+Name: winequality
+Method: guided_ucb
+Materialization budget: 140
+Metrics: accuracy
+
+
+========================================================================================
+Metric 1: accuracy
+========================================================================================
+Runtime seconds: 33.464720
+Evaluations: 10
+Best validation score (accuracy): 0.643750
+Best test score (accuracy): 0.571875
+Best validation accuracy: 0.643750
+Best test accuracy: 0.571875
+Best point: [('scaler', 'minmax'), ('randomtreesembedding', {'n_estimators': 200, 'max_depth': 4})]
+RF hit-rate: 20/21 (0.952381)
+
+Evaluated Points History
+rank,stage,score,metric_name,val_score,test_score,val_acc,test_acc,point
+1,init,0.640625,accuracy,0.640625,0.603125,0.640625,0.603125,[('scaler', 'minmax'), ('randomtreesembedding', {'n_estimators': 200, 'max_depth': 6})]
+2,init,0.628125,accuracy,0.628125,0.568750,0.628125,0.568750,[('scaler', 'robust'), ('randomtreesembedding', {'n_estimators': 100, 'max_depth': 3})]
+3,init,0.618750,accuracy,0.618750,0.603125,0.618750,0.603125,[('scaler', 'minmax'), ('randomtreesembedding', {'n_estimators': 50, 'max_depth': 3})]
+4,init,0.590625,accuracy,0.590625,0.571875,0.590625,0.571875,[('scaler', 'minmax'), ('randomtreesembedding', {'n_estimators': 100, 'max_depth': 5})]
+5,init,0.556250,accuracy,0.556250,0.609375,0.556250,0.609375,[('scaler', 'standard'), ('randomtreesembedding', {'n_estimators': 50, 'max_depth': 5})]
+6,init,0.631250,accuracy,0.631250,0.575000,0.631250,0.575000,[('scaler', 'robust'), ('randomtreesembedding', {'n_estimators': 200, 'max_depth': 5})]
+7,refine,0.568750,accuracy,0.568750,0.578125,0.568750,0.578125,[('scaler', 'robust'), ('randomtreesembedding', {'n_estimators': 100, 'max_depth': 4})]
+8,refine,0.643750,accuracy,0.643750,0.571875,0.643750,0.571875,[('scaler', 'minmax'), ('randomtreesembedding', {'n_estimators': 200, 'max_depth': 4})]
+9,refine,0.609375,accuracy,0.609375,0.596875,0.609375,0.596875,[('scaler', 'robust'), ('randomtreesembedding', {'n_estimators': 50, 'max_depth': 7})]
+10,refine,0.568750,accuracy,0.568750,0.578125,0.568750,0.578125,[('scaler', 'minmax'), ('randomtreesembedding', {'n_estimators': 100, 'max_depth': 4})]
+
+Guided RF Suggestion Log
+round_path,round_depth,method,rank,assigned_cluster,assigned_distance,is_good_hit,score,was_new_evaluation,point
+root,0,rf,1,0,0.130307,1,nan,0,[('scaler', 'quantile'), ('randomtreesembedding', {'n_estimators': 50, 'max_depth': 3})]
+root,0,rf,2,0,0.126484,1,nan,0,[('scaler', 'quantile'), ('randomtreesembedding', {'n_estimators': 50, 'max_depth': 4})]
+root,0,rf,3,0,0.144017,1,nan,0,[('scaler', 'minmax'), ('randomtreesembedding', {'n_estimators': 50, 'max_depth': 4})]
+root,0,rf,4,0,0.105262,1,nan,0,[('scaler', 'minmax'), ('randomtreesembedding', {'n_estimators': 200, 'max_depth': 7})]
+root,0,rf,5,0,0.090618,1,nan,0,[('scaler', 'robust'), ('randomtreesembedding', {'n_estimators': 50, 'max_depth': 7})]
+root,0,rf,6,0,0.089845,1,nan,0,[('scaler', 'quantile'), ('randomtreesembedding', {'n_estimators': 50, 'max_depth': 7})]
+root,0,rf,7,0,0.057676,1,nan,0,[('scaler', 'quantile'), ('randomtreesembedding', {'n_estimators': 50, 'max_depth': 5})]
+root,0,rf,8,0,0.086135,1,nan,0,[('scaler', 'robust'), ('randomtreesembedding', {'n_estimators': 50, 'max_depth': 5})]
+root,0,rf,9,0,0.094845,1,nan,0,[('scaler', 'quantile'), ('randomtreesembedding', {'n_estimators': 100, 'max_depth': 4})]
+root,0,rf,10,0,0.114141,1,nan,0,[('scaler', 'robust'), ('randomtreesembedding', {'n_estimators': 100, 'max_depth': 4})]
+root,0,rf,11,0,0.086135,1,nan,0,[('scaler', 'minmax'), ('randomtreesembedding', {'n_estimators': 50, 'max_depth': 5})]
+root,0,rf,12,1,0.096561,0,nan,0,[('scaler', 'minmax'), ('randomtreesembedding', {'n_estimators': 200, 'max_depth': 5})]
+root.0,1,rf,1,0,0.118213,1,nan,0,[('scaler', 'minmax'), ('randomtreesembedding', {'n_estimators': 100, 'max_depth': 3})]
+root.0,1,rf,2,0,0.089845,1,nan,0,[('scaler', 'standard'), ('randomtreesembedding', {'n_estimators': 200, 'max_depth': 7})]
+root.0,1,rf,3,0,0.089716,1,nan,0,[('scaler', 'standard'), ('randomtreesembedding', {'n_estimators': 50, 'max_depth': 3})]
+root.0,1,rf,4,0,0.077383,1,nan,0,[('scaler', 'standard'), ('randomtreesembedding', {'n_estimators': 50, 'max_depth': 4})]
+root.0,1,rf,5,0,0.065617,1,nan,0,[('scaler', 'standard'), ('randomtreesembedding', {'n_estimators': 50, 'max_depth': 6})]
+root.0,1,rf,6,0,0.056275,1,nan,0,[('scaler', 'standard'), ('randomtreesembedding', {'n_estimators': 50, 'max_depth': 7})]
+root.0,1,rf,7,0,0.079384,1,nan,0,[('scaler', 'quantile'), ('randomtreesembedding', {'n_estimators': 200, 'max_depth': 6})]
+root.0,1,rf,8,0,0.056059,1,nan,0,[('scaler', 'quantile'), ('randomtreesembedding', {'n_estimators': 200, 'max_depth': 7})]
+root.0,1,rf,9,0,0.075193,1,nan,0,[('scaler', 'robust'), ('randomtreesembedding', {'n_estimators': 200, 'max_depth': 6})]

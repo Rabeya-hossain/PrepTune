@@ -12,8 +12,14 @@ class DiscretizerTF(BaseTF):
     method = "discretizer"
 
     def __init__(self, n_bins=5, columns=None, strategy="uniform", max_bins=20):
-        if n_bins is None:
-            raise ValueError("DiscretizerTF requires n_bins")
+        self.columns = self._parse_columns(columns)
+        self._active_columns = None
+        self.kbins = None
+
+        if n_bins is None or str(n_bins).lower() == "none":
+            self.n_bins = None
+            self.strategy = str(strategy).lower()
+            return
 
         n_bins = int(n_bins)
         if n_bins < 2:
@@ -28,13 +34,19 @@ class DiscretizerTF(BaseTF):
 
         self.n_bins = min(n_bins, int(max_bins)) if max_bins is not None else n_bins
         self.strategy = strategy
-        self.columns = None if columns is None else list(columns)
         self.kbins = KBinsDiscretizer(
             n_bins=self.n_bins,
             encode="ordinal",
             strategy=self.strategy,
         )
-        self._active_columns = None
+
+    @staticmethod
+    def _parse_columns(columns):
+        if columns is None:
+            return None
+        if isinstance(columns, str):
+            columns = columns.split(",")
+        return [int(c) for c in columns if str(c).strip() != ""]
 
     def _resolve_columns(self, X):
         n_features = X.shape[1]
@@ -45,6 +57,10 @@ class DiscretizerTF(BaseTF):
 
     def fit_transform(self, X, y=None):
         X = np.asarray(X, dtype=float)
+        if self.n_bins is None:
+            self._active_columns = []
+            return X, y
+
         cols = self._resolve_columns(X)
         self._active_columns = cols
 
@@ -57,6 +73,9 @@ class DiscretizerTF(BaseTF):
 
     def transform(self, X):
         X = np.asarray(X, dtype=float)
+        if self.n_bins is None:
+            return X
+
         cols = self._active_columns
         if not cols:
             return X

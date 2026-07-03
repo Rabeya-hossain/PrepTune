@@ -7,7 +7,7 @@ Metrics: accuracy, f1, auc
 ========================================================================================
 Metric 1: accuracy
 ========================================================================================
-Runtime seconds: 29.620808
+Runtime seconds: 25.418276
 Evaluations: 4
 Best validation score (accuracy): 0.832692
 Best test score (accuracy): 0.819231
@@ -38,7 +38,7 @@ root,0,rf,8,0,0.314474,1,nan,0,[('outlier_cleaner', {'method': 'ZS', 'param': 2.
 ========================================================================================
 Metric 2: f1
 ========================================================================================
-Runtime seconds: 22.705592
+Runtime seconds: 11.860982
 Evaluations: 4
 Best validation score (f1): 0.830409
 Best test score (f1): 0.821970
@@ -69,7 +69,7 @@ root,0,rf,8,0,0.314474,1,nan,0,[('outlier_cleaner', {'method': 'ZS', 'param': 2.
 ========================================================================================
 Metric 3: auc
 ========================================================================================
-Runtime seconds: 20.783490
+Runtime seconds: 12.023435
 Evaluations: 4
 Best validation score (auc): 0.917855
 Best test score (auc): 0.907914

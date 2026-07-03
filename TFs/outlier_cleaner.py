@@ -1,7 +1,6 @@
 from __future__ import annotations
 
 import numpy as np
-from sklearn.impute import SimpleImputer
 
 from .base import BaseTF
 
@@ -19,18 +18,14 @@ class ZScoreOutlierTF(BaseTF):
         std = np.nanstd(X, axis=0)
         std = np.where(std == 0.0, 1e-12, std)
 
-        z = np.abs((X - mean.reshape(1, -1)) / std.reshape(1, -1))
-        mask = np.nan_to_num(z < self.threshold, nan=True).all(axis=1)
-
-        if mask.mean() < self.min_keep_ratio:
-            return None
-
-        X2 = X[mask]
-        y2 = None if y is None else np.asarray(y)[mask]
-        return X2, y2
+        delta = self.threshold * std
+        self.lower = mean - delta
+        self.upper = mean + delta
+        return self.transform(X), y
 
     def transform(self, X):
-        return np.asarray(X, dtype=float)
+        X = np.asarray(X, dtype=float)
+        return np.clip(X, self.lower.reshape(1, -1), self.upper.reshape(1, -1))
 
 
 class _BoundDetector:
@@ -84,10 +79,6 @@ class OutlierCleanerTF(BaseTF):
     def __init__(self, method="ZS", param=None, nstd=None, k=None, nmad=None):
         method_name, method_param = self._parse_method(method=method, param=param, nstd=nstd, k=k, nmad=nmad)
         self.detector = _BoundDetector(method_name, method_param)
-        try:
-            self.repairer = SimpleImputer(strategy="mean", keep_empty_features=True)
-        except TypeError:
-            self.repairer = SimpleImputer(strategy="mean")
 
     @staticmethod
     def _parse_method(method="ZS", param=None, nstd=None, k=None, nmad=None):
@@ -120,21 +111,15 @@ class OutlierCleanerTF(BaseTF):
     def fit(self, X):
         X = np.asarray(X, dtype=float)
         self.detector.fit(X)
-        mask = self.detector.detect(X)
-        X_clean = np.array(X, copy=True)
-        X_clean[mask] = np.nan
-        self.repairer.fit(X_clean)
         return self
 
     def transform(self, X):
         X = np.asarray(X, dtype=float)
-        mask = self.detector.detect(X)
-        X_trans = np.array(X, copy=True)
-        X_trans[mask] = np.nan
-        return self.repairer.transform(X_trans)
+        return np.clip(X, self.detector.lower.reshape(1, -1), self.detector.upper.reshape(1, -1))
 
     def fit_transform(self, X, y=None):
         self.fit(X)
+        X = np.asarray(X, dtype=float)
         return self.transform(X), y
 
 

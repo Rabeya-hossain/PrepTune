@@ -1,0 +1,7 @@
+stage,score,metric_name,val_score,test_score,val_acc,test_acc,point
+init,0.337500,accuracy,0.337500,0.375000,0.337500,0.375000,"[('outlier_cleaner', {'method': 'IQR', 'param': 2.25}), ('scaler', 'standard'), ('polynomialfeatures', {'degree': 2}), ('feature_selection', 25)]"
+init,0.278125,accuracy,0.278125,0.303125,0.278125,0.303125,"[('outlier_cleaner', {'method': 'IQR', 'param': 2.25}), ('scaler', 'robust'), ('polynomialfeatures', {'degree': 2}), ('feature_selection', 35)]"
+init,0.471875,accuracy,0.471875,0.493750,0.471875,0.493750,"[('outlier_cleaner', {'method': 'IQR', 'param': 2.25}), ('scaler', 'maxabs'), ('polynomialfeatures', {'degree': 2}), ('feature_selection', 345)]"
+vanilla_bo,0.525000,accuracy,0.525000,0.562500,0.525000,0.562500,"[('outlier_cleaner', {'method': 'IQR', 'param': 4.5}), ('scaler', 'maxabs'), ('polynomialfeatures', {'degree': 2}), ('feature_selection', 345)]"
+vanilla_bo,0.206250,accuracy,0.206250,0.225000,0.206250,0.225000,"[('outlier_cleaner', {'method': 'IQR', 'param': 2.0}), ('scaler', 'standard'), ('polynomialfeatures', {'degree': 2}), ('feature_selection', 5)]"
+vanilla_bo,0.328125,accuracy,0.328125,0.378125,0.328125,0.378125,"[('outlier_cleaner', {'method': 'IQR', 'param': 2.0}), ('scaler', 'standard'), ('polynomialfeatures', {'degree': 2}), ('feature_selection', 15)]"

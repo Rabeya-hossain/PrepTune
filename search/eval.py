@@ -41,6 +41,7 @@ class SearchEvaluator:
     random_state: int = 42
     metric: str = "accuracy"
     _transform_cache: Dict = field(default_factory=dict, repr=False, init=False)
+    _refit_transform_cache: Dict = field(default_factory=dict, repr=False, init=False)
     _metric_cache: Dict = field(default_factory=dict, repr=False, init=False)
 
     def __post_init__(self):
@@ -78,6 +79,7 @@ class SearchEvaluator:
 
     def set_data(self, Xtr_raw, Xval_raw, Xte_raw, ytr_raw, yval_raw, yte_raw):
         self._transform_cache.clear()
+        self._refit_transform_cache.clear()
         self._metric_cache.clear()
         self.Xtr_raw = _to_feature_matrix(Xtr_raw)
         self.Xval_raw = _to_feature_matrix(Xval_raw)
@@ -88,6 +90,7 @@ class SearchEvaluator:
 
     def reset_caches(self):
         self._transform_cache.clear()
+        self._refit_transform_cache.clear()
         self._metric_cache.clear()
 
     def transform(self, point):
@@ -118,6 +121,36 @@ class SearchEvaluator:
         self._transform_cache[key] = ctx
         return ctx
 
+    def transform_train_val(self, point):
+        """Fit preprocessing on train+validation for final held-out test scoring."""
+        key = _point_key(point)
+        if key in self._refit_transform_cache:
+            return self._refit_transform_cache[key]
+
+        pipe = build_pipeline(point, random_state=self.random_state)
+        X_train_val_raw = np.concatenate([self.Xtr_raw, self.Xval_raw], axis=0)
+        y_train_val_raw = np.concatenate([np.asarray(self.ytr_raw), np.asarray(self.yval_raw)], axis=0)
+        out = pipe.fit_transform(X_train_val_raw, y_train_val_raw)
+        if out is None:
+            self._refit_transform_cache[key] = None
+            return None
+
+        X_train_val_t, y_train_val_t = out
+        if y_train_val_t is None or len(y_train_val_t) != X_train_val_t.shape[0]:
+            self._refit_transform_cache[key] = None
+            return None
+
+        ctx = {
+            "Xtr": X_train_val_t,
+            "Xval": pipe.transform(self.Xval_raw),
+            "Xte": pipe.transform(self.Xte_raw),
+            "ytr": y_train_val_t,
+            "yval": self.yval_raw,
+            "yte": self.yte_raw,
+        }
+        self._refit_transform_cache[key] = ctx
+        return ctx
+
     def evaluate(self, point):
         """Return metric dict for the given pipeline point."""
         key = _point_key(point)
@@ -142,6 +175,22 @@ class SearchEvaluator:
             metrics = evaluate_torch_model(ctx, **kwargs)
         else:
             raise ValueError(f"Unknown model: {name}")
+
+        refit_ctx = self.transform_train_val(point)
+        if refit_ctx is not None:
+            if name in SKLEARN_MODELS:
+                refit_metrics = evaluate_sklearn_model(refit_ctx, **kwargs)
+            elif name in TORCH_MODELS:
+                refit_metrics = evaluate_torch_model(refit_ctx, **kwargs)
+            else:
+                raise ValueError(f"Unknown model: {name}")
+            metrics["test_acc_train_val_refit"] = float(refit_metrics["test_acc"])
+            metrics["test_score_train_val_refit"] = float(refit_metrics["test_score"])
+            metrics["test_acc_train_only"] = float(metrics["test_acc"])
+            metrics["test_score_train_only"] = float(metrics["test_score"])
+            metrics["test_acc"] = metrics["test_acc_train_val_refit"]
+            metrics["test_score"] = metrics["test_score_train_val_refit"]
+            metrics["test_refit_on_train_val"] = True
 
         metrics["valid"] = True
         self._metric_cache[key] = metrics

@@ -1,0 +1,11 @@
+stage,score,metric_name,val_score,test_score,val_acc,test_acc,point
+init,0.785226,accuracy,0.785226,0.800210,0.785226,0.800210,"[('kbins', {'n_bins': 24, 'strategy': 'uniform'}), ('scaler', 'standard')]"
+init,0.823081,accuracy,0.823081,0.836751,0.823081,0.836751,"[('kbins', {'n_bins': 13, 'strategy': 'quantile'}), ('scaler', 'robust')]"
+init,0.822555,accuracy,0.822555,0.835174,0.822555,0.835174,"[('kbins', {'n_bins': 14, 'strategy': 'quantile'}), ('scaler', 'robust')]"
+init,0.767876,accuracy,0.767876,0.774448,0.767876,0.774448,"[('kbins', {'n_bins': 4, 'strategy': 'uniform'}), ('scaler', 'robust')]"
+bo,0.779443,accuracy,0.779443,0.792850,0.779443,0.792850,"[('kbins', {'n_bins': 9, 'strategy': 'uniform'}), ('scaler', 'robust')]"
+bo,0.823870,accuracy,0.823870,0.833070,0.823870,0.833070,"[('kbins', {'n_bins': 12, 'strategy': 'quantile'}), ('scaler', 'robust')]"
+bo,0.783123,accuracy,0.783123,0.798370,0.783123,0.798370,"[('kbins', {'n_bins': 11, 'strategy': 'uniform'}), ('scaler', 'robust')]"
+bo,0.781546,accuracy,0.781546,0.792587,0.781546,0.792587,"[('kbins', {'n_bins': 12, 'strategy': 'uniform'}), ('scaler', 'standard')]"
+bo,0.827024,accuracy,0.827024,0.839642,0.827024,0.839642,"[('kbins', {'n_bins': 19, 'strategy': 'quantile'}), ('scaler', 'robust')]"
+bo,0.786278,accuracy,0.786278,0.796530,0.786278,0.796530,"[('kbins', {'n_bins': 19, 'strategy': 'uniform'}), ('scaler', 'robust')]"

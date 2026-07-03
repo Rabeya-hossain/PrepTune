@@ -1,0 +1,38 @@
+[BO] Starting metric: accuracy
+Split shapes -> train: (1560, 500), validation: (520, 500), test: (520, 500)
+Class counts -> train: {0: 780, 1: 780}, validation: {0: 260, 1: 260}, test: {0: 260, 1: 260}
+Final shapes -> train: {'num': (1560, 500), 'cat': (1560, 0)}, validation: {'num': (520, 500), 'cat': (520, 0)}, test: {'num': (520, 500), 'cat': (520, 0)}
+[BO] metric=accuracy | run 1/10 seed=191664963
+Running BO search on dataset: /uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/data/madelon/madelon_missing_savage_nn_budget_0p15.csv
+[BO] metric=accuracy | run 1 runtime after data load: 26.78 seconds
+[BO] metric=accuracy | run 2/10 seed=1662057957
+Running BO search on dataset: /uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/data/madelon/madelon_missing_savage_nn_budget_0p15.csv
+[BO] metric=accuracy | run 2 runtime after data load: 18.78 seconds
+[BO] metric=accuracy | run 3/10 seed=1405681631
+Running BO search on dataset: /uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/data/madelon/madelon_missing_savage_nn_budget_0p15.csv
+[BO] metric=accuracy | run 3 runtime after data load: 24.53 seconds
+[BO] metric=accuracy | run 4/10 seed=942484272
+Running BO search on dataset: /uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/data/madelon/madelon_missing_savage_nn_budget_0p15.csv
+[BO] metric=accuracy | run 4 runtime after data load: 23.68 seconds
+[BO] metric=accuracy | run 5/10 seed=929893137
+Running BO search on dataset: /uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/data/madelon/madelon_missing_savage_nn_budget_0p15.csv
+[BO] metric=accuracy | run 5 runtime after data load: 27.11 seconds
+[BO] metric=accuracy | run 6/10 seed=1843824992
+Running BO search on dataset: /uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/data/madelon/madelon_missing_savage_nn_budget_0p15.csv
+[BO] metric=accuracy | run 6 runtime after data load: 16.39 seconds
+[BO] metric=accuracy | run 7/10 seed=184566854
+Running BO search on dataset: /uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/data/madelon/madelon_missing_savage_nn_budget_0p15.csv
+[BO] metric=accuracy | run 7 runtime after data load: 23.13 seconds
+[BO] metric=accuracy | run 8/10 seed=1497586438
+Running BO search on dataset: /uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/data/madelon/madelon_missing_savage_nn_budget_0p15.csv
+[BO] metric=accuracy | run 8 runtime after data load: 25.43 seconds
+[BO] metric=accuracy | run 9/10 seed=432652533
+Running BO search on dataset: /uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/data/madelon/madelon_missing_savage_nn_budget_0p15.csv
+[BO] metric=accuracy | run 9 runtime after data load: 25.10 seconds
+[BO] metric=accuracy | run 10/10 seed=202244314
+Running BO search on dataset: /uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/data/madelon/madelon_missing_savage_nn_budget_0p15.csv
+[BO] metric=accuracy | run 10 runtime after data load: 24.81 seconds
+[BO] metric=accuracy | avg over 10 runs | best val accuracy: 0.6438 | best test accuracy: 0.6046 | avg runtime after data load: 23.57s
+[BO] Saved combined dataset report: results/savagesweep_madelon_nn_0p15_bo_summary.txt
+Saved summary CSV: plots/bo_summary.csv
+Total experiment runtime: 235.99 seconds

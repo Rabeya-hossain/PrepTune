@@ -1,0 +1,7 @@
+stage,score,metric_name,val_score,test_score,val_acc,test_acc,point
+init,0.889000,accuracy,0.889000,0.900000,0.889000,0.900000,"[('feature_selection', 6), ('scaler', 'quantile'), ('poly_append', {'degree': 3, 'top_k': 10, 'interaction_only': False})]"
+init,0.873000,accuracy,0.873000,0.872000,0.873000,0.872000,"[('feature_selection', 4), ('scaler', 'maxabs'), ('poly_append', {'degree': 2, 'top_k': 15, 'interaction_only': False})]"
+init,0.888000,accuracy,0.888000,0.902000,0.888000,0.902000,"[('feature_selection', 5), ('scaler', 'quantile'), ('poly_append', {'degree': 3, 'top_k': 10, 'interaction_only': False})]"
+vanilla_bo,0.858000,accuracy,0.858000,0.875000,0.858000,0.875000,"[('feature_selection', 21), ('scaler', 'quantile'), ('poly_append', {'degree': 1, 'top_k': 10, 'interaction_only': True})]"
+vanilla_bo,0.904000,accuracy,0.904000,0.904000,0.904000,0.904000,"[('feature_selection', 21), ('scaler', 'maxabs'), ('poly_append', {'degree': 3, 'top_k': 10, 'interaction_only': False})]"
+vanilla_bo,0.901000,accuracy,0.901000,0.906000,0.901000,0.906000,"[('feature_selection', 21), ('scaler', 'maxabs'), ('poly_append', {'degree': 3, 'top_k': 15, 'interaction_only': True})]"

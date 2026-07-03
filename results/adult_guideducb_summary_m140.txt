@@ -1,0 +1,29 @@
+Dataset: /uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/data/adult/data.csv
+Name: adult
+Method: guided_ucb
+Materialization budget: 140
+Metrics: accuracy
+
+
+========================================================================================
+Metric 1: accuracy
+========================================================================================
+Runtime seconds: 18.779011
+Evaluations: 5
+Best validation score (accuracy): 0.843894
+Best test score (accuracy): 0.842973
+Best validation accuracy: 0.843894
+Best test accuracy: 0.842973
+Best point: [('imputation', 'mean'), ('scaler', 'robust'), ('feature_selection', 14)]
+RF hit-rate: 0/0 (0.000000)
+
+Evaluated Points History
+rank,stage,score,metric_name,val_score,test_score,val_acc,test_acc,point
+1,init,0.840106,accuracy,0.840106,0.843280,0.840106,0.843280,[('imputation', 'mean'), ('scaler', 'robust'), ('feature_selection', 8)]
+2,init,0.843894,accuracy,0.843894,0.842973,0.843894,0.842973,[('imputation', 'mean'), ('scaler', 'robust'), ('feature_selection', 14)]
+3,init,0.760774,accuracy,0.760774,0.760672,0.760774,0.760672,[('imputation', 'mean'), ('scaler', 'standard'), ('feature_selection', 2)]
+4,init,0.820862,accuracy,0.820862,0.822807,0.820862,0.822807,[('imputation', 'mean'), ('scaler', 'robust'), ('feature_selection', 6)]
+5,init,0.760774,accuracy,0.760774,0.760672,0.760774,0.760672,[('imputation', 'mean'), ('scaler', 'robust'), ('feature_selection', 2)]
+
+Guided RF Suggestion Log
+round_path,round_depth,method,rank,assigned_cluster,assigned_distance,is_good_hit,score,was_new_evaluation,point

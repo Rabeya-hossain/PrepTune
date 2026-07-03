@@ -1,0 +1,11 @@
+stage,score,metric_name,val_score,test_score,val_acc,test_acc,point
+init,0.930524,accuracy,0.930524,0.936636,0.930524,0.936636,"[('imputation', 'mean'), ('scaler', 'nqt'), ('polynomialfeatures', 1)]"
+init,0.852686,accuracy,0.852686,0.865230,0.852686,0.865230,"[('imputation', 'median'), ('scaler', 'minmax'), ('polynomialfeatures', 2)]"
+init,0.842715,accuracy,0.842715,0.851078,0.842715,0.851078,"[('imputation', 'median'), ('scaler', 'robust'), ('polynomialfeatures', 1)]"
+init,0.854294,accuracy,0.854294,0.870698,0.854294,0.870698,"[('imputation', 'median'), ('scaler', 'robust'), ('polynomialfeatures', 2)]"
+bo,0.915729,accuracy,0.915729,0.921840,0.915729,0.921840,"[('imputation', 'mean'), ('scaler', 'quantile'), ('polynomialfeatures', 1)]"
+bo,0.931489,accuracy,0.931489,0.937601,0.931489,0.937601,"[('imputation', 'mean'), ('scaler', 'nqt'), ('polynomialfeatures', 2)]"
+bo,0.921840,accuracy,0.921840,0.927308,0.921840,0.927308,"[('imputation', 'mean'), ('scaler', 'power'), ('polynomialfeatures', 2)]"
+bo,0.909296,accuracy,0.909296,0.920232,0.909296,0.920232,"[('imputation', 'mean'), ('scaler', 'power'), ('polynomialfeatures', 1)]"
+bo,0.931489,accuracy,0.931489,0.937601,0.931489,0.937601,"[('imputation', 'median'), ('scaler', 'nqt'), ('polynomialfeatures', 2)]"
+bo,0.930524,accuracy,0.930524,0.936636,0.930524,0.936636,"[('imputation', 'median'), ('scaler', 'nqt'), ('polynomialfeatures', 1)]"

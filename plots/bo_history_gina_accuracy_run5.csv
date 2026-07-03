@@ -1,0 +1,11 @@
+stage,score,metric_name,val_score,test_score,val_acc,test_acc,point
+init,0.857349,accuracy,0.857349,0.868876,0.857349,0.868876,"[('scaler', 'power'), ('feature_selection', 250), ('pca', 0.9)]"
+init,0.867435,accuracy,0.867435,0.858790,0.867435,0.858790,"[('scaler', 'standard'), ('feature_selection', 150), ('pca', 0.9)]"
+init,0.791066,accuracy,0.791066,0.759366,0.791066,0.759366,"[('scaler', 'robust'), ('feature_selection', 750), ('pca', 0.95)]"
+init,0.788184,accuracy,0.788184,0.729107,0.788184,0.729107,"[('scaler', 'robust'), ('feature_selection', 850), ('pca', 0.99)]"
+bo,0.831412,accuracy,0.831412,0.858790,0.831412,0.858790,"[('scaler', 'standard'), ('feature_selection', 50), ('pca', 0.9)]"
+bo,0.731988,accuracy,0.731988,0.763689,0.731988,0.763689,"[('scaler', 'robust'), ('feature_selection', 150), ('pca', 0.9)]"
+bo,0.865994,accuracy,0.865994,0.868876,0.865994,0.868876,"[('scaler', 'standard'), ('feature_selection', 250), ('pca', 0.9)]"
+bo,0.864553,accuracy,0.864553,0.880403,0.864553,0.880403,"[('scaler', 'standard'), ('feature_selection', 350), ('pca', 0.9)]"
+bo,0.857349,accuracy,0.857349,0.881844,0.857349,0.881844,"[('scaler', 'standard'), ('feature_selection', 250), ('pca', 0.95)]"
+bo,0.868876,accuracy,0.868876,0.864553,0.868876,0.864553,"[('scaler', 'standard'), ('feature_selection', 850), ('pca', 0.9)]"

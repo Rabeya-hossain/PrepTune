@@ -1,0 +1,42 @@
+Dataset: /uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/data/cardio/data.csv
+Name: cardio
+Method: guided_ucb
+Materialization budget: 140
+Metrics: accuracy
+
+
+========================================================================================
+Metric 1: accuracy
+========================================================================================
+Runtime seconds: 13.547492
+Evaluations: 6
+Best validation score (accuracy): 1.000000
+Best test score (accuracy): 1.000000
+Best validation accuracy: 1.000000
+Best test accuracy: 1.000000
+Best point: [('scaler', 'standard'), ('polynomialfeatures', {'degree': 2}), ('feature_selection', 20)]
+RF hit-rate: 12/12 (1.000000)
+
+Evaluated Points History
+rank,stage,score,metric_name,val_score,test_score,val_acc,test_acc,point
+1,init,1.000000,accuracy,1.000000,1.000000,1.000000,1.000000,[('scaler', 'standard'), ('polynomialfeatures', {'degree': 2}), ('feature_selection', 20)]
+2,init,1.000000,accuracy,1.000000,1.000000,1.000000,1.000000,[('scaler', 'nqt'), ('polynomialfeatures', {'degree': 1}), ('feature_selection', 65)]
+3,init,1.000000,accuracy,1.000000,1.000000,1.000000,1.000000,[('scaler', 'nqt'), ('polynomialfeatures', {'degree': 2}), ('feature_selection', 25)]
+4,init,1.000000,accuracy,1.000000,1.000000,1.000000,1.000000,[('scaler', 'nqt'), ('polynomialfeatures', {'degree': 2}), ('feature_selection', 45)]
+5,refine,0.955294,accuracy,0.955294,0.946009,0.955294,0.946009,[('scaler', 'robust'), ('polynomialfeatures', {'degree': 2}), ('feature_selection', 30)]
+6,refine,0.825882,accuracy,0.825882,0.838028,0.825882,0.838028,[('scaler', 'robust'), ('polynomialfeatures', {'degree': 1}), ('feature_selection', 25)]
+
+Guided RF Suggestion Log
+round_path,round_depth,method,rank,assigned_cluster,assigned_distance,is_good_hit,score,was_new_evaluation,point
+root,0,rf,1,0,0.557751,1,nan,0,[('scaler', 'standard'), ('polynomialfeatures', {'degree': 1}), ('feature_selection', 55)]
+root,0,rf,2,0,0.557751,1,nan,0,[('scaler', 'standard'), ('polynomialfeatures', {'degree': 1}), ('feature_selection', 65)]
+root,0,rf,3,0,2.691159,1,nan,0,[('scaler', 'robust'), ('polynomialfeatures', {'degree': 1}), ('feature_selection', 65)]
+root,0,rf,4,0,0.433580,1,nan,0,[('scaler', 'standard'), ('polynomialfeatures', {'degree': 1}), ('feature_selection', 20)]
+root,0,rf,5,0,0.407892,1,nan,0,[('scaler', 'robust'), ('polynomialfeatures', {'degree': 1}), ('feature_selection', 15)]
+root,0,rf,6,0,0.353962,1,nan,0,[('scaler', 'standard'), ('polynomialfeatures', {'degree': 1}), ('feature_selection', 10)]
+root,0,rf,7,0,0.382906,1,nan,0,[('scaler', 'standard'), ('polynomialfeatures', {'degree': 1}), ('feature_selection', 5)]
+root,0,rf,8,0,0.407359,1,nan,0,[('scaler', 'robust'), ('polynomialfeatures', {'degree': 1}), ('feature_selection', 5)]
+root,0,rf,9,0,0.399970,1,nan,0,[('scaler', 'standard'), ('polynomialfeatures', {'degree': 1}), ('feature_selection', 15)]
+root,0,rf,10,0,2.883046,1,nan,0,[('scaler', 'nqt'), ('polynomialfeatures', {'degree': 1}), ('feature_selection', 55)]
+root,0,rf,11,0,0.517286,1,nan,0,[('scaler', 'standard'), ('polynomialfeatures', {'degree': 1}), ('feature_selection', 30)]
+root,0,rf,12,0,2.693184,1,nan,0,[('scaler', 'robust'), ('polynomialfeatures', {'degree': 1}), ('feature_selection', 25)]

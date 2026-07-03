@@ -1,0 +1,778 @@
+/uufs/chpc.utah.edu/common/home/rezig-group2/Rabeya/conda_envs/env1/lib/python3.11/site-packages/tpot/tpot_estimator/estimator.py:458: UserWarning: Both generations and max_time_mins are set. TPOT will terminate when the first condition is met.
+  warnings.warn("Both generations and max_time_mins are set. TPOT will terminate when the first condition is met.")
+
+[MetricRun] dataset=savagesweep_arrhytmia_lr_0p1 | metric=accuracy
+
+=== TPOT run 1 seed=191664963 ===
+Split shapes -> train: (270, 279), validation: (91, 279), test: (91, 279)
+Class counts -> train: {0: 147, 1: 123}, validation: {0: 49, 1: 42}, test: {0: 49, 1: 42}
+Final shapes -> train: (270, 279), validation: (91, 279), test: (91, 279)
+  0%|          | 0/3 [00:00<?, ?it/s]Generation:   0%|          | 0/3 [00:00<?, ?it/s]Generation:  33%|███▎      | 1/3 [00:00<00:00,  7.15it/s]Generation:  67%|██████▋   | 2/3 [00:00<00:00,  5.38it/s]Generation: 100%|██████████| 3/3 [00:00<00:00,  4.57it/s]Generation: 100%|██████████| 3/3 [00:00<00:00,  4.85it/s]
+2026-07-02 13:46:17,637 - distributed.scheduler - ERROR - Removing worker 'inproc://10.242.76.221/390992/4' caused the cluster to lose scattered data, which can't be recovered: {'ndarray-90246737b7e4ab83ab66ccec44df8061', 'ndarray-f464bd3a66ff5c69fa1695a5e8ab796d', 'ndarray-9615e18478a12940f4d85e7fbe2e58bf', 'ndarray-cb2e0f76154a9a3f8d783e3f3a500120'} (stimulus_id='handle-worker-cleanup-1783021577.6378245')
+/uufs/chpc.utah.edu/common/home/rezig-group2/Rabeya/conda_envs/env1/lib/python3.11/site-packages/tpot/tpot_estimator/estimator.py:458: UserWarning: Both generations and max_time_mins are set. TPOT will terminate when the first condition is met.
+  warnings.warn("Both generations and max_time_mins are set. TPOT will terminate when the first condition is met.")
+Generation:  1
+Best accuracy_score score: 0.7534722222222222
+Generation:  2
+Best accuracy_score score: 0.7604166666666667
+Generation:  3
+Best accuracy_score score: 0.7604166666666667
+Best pipeline: Pipeline(steps=[('imputationswitcher', ImputationSwitcher(param=9)),
+                ('selectkbest', SelectKBest(k=279)),
+                ('scalerswitcher', ScalerSwitcher(scaler='minmax')),
+                ('logisticregression', LogisticRegression())])
+accuracy for this run: 0.8021978021978022
+
+Evaluated individuals: 6
+Columns: ['accuracy_score', 'Parents', 'Variation_Function', 'Individual', 'Generation', 'Submitted Timestamp', 'Completed Timestamp', 'Eval Error', 'Pareto_Front', 'Instance', 'validation_accuracy_score', 'validation_start_times', 'validation_end_times', 'validation_eval_errors', 'Validation_Pareto_Front']
+
+[0] index=3 accuracy_score=0.760417
+Pipeline(steps=[('imputationswitcher', ImputationSwitcher(param=9)),
+                ('selectkbest', SelectKBest(k=279)),
+                ('scalerswitcher', ScalerSwitcher(scaler='minmax')),
+                ('logisticregression', LogisticRegression())])
+
+[1] index=0 accuracy_score=0.753472
+Pipeline(steps=[('imputationswitcher', ImputationSwitcher(param=5)),
+                ('selectkbest', SelectKBest(k=279)),
+                ('scalerswitcher', ScalerSwitcher(scaler='minmax')),
+                ('logisticregression', LogisticRegression())])
+
+[2] index=1 accuracy_score=0.746528
+Pipeline(steps=[('imputationswitcher', ImputationSwitcher(param=5)),
+                ('selectkbest', SelectKBest(k=119)),
+                ('scalerswitcher', ScalerSwitcher(scaler='maxabs')),
+                ('logisticregression', LogisticRegression())])
+
+[3] index=2 accuracy_score=0.746528
+Pipeline(steps=[('imputationswitcher', ImputationSwitcher(param=5)),
+                ('selectkbest', SelectKBest(k=179)),
+                ('scalerswitcher', ScalerSwitcher(scaler='minmax')),
+                ('logisticregression', LogisticRegression())])
+
+[4] index=4 accuracy_score=0.694444
+Pipeline(steps=[('imputationswitcher', ImputationSwitcher(param=9)),
+                ('selectkbest', SelectKBest(k=279)),
+                ('scalerswitcher', ScalerSwitcher(scaler='standard')),
+                ('logisticregression', LogisticRegression())])
+
+[5] index=5 accuracy_score=0.670139
+Pipeline(steps=[('imputationswitcher', ImputationSwitcher(param=9)),
+                ('selectkbest', SelectKBest(k=279)),
+                ('scalerswitcher', ScalerSwitcher(scaler='robust')),
+                ('logisticregression', LogisticRegression())])
+
+Recomputed score check (same pipeline, different evaluation protocols):
+Columns: idx | TPOT_score | inner_split_score | cv_mean_score | heldout_test_score
+3 | 0.760417 | 0.739726 | 0.728591 | 0.802198
+0 | 0.753472 | 0.739726 | 0.736878 | 0.802198
+1 | 0.746528 | 0.753425 | 0.734101 | 0.780220
+2 | 0.746528 | 0.753425 | 0.739641 | 0.824176
+4 | 0.694444 | 0.698630 | 0.689810 | 0.714286
+5 | 0.670139 | 0.684932 | 0.700859 | 0.758242
+TPOT runtime after data load: 1.26 seconds
+
+=== TPOT run 2 seed=1662057957 ===
+Split shapes -> train: (270, 279), validation: (91, 279), test: (91, 279)
+Class counts -> train: {0: 147, 1: 123}, validation: {0: 49, 1: 42}, test: {0: 49, 1: 42}
+Final shapes -> train: (270, 279), validation: (91, 279), test: (91, 279)
+  0%|          | 0/3 [00:00<?, ?it/s]Generation:   0%|          | 0/3 [00:00<?, ?it/s]Generation:  67%|██████▋   | 2/3 [00:00<00:00,  9.30it/s]Generation: 100%|██████████| 3/3 [00:00<00:00,  5.07it/s]Generation: 100%|██████████| 3/3 [00:00<00:00,  5.55it/s]
+2026-07-02 13:46:19,469 - distributed.scheduler - ERROR - Removing worker 'inproc://10.242.76.221/390992/12' caused the cluster to lose scattered data, which can't be recovered: {'ndarray-6cfa272b9b22c240ab56be8dd8598ed3', 'ndarray-ab9f174a2736b3944aa9cb6e033c8359', 'ndarray-1b745fe07c1688bbfd958ed292cdbde1', 'ndarray-391ba1e2e75ec0d1bb21f0b069ad471c'} (stimulus_id='handle-worker-cleanup-1783021579.4691253')
+/uufs/chpc.utah.edu/common/home/rezig-group2/Rabeya/conda_envs/env1/lib/python3.11/site-packages/tpot/tpot_estimator/estimator.py:458: UserWarning: Both generations and max_time_mins are set. TPOT will terminate when the first condition is met.
+  warnings.warn("Both generations and max_time_mins are set. TPOT will terminate when the first condition is met.")
+Generation:  1
+Best accuracy_score score: 0.7291666666666667
+Generation:  2
+Best accuracy_score score: 0.7326388888888888
+Generation:  3
+Best accuracy_score score: 0.7395833333333333
+Best pipeline: Pipeline(steps=[('imputationswitcher', ImputationSwitcher(param=9)),
+                ('selectkbest', SelectKBest(k=239)),
+                ('scalerswitcher', ScalerSwitcher(scaler='maxabs')),
+                ('logisticregression', LogisticRegression())])
+accuracy for this run: 0.8241758241758241
+
+Evaluated individuals: 6
+Columns: ['accuracy_score', 'Parents', 'Variation_Function', 'Individual', 'Generation', 'Submitted Timestamp', 'Completed Timestamp', 'Eval Error', 'Pareto_Front', 'Instance', 'validation_accuracy_score', 'validation_start_times', 'validation_end_times', 'validation_eval_errors', 'Validation_Pareto_Front']
+
+[0] index=4 accuracy_score=0.739583
+Pipeline(steps=[('imputationswitcher', ImputationSwitcher(param=9)),
+                ('selectkbest', SelectKBest(k=239)),
+                ('scalerswitcher', ScalerSwitcher(scaler='maxabs')),
+                ('logisticregression', LogisticRegression())])
+
+[1] index=2 accuracy_score=0.732639
+Pipeline(steps=[('imputationswitcher', ImputationSwitcher(param=9)),
+                ('selectkbest', SelectKBest(k=239)),
+                ('scalerswitcher', ScalerSwitcher(scaler='minmax')),
+                ('logisticregression', LogisticRegression())])
+
+[2] index=1 accuracy_score=0.729167
+Pipeline(steps=[('imputationswitcher', ImputationSwitcher(param='median')),
+                ('selectkbest', SelectKBest(k=119)),
+                ('scalerswitcher', ScalerSwitcher(scaler='minmax')),
+                ('logisticregression', LogisticRegression())])
+
+[3] index=0 accuracy_score=0.729167
+Pipeline(steps=[('imputationswitcher', ImputationSwitcher()),
+                ('selectkbest', SelectKBest(k=239)),
+                ('scalerswitcher', ScalerSwitcher(scaler='minmax')),
+                ('logisticregression', LogisticRegression())])
+
+[4] index=3 accuracy_score=0.729167
+Pipeline(steps=[('imputationswitcher', ImputationSwitcher()),
+                ('selectkbest', SelectKBest(k=119)),
+                ('scalerswitcher', ScalerSwitcher(scaler='minmax')),
+                ('logisticregression', LogisticRegression())])
+
+[5] index=5 accuracy_score=0.715278
+Pipeline(steps=[('imputationswitcher', ImputationSwitcher(param=9)),
+                ('selectkbest', SelectKBest(k=239)),
+                ('scalerswitcher', ScalerSwitcher(scaler='robust')),
+                ('logisticregression', LogisticRegression())])
+
+Recomputed score check (same pipeline, different evaluation protocols):
+Columns: idx | TPOT_score | inner_split_score | cv_mean_score | heldout_test_score
+4 | 0.739583 | 0.739726 | 0.725706 | 0.824176
+2 | 0.732639 | 0.726027 | 0.736786 | 0.835165
+1 | 0.729167 | 0.726027 | 0.736832 | 0.802198
+0 | 0.729167 | 0.726027 | 0.734009 | 0.824176
+3 | 0.729167 | 0.726027 | 0.739595 | 0.791209
+5 | 0.715278 | 0.575342 | 0.667603 | 0.758242
+TPOT runtime after data load: 0.83 seconds
+
+=== TPOT run 3 seed=1405681631 ===
+Split shapes -> train: (270, 279), validation: (91, 279), test: (91, 279)
+Class counts -> train: {0: 147, 1: 123}, validation: {0: 49, 1: 42}, test: {0: 49, 1: 42}
+Final shapes -> train: (270, 279), validation: (91, 279), test: (91, 279)
+  0%|          | 0/3 [00:00<?, ?it/s]Generation:   0%|          | 0/3 [00:00<?, ?it/s]Generation:  33%|███▎      | 1/3 [00:00<00:00,  6.68it/s]Generation:  67%|██████▋   | 2/3 [00:00<00:00,  5.95it/s]Generation: 100%|██████████| 3/3 [00:00<00:00,  6.09it/s]Generation: 100%|██████████| 3/3 [00:00<00:00,  6.09it/s]
+2026-07-02 13:46:20,943 - distributed.scheduler - ERROR - Removing worker 'inproc://10.242.76.221/390992/20' caused the cluster to lose scattered data, which can't be recovered: {'ndarray-b887b17abb460658b53392e2d90e46ea', 'ndarray-34da2505617519fb4bb7e818a791a18a', 'ndarray-d1504018641906cf9eafc97722042a96', 'ndarray-a21827e320c816a96616009d33979e4a'} (stimulus_id='handle-worker-cleanup-1783021580.9437659')
+/uufs/chpc.utah.edu/common/home/rezig-group2/Rabeya/conda_envs/env1/lib/python3.11/site-packages/tpot/tpot_estimator/estimator.py:458: UserWarning: Both generations and max_time_mins are set. TPOT will terminate when the first condition is met.
+  warnings.warn("Both generations and max_time_mins are set. TPOT will terminate when the first condition is met.")
+Generation:  1
+Best accuracy_score score: 0.75
+Generation:  2
+Best accuracy_score score: 0.75
+Generation:  3
+Best accuracy_score score: 0.75
+Best pipeline: Pipeline(steps=[('imputationswitcher', ImputationSwitcher(param=9)),
+                ('selectkbest', SelectKBest(k=139)),
+                ('scalerswitcher', ScalerSwitcher(scaler='minmax')),
+                ('logisticregression', LogisticRegression())])
+accuracy for this run: 0.8021978021978022
+
+Evaluated individuals: 6
+Columns: ['accuracy_score', 'Parents', 'Variation_Function', 'Individual', 'Generation', 'Submitted Timestamp', 'Completed Timestamp', 'Eval Error', 'Pareto_Front', 'Instance', 'validation_accuracy_score', 'validation_start_times', 'validation_end_times', 'validation_eval_errors', 'Validation_Pareto_Front']
+
+[0] index=1 accuracy_score=0.750000
+Pipeline(steps=[('imputationswitcher', ImputationSwitcher(param=9)),
+                ('selectkbest', SelectKBest(k=139)),
+                ('scalerswitcher', ScalerSwitcher(scaler='minmax')),
+                ('logisticregression', LogisticRegression())])
+
+[1] index=3 accuracy_score=0.750000
+Pipeline(steps=[('imputationswitcher', ImputationSwitcher(param=5)),
+                ('selectkbest', SelectKBest(k=139)),
+                ('scalerswitcher', ScalerSwitcher(scaler='minmax')),
+                ('logisticregression', LogisticRegression())])
+
+[2] index=0 accuracy_score=0.690972
+Pipeline(steps=[('imputationswitcher', ImputationSwitcher(param=9)),
+                ('selectkbest', SelectKBest(k=279)),
+                ('scalerswitcher', ScalerSwitcher(scaler='standard')),
+                ('logisticregression', LogisticRegression())])
+
+[3] index=2 accuracy_score=0.663194
+Pipeline(steps=[('imputationswitcher', ImputationSwitcher(param=9)),
+                ('selectkbest', SelectKBest(k=279)),
+                ('scalerswitcher', ScalerSwitcher(scaler='robust')),
+                ('logisticregression', LogisticRegression())])
+
+[4] index=5 accuracy_score=0.663194
+Pipeline(steps=[('imputationswitcher', ImputationSwitcher(param=9)),
+                ('selectkbest', SelectKBest(k=139)),
+                ('scalerswitcher', ScalerSwitcher(scaler='standard')),
+                ('logisticregression', LogisticRegression())])
+
+[5] index=4 accuracy_score=0.652778
+Pipeline(steps=[('imputationswitcher', ImputationSwitcher(param=5)),
+                ('selectkbest', SelectKBest(k=139)),
+                ('scalerswitcher', ScalerSwitcher(scaler='robust')),
+                ('logisticregression', LogisticRegression())])
+
+Recomputed score check (same pipeline, different evaluation protocols):
+Columns: idx | TPOT_score | inner_split_score | cv_mean_score | heldout_test_score
+1 | 0.750000 | 0.739726 | 0.750614 | 0.802198
+3 | 0.750000 | 0.726027 | 0.747867 | 0.802198
+0 | 0.690972 | 0.684932 | 0.700752 | 0.714286
+2 | 0.663194 | 0.726027 | 0.698005 | 0.758242
+5 | 0.663194 | 0.657534 | 0.700859 | 0.758242
+4 | 0.652778 | 0.712329 | 0.731292 | 0.791209
+TPOT runtime after data load: 0.73 seconds
+
+=== TPOT run 4 seed=942484272 ===
+Split shapes -> train: (270, 279), validation: (91, 279), test: (91, 279)
+Class counts -> train: {0: 147, 1: 123}, validation: {0: 49, 1: 42}, test: {0: 49, 1: 42}
+Final shapes -> train: (270, 279), validation: (91, 279), test: (91, 279)
+  0%|          | 0/3 [00:00<?, ?it/s]Generation:   0%|          | 0/3 [00:00<?, ?it/s]Generation:  33%|███▎      | 1/3 [00:00<00:00,  3.80it/s]Generation:  67%|██████▋   | 2/3 [00:00<00:00,  4.83it/s]Generation: 100%|██████████| 3/3 [00:00<00:00,  5.39it/s]Generation: 100%|██████████| 3/3 [00:00<00:00,  5.06it/s]
+2026-07-02 13:46:22,862 - distributed.scheduler - ERROR - Removing worker 'inproc://10.242.76.221/390992/28' caused the cluster to lose scattered data, which can't be recovered: {'ndarray-cd5ca3e89a2b972d56d66aaaf3c41201', 'ndarray-8cee8f40da6a30e87367f237002265c7', 'ndarray-75a9571abda9c6b749407b68d9ad2ab7', 'ndarray-5eacfe40c0f81deb1b411b06b16a289d'} (stimulus_id='handle-worker-cleanup-1783021582.862463')
+/uufs/chpc.utah.edu/common/home/rezig-group2/Rabeya/conda_envs/env1/lib/python3.11/site-packages/tpot/tpot_estimator/estimator.py:458: UserWarning: Both generations and max_time_mins are set. TPOT will terminate when the first condition is met.
+  warnings.warn("Both generations and max_time_mins are set. TPOT will terminate when the first condition is met.")
+Generation:  1
+Best accuracy_score score: 0.7152777777777778
+Generation:  2
+Best accuracy_score score: 0.7152777777777778
+Generation:  3
+Best accuracy_score score: 0.7152777777777778
+Best pipeline: Pipeline(steps=[('imputationswitcher', ImputationSwitcher(param=5)),
+                ('selectkbest', SelectKBest(k=159)),
+                ('scalerswitcher', ScalerSwitcher(scaler='minmax')),
+                ('logisticregression', LogisticRegression())])
+accuracy for this run: 0.8131868131868132
+
+Evaluated individuals: 6
+Columns: ['accuracy_score', 'Parents', 'Variation_Function', 'Individual', 'Generation', 'Submitted Timestamp', 'Completed Timestamp', 'Eval Error', 'Pareto_Front', 'Instance', 'validation_accuracy_score', 'validation_start_times', 'validation_end_times', 'validation_eval_errors', 'Validation_Pareto_Front']
+
+[0] index=1 accuracy_score=0.715278
+Pipeline(steps=[('imputationswitcher', ImputationSwitcher(param=5)),
+                ('selectkbest', SelectKBest(k=159)),
+                ('scalerswitcher', ScalerSwitcher(scaler='minmax')),
+                ('logisticregression', LogisticRegression())])
+
+[1] index=3 accuracy_score=0.711806
+Pipeline(steps=[('imputationswitcher', ImputationSwitcher(param=5)),
+                ('selectkbest', SelectKBest(k=159)),
+                ('scalerswitcher', ScalerSwitcher(scaler='maxabs')),
+                ('logisticregression', LogisticRegression())])
+
+[2] index=4 accuracy_score=0.701389
+Pipeline(steps=[('imputationswitcher', ImputationSwitcher(param=5)),
+                ('selectkbest', SelectKBest(k=139)),
+                ('scalerswitcher', ScalerSwitcher(scaler='maxabs')),
+                ('logisticregression', LogisticRegression())])
+
+[3] index=5 accuracy_score=0.690972
+Pipeline(steps=[('imputationswitcher', ImputationSwitcher()),
+                ('selectkbest', SelectKBest(k=159)),
+                ('scalerswitcher', ScalerSwitcher(scaler='robust')),
+                ('logisticregression', LogisticRegression())])
+
+[4] index=2 accuracy_score=0.687500
+Pipeline(steps=[('imputationswitcher', ImputationSwitcher(param=5)),
+                ('selectkbest', SelectKBest(k=159)),
+                ('scalerswitcher', ScalerSwitcher(scaler='robust')),
+                ('logisticregression', LogisticRegression())])
+
+[5] index=0 accuracy_score=0.677083
+Pipeline(steps=[('imputationswitcher', ImputationSwitcher(param='mode')),
+                ('selectkbest', SelectKBest(k=159)),
+                ('scalerswitcher', ScalerSwitcher(scaler='robust')),
+                ('logisticregression', LogisticRegression())])
+
+Recomputed score check (same pipeline, different evaluation protocols):
+Columns: idx | TPOT_score | inner_split_score | cv_mean_score | heldout_test_score
+1 | 0.715278 | 0.821918 | 0.739564 | 0.813187
+3 | 0.711806 | 0.780822 | 0.720150 | 0.835165
+4 | 0.701389 | 0.808219 | 0.717388 | 0.824176
+5 | 0.690972 | 0.739726 | 0.703530 | 0.758242
+2 | 0.687500 | 0.712329 | 0.709101 | 0.791209
+0 | 0.677083 | 0.780822 | 0.717419 | 0.681319
+TPOT runtime after data load: 0.88 seconds
+
+=== TPOT run 5 seed=929893137 ===
+Split shapes -> train: (270, 279), validation: (91, 279), test: (91, 279)
+Class counts -> train: {0: 147, 1: 123}, validation: {0: 49, 1: 42}, test: {0: 49, 1: 42}
+Final shapes -> train: (270, 279), validation: (91, 279), test: (91, 279)
+  0%|          | 0/3 [00:00<?, ?it/s]Generation:   0%|          | 0/3 [00:00<?, ?it/s]Generation:  33%|███▎      | 1/3 [00:00<00:00,  6.58it/s]Generation:  67%|██████▋   | 2/3 [00:00<00:00,  5.31it/s]Generation: 100%|██████████| 3/3 [00:00<00:00,  6.37it/s]Generation: 100%|██████████| 3/3 [00:00<00:00,  6.16it/s]
+2026-07-02 13:46:24,663 - distributed.scheduler - ERROR - Removing worker 'inproc://10.242.76.221/390992/36' caused the cluster to lose scattered data, which can't be recovered: {'ndarray-ad97dd879bb1d2e442b1440aa372ca17', 'ndarray-ca459511f89ee294c34124b653cdecf4', 'ndarray-a8ac808f7e58444cc873fe4f5db5ce39', 'ndarray-0c18734e089b26092a4276d9396e2139'} (stimulus_id='handle-worker-cleanup-1783021584.6633766')
+/uufs/chpc.utah.edu/common/home/rezig-group2/Rabeya/conda_envs/env1/lib/python3.11/site-packages/tpot/tpot_estimator/estimator.py:458: UserWarning: Both generations and max_time_mins are set. TPOT will terminate when the first condition is met.
+  warnings.warn("Both generations and max_time_mins are set. TPOT will terminate when the first condition is met.")
+Generation:  1
+Best accuracy_score score: 0.7708333333333333
+Generation:  2
+Best accuracy_score score: 0.7708333333333333
+Generation:  3
+Best accuracy_score score: 0.7708333333333333
+Best pipeline: Pipeline(steps=[('imputationswitcher', ImputationSwitcher(param=7)),
+                ('selectkbest', SelectKBest(k=59)),
+                ('scalerswitcher', ScalerSwitcher(scaler='minmax')),
+                ('logisticregression', LogisticRegression())])
+accuracy for this run: 0.8131868131868132
+
+Evaluated individuals: 6
+Columns: ['accuracy_score', 'Parents', 'Variation_Function', 'Individual', 'Generation', 'Submitted Timestamp', 'Completed Timestamp', 'Eval Error', 'Pareto_Front', 'Instance', 'validation_accuracy_score', 'validation_start_times', 'validation_end_times', 'validation_eval_errors', 'Validation_Pareto_Front']
+
+[0] index=0 accuracy_score=0.770833
+Pipeline(steps=[('imputationswitcher', ImputationSwitcher(param=7)),
+                ('selectkbest', SelectKBest(k=59)),
+                ('scalerswitcher', ScalerSwitcher(scaler='minmax')),
+                ('logisticregression', LogisticRegression())])
+
+[1] index=5 accuracy_score=0.770833
+Pipeline(steps=[('imputationswitcher', ImputationSwitcher(param='median')),
+                ('selectkbest', SelectKBest(k=59)),
+                ('scalerswitcher', ScalerSwitcher(scaler='minmax')),
+                ('logisticregression', LogisticRegression())])
+
+[2] index=3 accuracy_score=0.767361
+Pipeline(steps=[('imputationswitcher', ImputationSwitcher(param='mode')),
+                ('selectkbest', SelectKBest(k=59)),
+                ('scalerswitcher', ScalerSwitcher(scaler='minmax')),
+                ('logisticregression', LogisticRegression())])
+
+[3] index=2 accuracy_score=0.767361
+Pipeline(steps=[('imputationswitcher', ImputationSwitcher(param=7)),
+                ('selectkbest', SelectKBest(k=59)),
+                ('scalerswitcher', ScalerSwitcher(scaler='maxabs')),
+                ('logisticregression', LogisticRegression())])
+
+[4] index=4 accuracy_score=0.756944
+Pipeline(steps=[('imputationswitcher', ImputationSwitcher(param=7)),
+                ('selectkbest', SelectKBest(k=219)),
+                ('scalerswitcher', ScalerSwitcher(scaler='minmax')),
+                ('logisticregression', LogisticRegression())])
+
+[5] index=1 accuracy_score=0.690972
+Pipeline(steps=[('imputationswitcher', ImputationSwitcher(param=7)),
+                ('selectkbest', SelectKBest(k=239)),
+                ('scalerswitcher', ScalerSwitcher(scaler='robust')),
+                ('logisticregression', LogisticRegression())])
+
+Recomputed score check (same pipeline, different evaluation protocols):
+Columns: idx | TPOT_score | inner_split_score | cv_mean_score | heldout_test_score
+0 | 0.770833 | 0.780822 | 0.758932 | 0.813187
+5 | 0.770833 | 0.780822 | 0.758932 | 0.813187
+3 | 0.767361 | 0.794521 | 0.769997 | 0.725275
+2 | 0.767361 | 0.780822 | 0.753407 | 0.791209
+4 | 0.756944 | 0.780822 | 0.764503 | 0.835165
+1 | 0.690972 | 0.698630 | 0.714626 | 0.780220
+TPOT runtime after data load: 0.78 seconds
+
+=== TPOT run 6 seed=1843824992 ===
+Split shapes -> train: (270, 279), validation: (91, 279), test: (91, 279)
+Class counts -> train: {0: 147, 1: 123}, validation: {0: 49, 1: 42}, test: {0: 49, 1: 42}
+Final shapes -> train: (270, 279), validation: (91, 279), test: (91, 279)
+  0%|          | 0/3 [00:00<?, ?it/s]Generation:   0%|          | 0/3 [00:00<?, ?it/s]Generation:  33%|███▎      | 1/3 [00:00<00:00,  3.55it/s]Generation:  67%|██████▋   | 2/3 [00:00<00:00,  4.42it/s]Generation: 100%|██████████| 3/3 [00:00<00:00,  5.05it/s]Generation: 100%|██████████| 3/3 [00:00<00:00,  4.72it/s]
+2026-07-02 13:46:26,465 - distributed.scheduler - ERROR - Removing worker 'inproc://10.242.76.221/390992/44' caused the cluster to lose scattered data, which can't be recovered: {'ndarray-7011f2547f9d86156a2d032a9fb92c7f', 'ndarray-154aaafffe17b9e5a1215b186b0232e0', 'ndarray-bac14fb5292940e468f05d2324843e40', 'ndarray-48a1b53172635ec42e3b9390c0fa7dfd'} (stimulus_id='handle-worker-cleanup-1783021586.4650867')
+/uufs/chpc.utah.edu/common/home/rezig-group2/Rabeya/conda_envs/env1/lib/python3.11/site-packages/tpot/tpot_estimator/estimator.py:458: UserWarning: Both generations and max_time_mins are set. TPOT will terminate when the first condition is met.
+  warnings.warn("Both generations and max_time_mins are set. TPOT will terminate when the first condition is met.")
+Generation:  1
+Best accuracy_score score: 0.6979166666666666
+Generation:  2
+Best accuracy_score score: 0.6979166666666666
+Generation:  3
+Best accuracy_score score: 0.7395833333333333
+Best pipeline: Pipeline(steps=[('imputationswitcher', ImputationSwitcher(param='median')),
+                ('selectkbest', SelectKBest(k=259)),
+                ('scalerswitcher', ScalerSwitcher(scaler='minmax')),
+                ('logisticregression', LogisticRegression())])
+accuracy for this run: 0.8241758241758241
+
+Evaluated individuals: 6
+Columns: ['accuracy_score', 'Parents', 'Variation_Function', 'Individual', 'Generation', 'Submitted Timestamp', 'Completed Timestamp', 'Eval Error', 'Pareto_Front', 'Instance', 'validation_accuracy_score', 'validation_start_times', 'validation_end_times', 'validation_eval_errors', 'Validation_Pareto_Front']
+
+[0] index=5 accuracy_score=0.739583
+Pipeline(steps=[('imputationswitcher', ImputationSwitcher(param='median')),
+                ('selectkbest', SelectKBest(k=259)),
+                ('scalerswitcher', ScalerSwitcher(scaler='minmax')),
+                ('logisticregression', LogisticRegression())])
+
+[1] index=4 accuracy_score=0.697917
+Pipeline(steps=[('imputationswitcher', ImputationSwitcher(param=7)),
+                ('selectkbest', SelectKBest(k=259)),
+                ('scalerswitcher', ScalerSwitcher(scaler='robust')),
+                ('logisticregression', LogisticRegression())])
+
+[2] index=0 accuracy_score=0.697917
+Pipeline(steps=[('imputationswitcher', ImputationSwitcher(param='mode')),
+                ('selectkbest', SelectKBest(k=259)),
+                ('scalerswitcher', ScalerSwitcher(scaler='robust')),
+                ('logisticregression', LogisticRegression())])
+
+[3] index=2 accuracy_score=0.694444
+Pipeline(steps=[('imputationswitcher', ImputationSwitcher(param='median')),
+                ('selectkbest', SelectKBest(k=259)),
+                ('scalerswitcher', ScalerSwitcher(scaler='robust')),
+                ('logisticregression', LogisticRegression())])
+
+[4] index=1 accuracy_score=0.684028
+Pipeline(steps=[('imputationswitcher', ImputationSwitcher(param=5)),
+                ('selectkbest', SelectKBest(k=239)),
+                ('scalerswitcher', ScalerSwitcher(scaler='robust')),
+                ('logisticregression', LogisticRegression())])
+
+[5] index=3 accuracy_score=0.677083
+Pipeline(steps=[('imputationswitcher', ImputationSwitcher(param=9)),
+                ('selectkbest', SelectKBest(k=259)),
+                ('scalerswitcher', ScalerSwitcher(scaler='robust')),
+                ('logisticregression', LogisticRegression())])
+
+Recomputed score check (same pipeline, different evaluation protocols):
+Columns: idx | TPOT_score | inner_split_score | cv_mean_score | heldout_test_score
+5 | 0.739583 | 0.808219 | 0.761725 | 0.824176
+4 | 0.697917 | 0.753425 | 0.706369 | 0.780220
+0 | 0.697917 | 0.767123 | 0.731384 | 0.736264
+2 | 0.694444 | 0.739726 | 0.720227 | 0.769231
+1 | 0.684028 | 0.767123 | 0.711924 | 0.769231
+3 | 0.677083 | 0.753425 | 0.709147 | 0.758242
+TPOT runtime after data load: 0.84 seconds
+
+=== TPOT run 7 seed=184566854 ===
+Split shapes -> train: (270, 279), validation: (91, 279), test: (91, 279)
+Class counts -> train: {0: 147, 1: 123}, validation: {0: 49, 1: 42}, test: {0: 49, 1: 42}
+Final shapes -> train: (270, 279), validation: (91, 279), test: (91, 279)
+  0%|          | 0/3 [00:00<?, ?it/s]Generation:   0%|          | 0/3 [00:00<?, ?it/s]Generation:  33%|███▎      | 1/3 [00:00<00:00,  4.61it/s]Generation:  67%|██████▋   | 2/3 [00:00<00:00,  3.75it/s]Generation: 100%|██████████| 3/3 [00:00<00:00,  3.80it/s]Generation: 100%|██████████| 3/3 [00:00<00:00,  3.85it/s]
+2026-07-02 13:46:28,624 - distributed.scheduler - ERROR - Removing worker 'inproc://10.242.76.221/390992/52' caused the cluster to lose scattered data, which can't be recovered: {'ndarray-dafa1042c4634d451befbb8d85974509', 'ndarray-c86cdfaafd70b0667c06c0cac8cfdc68', 'ndarray-80d514a2809fccc7823508584f068f8c', 'ndarray-d6d316db436a7efa98a2fb85de7ffd02'} (stimulus_id='handle-worker-cleanup-1783021588.6245034')
+/uufs/chpc.utah.edu/common/home/rezig-group2/Rabeya/conda_envs/env1/lib/python3.11/site-packages/tpot/tpot_estimator/estimator.py:458: UserWarning: Both generations and max_time_mins are set. TPOT will terminate when the first condition is met.
+  warnings.warn("Both generations and max_time_mins are set. TPOT will terminate when the first condition is met.")
+Generation:  1
+Best accuracy_score score: 0.7256944444444444
+Generation:  2
+Best accuracy_score score: 0.7569444444444444
+Generation:  3
+Best accuracy_score score: 0.7569444444444444
+Best pipeline: Pipeline(steps=[('imputationswitcher', ImputationSwitcher(param='mode')),
+                ('selectkbest', SelectKBest(k=19)),
+                ('scalerswitcher', ScalerSwitcher(scaler='robust')),
+                ('logisticregression', LogisticRegression())])
+accuracy for this run: 0.7032967032967034
+
+Evaluated individuals: 6
+Columns: ['accuracy_score', 'Parents', 'Variation_Function', 'Individual', 'Generation', 'Submitted Timestamp', 'Completed Timestamp', 'Eval Error', 'Pareto_Front', 'Instance', 'validation_accuracy_score', 'validation_start_times', 'validation_end_times', 'validation_eval_errors', 'Validation_Pareto_Front']
+
+[0] index=3 accuracy_score=0.756944
+Pipeline(steps=[('imputationswitcher', ImputationSwitcher(param='mode')),
+                ('selectkbest', SelectKBest(k=19)),
+                ('scalerswitcher', ScalerSwitcher(scaler='robust')),
+                ('logisticregression', LogisticRegression())])
+
+[1] index=2 accuracy_score=0.746528
+Pipeline(steps=[('imputationswitcher', ImputationSwitcher(param='mode')),
+                ('selectkbest', SelectKBest(k=59)),
+                ('scalerswitcher', ScalerSwitcher(scaler='standard')),
+                ('logisticregression', LogisticRegression())])
+
+[2] index=1 accuracy_score=0.725694
+Pipeline(steps=[('imputationswitcher', ImputationSwitcher(param='mode')),
+                ('selectkbest', SelectKBest(k=139)),
+                ('scalerswitcher', ScalerSwitcher(scaler='robust')),
+                ('logisticregression', LogisticRegression())])
+
+[3] index=0 accuracy_score=0.722222
+Pipeline(steps=[('imputationswitcher', ImputationSwitcher(param=5)),
+                ('selectkbest', SelectKBest(k=59)),
+                ('scalerswitcher', ScalerSwitcher(scaler='standard')),
+                ('logisticregression', LogisticRegression())])
+
+[4] index=4 accuracy_score=0.715278
+Pipeline(steps=[('imputationswitcher', ImputationSwitcher(param='mode')),
+                ('selectkbest', SelectKBest(k=119)),
+                ('scalerswitcher', ScalerSwitcher(scaler='robust')),
+                ('logisticregression', LogisticRegression())])
+
+[5] index=5 accuracy_score=0.697917
+Pipeline(steps=[('imputationswitcher', ImputationSwitcher(param='mode')),
+                ('selectkbest', SelectKBest(k=219)),
+                ('scalerswitcher', ScalerSwitcher(scaler='standard')),
+                ('logisticregression', LogisticRegression())])
+
+Recomputed score check (same pipeline, different evaluation protocols):
+Columns: idx | TPOT_score | inner_split_score | cv_mean_score | heldout_test_score
+3 | 0.756944 | 0.767123 | 0.745104 | 0.703297
+2 | 0.746528 | 0.780822 | 0.731354 | 0.714286
+1 | 0.725694 | 0.684932 | 0.709131 | 0.714286
+0 | 0.722222 | 0.698630 | 0.758978 | 0.824176
+4 | 0.715278 | 0.739726 | 0.714687 | 0.725275
+5 | 0.697917 | 0.726027 | 0.692526 | 0.725275
+TPOT runtime after data load: 1.04 seconds
+
+=== TPOT run 8 seed=1497586438 ===
+Split shapes -> train: (270, 279), validation: (91, 279), test: (91, 279)
+Class counts -> train: {0: 147, 1: 123}, validation: {0: 49, 1: 42}, test: {0: 49, 1: 42}
+Final shapes -> train: (270, 279), validation: (91, 279), test: (91, 279)
+  0%|          | 0/3 [00:00<?, ?it/s]Generation:   0%|          | 0/3 [00:00<?, ?it/s]Generation:  33%|███▎      | 1/3 [00:00<00:00,  8.68it/s]Generation:  67%|██████▋   | 2/3 [00:00<00:00,  4.72it/s]Generation: 100%|██████████| 3/3 [00:00<00:00,  3.98it/s]Generation: 100%|██████████| 3/3 [00:00<00:00,  4.31it/s]
+2026-07-02 13:46:31,039 - distributed.scheduler - ERROR - Removing worker 'inproc://10.242.76.221/390992/61' caused the cluster to lose scattered data, which can't be recovered: {'ndarray-3ff576765fbec167460aa6d5283899ad', 'ndarray-9f7a4a3493cc07d6fcaeb999e0b37440', 'ndarray-204cba291c0cf5a684b6439fa02f886d', 'ndarray-da39c0767e0554df5cd818a8253b0ca1'} (stimulus_id='handle-worker-cleanup-1783021591.0390637')
+/uufs/chpc.utah.edu/common/home/rezig-group2/Rabeya/conda_envs/env1/lib/python3.11/site-packages/tpot/tpot_estimator/estimator.py:458: UserWarning: Both generations and max_time_mins are set. TPOT will terminate when the first condition is met.
+  warnings.warn("Both generations and max_time_mins are set. TPOT will terminate when the first condition is met.")
+Generation:  1
+Best accuracy_score score: 0.7361111111111112
+Generation:  2
+Best accuracy_score score: 0.7534722222222222
+Generation:  3
+Best accuracy_score score: 0.7534722222222222
+Best pipeline: Pipeline(steps=[('imputationswitcher', ImputationSwitcher(param=9)),
+                ('selectkbest', SelectKBest(k=119)),
+                ('scalerswitcher', ScalerSwitcher(scaler='minmax')),
+                ('logisticregression', LogisticRegression())])
+accuracy for this run: 0.7912087912087912
+
+Evaluated individuals: 6
+Columns: ['accuracy_score', 'Parents', 'Variation_Function', 'Individual', 'Generation', 'Submitted Timestamp', 'Completed Timestamp', 'Eval Error', 'Pareto_Front', 'Instance', 'validation_accuracy_score', 'validation_start_times', 'validation_end_times', 'validation_eval_errors', 'Validation_Pareto_Front']
+
+[0] index=5 accuracy_score=0.753472
+Pipeline(steps=[('imputationswitcher', ImputationSwitcher(param=9)),
+                ('selectkbest', SelectKBest(k=39)),
+                ('scalerswitcher', ScalerSwitcher(scaler='minmax')),
+                ('logisticregression', LogisticRegression())])
+
+[1] index=3 accuracy_score=0.753472
+Pipeline(steps=[('imputationswitcher', ImputationSwitcher(param=9)),
+                ('selectkbest', SelectKBest(k=119)),
+                ('scalerswitcher', ScalerSwitcher(scaler='minmax')),
+                ('logisticregression', LogisticRegression())])
+
+[2] index=4 accuracy_score=0.736111
+Pipeline(steps=[('imputationswitcher', ImputationSwitcher(param=9)),
+                ('selectkbest', SelectKBest(k=119)),
+                ('scalerswitcher', ScalerSwitcher(scaler='robust')),
+                ('logisticregression', LogisticRegression())])
+
+[3] index=1 accuracy_score=0.736111
+Pipeline(steps=[('imputationswitcher', ImputationSwitcher(param=9)),
+                ('selectkbest', SelectKBest(k=99)),
+                ('scalerswitcher', ScalerSwitcher(scaler='minmax')),
+                ('logisticregression', LogisticRegression())])
+
+[4] index=0 accuracy_score=0.715278
+Pipeline(steps=[('imputationswitcher', ImputationSwitcher(param=7)),
+                ('selectkbest', SelectKBest(k=119)),
+                ('scalerswitcher', ScalerSwitcher(scaler='standard')),
+                ('logisticregression', LogisticRegression())])
+
+[5] index=2 accuracy_score=0.711806
+Pipeline(steps=[('imputationswitcher', ImputationSwitcher(param=9)),
+                ('selectkbest', SelectKBest(k=99)),
+                ('scalerswitcher', ScalerSwitcher(scaler='standard')),
+                ('logisticregression', LogisticRegression())])
+
+Recomputed score check (same pipeline, different evaluation protocols):
+Columns: idx | TPOT_score | inner_split_score | cv_mean_score | heldout_test_score
+5 | 0.753472 | 0.726027 | 0.695166 | 0.813187
+3 | 0.753472 | 0.739726 | 0.722882 | 0.791209
+4 | 0.736111 | 0.753425 | 0.687001 | 0.802198
+1 | 0.736111 | 0.726027 | 0.720120 | 0.791209
+0 | 0.715278 | 0.739726 | 0.711878 | 0.758242
+2 | 0.711806 | 0.739726 | 0.700813 | 0.791209
+TPOT runtime after data load: 1.12 seconds
+
+=== TPOT run 9 seed=432652533 ===
+Split shapes -> train: (270, 279), validation: (91, 279), test: (91, 279)
+Class counts -> train: {0: 147, 1: 123}, validation: {0: 49, 1: 42}, test: {0: 49, 1: 42}
+Final shapes -> train: (270, 279), validation: (91, 279), test: (91, 279)
+  0%|          | 0/3 [00:00<?, ?it/s]Generation:   0%|          | 0/3 [00:00<?, ?it/s]Generation:  33%|███▎      | 1/3 [00:00<00:00,  8.85it/s]Generation:  67%|██████▋   | 2/3 [00:00<00:00,  7.00it/s]Generation: 100%|██████████| 3/3 [00:00<00:00,  7.22it/s]Generation: 100%|██████████| 3/3 [00:00<00:00,  7.28it/s]
+2026-07-02 13:46:32,607 - distributed.scheduler - ERROR - Removing worker 'inproc://10.242.76.221/390992/70' caused the cluster to lose scattered data, which can't be recovered: {'ndarray-8dc813de779592ec4eaaef847549cbfa', 'ndarray-ee037ca04ffdb8d9280b737716bd5b75', 'ndarray-eef5cd78cb598d942ed3c76cea4b8d57', 'ndarray-91e705c9a675e6b7efd3b55819119535'} (stimulus_id='handle-worker-cleanup-1783021592.6073139')
+/uufs/chpc.utah.edu/common/home/rezig-group2/Rabeya/conda_envs/env1/lib/python3.11/site-packages/tpot/tpot_estimator/estimator.py:458: UserWarning: Both generations and max_time_mins are set. TPOT will terminate when the first condition is met.
+  warnings.warn("Both generations and max_time_mins are set. TPOT will terminate when the first condition is met.")
+Generation:  1
+Best accuracy_score score: 0.7291666666666667
+Generation:  2
+Best accuracy_score score: 0.7430555555555556
+Generation:  3
+Best accuracy_score score: 0.7430555555555556
+Best pipeline: Pipeline(steps=[('imputationswitcher', ImputationSwitcher(param=9)),
+                ('selectkbest', SelectKBest(k=59)),
+                ('scalerswitcher', ScalerSwitcher(scaler='standard')),
+                ('logisticregression', LogisticRegression())])
+accuracy for this run: 0.8241758241758241
+
+Evaluated individuals: 6
+Columns: ['accuracy_score', 'Parents', 'Variation_Function', 'Individual', 'Generation', 'Submitted Timestamp', 'Completed Timestamp', 'Eval Error', 'Pareto_Front', 'Instance', 'validation_accuracy_score', 'validation_start_times', 'validation_end_times', 'validation_eval_errors', 'Validation_Pareto_Front']
+
+[0] index=3 accuracy_score=0.743056
+Pipeline(steps=[('imputationswitcher', ImputationSwitcher(param=9)),
+                ('selectkbest', SelectKBest(k=59)),
+                ('scalerswitcher', ScalerSwitcher(scaler='standard')),
+                ('logisticregression', LogisticRegression())])
+
+[1] index=2 accuracy_score=0.732639
+Pipeline(steps=[('imputationswitcher', ImputationSwitcher()),
+                ('selectkbest', SelectKBest(k=39)),
+                ('scalerswitcher', ScalerSwitcher(scaler='minmax')),
+                ('logisticregression', LogisticRegression())])
+
+[2] index=4 accuracy_score=0.732639
+Pipeline(steps=[('imputationswitcher', ImputationSwitcher(param=9)),
+                ('selectkbest', SelectKBest(k=39)),
+                ('scalerswitcher', ScalerSwitcher(scaler='minmax')),
+                ('logisticregression', LogisticRegression())])
+
+[3] index=0 accuracy_score=0.729167
+Pipeline(steps=[('imputationswitcher', ImputationSwitcher(param=9)),
+                ('selectkbest', SelectKBest(k=39)),
+                ('scalerswitcher', ScalerSwitcher(scaler='standard')),
+                ('logisticregression', LogisticRegression())])
+
+[4] index=1 accuracy_score=0.722222
+Pipeline(steps=[('imputationswitcher', ImputationSwitcher()),
+                ('selectkbest', SelectKBest(k=39)),
+                ('scalerswitcher', ScalerSwitcher(scaler='robust')),
+                ('logisticregression', LogisticRegression())])
+
+[5] index=5 accuracy_score=0.708333
+Pipeline(steps=[('imputationswitcher', ImputationSwitcher(param=9)),
+                ('selectkbest', SelectKBest(k=99)),
+                ('scalerswitcher', ScalerSwitcher(scaler='standard')),
+                ('logisticregression', LogisticRegression())])
+
+Recomputed score check (same pipeline, different evaluation protocols):
+Columns: idx | TPOT_score | inner_split_score | cv_mean_score | heldout_test_score
+3 | 0.743056 | 0.726027 | 0.742327 | 0.824176
+2 | 0.732639 | 0.657534 | 0.761786 | 0.813187
+4 | 0.732639 | 0.657534 | 0.756231 | 0.813187
+0 | 0.729167 | 0.684932 | 0.756231 | 0.813187
+1 | 0.722222 | 0.698630 | 0.742311 | 0.791209
+5 | 0.708333 | 0.794521 | 0.714564 | 0.791209
+TPOT runtime after data load: 0.70 seconds
+
+=== TPOT run 10 seed=202244314 ===
+Split shapes -> train: (270, 279), validation: (91, 279), test: (91, 279)
+Class counts -> train: {0: 147, 1: 123}, validation: {0: 49, 1: 42}, test: {0: 49, 1: 42}
+Final shapes -> train: (270, 279), validation: (91, 279), test: (91, 279)
+  0%|          | 0/3 [00:00<?, ?it/s]Generation:   0%|          | 0/3 [00:00<?, ?it/s]Generation:  33%|███▎      | 1/3 [00:00<00:00,  6.43it/s]Generation:  67%|██████▋   | 2/3 [00:00<00:00,  6.37it/s]Generation: 100%|██████████| 3/3 [00:00<00:00,  4.89it/s]Generation: 100%|██████████| 3/3 [00:00<00:00,  5.21it/s]
+2026-07-02 13:46:34,085 - distributed.scheduler - ERROR - Removing worker 'inproc://10.242.76.221/390992/78' caused the cluster to lose scattered data, which can't be recovered: {'ndarray-39e20300e692158115a9ab84e7eb935c', 'ndarray-3e500efedbedfc54e21f278e6eae54eb', 'ndarray-817568c74017de61a54504ea33e6fd1b', 'ndarray-a586359c0064d7248ded47274fa62890'} (stimulus_id='handle-worker-cleanup-1783021594.0855117')
+Generation:  1
+Best accuracy_score score: 0.7256944444444444
+Generation:  2
+Best accuracy_score score: 0.7256944444444444
+Generation:  3
+Best accuracy_score score: 0.7361111111111112
+Best pipeline: Pipeline(steps=[('imputationswitcher', ImputationSwitcher(param=5)),
+                ('selectkbest', SelectKBest(k=159)),
+                ('scalerswitcher', ScalerSwitcher(scaler='maxabs')),
+                ('logisticregression', LogisticRegression())])
+accuracy for this run: 0.8351648351648352
+
+Evaluated individuals: 6
+Columns: ['accuracy_score', 'Parents', 'Variation_Function', 'Individual', 'Generation', 'Submitted Timestamp', 'Completed Timestamp', 'Eval Error', 'Pareto_Front', 'Instance', 'validation_accuracy_score', 'validation_start_times', 'validation_end_times', 'validation_eval_errors', 'Validation_Pareto_Front']
+
+[0] index=4 accuracy_score=0.736111
+Pipeline(steps=[('imputationswitcher', ImputationSwitcher(param=5)),
+                ('selectkbest', SelectKBest(k=159)),
+                ('scalerswitcher', ScalerSwitcher(scaler='maxabs')),
+                ('logisticregression', LogisticRegression())])
+
+[1] index=5 accuracy_score=0.736111
+Pipeline(steps=[('imputationswitcher', ImputationSwitcher(param=5)),
+                ('selectkbest', SelectKBest(k=139)),
+                ('scalerswitcher', ScalerSwitcher(scaler='maxabs')),
+                ('logisticregression', LogisticRegression())])
+
+[2] index=0 accuracy_score=0.725694
+Pipeline(steps=[('imputationswitcher', ImputationSwitcher(param=5)),
+                ('selectkbest', SelectKBest(k=259)),
+                ('scalerswitcher', ScalerSwitcher(scaler='maxabs')),
+                ('logisticregression', LogisticRegression())])
+
+[3] index=3 accuracy_score=0.722222
+Pipeline(steps=[('imputationswitcher', ImputationSwitcher(param='median')),
+                ('selectkbest', SelectKBest(k=259)),
+                ('scalerswitcher', ScalerSwitcher(scaler='maxabs')),
+                ('logisticregression', LogisticRegression())])
+
+[4] index=2 accuracy_score=0.680556
+Pipeline(steps=[('imputationswitcher', ImputationSwitcher(param=5)),
+                ('selectkbest', SelectKBest(k=259)),
+                ('scalerswitcher', ScalerSwitcher(scaler='robust')),
+                ('logisticregression', LogisticRegression())])
+
+[5] index=1 accuracy_score=0.677083
+Pipeline(steps=[('imputationswitcher', ImputationSwitcher(param=5)),
+                ('selectkbest', SelectKBest(k=139)),
+                ('scalerswitcher', ScalerSwitcher(scaler='standard')),
+                ('logisticregression', LogisticRegression())])
+
+Recomputed score check (same pipeline, different evaluation protocols):
+Columns: idx | TPOT_score | inner_split_score | cv_mean_score | heldout_test_score
+4 | 0.736111 | 0.712329 | 0.723066 | 0.835165
+5 | 0.736111 | 0.698630 | 0.728576 | 0.824176
+0 | 0.725694 | 0.698630 | 0.731354 | 0.824176
+3 | 0.722222 | 0.726027 | 0.731369 | 0.802198
+2 | 0.680556 | 0.643836 | 0.673051 | 0.780220
+1 | 0.677083 | 0.657534 | 0.703607 | 0.758242
+TPOT runtime after data load: 0.83 seconds
+{
+  "dataset": "savagesweep_arrhytmia_lr_0p1",
+  "results": [
+    {
+      "dataset": "savagesweep_arrhytmia_lr_0p1",
+      "metric": "accuracy",
+      "runs": 10,
+      "avg_train_score": 0.8293628808864266,
+      "avg_test_score": 0.8032967032967033,
+      "best_train_score": 0.8310249307479224,
+      "best_test_score": 0.8351648351648352,
+      "best_run_index": 10,
+      "best_seed": 202244314,
+      "best_pipeline": "Pipeline(steps=[('imputationswitcher', ImputationSwitcher(param=5)),\n                ('selectkbest', SelectKBest(k=159)),\n                ('scalerswitcher', ScalerSwitcher(scaler='maxabs')),\n                ('logisticregression', LogisticRegression())])",
+      "test_score_std": 0.03559150492461898,
+      "train_score_std": 0.02383559530670244,
+      "avg_runtime_seconds": 0.902339119464159,
+      "runtime_seconds": [
+        1.2595996027812362,
+        0.8310275916010141,
+        0.7307902062311769,
+        0.8779389932751656,
+        0.7795493910089135,
+        0.8445451408624649,
+        1.0445388928055763,
+        1.123723411001265,
+        0.7025977279990911,
+        0.8290802370756865
+      ],
+      "test_scores": [
+        0.8021978021978022,
+        0.8241758241758241,
+        0.8021978021978022,
+        0.8131868131868132,
+        0.8131868131868132,
+        0.8241758241758241,
+        0.7032967032967034,
+        0.7912087912087912,
+        0.8241758241758241,
+        0.8351648351648352
+      ],
+      "train_scores": [
+        0.8559556786703602,
+        0.8642659279778393,
+        0.8227146814404432,
+        0.8254847645429363,
+        0.7811634349030471,
+        0.8587257617728532,
+        0.8227146814404432,
+        0.8088642659279779,
+        0.8227146814404432,
+        0.8310249307479224
+      ],
+      "seeds": [
+        191664963,
+        1662057957,
+        1405681631,
+        942484272,
+        929893137,
+        1843824992,
+        184566854,
+        1497586438,
+        432652533,
+        202244314
+      ],
+      "split_seed": 42,
+      "model": "logreg",
+      "tpot_settings": {
+        "scorer": "accuracy",
+        "tpot_scorer": "accuracy",
+        "generations": 3,
+        "population_size": 2,
+        "cv": 2,
+        "validation_strategy": "split",
+        "validation_fraction": 0.2,
+        "split_random_state": 42,
+        "max_time_mins": null,
+        "max_eval_time_mins": null,
+        "processes": false,
+        "n_jobs": 1
+      }
+    }
+  ]
+}
+
+Saved results to: /uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/savage_sweep/tpot/savagesweep_arrhytmia_lr_0p1_tpot.json

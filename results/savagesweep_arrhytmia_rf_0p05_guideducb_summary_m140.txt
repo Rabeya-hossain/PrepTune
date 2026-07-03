@@ -1,0 +1,42 @@
+Dataset: /uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/data/arrhytmia/arrhytmia_missing_savage_rf_budget_0p05.csv
+Name: savagesweep_arrhytmia_rf_0p05
+Method: guided_ucb
+Materialization budget: 140
+Metrics: accuracy
+
+
+========================================================================================
+Metric 1: accuracy
+========================================================================================
+Runtime seconds: 9.596715
+Evaluations: 6
+Best validation score (accuracy): 0.747253
+Best test score (accuracy): 0.835165
+Best validation accuracy: 0.747253
+Best test accuracy: 0.835165
+Best point: [('imputation', 'mode'), ('feature_selection', 219), ('scaler', 'robust')]
+RF hit-rate: 3/12 (0.250000)
+
+Evaluated Points History
+rank,stage,score,metric_name,val_score,test_score,val_acc,test_acc,point
+1,init,0.681319,accuracy,0.681319,0.791209,0.681319,0.791209,[('imputation', 'mean'), ('feature_selection', 19), ('scaler', 'robust')]
+2,init,0.681319,accuracy,0.681319,0.791209,0.681319,0.791209,[('imputation', 'mode'), ('feature_selection', 19), ('scaler', 'standard')]
+3,init,0.747253,accuracy,0.747253,0.835165,0.747253,0.835165,[('imputation', 'mode'), ('feature_selection', 219), ('scaler', 'robust')]
+4,init,0.725275,accuracy,0.725275,0.824176,0.725275,0.824176,[('imputation', 'mode'), ('feature_selection', 59), ('scaler', 'robust')]
+5,refine,0.736264,accuracy,0.736264,0.879121,0.736264,0.879121,[('imputation', 'mode'), ('feature_selection', 259), ('scaler', 'robust')]
+6,refine,0.692308,accuracy,0.692308,0.857143,0.692308,0.857143,[('imputation', 'mode'), ('feature_selection', 39), ('scaler', 'robust')]
+
+Guided RF Suggestion Log
+round_path,round_depth,method,rank,assigned_cluster,assigned_distance,is_good_hit,score,was_new_evaluation,point
+root,0,rf,1,1,4.669456,0,nan,0,[('imputation', 'median'), ('feature_selection', 259), ('scaler', 'robust')]
+root,0,rf,2,1,4.572405,0,nan,0,[('imputation', 'median'), ('feature_selection', 139), ('scaler', 'robust')]
+root,0,rf,3,1,4.652986,0,nan,0,[('imputation', 'median'), ('feature_selection', 219), ('scaler', 'robust')]
+root,0,rf,4,1,4.672557,0,nan,0,[('imputation', 'median'), ('feature_selection', 239), ('scaler', 'robust')]
+root,0,rf,5,0,0.510539,1,nan,0,[('imputation', 'mode'), ('feature_selection', 259), ('scaler', 'robust')]
+root,0,rf,6,0,1.045455,1,nan,0,[('imputation', 'mode'), ('feature_selection', 79), ('scaler', 'robust')]
+root,0,rf,7,1,3.232240,0,nan,0,[('imputation', 'median'), ('feature_selection', 59), ('scaler', 'robust')]
+root,0,rf,8,0,2.177711,1,nan,0,[('imputation', 'mode'), ('feature_selection', 39), ('scaler', 'robust')]
+root,0,rf,9,1,0.535341,0,nan,0,[('imputation', 'mode'), ('feature_selection', 79), ('scaler', 'standard')]
+root,0,rf,10,1,0.353505,0,nan,0,[('imputation', 'median'), ('feature_selection', 259), ('scaler', 'standard')]
+root,0,rf,11,1,0.199161,0,nan,0,[('imputation', 'median'), ('feature_selection', 219), ('scaler', 'standard')]
+root,0,rf,12,1,0.380426,0,nan,0,[('imputation', 'mode'), ('feature_selection', 219), ('scaler', 'standard')]

@@ -1,0 +1,7 @@
+stage,score,metric_name,val_score,test_score,val_acc,test_acc,point
+init,0.818934,accuracy,0.818934,0.822134,0.818934,0.822134,"[('scaler', 'nqt'), ('woe', {'n_bins': 10, 'smoothing': 0.5, 'keep_original': True}), ('poly_append', {'degree': 3, 'top_k': 12, 'interaction_only': False})]"
+init,0.796646,accuracy,0.796646,0.794218,0.796646,0.794218,"[('scaler', 'nqt'), ('woe', {'n_bins': 15, 'smoothing': 0.5, 'keep_original': True}), ('poly_append', {'degree': 2, 'top_k': 20, 'interaction_only': False})]"
+init,0.816948,accuracy,0.816948,0.821472,0.816948,0.821472,"[('scaler', 'nqt'), ('woe', {'n_bins': 20, 'smoothing': 0.5, 'keep_original': True}), ('poly_append', {'degree': 3, 'top_k': 12, 'interaction_only': False})]"
+vanilla_bo,0.819155,accuracy,0.819155,0.814190,0.819155,0.814190,"[('scaler', 'quantile'), ('woe', {'n_bins': 10, 'smoothing': 0.5, 'keep_original': True}), ('poly_append', {'degree': 3, 'top_k': 12, 'interaction_only': False})]"
+vanilla_bo,0.811100,accuracy,0.811100,0.810659,0.811100,0.810659,"[('scaler', 'quantile'), ('woe', {'n_bins': 15, 'smoothing': 0.5, 'keep_original': True}), ('poly_append', {'degree': 3, 'top_k': 12, 'interaction_only': False})]"
+vanilla_bo,0.813528,accuracy,0.813528,0.807238,0.813528,0.807238,"[('scaler', 'nqt'), ('woe', {'n_bins': 10, 'smoothing': 0.5, 'keep_original': True}), ('poly_append', {'degree': 2, 'top_k': 12, 'interaction_only': False})]"

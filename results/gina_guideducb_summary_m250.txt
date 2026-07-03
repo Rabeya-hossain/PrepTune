@@ -1,0 +1,51 @@
+Dataset: /uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/data/gina/data.csv
+Name: gina
+Method: guided_ucb
+Materialization budget: 250
+Metrics: accuracy
+
+
+========================================================================================
+Metric 1: accuracy
+========================================================================================
+Runtime seconds: 106.684947
+Evaluations: 6
+Best validation score (accuracy): 0.877522
+Best test score (accuracy): 0.878963
+Best validation accuracy: 0.877522
+Best test accuracy: 0.878963
+Best point: [('feature_selection', 160), ('scaler', 'standard'), ('woe', {'n_bins': 20, 'smoothing': 0.5, 'keep_original': False}), ('poly_append', {'degree': 2, 'top_k': 15, 'interaction_only': False})]
+RF hit-rate: 21/21 (1.000000)
+
+Evaluated Points History
+rank,stage,score,metric_name,val_score,test_score,val_acc,test_acc,point
+1,init,0.865994,accuracy,0.865994,0.855908,0.865994,0.855908,[('feature_selection', 70), ('scaler', 'standard'), ('woe', {'n_bins': 12, 'smoothing': 0.5, 'keep_original': False}), ('poly_append', {'degree': 2, 'top_k': 15, 'interaction_only': False})]
+2,init,0.864553,accuracy,0.864553,0.868876,0.864553,0.868876,[('feature_selection', 190), ('scaler', 'standard'), ('woe', {'n_bins': 12, 'smoothing': 0.5, 'keep_original': False}), ('poly_append', {'degree': 2, 'top_k': 15, 'interaction_only': True})]
+3,init,0.863112,accuracy,0.863112,0.870317,0.863112,0.870317,[('feature_selection', 85), ('scaler', 'nqt'), ('woe', {'n_bins': 20, 'smoothing': 0.5, 'keep_original': False}), ('poly_append', {'degree': 2, 'top_k': 25, 'interaction_only': False})]
+4,init,0.841499,accuracy,0.841499,0.845821,0.841499,0.845821,[('feature_selection', 55), ('scaler', 'standard'), ('woe', {'n_bins': 12, 'smoothing': 0.5, 'keep_original': False}), ('poly_append', {'degree': 1, 'top_k': 15, 'interaction_only': True})]
+5,refine,0.865994,accuracy,0.865994,0.854467,0.865994,0.854467,[('feature_selection', 70), ('scaler', 'standard'), ('woe', {'n_bins': 12, 'smoothing': 0.5, 'keep_original': False}), ('poly_append', {'degree': 2, 'top_k': 15, 'interaction_only': True})]
+6,refine,0.877522,accuracy,0.877522,0.878963,0.877522,0.878963,[('feature_selection', 160), ('scaler', 'standard'), ('woe', {'n_bins': 20, 'smoothing': 0.5, 'keep_original': False}), ('poly_append', {'degree': 2, 'top_k': 15, 'interaction_only': False})]
+
+Guided RF Suggestion Log
+round_path,round_depth,method,rank,assigned_cluster,assigned_distance,is_good_hit,score,was_new_evaluation,point
+root,0,rf,1,0,0.510865,1,nan,0,[('feature_selection', 340), ('scaler', 'standard'), ('woe', {'n_bins': 12, 'smoothing': 0.5, 'keep_original': False}), ('poly_append', {'degree': 2, 'top_k': 15, 'interaction_only': False})]
+root,0,rf,2,0,0.489389,1,nan,0,[('feature_selection', 250), ('scaler', 'standard'), ('woe', {'n_bins': 12, 'smoothing': 0.5, 'keep_original': False}), ('poly_append', {'degree': 2, 'top_k': 15, 'interaction_only': False})]
+root,0,rf,3,0,0.475126,1,nan,0,[('feature_selection', 190), ('scaler', 'standard'), ('woe', {'n_bins': 12, 'smoothing': 0.5, 'keep_original': False}), ('poly_append', {'degree': 2, 'top_k': 15, 'interaction_only': False})]
+root,0,rf,4,0,0.476320,1,nan,0,[('feature_selection', 220), ('scaler', 'standard'), ('woe', {'n_bins': 12, 'smoothing': 0.5, 'keep_original': False}), ('poly_append', {'degree': 2, 'top_k': 15, 'interaction_only': False})]
+root,0,rf,5,0,0.389026,1,nan,0,[('feature_selection', 250), ('scaler', 'standard'), ('woe', {'n_bins': 12, 'smoothing': 0.5, 'keep_original': False}), ('poly_append', {'degree': 2, 'top_k': 25, 'interaction_only': True})]
+root,0,rf,6,0,0.348932,1,nan,0,[('feature_selection', 220), ('scaler', 'standard'), ('woe', {'n_bins': 12, 'smoothing': 0.5, 'keep_original': False}), ('poly_append', {'degree': 2, 'top_k': 25, 'interaction_only': True})]
+root,0,rf,7,0,0.406678,1,nan,0,[('feature_selection', 340), ('scaler', 'standard'), ('woe', {'n_bins': 12, 'smoothing': 0.5, 'keep_original': False}), ('poly_append', {'degree': 2, 'top_k': 25, 'interaction_only': True})]
+root,0,rf,8,0,0.388581,1,nan,0,[('feature_selection', 190), ('scaler', 'standard'), ('woe', {'n_bins': 12, 'smoothing': 0.5, 'keep_original': False}), ('poly_append', {'degree': 2, 'top_k': 25, 'interaction_only': True})]
+root,0,rf,9,0,0.423582,1,nan,0,[('feature_selection', 250), ('scaler', 'standard'), ('woe', {'n_bins': 12, 'smoothing': 0.5, 'keep_original': False}), ('poly_append', {'degree': 2, 'top_k': 15, 'interaction_only': True})]
+root,0,rf,10,0,0.454443,1,nan,0,[('feature_selection', 160), ('scaler', 'standard'), ('woe', {'n_bins': 12, 'smoothing': 0.5, 'keep_original': False}), ('poly_append', {'degree': 2, 'top_k': 15, 'interaction_only': True})]
+root,0,rf,11,0,0.377368,1,nan,0,[('feature_selection', 220), ('scaler', 'standard'), ('woe', {'n_bins': 12, 'smoothing': 0.5, 'keep_original': False}), ('poly_append', {'degree': 2, 'top_k': 15, 'interaction_only': True})]
+root,0,rf,12,0,0.469052,1,nan,0,[('feature_selection', 340), ('scaler', 'standard'), ('woe', {'n_bins': 12, 'smoothing': 0.5, 'keep_original': False}), ('poly_append', {'degree': 2, 'top_k': 15, 'interaction_only': True})]
+root,0,rf,13,0,0.433894,1,nan,0,[('feature_selection', 70), ('scaler', 'standard'), ('woe', {'n_bins': 12, 'smoothing': 0.5, 'keep_original': False}), ('poly_append', {'degree': 2, 'top_k': 25, 'interaction_only': True})]
+root,0,rf,14,0,0.417530,1,nan,0,[('feature_selection', 130), ('scaler', 'standard'), ('woe', {'n_bins': 12, 'smoothing': 0.5, 'keep_original': False}), ('poly_append', {'degree': 2, 'top_k': 25, 'interaction_only': True})]
+root,0,rf,15,0,0.522136,1,nan,0,[('feature_selection', 100), ('scaler', 'standard'), ('woe', {'n_bins': 12, 'smoothing': 0.5, 'keep_original': False}), ('poly_append', {'degree': 2, 'top_k': 15, 'interaction_only': False})]
+root,0,rf,16,0,0.552400,1,nan,0,[('feature_selection', 85), ('scaler', 'standard'), ('woe', {'n_bins': 12, 'smoothing': 0.5, 'keep_original': False}), ('poly_append', {'degree': 2, 'top_k': 15, 'interaction_only': False})]
+root,0,rf,17,0,0.477749,1,nan,0,[('feature_selection', 130), ('scaler', 'standard'), ('woe', {'n_bins': 12, 'smoothing': 0.5, 'keep_original': False}), ('poly_append', {'degree': 2, 'top_k': 15, 'interaction_only': True})]
+root,0,rf,18,0,0.501445,1,nan,0,[('feature_selection', 100), ('scaler', 'standard'), ('woe', {'n_bins': 12, 'smoothing': 0.5, 'keep_original': False}), ('poly_append', {'degree': 2, 'top_k': 25, 'interaction_only': True})]
+root,0,rf,19,0,0.472845,1,nan,0,[('feature_selection', 85), ('scaler', 'standard'), ('woe', {'n_bins': 12, 'smoothing': 0.5, 'keep_original': False}), ('poly_append', {'degree': 2, 'top_k': 25, 'interaction_only': True})]
+root,0,rf,20,0,0.508731,1,nan,0,[('feature_selection', 70), ('scaler', 'standard'), ('woe', {'n_bins': 12, 'smoothing': 0.5, 'keep_original': False}), ('poly_append', {'degree': 2, 'top_k': 15, 'interaction_only': True})]
+root,0,rf,21,0,0.413714,1,nan,0,[('feature_selection', 250), ('scaler', 'standard'), ('woe', {'n_bins': 12, 'smoothing': 0.5, 'keep_original': False}), ('poly_append', {'degree': 2, 'top_k': 25, 'interaction_only': False})]

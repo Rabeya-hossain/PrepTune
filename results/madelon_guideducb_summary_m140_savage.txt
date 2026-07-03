@@ -1,0 +1,42 @@
+Dataset: /uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/data/madelon/data.csv
+Name: madelon
+Method: guided_ucb
+Materialization budget: 140
+Metrics: accuracy
+
+
+========================================================================================
+Metric 1: accuracy
+========================================================================================
+Runtime seconds: 42.742057
+Evaluations: 6
+Best validation score (accuracy): 0.630769
+Best test score (accuracy): 0.571154
+Best validation accuracy: 0.630769
+Best test accuracy: 0.571154
+Best point: [('imputation', 'mean'), ('outlier_cleaner', {'method': 'ZS', 'param': 4.5}), ('feature_selection', 15), ('scaler', 'minmax')]
+RF hit-rate: 12/12 (1.000000)
+
+Evaluated Points History
+rank,stage,score,metric_name,val_score,test_score,val_acc,test_acc,point
+1,init,0.563462,accuracy,0.563462,0.573077,0.563462,0.573077,[('imputation', 'mean'), ('outlier_cleaner', {'method': 'ZS', 'param': 2.25}), ('feature_selection', 95), ('scaler', 'minmax')]
+2,init,0.617308,accuracy,0.617308,0.565385,0.617308,0.565385,[('imputation', 'mean'), ('outlier_cleaner', {'method': 'ZS', 'param': 4.5}), ('feature_selection', 15), ('scaler', 'standard')]
+3,init,0.565385,accuracy,0.565385,0.526923,0.565385,0.526923,[('imputation', 'mean'), ('outlier_cleaner', {'method': 'ZS', 'param': 4.5}), ('feature_selection', 435), ('scaler', 'standard')]
+4,init,0.586538,accuracy,0.586538,0.557692,0.586538,0.557692,[('imputation', 'median'), ('outlier_cleaner', {'method': 'ZS', 'param': 2.0}), ('feature_selection', 35), ('scaler', 'standard')]
+5,refine,0.550000,accuracy,0.550000,0.555769,0.550000,0.555769,[('imputation', 'mean'), ('outlier_cleaner', {'method': 'ZS', 'param': 2.5}), ('feature_selection', 95), ('scaler', 'minmax')]
+6,refine,0.630769,accuracy,0.630769,0.571154,0.630769,0.571154,[('imputation', 'mean'), ('outlier_cleaner', {'method': 'ZS', 'param': 4.5}), ('feature_selection', 15), ('scaler', 'minmax')]
+
+Guided RF Suggestion Log
+round_path,round_depth,method,rank,assigned_cluster,assigned_distance,is_good_hit,score,was_new_evaluation,point
+root,0,rf,1,0,0.532107,1,nan,0,[('imputation', 'mean'), ('outlier_cleaner', {'method': 'ZS', 'param': 2.5}), ('feature_selection', 15), ('scaler', 'minmax')]
+root,0,rf,2,0,0.610442,1,nan,0,[('imputation', 'mean'), ('outlier_cleaner', {'method': 'ZS', 'param': 2.5}), ('feature_selection', 5), ('scaler', 'minmax')]
+root,0,rf,3,0,0.488803,1,nan,0,[('imputation', 'mean'), ('outlier_cleaner', {'method': 'ZS', 'param': 4.5}), ('feature_selection', 15), ('scaler', 'minmax')]
+root,0,rf,4,0,0.517454,1,nan,0,[('imputation', 'mean'), ('outlier_cleaner', {'method': 'ZS', 'param': 4.5}), ('feature_selection', 5), ('scaler', 'minmax')]
+root,0,rf,5,0,0.484977,1,nan,0,[('imputation', 'mean'), ('outlier_cleaner', {'method': 'ZS', 'param': 2.25}), ('feature_selection', 15), ('scaler', 'minmax')]
+root,0,rf,6,0,0.515236,1,nan,0,[('imputation', 'mean'), ('outlier_cleaner', {'method': 'ZS', 'param': 2.25}), ('feature_selection', 5), ('scaler', 'minmax')]
+root,0,rf,7,0,0.434247,1,nan,0,[('imputation', 'mean'), ('outlier_cleaner', {'method': 'ZS', 'param': 2.5}), ('feature_selection', 95), ('scaler', 'minmax')]
+root,0,rf,8,0,0.297859,1,nan,0,[('imputation', 'mean'), ('outlier_cleaner', {'method': 'ZS', 'param': 2.5}), ('feature_selection', 65), ('scaler', 'minmax')]
+root,0,rf,9,0,0.350694,1,nan,0,[('imputation', 'mean'), ('outlier_cleaner', {'method': 'ZS', 'param': 2.5}), ('feature_selection', 55), ('scaler', 'minmax')]
+root,0,rf,10,0,0.616032,1,nan,0,[('imputation', 'mean'), ('outlier_cleaner', {'method': 'ZS', 'param': 2.5}), ('feature_selection', 15), ('scaler', 'standard')]
+root,0,rf,11,0,0.478153,1,nan,0,[('imputation', 'mean'), ('outlier_cleaner', {'method': 'ZS', 'param': 2.5}), ('feature_selection', 35), ('scaler', 'minmax')]
+root,0,rf,12,0,0.578477,1,nan,0,[('imputation', 'mean'), ('outlier_cleaner', {'method': 'ZS', 'param': 2.5}), ('feature_selection', 5), ('scaler', 'standard')]

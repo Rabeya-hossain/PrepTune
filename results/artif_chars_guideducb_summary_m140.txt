@@ -1,0 +1,29 @@
+Dataset: /uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/data/artif_chars/data.csv
+Name: artif_chars
+Method: guided_ucb
+Materialization budget: 140
+Metrics: accuracy
+
+
+========================================================================================
+Metric 1: accuracy
+========================================================================================
+Runtime seconds: 25.149974
+Evaluations: 5
+Best validation score (accuracy): 0.313112
+Best test score (accuracy): 0.304305
+Best validation accuracy: 0.313112
+Best test accuracy: 0.304305
+Best point: [('imputation', 'mean'), ('scaler', 'nqt'), ('feature_selection', 6)]
+RF hit-rate: 0/0 (0.000000)
+
+Evaluated Points History
+rank,stage,score,metric_name,val_score,test_score,val_acc,test_acc,point
+1,init,0.204012,accuracy,0.204012,0.215753,0.204012,0.215753,[('imputation', 'mean'), ('scaler', 'standard'), ('feature_selection', 2)]
+2,init,0.204990,accuracy,0.204990,0.217710,0.204990,0.217710,[('imputation', 'mean'), ('scaler', 'minmax'), ('feature_selection', 2)]
+3,init,0.313112,accuracy,0.313112,0.304305,0.313112,0.304305,[('imputation', 'mean'), ('scaler', 'nqt'), ('feature_selection', 6)]
+4,init,0.225049,accuracy,0.225049,0.216732,0.225049,0.216732,[('imputation', 'mean'), ('scaler', 'nqt'), ('feature_selection', 2)]
+5,refine,0.290117,accuracy,0.290117,0.276419,0.290117,0.276419,[('imputation', 'mean'), ('scaler', 'nqt'), ('feature_selection', 4)]
+
+Guided RF Suggestion Log
+round_path,round_depth,method,rank,assigned_cluster,assigned_distance,is_good_hit,score,was_new_evaluation,point

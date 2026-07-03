@@ -1,0 +1,7 @@
+stage,score,metric_name,val_score,test_score,val_acc,test_acc,point
+init,0.576433,accuracy,0.576433,0.566879,0.576433,0.566879,"[('outlier_cleaner', {'method': 'ZS', 'param': 2.25}), ('feature_selection', 25), ('scaler', 'standard')]"
+init,0.574841,accuracy,0.574841,0.582803,0.574841,0.582803,"[('outlier_cleaner', {'method': 'ZS', 'param': 2.5}), ('feature_selection', 35), ('scaler', 'standard')]"
+init,0.544586,accuracy,0.544586,0.565287,0.544586,0.565287,"[('outlier_cleaner', {'method': 'ZS', 'param': 2.5}), ('feature_selection', 135), ('scaler', 'minmax')]"
+bo,0.614650,accuracy,0.614650,0.624204,0.614650,0.624204,"[('outlier_cleaner', {'method': 'ZS', 'param': 2.5}), ('feature_selection', 5), ('scaler', 'standard')]"
+bo,0.609873,accuracy,0.609873,0.627389,0.609873,0.627389,"[('outlier_cleaner', {'method': 'ZS', 'param': 2.5}), ('feature_selection', 5), ('scaler', 'minmax')]"
+bo,0.614650,accuracy,0.614650,0.624204,0.614650,0.624204,"[('outlier_cleaner', {'method': 'ZS', 'param': 2.5}), ('feature_selection', 5), ('scaler', 'robust')]"

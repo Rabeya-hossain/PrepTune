@@ -1,0 +1,38 @@
+2026-07-27 01:49:01.717626: I tensorflow/core/util/port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+2026-07-27 01:49:01.759996: E external/local_xla/xla/stream_executor/cuda/cuda_fft.cc:477] Unable to register cuFFT factory: Attempting to register factory for plugin cuFFT when one has already been registered
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+E0000 00:00:1785138541.806398 2900520 cuda_dnn.cc:8310] Unable to register cuDNN factory: Attempting to register factory for plugin cuDNN when one has already been registered
+E0000 00:00:1785138541.829064 2900520 cuda_blas.cc:1418] Unable to register cuBLAS factory: Attempting to register factory for plugin cuBLAS when one has already been registered
+2026-07-27 01:49:01.864969: I tensorflow/core/platform/cpu_feature_guard.cc:210] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX512F AVX512_VNNI AVX512_BF16, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+[GuidedUCBConfig] materialization_budget=140 | retraining_budget=4 | emd_threshold=0.5
+[GuidedUCB] Starting metric: accuracy
+Split shapes -> train: (1560, 500), validation: (520, 500), test: (520, 500)
+Class counts -> train: {0: 780, 1: 780}, validation: {0: 260, 1: 260}, test: {0: 260, 1: 260}
+Final shapes -> train: {'num': (1560, 500), 'cat': (1560, 0)}, validation: {'num': (520, 500), 'cat': (520, 0)}, test: {'num': (520, 500), 'cat': (520, 0)}
+Running guided UCB search on dataset: /uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/data/madelon_nn_0p2/data.csv
+[MaterializationBudget] total=140 | sensitivity=70 | guided_ucb_search=70
+[SensitivityFilter] op#0 imputation retained parameter values: ['mean', 'median']
+[SensitivityFilter] op#0 imputation retained beam pipelines:
+[SensitivityFilter]   beam[1] = [('imputation', 'mean')]
+[SensitivityFilter] op#1 outlier_cleaner retained parameter values: [{'method': 'ZS', 'param': 2.5}, {'method': 'ZS', 'param': 4.5}]
+[SensitivityFilter] op#1 outlier_cleaner retained beam pipelines:
+[SensitivityFilter]   beam[1] = [('imputation', 'mean'), ('outlier_cleaner', {'method': 'ZS', 'param': 4.5})]
+[SensitivityFilter] op#2 feature_selection retained parameter values: [435, 315, 185, 95, 45, 25, 15, 5]
+[SensitivityFilter] op#2 feature_selection retained beam pipelines:
+[SensitivityFilter]   beam[1] = [('imputation', 'mean'), ('outlier_cleaner', {'method': 'ZS', 'param': 4.5}), ('feature_selection', 25)]
+[SensitivityFilter] op#3 scaler retained parameter values: ['standard', 'minmax']
+[SensitivityFilter] op#3 scaler retained beam pipelines:
+[SensitivityFilter]   beam[1] = [('imputation', 'mean'), ('outlier_cleaner', {'method': 'ZS', 'param': 4.5}), ('feature_selection', 25), ('scaler', 'standard')]
+[SensitivityFilter] dataset=/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/data/madelon_nn_0p2/data.csv | search_space 2700 -> 64 | sensitivity_budget=70
+[GuidedUCB] Initial partial materialization: 21/64 candidate points | materialization remaining=49/70
+[GuidedUCB] Round 1 | eval_budget=4 | materialization_budget=49 | cluster=root | candidates=64
+[GuidedUCB] Prepared 21 valid points in 6.79s
+[GuidedUCB] Distance matrix (21x21) in 3.22s
+[GuidedUCB] MDS embedding in 0.73s
+[GuidedUCB] KMeans in 0.09s
+[GuidedUCB] Round 1 | good cluster path=root.1 | good materialized=12 | RF training rows=21 (best cluster vs all others)
+[GuidedUCB] Round 1 | unknown candidates remaining after split: 43
+[GuidedUCB] metric=accuracy | best val accuracy: 0.8423 | best test accuracy: 0.7692 | RF hit-rate: 0/0 (0.000) | runtime: 331.61s
+[GuidedUCB] Saved combined dataset report: results/madelon_nn_0p2_guideducb_summary_m140_nn.txt
+Total experiment runtime: 332.31 seconds

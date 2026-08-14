@@ -1,0 +1,20 @@
+{
+  "name": "arrhytmia",
+  "model": "logreg",
+  "metric": "accuracy",
+  "seed": 42,
+  "space_size": 336,
+  "strategy": "coordinate descent (space=336 > M=140)",
+  "best_config": {
+    "imputation": "median",
+    "feature_selection": 219,
+    "scaler": "minmax"
+  },
+  "val_score": 0.7362637362637363,
+  "test_score": 0.8351648351648352,
+  "materializations": 47,
+  "retrainings": 48,
+  "wallclock_s": 3.057697296142578,
+  "M": 140,
+  "R": 140
+}

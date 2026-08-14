@@ -1,0 +1,47 @@
+Dataset: /uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/data/google_rf_0p2/data.csv
+Name: google_rf_0p2
+Method: gpt
+Model: rf
+Metrics: accuracy
+
+
+========================================================================================
+Metric 1: accuracy
+========================================================================================
+Runs: 3
+Seeds: [191664963, 1662057957, 1405681631]
+Average validation score (accuracy): 0.784063
+Average test score (accuracy): 0.618997
+Average validation accuracy: 0.784063
+Average test accuracy: 0.618997
+Average evaluations: 4.00
+Average runtime seconds: 20.616367
+
+Best Result Per Run
+run,seed,runtime_seconds,evaluations,metric_name,best_val_score,best_test_score,best_val_acc,best_test_acc,best_point
+1,191664963,21.008564,4,accuracy,0.778015,0.621131,0.778015,0.621131,[('imputation', 'median'), ('scaler', 'standard'), ('woe', {'n_bins': 5, 'keep_original': True})]
+2,1662057957,17.638974,4,accuracy,0.783885,0.620598,0.783885,0.620598,[('imputation', 'median'), ('scaler', 'minmax'), ('woe', {'n_bins': 5, 'keep_original': True})]
+3,1405681631,23.201563,4,accuracy,0.790288,0.615261,0.790288,0.615261,[('imputation', 'median'), ('scaler', 'power'), ('woe', {'n_bins': 5, 'keep_original': True})]
+
+Evaluated Points History By Run
+
+Run 1 | seed=191664963
+rank,stage,score,metric_name,val_score,test_score,val_acc,test_acc,point
+1,gpt,0.778015,accuracy,0.778015,0.621131,0.778015,0.621131,[('imputation', 'median'), ('scaler', 'standard'), ('woe', {'n_bins': 5, 'keep_original': True})]
+2,gpt,0.778015,accuracy,0.778015,0.619530,0.778015,0.619530,[('imputation', 'median'), ('scaler', 'robust'), ('woe', {'n_bins': 5, 'keep_original': True})]
+3,gpt,0.778015,accuracy,0.778015,0.620064,0.778015,0.620064,[('imputation', 'median'), ('scaler', 'minmax'), ('woe', {'n_bins': 5, 'keep_original': True})]
+4,gpt,0.775880,accuracy,0.775880,0.622199,0.775880,0.622199,[('imputation', 'median'), ('scaler', 'maxabs'), ('woe', {'n_bins': 5, 'keep_original': True})]
+
+Run 2 | seed=1662057957
+rank,stage,score,metric_name,val_score,test_score,val_acc,test_acc,point
+1,gpt,0.782818,accuracy,0.782818,0.623799,0.782818,0.623799,[('imputation', 'median'), ('scaler', 'standard'), ('woe', {'n_bins': 5, 'keep_original': True})]
+2,gpt,0.781750,accuracy,0.781750,0.622732,0.781750,0.622732,[('imputation', 'median'), ('scaler', 'robust'), ('woe', {'n_bins': 5, 'keep_original': True})]
+3,gpt,0.782284,accuracy,0.782284,0.625400,0.782284,0.625400,[('imputation', 'median'), ('scaler', 'standard'), ('woe', {'n_bins': 10, 'keep_original': True})]
+4,gpt,0.783885,accuracy,0.783885,0.620598,0.783885,0.620598,[('imputation', 'median'), ('scaler', 'minmax'), ('woe', {'n_bins': 5, 'keep_original': True})]
+
+Run 3 | seed=1405681631
+rank,stage,score,metric_name,val_score,test_score,val_acc,test_acc,point
+1,gpt,0.786019,accuracy,0.786019,0.618997,0.786019,0.618997,[('imputation', 'median'), ('scaler', 'standard'), ('woe', {'n_bins': 5, 'keep_original': True})]
+2,gpt,0.784418,accuracy,0.784418,0.629669,0.784418,0.629669,[('imputation', 'median'), ('scaler', 'standard'), ('woe', {'n_bins': 10, 'keep_original': True})]
+3,gpt,0.787620,accuracy,0.787620,0.617930,0.787620,0.617930,[('imputation', 'median'), ('scaler', 'robust'), ('woe', {'n_bins': 5, 'keep_original': True})]
+4,gpt,0.790288,accuracy,0.790288,0.615261,0.790288,0.615261,[('imputation', 'median'), ('scaler', 'power'), ('woe', {'n_bins': 5, 'keep_original': True})]

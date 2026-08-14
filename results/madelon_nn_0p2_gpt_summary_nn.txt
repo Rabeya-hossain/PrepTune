@@ -1,0 +1,39 @@
+Dataset: /uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/data/madelon_nn_0p2/data.csv
+Name: madelon_nn_0p2
+Method: gpt
+Model: torch_nn2_relu100
+Metrics: accuracy
+
+
+========================================================================================
+Metric 1: accuracy
+========================================================================================
+Runs: 2
+Seeds: [191664963, 1662057957]
+Average validation score (accuracy): 0.625000
+Average test score (accuracy): 0.581731
+Average validation accuracy: 0.625000
+Average test accuracy: 0.581731
+Average evaluations: 4.00
+Average runtime seconds: 120.773985
+
+Best Result Per Run
+run,seed,runtime_seconds,evaluations,metric_name,best_val_score,best_test_score,best_val_acc,best_test_acc,best_point
+1,191664963,116.158005,4,accuracy,0.617308,0.613462,0.617308,0.613462,[('imputation', 'mean'), ('outlier_cleaner', {'method': 'ZS', 'param': 5.0}), ('feature_selection', 95), ('scaler', 'standard')]
+2,1662057957,125.389965,4,accuracy,0.632692,0.550000,0.632692,0.550000,[('imputation', 'mean'), ('outlier_cleaner', {'method': 'ZS', 'param': 5.0}), ('feature_selection', 485), ('scaler', 'standard')]
+
+Evaluated Points History By Run
+
+Run 1 | seed=191664963
+rank,stage,score,metric_name,val_score,test_score,val_acc,test_acc,point
+1,gpt,0.613462,accuracy,0.613462,0.580769,0.613462,0.580769,[('imputation', 'mean'), ('outlier_cleaner', {'method': 'ZS', 'param': 5.0}), ('feature_selection', 105), ('scaler', 'standard')]
+2,gpt,0.617308,accuracy,0.617308,0.613462,0.617308,0.613462,[('imputation', 'mean'), ('outlier_cleaner', {'method': 'ZS', 'param': 5.0}), ('feature_selection', 95), ('scaler', 'standard')]
+3,gpt,0.615385,accuracy,0.615385,0.592308,0.615385,0.592308,[('imputation', 'mean'), ('outlier_cleaner', {'method': 'ZS', 'param': 5.0}), ('feature_selection', 85), ('scaler', 'standard')]
+4,gpt,0.609615,accuracy,0.609615,0.613462,0.609615,0.613462,[('imputation', 'mean'), ('outlier_cleaner', {'method': 'ZS', 'param': 4.5}), ('feature_selection', 95), ('scaler', 'standard')]
+
+Run 2 | seed=1662057957
+rank,stage,score,metric_name,val_score,test_score,val_acc,test_acc,point
+1,gpt,0.586538,accuracy,0.586538,0.530769,0.586538,0.530769,[('imputation', 'mean'), ('outlier_cleaner', {'method': 'ZS', 'param': 5.0}), ('feature_selection', 495), ('scaler', 'standard')]
+2,gpt,0.632692,accuracy,0.632692,0.550000,0.632692,0.550000,[('imputation', 'mean'), ('outlier_cleaner', {'method': 'ZS', 'param': 5.0}), ('feature_selection', 485), ('scaler', 'standard')]
+3,gpt,0.598077,accuracy,0.598077,0.530769,0.598077,0.530769,[('imputation', 'mean'), ('outlier_cleaner', {'method': 'ZS', 'param': 5.0}), ('feature_selection', 475), ('scaler', 'standard')]
+4,gpt,0.626923,accuracy,0.626923,0.546154,0.626923,0.546154,[('imputation', 'mean'), ('outlier_cleaner', {'method': 'ZS', 'param': 4.5}), ('feature_selection', 485), ('scaler', 'standard')]

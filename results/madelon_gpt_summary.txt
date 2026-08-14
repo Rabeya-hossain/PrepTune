@@ -1,0 +1,32 @@
+Dataset: /uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/data/madelon/data.csv
+Name: madelon
+Method: gpt
+Metrics: accuracy
+
+
+========================================================================================
+Metric 1: accuracy
+========================================================================================
+Runs: 1
+Seeds: [42]
+Average validation score (accuracy): 0.555769
+Average test score (accuracy): 0.544231
+Average validation accuracy: 0.555769
+Average test accuracy: 0.544231
+Average evaluations: 6.00
+Average runtime seconds: 48.794828
+
+Best Result Per Run
+run,seed,runtime_seconds,evaluations,metric_name,best_val_score,best_test_score,best_val_acc,best_test_acc,best_point
+1,42,48.794828,6,accuracy,0.555769,0.544231,0.555769,0.544231,[('outlier_cleaner', {'method': 'ZS', 'param': 5.0}), ('feature_selection', 495), ('scaler', 'standard')]
+
+Evaluated Points History By Run
+
+Run 1 | seed=42
+rank,stage,score,metric_name,val_score,test_score,val_acc,test_acc,point
+1,gpt,0.555769,accuracy,0.555769,0.544231,0.555769,0.544231,[('outlier_cleaner', {'method': 'ZS', 'param': 5.0}), ('feature_selection', 495), ('scaler', 'standard')]
+2,gpt,0.532692,accuracy,0.532692,0.569231,0.532692,0.569231,[('outlier_cleaner', {'method': 'ZS', 'param': 5.0}), ('feature_selection', 55), ('scaler', 'standard')]
+3,gpt,0.553846,accuracy,0.553846,0.544231,0.553846,0.544231,[('outlier_cleaner', {'method': 'ZS', 'param': 4.5}), ('feature_selection', 495), ('scaler', 'standard')]
+4,gpt,0.553846,accuracy,0.553846,0.548077,0.553846,0.548077,[('outlier_cleaner', {'method': 'ZS', 'param': 5.0}), ('feature_selection', 495), ('scaler', 'robust')]
+5,gpt,0.540385,accuracy,0.540385,0.544231,0.540385,0.544231,[('outlier_cleaner', {'method': 'ZS', 'param': 5.0}), ('feature_selection', 485), ('scaler', 'standard')]
+6,gpt,0.553846,accuracy,0.553846,0.555769,0.553846,0.555769,[('outlier_cleaner', {'method': 'ZS', 'param': 5.0}), ('feature_selection', 495), ('scaler', 'minmax')]

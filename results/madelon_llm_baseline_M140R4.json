@@ -1,0 +1,176 @@
+{
+  "name": "madelon",
+  "M": 140,
+  "R": 4,
+  "materializations_used": 57,
+  "retrainings_used": 4,
+  "best_config": {
+    "outlier_cleaner": {
+      "method": "ZS",
+      "param": 2.5
+    },
+    "feature_selection": 5,
+    "scaler": "minmax"
+  },
+  "val_score": 0.6346153846153846,
+  "test_score": 0.6480769230769231,
+  "validated": [
+    {
+      "config": {
+        "outlier_cleaner": {
+          "method": "ZS",
+          "param": 2.5
+        },
+        "feature_selection": 5,
+        "scaler": "standard"
+      },
+      "val": 0.6326923076923077
+    },
+    {
+      "config": {
+        "outlier_cleaner": {
+          "method": "ZS",
+          "param": 2.5
+        },
+        "feature_selection": 5,
+        "scaler": "robust"
+      },
+      "val": 0.6288461538461538
+    },
+    {
+      "config": {
+        "outlier_cleaner": {
+          "method": "ZS",
+          "param": 2.5
+        },
+        "feature_selection": 5,
+        "scaler": "minmax"
+      },
+      "val": 0.6346153846153846
+    },
+    {
+      "config": {
+        "outlier_cleaner": {
+          "method": "ZS",
+          "param": 3.0
+        },
+        "feature_selection": 5,
+        "scaler": "minmax"
+      },
+      "val": 0.6307692307692307
+    }
+  ],
+  "top_proxy": [
+    {
+      "config": {
+        "outlier_cleaner": {
+          "method": "ZS",
+          "param": 2.5
+        },
+        "feature_selection": 5,
+        "scaler": "standard"
+      },
+      "proxy": 0.02568228698660029
+    },
+    {
+      "config": {
+        "outlier_cleaner": {
+          "method": "ZS",
+          "param": 2.5
+        },
+        "feature_selection": 5,
+        "scaler": "robust"
+      },
+      "proxy": 0.02568228698657527
+    },
+    {
+      "config": {
+        "outlier_cleaner": {
+          "method": "ZS",
+          "param": 2.5
+        },
+        "feature_selection": 5,
+        "scaler": "minmax"
+      },
+      "proxy": 0.025682286986188747
+    },
+    {
+      "config": {
+        "outlier_cleaner": {
+          "method": "ZS",
+          "param": 3.0
+        },
+        "feature_selection": 5,
+        "scaler": "minmax"
+      },
+      "proxy": 0.02532630316756033
+    },
+    {
+      "config": {
+        "outlier_cleaner": {
+          "method": "ZS",
+          "param": 4.0
+        },
+        "feature_selection": 5,
+        "scaler": "minmax"
+      },
+      "proxy": 0.025310282253468992
+    },
+    {
+      "config": {
+        "outlier_cleaner": {
+          "method": "ZS",
+          "param": 3.5
+        },
+        "feature_selection": 5,
+        "scaler": "minmax"
+      },
+      "proxy": 0.025310282253468992
+    },
+    {
+      "config": {
+        "outlier_cleaner": {
+          "method": "ZS",
+          "param": 4.5
+        },
+        "feature_selection": 5,
+        "scaler": "minmax"
+      },
+      "proxy": 0.025310282253468992
+    },
+    {
+      "config": {
+        "outlier_cleaner": {
+          "method": "ZS",
+          "param": 5.0
+        },
+        "feature_selection": 5,
+        "scaler": "minmax"
+      },
+      "proxy": 0.025310282253468992
+    },
+    {
+      "config": {
+        "outlier_cleaner": {
+          "method": "ZS",
+          "param": 4.0
+        },
+        "feature_selection": 15,
+        "scaler": "minmax"
+      },
+      "proxy": 0.014257983163295884
+    },
+    {
+      "config": {
+        "outlier_cleaner": {
+          "method": "ZS",
+          "param": 4.0
+        },
+        "feature_selection": 25,
+        "scaler": "minmax"
+      },
+      "proxy": 0.010214178733632449
+    }
+  ],
+  "wallclock_s": 3.4042129516601562
+}

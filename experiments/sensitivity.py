@@ -83,7 +83,7 @@ def _ordered_value_indices(values: Sequence) -> List[int]:
 def _emd_rep_from_ctx(ctx):
     if ctx is None:
         return None
-    return np.asarray(ctx["Xtr"], dtype=float)
+    return np.asarray(ctx.get("Xtr_numeric", ctx["Xtr"]), dtype=float)
 
 
 def _rep_X(rep):
@@ -245,6 +245,7 @@ def _select_sensitive_keys(
     transformed: Sequence,
     *,
     emd_threshold: float,
+    debug_label: str | None = None,
 ) -> Tuple[set, List[float]]:
     """Select parameter values with adaptive farthest-first EMD spacing.
 
@@ -255,10 +256,19 @@ def _select_sensitive_keys(
     ordered_idx = _ordered_value_indices(values)
     raw_emd_values = []
     valid_idx = [idx for idx in ordered_idx if transformed[idx] is not None]
+    prefix = f"[SensitivityPruning] {debug_label}" if debug_label else "[SensitivityPruning]"
+    invalid_idx = [idx for idx in ordered_idx if transformed[idx] is None]
+    # for idx in invalid_idx:
+    #     print(f"{prefix} value={values[idx]!r} -> PRUNED (pipeline transformation was invalid)")
     if not valid_idx:
+        # print(f"{prefix} no valid values; caller will retain all planned values as a fallback")
         return set(), raw_emd_values
 
     selected_idx = [valid_idx[0]]
+    # print(
+    #     f"{prefix} value={values[valid_idx[0]]!r} -> RETAINED "
+    #     "(deterministic first-value anchor)"
+    # )
     remaining = set(valid_idx[1:])
     if not remaining:
         return {repr(values[idx]) for idx in selected_idx}, raw_emd_values
@@ -273,16 +283,33 @@ def _select_sensitive_keys(
         min_dists[idx] = dist
 
     if not min_dists:
+        # for idx in sorted(remaining):
+        #     print(f"{prefix} value={values[idx]!r} -> PRUNED (no finite EMD to anchor)")
         return {repr(values[idx]) for idx in selected_idx}, raw_emd_values
 
     farthest_idx = max(min_dists, key=lambda idx: float(min_dists[idx]))
     initial_farthest_distance = float(min_dists[farthest_idx])
     if initial_farthest_distance <= 0.0 or not math.isfinite(initial_farthest_distance):
+        # for idx in sorted(remaining):
+        #     print(
+        #         f"{prefix} value={values[idx]!r} -> PRUNED "
+        #         f"(minimum EMD={float(min_dists.get(idx, math.nan)):.6g}; "
+        #         "no positive finite separation from anchor)"
+        #     )
         return {repr(values[idx]) for idx in selected_idx}, raw_emd_values
 
     selected_idx.append(farthest_idx)
     remaining.remove(farthest_idx)
     adaptive_stop_distance = float(emd_threshold) * initial_farthest_distance
+    # print(
+    #     f"{prefix} value={values[farthest_idx]!r} -> RETAINED "
+    #     f"(farthest from anchor; EMD={initial_farthest_distance:.6g})"
+    # )
+    # print(
+    #     f"{prefix} adaptive cutoff={adaptive_stop_distance:.6g} "
+    #     f"(ratio={float(emd_threshold):.6g} × initial farthest EMD="
+    #     f"{initial_farthest_distance:.6g})"
+    # )
 
     for idx in list(remaining):
         dist = _emd_between_reps(transformed[farthest_idx], transformed[idx])
@@ -306,6 +333,11 @@ def _select_sensitive_keys(
 
         selected_idx.append(next_idx)
         remaining.remove(next_idx)
+        # print(
+        #     f"{prefix} value={values[next_idx]!r} -> RETAINED "
+        #     f"(minimum EMD to retained set={best_min_dist:.6g} > "
+        #     f"cutoff={adaptive_stop_distance:.6g})"
+        # )
 
         for idx in list(remaining):
             dist = _emd_between_reps(transformed[next_idx], transformed[idx])
@@ -313,6 +345,17 @@ def _select_sensitive_keys(
                 continue
             raw_emd_values.append(dist)
             min_dists[idx] = min(float(min_dists.get(idx, math.inf)), dist)
+
+    for idx in ordered_idx:
+        if idx in valid_idx and idx not in selected_idx:
+            min_dist = float(min_dists.get(idx, math.nan))
+            reason = (
+                f"minimum EMD to retained set={min_dist:.6g} <= "
+                f"cutoff={adaptive_stop_distance:.6g}"
+                if math.isfinite(min_dist)
+                else "no finite EMD to retained set"
+            )
+            # print(f"{prefix} value={values[idx]!r} -> PRUNED ({reason})")
 
     selected = {repr(values[idx]) for idx in selected_idx}
     return selected, raw_emd_values
@@ -447,8 +490,12 @@ def filter_search_space_by_adjacent_sensitivity(
                 ctx = evaluator.transform(prefix)
                 transformed.append(_emd_rep_from_ctx(ctx))
 
+            beam_context = beam_point if beam_point else "root"
             selected_keys, _ = _select_sensitive_keys(
-                planned_values, transformed, emd_threshold=emd_threshold,
+                planned_values,
+                transformed,
+                emd_threshold=emd_threshold,
+                debug_label=f"op#{op_idx} {op_name} | prefix={beam_context}",
             )
             retained_keys.update(selected_keys)
 

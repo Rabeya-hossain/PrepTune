@@ -17,16 +17,25 @@ from HPO_feb.search.models import (
 )
 
 
-def _to_feature_matrix(X):
+def _split_feature_matrix(X):
     if isinstance(X, dict) and "num" in X and "cat" in X:
-        X_num = np.asarray(X["num"])
-        X_cat = np.asarray(X["cat"])
-        if X_cat.shape[1] == 0:
-            return X_num
-        if X_num.shape[1] == 0:
-            return X_cat
-        return np.concatenate([X_num, X_cat], axis=1)
-    return np.asarray(X)
+        return np.asarray(X["num"]), np.asarray(X["cat"])
+
+    # Callers that provide a single matrix have no categorical metadata, so
+    # preserve the historical behavior by treating every column as numeric.
+    X_num = np.asarray(X)
+    X_cat = np.empty((X_num.shape[0], 0), dtype=float)
+    return X_num, X_cat
+
+
+def _concat_feature_parts(X_num, X_cat):
+    X_num = np.asarray(X_num)
+    X_cat = np.asarray(X_cat)
+    if X_cat.shape[1] == 0:
+        return X_num
+    if X_num.shape[1] == 0:
+        return X_cat
+    return np.concatenate([X_num, X_cat], axis=1)
 
 
 def _point_key(point):
@@ -81,9 +90,15 @@ class SearchEvaluator:
         self._transform_cache.clear()
         self._refit_transform_cache.clear()
         self._metric_cache.clear()
-        self.Xtr_raw = _to_feature_matrix(Xtr_raw)
-        self.Xval_raw = _to_feature_matrix(Xval_raw)
-        self.Xte_raw = _to_feature_matrix(Xte_raw)
+        self.Xtr_num_raw, self.Xtr_cat_raw = _split_feature_matrix(Xtr_raw)
+        self.Xval_num_raw, self.Xval_cat_raw = _split_feature_matrix(Xval_raw)
+        self.Xte_num_raw, self.Xte_cat_raw = _split_feature_matrix(Xte_raw)
+
+        # Retain these attributes for compatibility with code that inspects the
+        # evaluator directly. Pipeline operators use only the numeric parts.
+        self.Xtr_raw = _concat_feature_parts(self.Xtr_num_raw, self.Xtr_cat_raw)
+        self.Xval_raw = _concat_feature_parts(self.Xval_num_raw, self.Xval_cat_raw)
+        self.Xte_raw = _concat_feature_parts(self.Xte_num_raw, self.Xte_cat_raw)
         self.ytr_raw = ytr_raw
         self.yval_raw = yval_raw
         self.yte_raw = yte_raw
@@ -100,20 +115,41 @@ class SearchEvaluator:
             return self._transform_cache[key]
 
         pipe = build_pipeline(point, random_state=self.random_state)
-        out = pipe.fit_transform(self.Xtr_raw, self.ytr_raw)
+        out = pipe.fit_transform(self.Xtr_num_raw, self.ytr_raw)
         if out is None:
             self._transform_cache[key] = None
             return None
 
         Xtr_t, ytr_t = out
-        if ytr_t is None or len(ytr_t) != Xtr_t.shape[0]:
+        if (
+            ytr_t is None
+            or len(ytr_t) != Xtr_t.shape[0]
+            or Xtr_t.shape[0] != self.Xtr_cat_raw.shape[0]
+        ):
+            self._transform_cache[key] = None
+            return None
+
+        Xval_num_t = pipe.transform(self.Xval_num_raw)
+        Xte_num_t = pipe.transform(self.Xte_num_raw)
+        if (
+            Xval_num_t.shape[0] != self.Xval_cat_raw.shape[0]
+            or Xte_num_t.shape[0] != self.Xte_cat_raw.shape[0]
+        ):
             self._transform_cache[key] = None
             return None
 
         ctx = {
-            "Xtr": Xtr_t,
-            "Xval": pipe.transform(self.Xval_raw),
-            "Xte": pipe.transform(self.Xte_raw),
+            # Models receive processed numeric features followed by untouched,
+            # already-encoded categorical features.
+            "Xtr": _concat_feature_parts(Xtr_t, self.Xtr_cat_raw),
+            "Xval": _concat_feature_parts(Xval_num_t, self.Xval_cat_raw),
+            "Xte": _concat_feature_parts(Xte_num_t, self.Xte_cat_raw),
+            # EMD and sensitivity calculations intentionally use numeric data
+            # only; identical categorical columns still affect random sliced
+            # Wasserstein projections if included.
+            "Xtr_numeric": np.asarray(Xtr_t),
+            "Xval_numeric": np.asarray(Xval_num_t),
+            "Xte_numeric": np.asarray(Xte_num_t),
             "ytr": ytr_t,
             "yval": self.yval_raw,
             "yte": self.yte_raw,
@@ -128,22 +164,44 @@ class SearchEvaluator:
             return self._refit_transform_cache[key]
 
         pipe = build_pipeline(point, random_state=self.random_state)
-        X_train_val_raw = np.concatenate([self.Xtr_raw, self.Xval_raw], axis=0)
+        X_train_val_num_raw = np.concatenate(
+            [self.Xtr_num_raw, self.Xval_num_raw], axis=0
+        )
+        X_train_val_cat_raw = np.concatenate(
+            [self.Xtr_cat_raw, self.Xval_cat_raw], axis=0
+        )
         y_train_val_raw = np.concatenate([np.asarray(self.ytr_raw), np.asarray(self.yval_raw)], axis=0)
-        out = pipe.fit_transform(X_train_val_raw, y_train_val_raw)
+        out = pipe.fit_transform(X_train_val_num_raw, y_train_val_raw)
         if out is None:
             self._refit_transform_cache[key] = None
             return None
 
         X_train_val_t, y_train_val_t = out
-        if y_train_val_t is None or len(y_train_val_t) != X_train_val_t.shape[0]:
+        if (
+            y_train_val_t is None
+            or len(y_train_val_t) != X_train_val_t.shape[0]
+            or X_train_val_t.shape[0] != X_train_val_cat_raw.shape[0]
+        ):
+            self._refit_transform_cache[key] = None
+            return None
+
+
+        Xval_num_t = pipe.transform(self.Xval_num_raw)
+        Xte_num_t = pipe.transform(self.Xte_num_raw)
+        if (
+            Xval_num_t.shape[0] != self.Xval_cat_raw.shape[0]
+            or Xte_num_t.shape[0] != self.Xte_cat_raw.shape[0]
+        ):
             self._refit_transform_cache[key] = None
             return None
 
         ctx = {
-            "Xtr": X_train_val_t,
-            "Xval": pipe.transform(self.Xval_raw),
-            "Xte": pipe.transform(self.Xte_raw),
+            "Xtr": _concat_feature_parts(X_train_val_t, X_train_val_cat_raw),
+            "Xval": _concat_feature_parts(Xval_num_t, self.Xval_cat_raw),
+            "Xte": _concat_feature_parts(Xte_num_t, self.Xte_cat_raw),
+            "Xtr_numeric": np.asarray(X_train_val_t),
+            "Xval_numeric": np.asarray(Xval_num_t),
+            "Xte_numeric": np.asarray(Xte_num_t),
             "ytr": y_train_val_t,
             "yval": self.yval_raw,
             "yte": self.yte_raw,

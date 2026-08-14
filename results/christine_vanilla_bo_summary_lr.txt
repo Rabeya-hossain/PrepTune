@@ -1,6 +1,7 @@
 Dataset: /uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/data/christine/data.csv
 Name: christine
 Method: vanilla_bo
+Model: logreg
 Metrics: accuracy
 
 
@@ -14,20 +15,20 @@ Average test score (accuracy): 0.731642
 Average validation accuracy: 0.726661
 Average test accuracy: 0.731642
 Average evaluations: 6.00
-Average runtime seconds: 13.443673
+Average runtime seconds: 12.866752
 
 Best Result Per Run
 run,seed,runtime_seconds,evaluations,metric_name,best_val_score,best_test_score,best_val_acc,best_test_acc,best_point
-1,191664963,10.623913,6,accuracy,0.722325,0.717712,0.722325,0.717712,[('outlier_cleaner', {'method': 'IQR', 'param': 3.0}), ('variance_threshold', 0.08), ('feature_selection', 50), ('scaler', 'power')]
-2,1662057957,9.968252,6,accuracy,0.722325,0.731550,0.722325,0.731550,[('outlier_cleaner', {'method': 'IQR', 'param': 2.0}), ('variance_threshold', 0.0), ('feature_selection', 100), ('scaler', 'standard')]
-3,1405681631,19.462390,6,accuracy,0.722325,0.731550,0.722325,0.731550,[('outlier_cleaner', {'method': 'IQR', 'param': 2.0}), ('variance_threshold', 0.08), ('feature_selection', 100), ('scaler', 'standard')]
-4,942484272,16.494144,6,accuracy,0.716790,0.722325,0.716790,0.722325,[('outlier_cleaner', {'method': 'IQR', 'param': 2.25}), ('variance_threshold', 0.0), ('feature_selection', 800), ('scaler', 'standard')]
-5,929893137,11.627411,6,accuracy,0.743542,0.753690,0.743542,0.753690,[('outlier_cleaner', {'method': 'IQR', 'param': 2.0}), ('variance_threshold', 0.0), ('feature_selection', 400), ('scaler', 'standard')]
-6,1843824992,7.865431,6,accuracy,0.729705,0.738007,0.729705,0.738007,[('outlier_cleaner', {'method': 'IQR', 'param': 5.0}), ('variance_threshold', 0.0), ('feature_selection', 100), ('scaler', 'power')]
-7,184566854,15.296076,6,accuracy,0.748155,0.755535,0.748155,0.755535,[('outlier_cleaner', {'method': 'IQR', 'param': 3.5}), ('variance_threshold', 0.03), ('feature_selection', 400), ('scaler', 'standard')]
-8,1497586438,15.732098,6,accuracy,0.718635,0.721402,0.718635,0.721402,[('outlier_cleaner', {'method': 'IQR', 'param': 5.0}), ('variance_threshold', 0.05), ('feature_selection', 50), ('scaler', 'standard')]
-9,432652533,21.055829,6,accuracy,0.720480,0.726937,0.720480,0.726937,[('outlier_cleaner', {'method': 'IQR', 'param': 5.0}), ('variance_threshold', 0.0), ('feature_selection', 800), ('scaler', 'maxabs')]
-10,202244314,6.311182,6,accuracy,0.722325,0.717712,0.722325,0.717712,[('outlier_cleaner', {'method': 'IQR', 'param': 3.0}), ('variance_threshold', 0.0), ('feature_selection', 50), ('scaler', 'power')]
+1,191664963,10.279342,6,accuracy,0.722325,0.717712,0.722325,0.717712,[('outlier_cleaner', {'method': 'IQR', 'param': 3.0}), ('variance_threshold', 0.08), ('feature_selection', 50), ('scaler', 'power')]
+2,1662057957,9.825860,6,accuracy,0.722325,0.731550,0.722325,0.731550,[('outlier_cleaner', {'method': 'IQR', 'param': 2.0}), ('variance_threshold', 0.0), ('feature_selection', 100), ('scaler', 'standard')]
+3,1405681631,18.668025,6,accuracy,0.722325,0.731550,0.722325,0.731550,[('outlier_cleaner', {'method': 'IQR', 'param': 2.0}), ('variance_threshold', 0.08), ('feature_selection', 100), ('scaler', 'standard')]
+4,942484272,15.591853,6,accuracy,0.716790,0.722325,0.716790,0.722325,[('outlier_cleaner', {'method': 'IQR', 'param': 2.25}), ('variance_threshold', 0.0), ('feature_selection', 800), ('scaler', 'standard')]
+5,929893137,10.813988,6,accuracy,0.743542,0.753690,0.743542,0.753690,[('outlier_cleaner', {'method': 'IQR', 'param': 2.0}), ('variance_threshold', 0.0), ('feature_selection', 400), ('scaler', 'standard')]
+6,1843824992,7.531449,6,accuracy,0.729705,0.738007,0.729705,0.738007,[('outlier_cleaner', {'method': 'IQR', 'param': 5.0}), ('variance_threshold', 0.0), ('feature_selection', 100), ('scaler', 'power')]
+7,184566854,14.554091,6,accuracy,0.748155,0.755535,0.748155,0.755535,[('outlier_cleaner', {'method': 'IQR', 'param': 3.5}), ('variance_threshold', 0.03), ('feature_selection', 400), ('scaler', 'standard')]
+8,1497586438,15.067935,6,accuracy,0.718635,0.721402,0.718635,0.721402,[('outlier_cleaner', {'method': 'IQR', 'param': 5.0}), ('variance_threshold', 0.05), ('feature_selection', 50), ('scaler', 'standard')]
+9,432652533,20.154655,6,accuracy,0.720480,0.726937,0.720480,0.726937,[('outlier_cleaner', {'method': 'IQR', 'param': 5.0}), ('variance_threshold', 0.0), ('feature_selection', 800), ('scaler', 'maxabs')]
+10,202244314,6.180326,6,accuracy,0.722325,0.717712,0.722325,0.717712,[('outlier_cleaner', {'method': 'IQR', 'param': 3.0}), ('variance_threshold', 0.0), ('feature_selection', 50), ('scaler', 'power')]
 
 Evaluated Points History By Run
 

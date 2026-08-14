@@ -1,0 +1,19 @@
+{
+  "dataset": "google",
+  "model": "logreg",
+  "metric": "accuracy",
+  "search_space_size": 25,
+  "requested_sample_size": 25,
+  "valid_materialized_pipelines": 25,
+  "pair_count": 300,
+  "accuracy_difference": "absolute validation accuracy difference",
+  "pearson": {
+    "statistic": -0.11190081097368687,
+    "pvalue": 0.0528465529384796
+  },
+  "spearman": {
+    "statistic": 0.1870279647293386,
+    "pvalue": 0.001135276331495234
+  },
+  "plot_written": true
+}

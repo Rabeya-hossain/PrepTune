@@ -1,0 +1,84 @@
+Dataset: /uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/data/wine_red/data.csv
+Name: wine_red
+Method: vanilla_bo
+Model: torch_nn2_relu100
+Retraining budget: 2
+Metrics: accuracy
+
+
+========================================================================================
+Metric 1: accuracy
+========================================================================================
+Runs: 10
+Seeds: [191664963, 1662057957, 1405681631, 942484272, 929893137, 1843824992, 184566854, 1497586438, 432652533, 202244314]
+Average validation score (accuracy): 0.624375
+Average test score (accuracy): 0.608750
+Average validation accuracy: 0.624375
+Average test accuracy: 0.608750
+Average evaluations: 2.00
+Average runtime seconds: 4.618484
+
+Best Result Per Run
+run,seed,runtime_seconds,evaluations,metric_name,best_val_score,best_test_score,best_val_acc,best_test_acc,best_point
+1,191664963,5.657659,2,accuracy,0.625000,0.612500,0.625000,0.612500,[('outlier_cleaner', {'method': 'ZS', 'param': 2.5}), ('scaler', 'nqt')]
+2,1662057957,4.870671,2,accuracy,0.621875,0.606250,0.621875,0.606250,[('outlier_cleaner', {'method': 'ZS', 'param': 3.5}), ('scaler', 'minmax')]
+3,1405681631,5.847628,2,accuracy,0.631250,0.612500,0.631250,0.612500,[('outlier_cleaner', {'method': 'ZS', 'param': 2.5}), ('scaler', 'minmax')]
+4,942484272,4.055273,2,accuracy,0.637500,0.606250,0.637500,0.606250,[('outlier_cleaner', {'method': 'ZS', 'param': 2.5}), ('scaler', 'nqt')]
+5,929893137,3.987269,2,accuracy,0.621875,0.612500,0.621875,0.612500,[('outlier_cleaner', {'method': 'ZS', 'param': 3.0}), ('scaler', 'power')]
+6,1843824992,4.285425,2,accuracy,0.640625,0.603125,0.640625,0.603125,[('outlier_cleaner', {'method': 'ZS', 'param': 4.5}), ('scaler', 'nqt')]
+7,184566854,4.151570,2,accuracy,0.621875,0.625000,0.621875,0.625000,[('outlier_cleaner', {'method': 'ZS', 'param': 2.5}), ('scaler', 'standard')]
+8,1497586438,4.692636,2,accuracy,0.612500,0.600000,0.612500,0.600000,[('outlier_cleaner', {'method': 'ZS', 'param': 3.5}), ('scaler', 'minmax')]
+9,432652533,4.479810,2,accuracy,0.621875,0.600000,0.621875,0.600000,[('outlier_cleaner', {'method': 'ZS', 'param': 2.5}), ('scaler', 'nqt')]
+10,202244314,4.156900,2,accuracy,0.609375,0.609375,0.609375,0.609375,[('outlier_cleaner', {'method': 'ZS', 'param': 3.5}), ('scaler', 'nqt')]
+
+Evaluated Points History By Run
+
+Run 1 | seed=191664963
+rank,stage,score,metric_name,val_score,test_score,val_acc,test_acc,point
+1,init,0.625000,accuracy,0.625000,0.612500,0.625000,0.612500,[('outlier_cleaner', {'method': 'ZS', 'param': 2.5}), ('scaler', 'nqt')]
+2,vanilla_bo,0.600000,accuracy,0.600000,0.600000,0.600000,0.600000,[('outlier_cleaner', {'method': 'ZS', 'param': 4.0}), ('scaler', 'maxabs')]
+
+Run 2 | seed=1662057957
+rank,stage,score,metric_name,val_score,test_score,val_acc,test_acc,point
+1,init,0.609375,accuracy,0.609375,0.609375,0.609375,0.609375,[('outlier_cleaner', {'method': 'ZS', 'param': 5.0}), ('scaler', 'standard')]
+2,vanilla_bo,0.621875,accuracy,0.621875,0.606250,0.621875,0.606250,[('outlier_cleaner', {'method': 'ZS', 'param': 3.5}), ('scaler', 'minmax')]
+
+Run 3 | seed=1405681631
+rank,stage,score,metric_name,val_score,test_score,val_acc,test_acc,point
+1,init,0.631250,accuracy,0.631250,0.612500,0.631250,0.612500,[('outlier_cleaner', {'method': 'ZS', 'param': 2.5}), ('scaler', 'minmax')]
+2,vanilla_bo,0.628125,accuracy,0.628125,0.600000,0.628125,0.600000,[('outlier_cleaner', {'method': 'ZS', 'param': 3.0}), ('scaler', 'maxabs')]
+
+Run 4 | seed=942484272
+rank,stage,score,metric_name,val_score,test_score,val_acc,test_acc,point
+1,init,0.631250,accuracy,0.631250,0.612500,0.631250,0.612500,[('outlier_cleaner', {'method': 'ZS', 'param': 4.0}), ('scaler', 'robust')]
+2,vanilla_bo,0.637500,accuracy,0.637500,0.606250,0.637500,0.606250,[('outlier_cleaner', {'method': 'ZS', 'param': 2.5}), ('scaler', 'nqt')]
+
+Run 5 | seed=929893137
+rank,stage,score,metric_name,val_score,test_score,val_acc,test_acc,point
+1,init,0.621875,accuracy,0.621875,0.612500,0.621875,0.612500,[('outlier_cleaner', {'method': 'ZS', 'param': 3.0}), ('scaler', 'power')]
+2,vanilla_bo,0.609375,accuracy,0.609375,0.621875,0.609375,0.621875,[('outlier_cleaner', {'method': 'ZS', 'param': 4.0}), ('scaler', 'standard')]
+
+Run 6 | seed=1843824992
+rank,stage,score,metric_name,val_score,test_score,val_acc,test_acc,point
+1,init,0.640625,accuracy,0.640625,0.603125,0.640625,0.603125,[('outlier_cleaner', {'method': 'ZS', 'param': 4.5}), ('scaler', 'nqt')]
+2,vanilla_bo,0.600000,accuracy,0.600000,0.615625,0.600000,0.615625,[('outlier_cleaner', {'method': 'ZS', 'param': 3.5}), ('scaler', 'standard')]
+
+Run 7 | seed=184566854
+rank,stage,score,metric_name,val_score,test_score,val_acc,test_acc,point
+1,init,0.615625,accuracy,0.615625,0.612500,0.615625,0.612500,[('outlier_cleaner', {'method': 'ZS', 'param': 4.5}), ('scaler', 'nqt')]
+2,vanilla_bo,0.621875,accuracy,0.621875,0.625000,0.621875,0.625000,[('outlier_cleaner', {'method': 'ZS', 'param': 2.5}), ('scaler', 'standard')]
+
+Run 8 | seed=1497586438
+rank,stage,score,metric_name,val_score,test_score,val_acc,test_acc,point
+1,init,0.612500,accuracy,0.612500,0.600000,0.612500,0.600000,[('outlier_cleaner', {'method': 'ZS', 'param': 3.5}), ('scaler', 'minmax')]
+2,vanilla_bo,0.603125,accuracy,0.603125,0.612500,0.603125,0.612500,[('outlier_cleaner', {'method': 'ZS', 'param': 4.5}), ('scaler', 'nqt')]
+
+Run 9 | seed=432652533
+rank,stage,score,metric_name,val_score,test_score,val_acc,test_acc,point
+1,init,0.621875,accuracy,0.621875,0.600000,0.621875,0.600000,[('outlier_cleaner', {'method': 'ZS', 'param': 2.5}), ('scaler', 'nqt')]
+2,vanilla_bo,0.612500,accuracy,0.612500,0.621875,0.612500,0.621875,[('outlier_cleaner', {'method': 'ZS', 'param': 3.5}), ('scaler', 'minmax')]
+
+Run 10 | seed=202244314
+rank,stage,score,metric_name,val_score,test_score,val_acc,test_acc,point
+1,init,0.606250,accuracy,0.606250,0.600000,0.606250,0.600000,[('outlier_cleaner', {'method': 'ZS', 'param': 5.0}), ('scaler', 'standard')]
+2,vanilla_bo,0.609375,accuracy,0.609375,0.609375,0.609375,0.609375,[('outlier_cleaner', {'method': 'ZS', 'param': 3.5}), ('scaler', 'nqt')]

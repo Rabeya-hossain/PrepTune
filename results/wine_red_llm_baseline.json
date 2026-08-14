@@ -1,0 +1,20 @@
+{
+  "name": "wine_red",
+  "model": "logreg",
+  "metric": "accuracy",
+  "seed": 42,
+  "space_size": 30,
+  "strategy": "full grid (30 configs)",
+  "best_config": {
+    "scaler": "minmax",
+    "feature_selection": 11,
+    "randomtreesembedding": 100
+  },
+  "val_score": 0.65625,
+  "test_score": 0.59375,
+  "materializations": 30,
+  "retrainings": 31,
+  "wallclock_s": 32.36200189590454,
+  "M": 140,
+  "R": 140
+}

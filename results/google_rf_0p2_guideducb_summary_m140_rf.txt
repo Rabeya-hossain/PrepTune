@@ -1,0 +1,29 @@
+Dataset: /uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/data/google_rf_0p2/data.csv
+Name: google_rf_0p2
+Method: guided_ucb
+Model: rf
+Materialization budget: 140
+Metrics: accuracy
+
+
+========================================================================================
+Metric 1: accuracy
+========================================================================================
+Runtime seconds: 86.747424
+Evaluations: 4
+Best validation score (accuracy): 0.791889
+Best test score (accuracy): 0.623799
+Best validation accuracy: 0.791889
+Best test accuracy: 0.623799
+Best point: [('imputation', 'median'), ('scaler', 'power'), ('woe', {'n_bins': 20, 'keep_original': True})]
+RF hit-rate: 0/0 (0.000000)
+
+Evaluated Points History
+rank,stage,score,metric_name,val_score,test_score,val_acc,test_acc,point
+1,init,0.791889,accuracy,0.791889,0.623799,0.791889,0.623799,[('imputation', 'median'), ('scaler', 'power'), ('woe', {'n_bins': 20, 'keep_original': True})]
+2,init,0.781217,accuracy,0.781217,0.627001,0.781217,0.627001,[('imputation', 'mean'), ('scaler', 'maxabs'), ('woe', {'n_bins': 25, 'keep_original': True})]
+3,init,0.760939,accuracy,0.760939,0.635005,0.760939,0.635005,[('imputation', 3), ('scaler', 'robust'), ('woe', {'n_bins': 35, 'keep_original': True})]
+4,init,0.787086,accuracy,0.787086,0.626467,0.787086,0.626467,[('imputation', 'mean'), ('scaler', 'robust'), ('woe', {'n_bins': 15, 'keep_original': True})]
+
+Guided RF Suggestion Log
+round_path,round_depth,method,rank,assigned_cluster,assigned_distance,is_good_hit,score,was_new_evaluation,point

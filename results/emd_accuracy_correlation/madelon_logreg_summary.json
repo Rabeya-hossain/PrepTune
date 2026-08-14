@@ -1,0 +1,19 @@
+{
+  "dataset": "madelon",
+  "model": "logreg",
+  "metric": "accuracy",
+  "search_space_size": 300,
+  "requested_sample_size": 50,
+  "valid_materialized_pipelines": 50,
+  "pair_count": 1225,
+  "accuracy_difference": "absolute validation accuracy difference",
+  "pearson": {
+    "statistic": 0.43119132394518345,
+    "pvalue": 1.2385354197907836e-56
+  },
+  "spearman": {
+    "statistic": 0.4108440663712289,
+    "pvalue": 4.415218392770597e-51
+  },
+  "plot_written": true
+}

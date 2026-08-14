@@ -1,0 +1,69 @@
+Dataset: /uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/data/christine/data.csv
+Name: christine
+Method: guided_ucb
+Model: torch_nn2_relu100
+Materialization budget: 140
+Retraining budget: 10
+Metrics: accuracy
+
+
+========================================================================================
+Metric 1: accuracy
+========================================================================================
+Runtime seconds: 149.636371
+Evaluations: 10
+Best validation score (accuracy): 0.753690
+Best test score (accuracy): 0.737085
+Best validation accuracy: 0.753690
+Best test accuracy: 0.737085
+Best point: [('outlier_cleaner', {'method': 'IQR', 'param': 3.0}), ('variance_threshold', 0.1), ('feature_selection', 610), ('scaler', 'standard')]
+RF hit-rate: 28/33 (0.848485)
+
+Evaluated Points History
+rank,stage,score,metric_name,val_score,test_score,val_acc,test_acc,point
+1,init,0.718635,accuracy,0.718635,0.701107,0.718635,0.701107,[('outlier_cleaner', {'method': 'IQR', 'param': 3.0}), ('variance_threshold', 0.1), ('feature_selection', 1610), ('scaler', 'standard')]
+2,init,0.726937,accuracy,0.726937,0.733395,0.726937,0.733395,[('outlier_cleaner', {'method': 'IQR', 'param': 3.0}), ('variance_threshold', 0.1), ('feature_selection', 410), ('scaler', 'maxabs')]
+3,refine,0.695572,accuracy,0.695572,0.692804,0.695572,0.692804,[('outlier_cleaner', {'method': 'IQR', 'param': 3.0}), ('variance_threshold', 0.1), ('feature_selection', 1210), ('scaler', 'maxabs')]
+4,refine,0.726937,accuracy,0.726937,0.733395,0.726937,0.733395,[('outlier_cleaner', {'method': 'IQR', 'param': 3.0}), ('variance_threshold', 0.0), ('feature_selection', 410), ('scaler', 'maxabs')]
+5,refine,0.711255,accuracy,0.711255,0.700185,0.711255,0.700185,[('outlier_cleaner', {'method': 'IQR', 'param': 5.0}), ('variance_threshold', 0.1), ('feature_selection', 1010), ('scaler', 'standard')]
+6,refine,0.753690,accuracy,0.753690,0.737085,0.753690,0.737085,[('outlier_cleaner', {'method': 'IQR', 'param': 3.0}), ('variance_threshold', 0.1), ('feature_selection', 610), ('scaler', 'standard')]
+7,refine,0.742620,accuracy,0.742620,0.734317,0.742620,0.734317,[('outlier_cleaner', {'method': 'IQR', 'param': 3.0}), ('variance_threshold', 0.0), ('feature_selection', 210), ('scaler', 'standard')]
+8,refine,0.740775,accuracy,0.740775,0.732472,0.740775,0.732472,[('outlier_cleaner', {'method': 'IQR', 'param': 3.0}), ('variance_threshold', 0.1), ('feature_selection', 410), ('scaler', 'standard')]
+9,refine,0.737085,accuracy,0.737085,0.733395,0.737085,0.733395,[('outlier_cleaner', {'method': 'IQR', 'param': 2.0}), ('variance_threshold', 0.1), ('feature_selection', 210), ('scaler', 'standard')]
+10,refine,0.740775,accuracy,0.740775,0.717712,0.740775,0.717712,[('outlier_cleaner', {'method': 'IQR', 'param': 5.0}), ('variance_threshold', 0.1), ('feature_selection', 210), ('scaler', 'standard')]
+
+Guided RF Suggestion Log
+round_path,round_depth,method,rank,assigned_cluster,assigned_distance,is_good_hit,score,was_new_evaluation,point
+root,0,rf,1,0,0.308987,1,nan,0,[('outlier_cleaner', {'method': 'IQR', 'param': 3.0}), ('variance_threshold', 0.0), ('feature_selection', 610), ('scaler', 'maxabs')]
+root,0,rf,2,0,0.277434,1,nan,0,[('outlier_cleaner', {'method': 'IQR', 'param': 3.0}), ('variance_threshold', 0.0), ('feature_selection', 410), ('scaler', 'maxabs')]
+root,0,rf,3,0,0.349976,1,nan,0,[('outlier_cleaner', {'method': 'IQR', 'param': 3.0}), ('variance_threshold', 0.1), ('feature_selection', 1210), ('scaler', 'maxabs')]
+root,0,rf,4,0,0.382122,1,nan,0,[('outlier_cleaner', {'method': 'IQR', 'param': 3.0}), ('variance_threshold', 0.0), ('feature_selection', 210), ('scaler', 'maxabs')]
+root,0,rf,5,0,0.382122,1,nan,0,[('outlier_cleaner', {'method': 'IQR', 'param': 3.0}), ('variance_threshold', 0.1), ('feature_selection', 210), ('scaler', 'maxabs')]
+root,0,rf,6,0,0.341082,1,nan,0,[('outlier_cleaner', {'method': 'IQR', 'param': 5.0}), ('variance_threshold', 0.0), ('feature_selection', 410), ('scaler', 'maxabs')]
+root,0,rf,7,0,0.390780,1,nan,0,[('outlier_cleaner', {'method': 'IQR', 'param': 2.0}), ('variance_threshold', 0.1), ('feature_selection', 1010), ('scaler', 'maxabs')]
+root,0,rf,8,0,0.311267,1,nan,0,[('outlier_cleaner', {'method': 'IQR', 'param': 2.0}), ('variance_threshold', 0.0), ('feature_selection', 410), ('scaler', 'maxabs')]
+root,0,rf,9,0,0.239217,1,nan,0,[('outlier_cleaner', {'method': 'IQR', 'param': 2.0}), ('variance_threshold', 0.1), ('feature_selection', 610), ('scaler', 'maxabs')]
+root,0,rf,10,0,0.417310,1,nan,0,[('outlier_cleaner', {'method': 'IQR', 'param': 2.0}), ('variance_threshold', 0.0), ('feature_selection', 1010), ('scaler', 'maxabs')]
+root,0,rf,11,0,0.311267,1,nan,0,[('outlier_cleaner', {'method': 'IQR', 'param': 2.0}), ('variance_threshold', 0.1), ('feature_selection', 410), ('scaler', 'maxabs')]
+root,0,rf,12,0,0.392662,1,nan,0,[('outlier_cleaner', {'method': 'IQR', 'param': 5.0}), ('variance_threshold', 0.1), ('feature_selection', 210), ('scaler', 'maxabs')]
+root.1,1,rf,1,0,0.230817,1,nan,0,[('outlier_cleaner', {'method': 'IQR', 'param': 5.0}), ('variance_threshold', 0.1), ('feature_selection', 410), ('scaler', 'maxabs')]
+root.1,1,rf,2,0,0.339976,1,nan,0,[('outlier_cleaner', {'method': 'IQR', 'param': 2.0}), ('variance_threshold', 0.1), ('feature_selection', 210), ('scaler', 'maxabs')]
+root.1,1,rf,3,0,0.339976,1,nan,0,[('outlier_cleaner', {'method': 'IQR', 'param': 2.0}), ('variance_threshold', 0.0), ('feature_selection', 210), ('scaler', 'maxabs')]
+root.1,1,rf,4,0,0.326593,1,nan,0,[('outlier_cleaner', {'method': 'IQR', 'param': 5.0}), ('variance_threshold', 0.1), ('feature_selection', 610), ('scaler', 'maxabs')]
+root.1,1,rf,5,1,0.671541,0,nan,0,[('outlier_cleaner', {'method': 'IQR', 'param': 5.0}), ('variance_threshold', 0.0), ('feature_selection', 410), ('scaler', 'standard')]
+root.1,1,rf,6,1,0.668676,0,nan,0,[('outlier_cleaner', {'method': 'IQR', 'param': 3.0}), ('variance_threshold', 0.0), ('feature_selection', 410), ('scaler', 'standard')]
+root.1,1,rf,7,1,0.553534,0,nan,0,[('outlier_cleaner', {'method': 'IQR', 'param': 5.0}), ('variance_threshold', 0.0), ('feature_selection', 210), ('scaler', 'standard')]
+root.1,1,rf,8,1,0.610159,0,nan,0,[('outlier_cleaner', {'method': 'IQR', 'param': 2.0}), ('variance_threshold', 0.0), ('feature_selection', 410), ('scaler', 'standard')]
+root.1,1,rf,9,1,0.503029,0,nan,0,[('outlier_cleaner', {'method': 'IQR', 'param': 3.0}), ('variance_threshold', 0.1), ('feature_selection', 210), ('scaler', 'standard')]
+root.0,1,rf,1,0,0.353803,1,nan,0,[('outlier_cleaner', {'method': 'IQR', 'param': 2.0}), ('variance_threshold', 0.1), ('feature_selection', 610), ('scaler', 'standard')]
+root.0,1,rf,2,0,0.255512,1,nan,0,[('outlier_cleaner', {'method': 'IQR', 'param': 3.0}), ('variance_threshold', 0.1), ('feature_selection', 410), ('scaler', 'standard')]
+root.0,1,rf,3,0,0.142892,1,nan,0,[('outlier_cleaner', {'method': 'IQR', 'param': 3.0}), ('variance_threshold', 0.0), ('feature_selection', 610), ('scaler', 'standard')]
+root.0,1,rf,4,0,0.475725,1,nan,0,[('outlier_cleaner', {'method': 'IQR', 'param': 2.0}), ('variance_threshold', 0.0), ('feature_selection', 210), ('scaler', 'standard')]
+root.0,1,rf,5,0,0.475725,1,nan,0,[('outlier_cleaner', {'method': 'IQR', 'param': 2.0}), ('variance_threshold', 0.1), ('feature_selection', 210), ('scaler', 'standard')]
+root.0,1,rf,6,0,0.446027,1,nan,0,[('outlier_cleaner', {'method': 'IQR', 'param': 5.0}), ('variance_threshold', 0.1), ('feature_selection', 210), ('scaler', 'standard')]
+root.0,1,rf,7,0,0.286596,1,nan,0,[('outlier_cleaner', {'method': 'IQR', 'param': 5.0}), ('variance_threshold', 0.0), ('feature_selection', 610), ('scaler', 'standard')]
+root.0.1,2,rf,1,0,0.279576,1,nan,0,[('outlier_cleaner', {'method': 'IQR', 'param': 3.0}), ('variance_threshold', 0.1), ('feature_selection', 1010), ('scaler', 'standard')]
+root.0.1,2,rf,2,0,0.372631,1,nan,0,[('outlier_cleaner', {'method': 'IQR', 'param': 2.0}), ('variance_threshold', 0.1), ('feature_selection', 1010), ('scaler', 'standard')]
+root.0.1,2,rf,3,0,0.284137,1,nan,0,[('outlier_cleaner', {'method': 'IQR', 'param': 3.0}), ('variance_threshold', 0.0), ('feature_selection', 1010), ('scaler', 'standard')]
+root.0.1,2,rf,4,0,0.336290,1,nan,0,[('outlier_cleaner', {'method': 'IQR', 'param': 3.0}), ('variance_threshold', 0.0), ('feature_selection', 1210), ('scaler', 'standard')]
+root.0.1,2,rf,5,0,0.429985,1,nan,0,[('outlier_cleaner', {'method': 'IQR', 'param': 3.0}), ('variance_threshold', 0.0), ('feature_selection', 1610), ('scaler', 'standard')]

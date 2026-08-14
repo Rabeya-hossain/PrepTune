@@ -15,7 +15,7 @@ from pathlib import Path
 REPO_ROOT = Path(__file__).resolve().parents[2]
 SAVAGE_DIR = REPO_ROOT / "HPO_feb" / "savage"
 
-SUPPORTED_DATASETS = ("madelon", "arrhytmia")
+SUPPORTED_DATASETS = ("madelon", "arrhytmia", "google")
 SUPPORTED_MODELS = ("lr", "rf", "nn")
 
 
@@ -44,7 +44,7 @@ def output_path(dataset: str, model: str, budget: float) -> Path:
 
 def parse_args():
     parser = argparse.ArgumentParser(
-        description="Generate Madelon/Arrhytmia SAVAGE datasets for multiple budget ratios."
+        description="Generate SAVAGE datasets for multiple datasets and budget ratios."
     )
     parser.add_argument(
         "--budgets",

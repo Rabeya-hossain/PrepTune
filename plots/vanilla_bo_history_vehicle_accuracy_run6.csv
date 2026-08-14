@@ -1,7 +1,7 @@
-stage,score,metric_name,val_score,test_score,val_acc,test_acc,point
-init,0.721893,accuracy,0.721893,0.770588,0.721893,0.770588,"[('polynomialfeatures', 2), ('feature_selection', 169), ('scaler', 'minmax')]"
-init,0.686391,accuracy,0.686391,0.770588,0.686391,0.770588,"[('polynomialfeatures', 2), ('feature_selection', 39), ('scaler', 'robust')]"
-init,0.775148,accuracy,0.775148,0.811765,0.775148,0.811765,"[('polynomialfeatures', 2), ('feature_selection', 119), ('scaler', 'nqt')]"
-vanilla_bo,0.727811,accuracy,0.727811,0.794118,0.727811,0.794118,"[('polynomialfeatures', 2), ('feature_selection', 119), ('scaler', 'quantile')]"
-vanilla_bo,0.769231,accuracy,0.769231,0.823529,0.769231,0.823529,"[('polynomialfeatures', 2), ('feature_selection', 129), ('scaler', 'nqt')]"
-vanilla_bo,0.745562,accuracy,0.745562,0.800000,0.745562,0.800000,"[('polynomialfeatures', 2), ('feature_selection', 59), ('scaler', 'nqt')]"
+stage,score,metric_name,val_score,test_score,val_acc,test_acc,point,candidate_id,selection_reason,response_id,api_provider,api_model,reasoning_effort,api_usage,requested_sample_rows,actual_sample_rows,input_characters,sample_once,dataset_insights
+init,0.757396,accuracy,0.757396,0.805882,0.757396,0.805882,"[('outlier_cleaner', {'method': 'ZS', 'param': 5.0}), ('scaler', 'quantile')]",,,,,,,'',,,,,
+init,0.692308,accuracy,0.692308,0.676471,0.692308,0.676471,"[('outlier_cleaner', {'method': 'IQR', 'param': 5.0}), ('scaler', 'maxabs')]",,,,,,,'',,,,,
+vanilla_bo,0.757396,accuracy,0.757396,0.805882,0.757396,0.805882,"[('outlier_cleaner', {'method': 'ZS', 'param': 4.5}), ('scaler', 'quantile')]",,,,,,,'',,,,,
+vanilla_bo,0.763314,accuracy,0.763314,0.800000,0.763314,0.800000,"[('outlier_cleaner', {'method': 'IQR', 'param': 2.0}), ('scaler', 'minmax')]",,,,,,,'',,,,,
+vanilla_bo,0.846154,accuracy,0.846154,0.817647,0.846154,0.817647,"[('outlier_cleaner', {'method': 'IQR', 'param': 2.0}), ('scaler', 'robust')]",,,,,,,'',,,,,
+vanilla_bo,0.846154,accuracy,0.846154,0.823529,0.846154,0.823529,"[('outlier_cleaner', {'method': 'IQR', 'param': 2.0}), ('scaler', 'standard')]",,,,,,,'',,,,,

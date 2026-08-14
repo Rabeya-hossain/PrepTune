@@ -1,0 +1,5 @@
+stage,score,metric_name,val_score,test_score,val_acc,test_acc,point,candidate_id,selection_reason,response_id,api_provider,api_model,reasoning_effort,api_usage,requested_sample_rows,actual_sample_rows,input_characters,sample_once,dataset_insights
+init,0.580357,accuracy,0.580357,0.575169,0.580357,0.575169,"[('imputation', 'mean'), ('outlier_cleaner', {'method': 'IQR', 'param': 2.0}), ('scaler', 'power')]",,,,,,,'',,,,,
+init,0.578735,accuracy,0.578735,0.570355,0.578735,0.570355,"[('imputation', 'mean'), ('outlier_cleaner', {'method': 'IQR', 'param': 2.5}), ('scaler', 'robust')]",,,,,,,'',,,,,
+vanilla_bo,0.579521,accuracy,0.579521,0.573303,0.579521,0.573303,"[('imputation', 'mean'), ('outlier_cleaner', {'method': 'ZS', 'param': 4.5}), ('scaler', 'power')]",,,,,,,'',,,,,
+vanilla_bo,0.585270,accuracy,0.585270,0.572664,0.585270,0.572664,"[('imputation', 'mean'), ('outlier_cleaner', {'method': 'ZS', 'param': 2.0}), ('scaler', 'standard')]",,,,,,,'',,,,,

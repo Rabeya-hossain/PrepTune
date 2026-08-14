@@ -1,0 +1,47 @@
+Dataset: /uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/data/diabetes130/data.csv
+Name: diabetes130
+Method: gpt
+Model: rf
+Metrics: accuracy
+
+
+========================================================================================
+Metric 1: accuracy
+========================================================================================
+Runs: 3
+Seeds: [191664963, 1662057957, 1405681631]
+Average validation score (accuracy): 0.573003
+Average test score (accuracy): 0.569896
+Average validation accuracy: 0.573003
+Average test accuracy: 0.569896
+Average evaluations: 4.00
+Average runtime seconds: 25.432362
+
+Best Result Per Run
+run,seed,runtime_seconds,evaluations,metric_name,best_val_score,best_test_score,best_val_acc,best_test_acc,best_point
+1,191664963,26.208794,4,accuracy,0.571660,0.570699,0.571660,0.570699,[('imputation', 'mean'), ('outlier_cleaner', 5.0), ('scaler', 'standard')]
+2,1662057957,23.753273,4,accuracy,0.573675,0.568979,0.573675,0.568979,[('imputation', 5), ('outlier_cleaner', 5.0), ('scaler', 'standard')]
+3,1405681631,26.335018,4,accuracy,0.573675,0.570011,0.573675,0.570011,[('imputation', 5), ('outlier_cleaner', 5.0), ('scaler', 'maxabs')]
+
+Evaluated Points History By Run
+
+Run 1 | seed=191664963
+rank,stage,score,metric_name,val_score,test_score,val_acc,test_acc,point
+1,gpt,0.571660,accuracy,0.571660,0.570699,0.571660,0.570699,[('imputation', 'mean'), ('outlier_cleaner', 5.0), ('scaler', 'standard')]
+2,gpt,0.571021,accuracy,0.571021,0.571239,0.571021,0.571239,[('imputation', 'mean'), ('outlier_cleaner', 5.0), ('scaler', 'robust')]
+3,gpt,0.571660,accuracy,0.571660,0.570699,0.571660,0.570699,[('imputation', 'median'), ('outlier_cleaner', 5.0), ('scaler', 'standard')]
+4,gpt,0.570579,accuracy,0.570579,0.571288,0.570579,0.571288,[('imputation', 'mean'), ('outlier_cleaner', 5.0), ('scaler', 'maxabs')]
+
+Run 2 | seed=1662057957
+rank,stage,score,metric_name,val_score,test_score,val_acc,test_acc,point
+1,gpt,0.572790,accuracy,0.572790,0.568488,0.572790,0.568488,[('imputation', 'mean'), ('outlier_cleaner', 5.0), ('scaler', 'maxabs')]
+2,gpt,0.572790,accuracy,0.572790,0.568488,0.572790,0.568488,[('imputation', 'median'), ('outlier_cleaner', 5.0), ('scaler', 'maxabs')]
+3,gpt,0.572790,accuracy,0.572790,0.568488,0.572790,0.568488,[('imputation', 'mode'), ('outlier_cleaner', 5.0), ('scaler', 'maxabs')]
+4,gpt,0.573675,accuracy,0.573675,0.568979,0.573675,0.568979,[('imputation', 5), ('outlier_cleaner', 5.0), ('scaler', 'standard')]
+
+Run 3 | seed=1405681631
+rank,stage,score,metric_name,val_score,test_score,val_acc,test_acc,point
+1,gpt,0.572152,accuracy,0.572152,0.571092,0.572152,0.571092,[('imputation', 5), ('outlier_cleaner', 5.0), ('scaler', 'standard')]
+2,gpt,0.573675,accuracy,0.573675,0.570011,0.573675,0.570011,[('imputation', 5), ('outlier_cleaner', 5.0), ('scaler', 'maxabs')]
+3,gpt,0.573675,accuracy,0.573675,0.570011,0.573675,0.570011,[('imputation', 'mean'), ('outlier_cleaner', 5.0), ('scaler', 'maxabs')]
+4,gpt,0.573675,accuracy,0.573675,0.570011,0.573675,0.570011,[('imputation', 'median'), ('outlier_cleaner', 5.0), ('scaler', 'maxabs')]

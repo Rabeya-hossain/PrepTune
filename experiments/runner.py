@@ -22,11 +22,16 @@ except Exception:
 # Make the package importable whether this file is run as a script or as a module.
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
-from HPO_feb.experiments.dataset_config import load_dataset_config_from_json
+from HPO_feb.experiments.dataset_config import (
+    expand_dataset_configs_by_model,
+    load_dataset_config_from_json,
+)
 from HPO_feb.search import (
     SearchEvaluator,
     bayes_rf_search,
     guided_ucb_cluster_search,
+    gpt_sequential_search,
+    claude_sequential_search,
     smac3_search,
     ucb_cluster_search,
     vanilla_gp_bo_search,
@@ -180,7 +185,9 @@ def load_dataset_configs(args):
         raise ValueError(
             "No datasets provided. Pass --dataset or set DEFAULT_DATASET_NAMES in runner.py."
         )
-    return [_load_dataset_config_entry(name) for name in datasets]
+    return expand_dataset_configs_by_model(
+        [_load_dataset_config_entry(name) for name in datasets]
+    )
 
 
 def _resolve_dataset_run(dataset_config):
@@ -204,6 +211,9 @@ def _resolve_dataset_run(dataset_config):
         "val_size": float(dataset_config["val_size"]),
         "cat_imputation": str(dataset_config["cat_imputation"]),
         "cat_encoding": str(dataset_config.get("cat_encoding", DEFAULT_CAT_ENCODING)),
+        "materialization_budget": dataset_config.get("materialization_budget"),
+        "retraining_budget": dataset_config.get("retraining_budget"),
+        "emd_threshold": dataset_config.get("emd_threshold"),
     }
 
 
@@ -260,7 +270,13 @@ def _best_history_metrics(history):
 def _write_history_csv(history, csv_path):
     with csv_path.open("w", newline="") as f:
         writer = csv.writer(f)
-        writer.writerow(["stage", "score", "metric_name", "val_score", "test_score", "val_acc", "test_acc", "point"])
+        writer.writerow([
+            "stage", "score", "metric_name", "val_score", "test_score",
+            "val_acc", "test_acc", "point", "candidate_id", "selection_reason",
+            "response_id", "api_provider", "api_model", "reasoning_effort", "api_usage",
+            "requested_sample_rows", "actual_sample_rows", "input_characters",
+            "sample_once", "dataset_insights",
+        ])
         for row in history:
             m = row.get("metrics", {})
             writer.writerow([
@@ -272,6 +288,18 @@ def _write_history_csv(history, csv_path):
                 f"{float(m.get('val_acc', 0.0)):.6f}",
                 f"{float(m.get('test_acc', 0.0)):.6f}",
                 repr(row.get("point")),
+                row.get("candidate_id", ""),
+                row.get("selection_reason", row.get("gpt_reason", "")),
+                row.get("response_id", ""),
+                row.get("api_provider", ""),
+                row.get("api_model", ""),
+                row.get("reasoning_effort", ""),
+                repr(row.get("api_usage", "")),
+                row.get("requested_sample_rows", ""),
+                row.get("actual_sample_rows", ""),
+                row.get("input_characters", ""),
+                row.get("sample_once", ""),
+                row.get("dataset_insights", ""),
             ])
 
 
@@ -308,6 +336,17 @@ def _safe_file_stem(name):
     return stem or "dataset"
 
 
+def _model_file_tag(dataset_run):
+    model_name = str(dataset_run["model_spec"]["name"]).strip()
+    short_names = {
+        "logreg": "lr",
+        "rf": "rf",
+        "torch_nn2_relu100": "nn",
+        "mlp2_relu100": "nn",
+    }
+    return _safe_file_stem(short_names.get(model_name, model_name.lower()))
+
+
 def _write_guided_dataset_report(
     dataset_run,
     metric_results,
@@ -316,6 +355,8 @@ def _write_guided_dataset_report(
     method="guided_ucb",
     file_suffix="guideducb",
     materialization_budget=None,
+    retraining_budget=None,
+    retraining_experiment=False,
 ):
     out_dir = Path(output_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -323,14 +364,30 @@ def _write_guided_dataset_report(
     budget_suffix = (
         f"_m{int(materialization_budget)}" if materialization_budget is not None else ""
     )
-    report_path = out_dir / f"{dataset_name}_{file_suffix}_summary{budget_suffix}.txt"
+    if retraining_experiment:
+        if retraining_budget is None:
+            raise ValueError(
+                "retraining_budget is required when retraining_experiment is enabled"
+            )
+        budget_suffix += f"_r{int(retraining_budget)}"
+    model_suffix = (
+        f"_{_model_file_tag(dataset_run)}"
+        if method in {"guided_ucb", "guided_ucb_fullspace"}
+        else ""
+    )
+    report_path = out_dir / (
+        f"{dataset_name}_{file_suffix}_summary{budget_suffix}{model_suffix}.txt"
+    )
 
     with report_path.open("w") as f:
         f.write(f"Dataset: {dataset_run['dataset_path']}\n")
         f.write(f"Name: {dataset_run.get('name', dataset_run['tag'])}\n")
         f.write(f"Method: {method}\n")
+        f.write(f"Model: {dataset_run['model_spec']['name']}\n")
         if materialization_budget is not None:
             f.write(f"Materialization budget: {int(materialization_budget)}\n")
+        if retraining_experiment:
+            f.write(f"Retraining budget: {int(retraining_budget)}\n")
         f.write(f"Metrics: {', '.join(result['metric'] for result in metric_results)}\n")
 
         for result_idx, result in enumerate(metric_results, start=1):
@@ -403,16 +460,36 @@ def _write_guided_dataset_report(
     return report_path
 
 
-def _write_bo_dataset_report(dataset_run, metric_results, output_dir="results", method="bo"):
+def _write_bo_dataset_report(
+    dataset_run,
+    metric_results,
+    output_dir="results",
+    method="bo",
+    retraining_budget=None,
+    retraining_experiment=False,
+):
     out_dir = Path(output_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
     dataset_name = _safe_file_stem(dataset_run.get("name") or dataset_run["tag"])
-    report_path = out_dir / f"{dataset_name}_{method}_summary.txt"
+    model_suffix = f"_{_model_file_tag(dataset_run)}"
+    budget_suffix = ""
+    if retraining_experiment:
+        if retraining_budget is None:
+            raise ValueError(
+                "retraining_budget is required when retraining_experiment is enabled"
+            )
+        budget_suffix = f"_r{int(retraining_budget)}"
+    report_path = out_dir / (
+        f"{dataset_name}_{method}_summary{budget_suffix}{model_suffix}.txt"
+    )
 
     with report_path.open("w") as f:
         f.write(f"Dataset: {dataset_run['dataset_path']}\n")
         f.write(f"Name: {dataset_run.get('name', dataset_run['tag'])}\n")
         f.write(f"Method: {method}\n")
+        f.write(f"Model: {dataset_run['model_spec']['name']}\n")
+        if retraining_experiment:
+            f.write(f"Retraining budget: {int(retraining_budget)}\n")
         f.write(f"Metrics: {', '.join(result['metric'] for result in metric_results)}\n")
 
         for result_idx, result in enumerate(metric_results, start=1):
@@ -503,7 +580,7 @@ def _run_ucb_for_dataset(dataset_run, evaluator, *, random_state, budget, ucb_kw
     filter_result = filter_search_space_by_adjacent_sensitivity(
         dataset_run["search_space"], evaluator,
         random_state=random_state,
-        emd_threshold=0.5,
+        emd_threshold=0.05,
         beam_width=ucb_kwargs["beam_width"],
         materialization_budget=sensitivity_budget,
     )
@@ -567,7 +644,7 @@ def _run_guided_ucb_for_dataset(dataset_run, evaluator, *, random_state, budget,
     filter_result = filter_search_space_by_adjacent_sensitivity(
         dataset_run["search_space"], evaluator,
         random_state=random_state,
-        emd_threshold=0.0,
+        emd_threshold=ucb_kwargs["emd_threshold"],
         beam_width=ucb_kwargs["beam_width"],
         materialization_budget=sensitivity_budget,
     )
@@ -667,6 +744,54 @@ def _run_vanilla_bo_for_dataset(dataset_run, evaluator, *, random_state, budget,
     return best_point, best_score, history, runtime
 
 
+def _run_gpt_for_dataset(
+    dataset_run, evaluator, *, random_state, budget, model, reasoning_effort,
+    sample_rows, sample_once, max_input_chars, print_api
+):
+    print(f"Running GPT sequential search on dataset: {dataset_run['dataset_path']}")
+    evaluator.random_state = random_state
+    evaluator.reset_caches()
+    start = time.perf_counter()
+    best_point, best_score, history = gpt_sequential_search(
+        dataset_run["search_space"],
+        evaluator,
+        budget=budget,
+        model=model,
+        reasoning_effort=reasoning_effort,
+        sample_rows=sample_rows,
+        sample_once=sample_once,
+        max_input_chars=max_input_chars,
+        print_api=print_api,
+        random_state=random_state,
+    )
+    runtime = time.perf_counter() - start
+    return best_point, best_score, history, runtime
+
+
+def _run_claude_for_dataset(
+    dataset_run, evaluator, *, random_state, budget, model, max_tokens,
+    sample_rows, sample_once, max_input_chars, print_api
+):
+    print(f"Running Claude sequential search on dataset: {dataset_run['dataset_path']}")
+    evaluator.random_state = random_state
+    evaluator.reset_caches()
+    start = time.perf_counter()
+    best_point, best_score, history = claude_sequential_search(
+        dataset_run["search_space"],
+        evaluator,
+        budget=budget,
+        model=model,
+        max_tokens=max_tokens,
+        sample_rows=sample_rows,
+        sample_once=sample_once,
+        max_input_chars=max_input_chars,
+        random_state=random_state,
+        print_api=print_api,
+    )
+    runtime = time.perf_counter() - start
+    return best_point, best_score, history, runtime
+
+
 # ---------------------------------------------------------------------------
 # Main experiment loop
 # ---------------------------------------------------------------------------
@@ -676,8 +801,10 @@ def run_default_experiment(
     *,
     method="ucb",
     random_state=42,
-    budget=30,
-    materialization_budget=120,
+    budget=None,
+    materialization_budget=None,
+    retraining_experiment=False,
+    emd_threshold=None,
     initial_clusters=3,
     initial_per_cluster=2,
     refine_clusters=2,
@@ -689,23 +816,25 @@ def run_default_experiment(
     bo_rf_max_depth=None,
     bo_runs=1,
     vanilla_bo_xi=0.01,
+    gpt_model="gpt-5.6-terra",
+    gpt_reasoning_effort="medium",
+    gpt_sample_rows=1000,
+    gpt_sample_once=False,
+    gpt_max_input_chars=2_000_000,
+    gpt_print_api=False,
+    gpt_runs=1,
+    claude_model="claude-opus-4-8",
+    claude_max_tokens=4096,
+    claude_sample_rows=0,
+    claude_sample_once=False,
+    claude_max_input_chars=2_000_000,
+    claude_print_api=False,
+    claude_runs=1,
     output_dir="plots",
 ):
     out_dir = Path(output_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
 
-    ucb_kwargs = dict(
-        materialization_budget=materialization_budget,
-        beam_width=10,
-        initial_clusters=initial_clusters,
-        initial_per_cluster=initial_per_cluster,
-        refine_clusters=refine_clusters,
-        refine_per_cluster=refine_per_cluster,
-        ucb_c=ucb_c,
-        acq_beta=bo_acq_beta,
-        rf_estimators=bo_rf_estimators,
-        rf_max_depth=bo_rf_max_depth,
-    )
     bo_kwargs = dict(
         initial_sample=bo_initial_sample,
         acq_beta=bo_acq_beta,
@@ -717,16 +846,69 @@ def run_default_experiment(
     for dataset_config in dataset_configs:
         dataset_run = _resolve_dataset_run(dataset_config)
         tag = dataset_run["tag"]
+        uses_guided_config = method in {"guided_ucb", "guided_ucb_fullspace"}
+        effective_budget = int(
+            budget if budget is not None
+            else (
+                dataset_run["retraining_budget"]
+                if uses_guided_config and dataset_run["retraining_budget"] is not None
+                else 4
+            )
+        )
+        effective_bo_initial_sample = (
+            int(np.ceil(effective_budget / 3.0))
+            if retraining_experiment and method in {"bo", "vanilla_bo"}
+            else int(bo_initial_sample)
+        )
+        effective_bo_kwargs = dict(bo_kwargs)
+        effective_bo_kwargs["initial_sample"] = effective_bo_initial_sample
+        effective_materialization_budget = int(
+            materialization_budget if materialization_budget is not None
+            else (
+                dataset_run["materialization_budget"]
+                if uses_guided_config and dataset_run["materialization_budget"] is not None
+                else 100
+            )
+        )
+        effective_emd_threshold = float(
+            emd_threshold if emd_threshold is not None
+            else (
+                dataset_run["emd_threshold"]
+                if uses_guided_config and dataset_run["emd_threshold"] is not None
+                else 0.1
+            )
+        )
+        ucb_kwargs = dict(
+            materialization_budget=effective_materialization_budget,
+            emd_threshold=effective_emd_threshold,
+            beam_width=10,
+            initial_clusters=initial_clusters,
+            initial_per_cluster=initial_per_cluster,
+            refine_clusters=refine_clusters,
+            refine_per_cluster=refine_per_cluster,
+            ucb_c=ucb_c,
+            acq_beta=bo_acq_beta,
+            rf_estimators=bo_rf_estimators,
+            rf_max_depth=bo_rf_max_depth,
+        )
+        if uses_guided_config:
+            print(
+                "[GuidedUCBConfig] "
+                f"materialization_budget={effective_materialization_budget} | "
+                f"retraining_budget={effective_budget} | "
+                f"emd_threshold={effective_emd_threshold}"
+            )
 
         if method == "ucb":
-            if int(materialization_budget) < 2:
+            if effective_materialization_budget < 2:
                 raise ValueError(
-                    f"materialization_budget must be >= 2 for UCB, got {materialization_budget}"
+                    "materialization_budget must be >= 2 for UCB, got "
+                    f"{effective_materialization_budget}"
                 )
             evaluator = _build_evaluator(dataset_run, random_state=random_state)
             best_point, best_score, history = _run_ucb_for_dataset(
                 dataset_run, evaluator,
-                random_state=random_state, budget=budget, ucb_kwargs=ucb_kwargs,
+                random_state=random_state, budget=effective_budget, ucb_kwargs=ucb_kwargs,
             )
             best = _best_history_metrics(history)
             print(
@@ -751,9 +933,10 @@ def run_default_experiment(
             })
 
         elif method in {"guided_ucb", "guided_ucb_fullspace"}:
-            if int(materialization_budget) < 2:
+            if effective_materialization_budget < 2:
                 raise ValueError(
-                    f"materialization_budget must be >= 2 for {method}, got {materialization_budget}"
+                    f"materialization_budget must be >= 2 for {method}, "
+                    f"got {effective_materialization_budget}"
                 )
             metric_results = []
             for metric in dataset_run["metrics"]:
@@ -766,12 +949,12 @@ def run_default_experiment(
                 if method == "guided_ucb_fullspace":
                     best_point, best_score, history, comparison_rows = _run_guided_ucb_fullspace_for_dataset(
                         metric_run, evaluator,
-                        random_state=random_state, budget=budget, ucb_kwargs=ucb_kwargs,
+                        random_state=random_state, budget=effective_budget, ucb_kwargs=ucb_kwargs,
                     )
                 else:
                     best_point, best_score, history, comparison_rows = _run_guided_ucb_for_dataset(
                         metric_run, evaluator,
-                        random_state=random_state, budget=budget, ucb_kwargs=ucb_kwargs,
+                        random_state=random_state, budget=effective_budget, ucb_kwargs=ucb_kwargs,
                     )
                 runtime = time.perf_counter() - metric_start
                 best = _best_history_metrics(history)
@@ -816,18 +999,26 @@ def run_default_experiment(
                 output_dir="results",
                 method=report_method,
                 file_suffix=report_suffix,
-                materialization_budget=materialization_budget,
+                materialization_budget=effective_materialization_budget,
+                retraining_budget=effective_budget,
+                retraining_experiment=retraining_experiment,
             )
             print(f"[{log_label}] Saved combined dataset report: {report_path}")
 
-        elif method in {"bo", "smac3", "vanilla_bo"}:
-            if int(bo_runs) < 1:
-                raise ValueError(f"bo_runs must be >= 1 for {method}, got {bo_runs}")
-            if int(bo_runs) == 1:
+        elif method in {"bo", "smac3", "vanilla_bo", "gpt", "claude"}:
+            if method == "gpt":
+                method_runs = int(gpt_runs)
+            elif method == "claude":
+                method_runs = int(claude_runs)
+            else:
+                method_runs = int(bo_runs)
+            if method_runs < 1:
+                raise ValueError(f"runs must be >= 1 for {method}, got {method_runs}")
+            if method_runs == 1:
                 run_seeds = [int(random_state)]
             else:
                 rng = np.random.default_rng(int(random_state))
-                run_seeds = [int(s) for s in rng.integers(0, 2_147_483_647, size=int(bo_runs))]
+                run_seeds = [int(s) for s in rng.integers(0, 2_147_483_647, size=method_runs)]
 
             metric_results = []
             for metric in dataset_run["metrics"]:
@@ -850,20 +1041,48 @@ def run_default_experiment(
                     if method == "bo":
                         best_point, best_score, history, runtime = _run_bo_for_dataset(
                             metric_run, evaluator,
-                            random_state=run_seed, budget=budget, bo_kwargs=bo_kwargs,
+                            random_state=run_seed,
+                            budget=effective_budget,
+                            bo_kwargs=effective_bo_kwargs,
                         )
                     elif method == "smac3":
                         best_point, best_score, history, runtime = _run_smac3_for_dataset(
                             metric_run, evaluator,
-                            random_state=run_seed, budget=budget,
+                            random_state=run_seed, budget=effective_budget,
                         )
-                    else:
+                    elif method == "vanilla_bo":
                         best_point, best_score, history, runtime = _run_vanilla_bo_for_dataset(
                             metric_run, evaluator,
                             random_state=run_seed,
-                            budget=budget,
-                            initial_sample=bo_initial_sample,
+                            budget=effective_budget,
+                            initial_sample=effective_bo_initial_sample,
                             xi=vanilla_bo_xi,
+                        )
+                    elif method == "gpt":
+                        best_point, best_score, history, runtime = _run_gpt_for_dataset(
+                            metric_run,
+                            evaluator,
+                            random_state=run_seed,
+                            budget=effective_budget,
+                            model=gpt_model,
+                            reasoning_effort=gpt_reasoning_effort,
+                            sample_rows=gpt_sample_rows,
+                            sample_once=gpt_sample_once,
+                            max_input_chars=gpt_max_input_chars,
+                            print_api=gpt_print_api,
+                        )
+                    else:
+                        best_point, best_score, history, runtime = _run_claude_for_dataset(
+                            metric_run,
+                            evaluator,
+                            random_state=run_seed,
+                            budget=effective_budget,
+                            model=claude_model,
+                            max_tokens=claude_max_tokens,
+                            sample_rows=claude_sample_rows,
+                            sample_once=claude_sample_once,
+                            max_input_chars=claude_max_input_chars,
+                            print_api=claude_print_api,
                         )
                     best = _best_history_metrics(history)
                     run_best_rows.append(best)
@@ -884,6 +1103,7 @@ def run_default_experiment(
                     summary_rows.append({
                         "dataset": dataset_run["dataset_path"],
                         "tag": tag,
+                        "model": dataset_run["model_spec"]["name"],
                         "row_type": "run",
                         "run": run_idx,
                         "seed": run_seed,
@@ -899,9 +1119,14 @@ def run_default_experiment(
                         "avg_runtime_seconds": "",
                     })
 
+                    model_tag = _model_file_tag(dataset_run)
+                    history_budget_suffix = (
+                        f"_r{effective_budget}" if retraining_experiment else ""
+                    )
                     hist_name = (
-                        f"{method}_history_{tag}_{metric}.csv" if len(run_seeds) == 1
-                        else f"{method}_history_{tag}_{metric}_run{run_idx}.csv"
+                        f"{method}_history_{tag}_{metric}{history_budget_suffix}_{model_tag}.csv"
+                        if len(run_seeds) == 1
+                        else f"{method}_history_{tag}_{metric}{history_budget_suffix}_{model_tag}_run{run_idx}.csv"
                     )
                     _write_history_csv(history, out_dir / hist_name)
 
@@ -920,6 +1145,7 @@ def run_default_experiment(
                 summary_rows.append({
                     "dataset": dataset_run["dataset_path"],
                     "tag": tag,
+                    "model": dataset_run["model_spec"]["name"],
                     "row_type": "average",
                     "run": "average",
                     "seed": "",
@@ -951,7 +1177,12 @@ def run_default_experiment(
                 })
 
             report_path = _write_bo_dataset_report(
-                dataset_run, metric_results, output_dir="results", method=method,
+                dataset_run,
+                metric_results,
+                output_dir="results",
+                method=method,
+                retraining_budget=effective_budget,
+                retraining_experiment=retraining_experiment,
             )
             print(f"[{method.upper()}] Saved combined dataset report: {report_path}")
         else:
@@ -960,10 +1191,11 @@ def run_default_experiment(
     if method in {"guided_ucb", "guided_ucb_fullspace"}:
         return
 
-    summary_csv = out_dir / f"{method}_summary.csv"
-    if method in {"bo", "smac3", "vanilla_bo"}:
+    budget_suffix = f"_r{int(budget)}" if retraining_experiment else ""
+    summary_csv = out_dir / f"{method}_summary{budget_suffix}.csv"
+    if method in {"bo", "smac3", "vanilla_bo", "gpt", "claude"}:
         fieldnames = [
-            "dataset", "tag", "row_type", "run", "seed", "metric_name",
+            "dataset", "tag", "model", "row_type", "run", "seed", "metric_name",
             "best_val_score", "best_test_score", "best_test_acc",
             "evaluations", "best_point", "runs", "seeds",
             "runtime_seconds", "avg_runtime_seconds",
@@ -991,7 +1223,7 @@ def run_default_experiment(
             row.setdefault("seeds", repr([int(random_state)]))
             row.setdefault("runtime_seconds", "")
             row.setdefault("avg_runtime_seconds", "")
-            if method not in {"bo", "guided_ucb"}:
+            if "best_test_acc_std" in fieldnames:
                 row.setdefault("best_test_acc_std", 0.0)
             writer.writerow(row)
     print(f"Saved summary CSV: {summary_csv}")
@@ -1044,23 +1276,50 @@ def parse_args(argv=None):
     )
     parser.add_argument(
         "--method",
-        choices=["ucb", "guided_ucb", "guided_ucb_fullspace", "bo", "smac3", "vanilla_bo"],
+        choices=["ucb", "guided_ucb", "guided_ucb_fullspace", "bo", "smac3", "vanilla_bo", "gpt", "claude"],
         default="ucb",
         help="Search baseline to run.",
     )
-    parser.add_argument("--budget", type=int, default=6, help="Total evaluations for the selected method.")
     parser.add_argument(
-        "--materialization-budget", type=int, default=140,
+        "--budget", "--retraining-budget",
+        dest="budget",
+        type=int,
+        default=None,
         help=(
-            "Total UCB materialization budget. UCB/guided_ucb split it between "
-            "adjacent-sensitivity filtering and search; guided_ucb_fullspace skips "
-            "filtering and uses the full budget for guided UCB search."
+            "Total evaluations/retraining budget. For Guided UCB, overrides "
+            "'retraining_budget' in info.json; otherwise the config value or 4 is used."
+        ),
+    )
+    parser.add_argument(
+        "--materialization-budget", type=int, default=None,
+        help=(
+            "Total UCB materialization budget. For Guided UCB, overrides "
+            "'materialization_budget' in info.json; otherwise the config value or "
+            "100 is used."
+        ),
+    )
+    parser.add_argument(
+        "--retraining-experiment",
+        action="store_true",
+        help=(
+            "Mark this as a retraining-budget study. Report, history, and summary "
+            "filenames include an '_r<retraining-budget>' suffix when enabled; "
+            "BO initial samples are ceil(retraining_budget / 3)."
+        ),
+    )
+    parser.add_argument(
+        "--emd-threshold",
+        type=float,
+        default=None,
+        help=(
+            "Guided UCB sensitivity-filter EMD threshold. Overrides "
+            "'emd_threshold' in info.json; otherwise the config value or 0.1 is used."
         ),
     )
     parser.add_argument("--initial-clusters", type=int, default=2)
     parser.add_argument("--initial-per-cluster", type=int, default=2)
     parser.add_argument("--refine-clusters", type=int, default=2)
-    parser.add_argument("--refine-per-cluster", type=int, default=1)
+    parser.add_argument("--refine-per-cluster", type=int, default=2)
     parser.add_argument("--ucb-c", type=float, default=1.0)
     parser.add_argument(
         "--bo-initial-sample", type=int, default=3,
@@ -1076,6 +1335,64 @@ def parse_args(argv=None):
         default=0.01,
         help="Expected-improvement exploration offset for --method vanilla_bo.",
     )
+    parser.add_argument("--gpt-model", default="gpt-5.6-terra")
+    parser.add_argument(
+        "--gpt-reasoning-effort",
+        choices=["none", "low", "medium", "high", "xhigh", "max"],
+        default="medium",
+    )
+    parser.add_argument(
+        "--gpt-sample-rows",
+        type=int,
+        default=1000,
+        help="Number of training rows sent to GPT; use 0 for metadata only.",
+    )
+    parser.add_argument(
+        "--gpt-sample-once",
+        action="store_true",
+        help=(
+            "Send sampled training rows only on trial 1, then use GPT's "
+            "compact dataset-insights summary on later trials."
+        ),
+    )
+    parser.add_argument(
+        "--gpt-max-input-chars",
+        type=int,
+        default=2_000_000,
+        help=(
+            "Approximate serialized-input safety limit. The training-row sample "
+            "is reduced deterministically when needed; use 0 to disable."
+        ),
+    )
+    parser.add_argument(
+        "--gpt-print-api",
+        action="store_true",
+        help="Print each GPT request and response (never prints the API key).",
+    )
+    parser.add_argument("--gpt-runs", type=int, default=1)
+    parser.add_argument("--claude-model", default="claude-opus-4-8")
+    parser.add_argument("--claude-max-tokens", type=int, default=4096)
+    parser.add_argument(
+        "--claude-sample-rows",
+        type=int,
+        default=0,
+        help="Number of training rows sent to Claude; use 0 for metadata only.",
+    )
+    parser.add_argument(
+        "--claude-sample-once",
+        action="store_true",
+        help=(
+            "Send sampled training rows only on trial 1, then use Claude's "
+            "compact dataset-insights summary on later trials."
+        ),
+    )
+    parser.add_argument("--claude-max-input-chars", type=int, default=2_000_000)
+    parser.add_argument(
+        "--claude-print-api",
+        action="store_true",
+        help="Print each Claude request and response (never prints the API key).",
+    )
+    parser.add_argument("--claude-runs", type=int, default=1)
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--output-dir", default="plots")
     parser.add_argument("--sensitivity-analysis", action="store_true",
@@ -1113,6 +1430,8 @@ def main(argv=None):
         random_state=args.seed,
         budget=args.budget,
         materialization_budget=args.materialization_budget,
+        retraining_experiment=args.retraining_experiment,
+        emd_threshold=args.emd_threshold,
         initial_clusters=args.initial_clusters,
         initial_per_cluster=args.initial_per_cluster,
         refine_clusters=args.refine_clusters,
@@ -1124,6 +1443,20 @@ def main(argv=None):
         bo_rf_max_depth=args.bo_rf_max_depth,
         bo_runs=args.bo_runs,
         vanilla_bo_xi=args.vanilla_bo_xi,
+        gpt_model=args.gpt_model,
+        gpt_reasoning_effort=args.gpt_reasoning_effort,
+        gpt_sample_rows=args.gpt_sample_rows,
+        gpt_sample_once=args.gpt_sample_once,
+        gpt_max_input_chars=args.gpt_max_input_chars,
+        gpt_print_api=args.gpt_print_api,
+        gpt_runs=args.gpt_runs,
+        claude_model=args.claude_model,
+        claude_max_tokens=args.claude_max_tokens,
+        claude_sample_rows=args.claude_sample_rows,
+        claude_sample_once=args.claude_sample_once,
+        claude_max_input_chars=args.claude_max_input_chars,
+        claude_print_api=args.claude_print_api,
+        claude_runs=args.claude_runs,
         output_dir=args.output_dir,
     )
 

@@ -1,0 +1,23 @@
+[VANILLA_BO] Starting metric: accuracy
+Split shapes -> train: (1560, 500), validation: (520, 500), test: (520, 500)
+Class counts -> train: {0: 780, 1: 780}, validation: {0: 260, 1: 260}, test: {0: 260, 1: 260}
+Final shapes -> train: {'num': (1560, 500), 'cat': (1560, 0)}, validation: {'num': (520, 500), 'cat': (520, 0)}, test: {'num': (520, 500), 'cat': (520, 0)}
+[VANILLA_BO] metric=accuracy | run 1/5 seed=191664963
+Running vanilla GP-BO search on dataset: /uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/data/madelon_rf_0p15/data.csv
+[VANILLA_BO] metric=accuracy | run 1 runtime after data load: 14.95 seconds
+[VANILLA_BO] metric=accuracy | run 2/5 seed=1662057957
+Running vanilla GP-BO search on dataset: /uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/data/madelon_rf_0p15/data.csv
+[VANILLA_BO] metric=accuracy | run 2 runtime after data load: 10.66 seconds
+[VANILLA_BO] metric=accuracy | run 3/5 seed=1405681631
+Running vanilla GP-BO search on dataset: /uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/data/madelon_rf_0p15/data.csv
+[VANILLA_BO] metric=accuracy | run 3 runtime after data load: 7.89 seconds
+[VANILLA_BO] metric=accuracy | run 4/5 seed=942484272
+Running vanilla GP-BO search on dataset: /uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/data/madelon_rf_0p15/data.csv
+[VANILLA_BO] metric=accuracy | run 4 runtime after data load: 7.07 seconds
+[VANILLA_BO] metric=accuracy | run 5/5 seed=929893137
+Running vanilla GP-BO search on dataset: /uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/data/madelon_rf_0p15/data.csv
+[VANILLA_BO] metric=accuracy | run 5 runtime after data load: 9.97 seconds
+[VANILLA_BO] metric=accuracy | avg over 5 runs | best val accuracy: 0.7627 | best test accuracy: 0.6131 | avg runtime after data load: 10.11s
+[VANILLA_BO] Saved combined dataset report: results/madelon_rf_0p15_vanilla_bo_summary_rf.txt
+Saved summary CSV: plots/vanilla_bo_summary.csv
+Total experiment runtime: 50.80 seconds

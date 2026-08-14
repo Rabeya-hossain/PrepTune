@@ -1,0 +1,11 @@
+stage,score,metric_name,val_score,test_score,val_acc,test_acc,point,candidate_id,selection_reason,response_id,api_provider,api_model,reasoning_effort,api_usage,requested_sample_rows,actual_sample_rows,input_characters,sample_once,dataset_insights
+init,0.730077,accuracy,0.730077,0.743787,0.730077,0.743787,"[('scaler', 'standard'), ('feature_selection', 248), ('woe', {'n_bins': 50, 'keep_original': True})]",,,,,,,'',,,,,
+init,0.747215,accuracy,0.747215,0.754927,0.747215,0.754927,"[('scaler', 'maxabs'), ('feature_selection', 68), ('woe', {'n_bins': 25, 'keep_original': True})]",,,,,,,'',,,,,
+init,0.762639,accuracy,0.762639,0.766067,0.762639,0.766067,"[('scaler', 'minmax'), ('feature_selection', 108), ('woe', {'n_bins': 40, 'keep_original': True})]",,,,,,,'',,,,,
+init,0.726650,accuracy,0.726650,0.749786,0.726650,0.749786,"[('scaler', 'quantile'), ('feature_selection', 288), ('woe', {'n_bins': 5, 'keep_original': True})]",,,,,,,'',,,,,
+vanilla_bo,0.761782,accuracy,0.761782,0.777207,0.761782,0.777207,"[('scaler', 'minmax'), ('feature_selection', 108), ('woe', {'n_bins': 25, 'keep_original': True})]",,,,,,,'',,,,,
+vanilla_bo,0.761782,accuracy,0.761782,0.766924,0.761782,0.766924,"[('scaler', 'standard'), ('feature_selection', 108), ('woe', {'n_bins': 50, 'keep_original': True})]",,,,,,,'',,,,,
+vanilla_bo,0.737789,accuracy,0.737789,0.740360,0.737789,0.740360,"[('scaler', 'standard'), ('feature_selection', 308), ('woe', {'n_bins': 5, 'keep_original': True})]",,,,,,,'',,,,,
+vanilla_bo,0.734362,accuracy,0.734362,0.762639,0.734362,0.762639,"[('scaler', 'standard'), ('feature_selection', 268), ('woe', {'n_bins': 5, 'keep_original': True})]",,,,,,,'',,,,,
+vanilla_bo,0.748929,accuracy,0.748929,0.756641,0.748929,0.756641,"[('scaler', 'standard'), ('feature_selection', 228), ('woe', {'n_bins': 5, 'keep_original': True})]",,,,,,,'',,,,,
+vanilla_bo,0.739503,accuracy,0.739503,0.751500,0.739503,0.751500,"[('scaler', 'standard'), ('feature_selection', 208), ('woe', {'n_bins': 5, 'keep_original': True})]",,,,,,,'',,,,,

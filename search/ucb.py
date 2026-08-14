@@ -51,7 +51,7 @@ def ucb_cluster_search(
             return None, p_key
 
         rep = (
-            np.asarray(ctx["Xtr"], dtype=float),
+            np.asarray(ctx.get("Xtr_numeric", ctx["Xtr"]), dtype=float),
             np.asarray(ctx["ytr"]),
         )
         repr_cache[p_key] = rep
@@ -280,7 +280,7 @@ def guided_ucb_cluster_search(
     repr_cache = {}
     distance_cache = {}
     transform_cache = {}
-    cumulative_training_rows = {}
+    materialized_keys = set()
 
     ops = [op for op, _ in all_points[0]]
     value_maps = {}
@@ -310,10 +310,11 @@ def guided_ucb_cluster_search(
             return None, p_key
 
         rep = (
-            np.asarray(ctx["Xtr"], dtype=float),
+            np.asarray(ctx.get("Xtr_numeric", ctx["Xtr"]), dtype=float),
             np.asarray(ctx["ytr"]),
         )
         repr_cache[p_key] = rep
+        materialized_keys.add(p_key)
         return rep, p_key
 
     def _pair_key(k1, k2):
@@ -473,26 +474,27 @@ def guided_ucb_cluster_search(
         rep, key = _get_or_build_rep(point)
         return rep is not None, key
 
-    def _label_points_for_split(split_clusters):
+    def _label_best_vs_others(best_cluster, clusters):
+        """Label materialized parameter vectors immediately before RF selection."""
         rows = []
-        for cluster_idx, cluster in enumerate(split_clusters):
+        best_keys = {
+            point_key(point)
+            for point in best_cluster["materialized_points"]
+        }
+        seen = set()
+        for cluster in clusters:
             cluster_value = float(cluster["mean"])
-            cluster_label = int(cluster_idx == 0)
             for point in cluster["materialized_points"]:
                 key = point_key(point)
-                if key not in score_cache:
+                if key in seen:
                     continue
+                seen.add(key)
                 rows.append({
                     "point": point,
-                    "is_good": cluster_label,
+                    "is_good": int(key in best_keys),
                     "cluster_value": cluster_value,
                 })
         return rows
-
-    def _update_cumulative_training_rows(rows):
-        for row in rows:
-            cumulative_training_rows[point_key(row["point"])] = row
-        return list(cumulative_training_rows.values())
 
     def _cluster_centroid_point(cluster):
         anchors = cluster["materialized_points"] or cluster["points"]
@@ -530,26 +532,6 @@ def guided_ucb_cluster_search(
                 best_idx = cluster_idx
         return int(best_idx if best_idx is not None else 0), float(best_dist)
 
-    def _partition_points(parent_points, split_clusters):
-        cluster_points_map = {idx: list(cluster["materialized_points"]) for idx, cluster in enumerate(split_clusters)}
-        assigned_keys = {
-            point_key(point)
-            for cluster in split_clusters
-            for point in cluster["materialized_points"]
-        }
-        for point in parent_points:
-            key = point_key(point)
-            if key in assigned_keys:
-                continue
-            cluster_idx, _ = _assign_point_to_cluster(point, split_clusters)
-            cluster_points_map[cluster_idx].append(point)
-        for cluster_idx, cluster in enumerate(split_clusters):
-            unique = {}
-            for point in cluster_points_map[cluster_idx]:
-                unique[point_key(point)] = point
-            cluster["candidate_pool"] = list(unique.values())
-            cluster["points"] = list(cluster["materialized_points"])
-
     def _evaluate_representatives(cluster, stage, n_points):
         for point in select_cluster_points(cluster["materialized_points"], n_points):
             if budget <= 0:
@@ -577,7 +559,6 @@ def guided_ucb_cluster_search(
                 "path": "",
             })
         split_clusters.sort(key=lambda c: min((point_key(p) for p in c["materialized_points"]), default=()))
-        _partition_points(parent_leaf["candidate_pool"], split_clusters)
 
         for idx, cluster in enumerate(split_clusters):
             cluster["path"] = f"{parent_leaf['path']}.{idx}"
@@ -606,7 +587,7 @@ def guided_ucb_cluster_search(
             class_weight="balanced",
         )
         print(
-            f"[GuidedUCB] RF model refit | cumulative rows={len(training_rows)} "
+            f"[GuidedUCB] RF model refit before selection | rows={len(training_rows)} "
             f"| trees={int(rf_estimators)}"
         )
         clf.fit(X_train, y_train)
@@ -673,32 +654,25 @@ def guided_ucb_cluster_search(
             break
 
         good_cluster = split_clusters[0]
-        bad_clusters = split_clusters[1:]
-        current_training_rows = _label_points_for_split(split_clusters)
-        training_rows = _update_cumulative_training_rows(current_training_rows)
-        print(
-            f"[GuidedUCB] Round {round_idx} | good cluster path={good_cluster['path']} "
-            f"| good materialized={len(good_cluster['materialized_points'])} "
-            f"| current labeled rows={len(current_training_rows)} "
-            f"| cumulative labeled rows={len(training_rows)}"
-        )
-
         if best_cluster in active_clusters:
             active_clusters.remove(best_cluster)
 
-        materialized_seed_keys = {
-            point_key(point)
-            for cluster in split_clusters
-            for point in cluster["materialized_points"]
-        }
+        # Retrain only at the point-selection boundary.  The positive class is
+        # the currently best child; every other active/materialized cluster is
+        # the negative class.  Unmaterialized candidates remain unassigned and
+        # are represented only by their cheap pipeline-parameter encoding.
+        classification_clusters = list(active_clusters) + list(split_clusters)
+        training_rows = _label_best_vs_others(good_cluster, classification_clusters)
+        print(
+            f"[GuidedUCB] Round {round_idx} | good cluster path={good_cluster['path']} "
+            f"| good materialized={len(good_cluster['materialized_points'])} "
+            f"| RF training rows={len(training_rows)} "
+            f"(best cluster vs all others)"
+        )
 
         unknown_candidates = [
-            point for point in best_cluster["candidate_pool"]
-            if point_key(point) not in materialized_seed_keys
-        ]
-        unknown_candidates = [
-            point for point in unknown_candidates
-            if point_key(point) not in score_cache
+            point for point in all_points
+            if point_key(point) not in materialized_keys
         ]
         good_materialized_keys = {point_key(p) for p in good_cluster["materialized_points"]}
         print(
@@ -747,12 +721,13 @@ def guided_ucb_cluster_search(
         adopted_rf_keys = set()
         for rank, point in enumerate(rf_points, start=1):
             key = point_key(point)
+            was_materialized = key in materialized_keys
             valid_rep, _ = _ensure_materialized(point)
             if not valid_rep:
                 continue
             assigned_cluster_idx, assigned_distance = _assign_point_to_cluster(point, split_clusters)
             is_good = assigned_cluster_idx == 0
-            if key not in score_cache:
+            if not was_materialized:
                 round_materialized_keys.add(key)
             comparison_rows.append({
                 "round_path": best_cluster["path"],

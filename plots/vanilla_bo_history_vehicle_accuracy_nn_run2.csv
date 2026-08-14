@@ -1,0 +1,7 @@
+stage,score,metric_name,val_score,test_score,val_acc,test_acc,point,candidate_id,selection_reason,response_id,api_provider,api_model,reasoning_effort,api_usage,requested_sample_rows,actual_sample_rows,input_characters,sample_once,dataset_insights
+init,0.863905,accuracy,0.863905,0.852941,0.863905,0.852941,"[('outlier_cleaner', {'method': 'IQR', 'param': 5.5}), ('scaler', 'standard')]",,,,,,,'',,,,,
+init,0.751479,accuracy,0.751479,0.800000,0.751479,0.800000,"[('outlier_cleaner', {'method': 'ZS', 'param': 4.5}), ('scaler', 'quantile')]",,,,,,,'',,,,,
+init,0.834320,accuracy,0.834320,0.835294,0.834320,0.835294,"[('outlier_cleaner', {'method': 'IQR', 'param': 4.5}), ('scaler', 'robust')]",,,,,,,'',,,,,
+vanilla_bo,0.857988,accuracy,0.857988,0.835294,0.857988,0.835294,"[('outlier_cleaner', {'method': 'ZS', 'param': 2.5}), ('scaler', 'standard')]",,,,,,,'',,,,,
+vanilla_bo,0.792899,accuracy,0.792899,0.817647,0.792899,0.817647,"[('outlier_cleaner', {'method': 'IQR', 'param': 2.0}), ('scaler', 'minmax')]",,,,,,,'',,,,,
+vanilla_bo,0.704142,accuracy,0.704142,0.694118,0.704142,0.694118,"[('outlier_cleaner', {'method': 'IQR', 'param': 2.0}), ('scaler', 'maxabs')]",,,,,,,'',,,,,

@@ -1,0 +1,463 @@
+dataset,model,budget,source_budget,method,test_accuracy,runs,source
+madelon,lr,2,2,Guided UCB,0.557692,1,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/madelon_guideducb_summary_m140_r2_lr.txt
+madelon,lr,2,2,BO,0.599231,10,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/madelon_vanilla_bo_summary_r2_lr.txt
+madelon,lr,2,2,TPOT,0.5603846153846155,10,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/baselines/Tpot/madelon_tpot_summary_r2_lr.json
+madelon,lr,2,10,GPT,0.5446156,5,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/madelon_gpt_summary_r10_lr.txt
+madelon,lr,4,4,Guided UCB,0.648077,1,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/madelon_guideducb_summary_m140_r4_lr.txt
+madelon,lr,4,4,BO,0.584423,10,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/madelon_vanilla_bo_summary_r4_lr.txt
+madelon,lr,4,4,TPOT,0.5675,10,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/baselines/Tpot/madelon_tpot_summary_r4_lr.json
+madelon,lr,4,10,GPT,0.5446156,5,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/madelon_gpt_summary_r10_lr.txt
+madelon,lr,6,6,Guided UCB,0.648077,1,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/madelon_guideducb_summary_m140_r6_lr.txt
+madelon,lr,6,6,BO,0.599423,10,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/madelon_vanilla_bo_summary_r6_lr.txt
+madelon,lr,6,6,TPOT,0.5776923076923077,10,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/baselines/Tpot/madelon_tpot_summary_r6_lr.json
+madelon,lr,6,10,GPT,0.551154,5,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/madelon_gpt_summary_r10_lr.txt
+madelon,lr,8,8,Guided UCB,0.648077,1,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/madelon_guideducb_summary_m140_r8_lr.txt
+madelon,lr,8,8,BO,0.612115,10,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/madelon_vanilla_bo_summary_r8_lr.txt
+madelon,lr,8,8,TPOT,0.5813461538461538,10,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/baselines/Tpot/madelon_tpot_summary_r8_lr.json
+madelon,lr,8,10,GPT,0.5657692,5,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/madelon_gpt_summary_r10_lr.txt
+madelon,lr,10,10,Guided UCB,0.648077,1,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/madelon_guideducb_summary_m140_r10_lr.txt
+madelon,lr,10,10,BO,0.601538,10,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/madelon_vanilla_bo_summary_r10_lr.txt
+madelon,lr,10,10,TPOT,0.5817307692307692,10,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/baselines/Tpot/madelon_tpot_summary_r10_lr.json
+madelon,lr,10,10,GPT,0.5796152,5,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/madelon_gpt_summary_r10_lr.txt
+madelon,lr,20,20,BO,0.620769,10,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/madelon_vanilla_bo_summary_r20_lr.txt
+madelon,lr,20,20,TPOT,0.6036538461538462,10,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/baselines/Tpot/madelon_tpot_summary_r20_lr.json
+madelon,rf,2,2,Guided UCB,0.709615,1,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/madelon_guideducb_summary_m140_r2_rf.txt
+madelon,rf,2,2,BO,0.736731,10,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/madelon_vanilla_bo_summary_r2_rf.txt
+madelon,rf,2,2,TPOT,0.7130769230769232,10,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/baselines/Tpot/madelon_tpot_summary_r2_rf.json
+madelon,rf,2,10,GPT,0.7549999999999999,5,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/madelon_gpt_summary_r10_rf.txt
+madelon,rf,4,4,Guided UCB,0.865385,1,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/madelon_guideducb_summary_m140_r4_rf.txt
+madelon,rf,4,4,BO,0.736923,10,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/madelon_vanilla_bo_summary_r4_rf.txt
+madelon,rf,4,4,TPOT,0.7151923076923078,10,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/baselines/Tpot/madelon_tpot_summary_r4_rf.json
+madelon,rf,4,10,GPT,0.756923,5,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/madelon_gpt_summary_r10_rf.txt
+madelon,rf,6,6,Guided UCB,0.865385,1,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/madelon_guideducb_summary_m140_r6_rf.txt
+madelon,rf,6,6,BO,0.738269,10,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/madelon_vanilla_bo_summary_r6_rf.txt
+madelon,rf,6,6,TPOT,0.7359615384615384,10,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/baselines/Tpot/madelon_tpot_summary_r6_rf.json
+madelon,rf,6,10,GPT,0.768846,5,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/madelon_gpt_summary_r10_rf.txt
+madelon,rf,8,8,Guided UCB,0.865385,1,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/madelon_guideducb_summary_m140_r8_rf.txt
+madelon,rf,8,8,BO,0.781923,10,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/madelon_vanilla_bo_summary_r8_rf.txt
+madelon,rf,8,8,TPOT,0.7332692307692308,10,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/baselines/Tpot/madelon_tpot_summary_r8_rf.json
+madelon,rf,8,10,GPT,0.7703844,5,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/madelon_gpt_summary_r10_rf.txt
+madelon,rf,10,10,Guided UCB,0.865385,1,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/madelon_guideducb_summary_m140_r10_rf.txt
+madelon,rf,10,10,BO,0.762308,10,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/madelon_vanilla_bo_summary_r10_rf.txt
+madelon,rf,10,10,TPOT,0.7380769230769231,10,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/baselines/Tpot/madelon_tpot_summary_r10_rf.json
+madelon,rf,10,10,GPT,0.7657692,5,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/madelon_gpt_summary_r10_rf.txt
+madelon,rf,20,20,BO,0.785769,10,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/madelon_vanilla_bo_summary_r20_rf.txt
+madelon,rf,20,20,TPOT,0.7667307692307692,10,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/baselines/Tpot/madelon_tpot_summary_r20_rf.json
+madelon,nn,2,2,Guided UCB,0.634615,1,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/madelon_guideducb_summary_m140_r2_nn.txt
+madelon,nn,2,2,BO,0.629423,10,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/madelon_vanilla_bo_summary_r2_nn.txt
+madelon,nn,2,2,TPOT,0.5917307692307692,10,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/baselines/Tpot/madelon_tpot_summary_r2_nn.json
+madelon,nn,2,10,GPT,0.5788462,5,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/madelon_gpt_summary_r10_nn.txt
+madelon,nn,4,4,Guided UCB,0.851923,1,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/madelon_guideducb_summary_m140_r4_nn.txt
+madelon,nn,4,4,BO,0.6375,10,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/madelon_vanilla_bo_summary_r4_nn.txt
+madelon,nn,4,4,TPOT,0.5911538461538461,10,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/baselines/Tpot/madelon_tpot_summary_r4_nn.json
+madelon,nn,4,10,GPT,0.6023078,5,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/madelon_gpt_summary_r10_nn.txt
+madelon,nn,6,6,Guided UCB,0.851923,1,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/madelon_guideducb_summary_m140_r6_nn.txt
+madelon,nn,6,6,BO,0.636731,10,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/madelon_vanilla_bo_summary_r6_nn.txt
+madelon,nn,6,6,TPOT,0.62,10,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/baselines/Tpot/madelon_tpot_summary_r6_nn.json
+madelon,nn,6,10,GPT,0.6303846,5,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/madelon_gpt_summary_r10_nn.txt
+madelon,nn,8,8,Guided UCB,0.851923,1,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/madelon_guideducb_summary_m140_r8_nn.txt
+madelon,nn,8,8,BO,0.643269,10,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/madelon_vanilla_bo_summary_r8_nn.txt
+madelon,nn,8,8,TPOT,0.624423076923077,10,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/baselines/Tpot/madelon_tpot_summary_r8_nn.json
+madelon,nn,8,10,GPT,0.6265383999999999,5,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/madelon_gpt_summary_r10_nn.txt
+madelon,nn,10,10,Guided UCB,0.851923,1,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/madelon_guideducb_summary_m140_r10_nn.txt
+madelon,nn,10,10,BO,0.611538,10,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/madelon_vanilla_bo_summary_r10_nn.txt
+madelon,nn,10,10,TPOT,0.6382692307692308,10,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/baselines/Tpot/madelon_tpot_summary_r10_nn.json
+madelon,nn,10,10,GPT,0.6265383999999999,5,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/madelon_gpt_summary_r10_nn.txt
+madelon,nn,20,20,BO,0.615192,10,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/madelon_vanilla_bo_summary_r20_nn.txt
+madelon,nn,20,20,TPOT,0.6878846153846153,10,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/baselines/Tpot/madelon_tpot_summary_r20_nn.json
+arrhytmia,lr,2,2,Guided UCB,0.736264,1,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/arrhytmia_guideducb_summary_m140_r2_lr.txt
+arrhytmia,lr,2,2,BO,0.787912,10,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/arrhytmia_vanilla_bo_summary_r2_lr.txt
+arrhytmia,lr,2,2,TPOT,0.7901098901098901,10,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/baselines/Tpot/arrhytmia_tpot_summary_r2_lr.json
+arrhytmia,lr,2,10,GPT,0.8197804000000002,5,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/arrhytmia_gpt_summary_r10_lr.txt
+arrhytmia,lr,4,4,Guided UCB,0.835165,1,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/arrhytmia_guideducb_summary_m140_r4_lr.txt
+arrhytmia,lr,4,4,BO,0.761538,10,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/arrhytmia_vanilla_bo_summary_r4_lr.txt
+arrhytmia,lr,4,4,TPOT,0.7835164835164836,10,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/baselines/Tpot/arrhytmia_tpot_summary_r4_lr.json
+arrhytmia,lr,4,10,GPT,0.8087913999999999,5,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/arrhytmia_gpt_summary_r10_lr.txt
+arrhytmia,lr,6,6,Guided UCB,0.824176,1,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/arrhytmia_guideducb_summary_m140_r6_lr.txt
+arrhytmia,lr,6,6,BO,0.725275,10,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/arrhytmia_vanilla_bo_summary_r6_lr.txt
+arrhytmia,lr,6,6,TPOT,0.7978021978021979,10,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/baselines/Tpot/arrhytmia_tpot_summary_r6_lr.json
+arrhytmia,lr,6,10,GPT,0.8087913999999999,5,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/arrhytmia_gpt_summary_r10_lr.txt
+arrhytmia,lr,8,8,Guided UCB,0.824176,1,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/arrhytmia_guideducb_summary_m140_r8_lr.txt
+arrhytmia,lr,8,8,BO,0.725275,10,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/arrhytmia_vanilla_bo_summary_r8_lr.txt
+arrhytmia,lr,8,8,TPOT,0.7813186813186814,10,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/baselines/Tpot/arrhytmia_tpot_summary_r8_lr.json
+arrhytmia,lr,8,10,GPT,0.8043958,5,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/arrhytmia_gpt_summary_r10_lr.txt
+arrhytmia,lr,10,10,Guided UCB,0.824176,1,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/arrhytmia_guideducb_summary_m140_r10_lr.txt
+arrhytmia,lr,10,10,BO,0.725275,10,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/arrhytmia_vanilla_bo_summary_r10_lr.txt
+arrhytmia,lr,10,10,TPOT,0.7890109890109891,10,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/baselines/Tpot/arrhytmia_tpot_summary_r10_lr.json
+arrhytmia,lr,10,10,GPT,0.791209,5,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/arrhytmia_gpt_summary_r10_lr.txt
+arrhytmia,lr,20,20,BO,0.726374,10,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/arrhytmia_vanilla_bo_summary_r20_lr.txt
+arrhytmia,lr,20,20,TPOT,0.7857142857142857,10,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/baselines/Tpot/arrhytmia_tpot_summary_r20_lr.json
+arrhytmia,rf,2,2,Guided UCB,0.868132,1,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/arrhytmia_guideducb_summary_m140_r2_rf.txt
+arrhytmia,rf,2,2,BO,0.857143,10,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/arrhytmia_vanilla_bo_summary_r2_rf.txt
+arrhytmia,rf,2,2,TPOT,0.8417582417582418,10,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/baselines/Tpot/arrhytmia_tpot_summary_r2_rf.json
+arrhytmia,rf,2,10,GPT,0.8373628,5,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/arrhytmia_gpt_summary_r10_rf.txt
+arrhytmia,rf,4,4,Guided UCB,0.879121,1,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/arrhytmia_guideducb_summary_m140_r4_rf.txt
+arrhytmia,rf,4,4,BO,0.859341,10,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/arrhytmia_vanilla_bo_summary_r4_rf.txt
+arrhytmia,rf,4,4,TPOT,0.843956043956044,10,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/baselines/Tpot/arrhytmia_tpot_summary_r4_rf.json
+arrhytmia,rf,4,10,GPT,0.8527473999999999,5,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/arrhytmia_gpt_summary_r10_rf.txt
+arrhytmia,rf,6,6,Guided UCB,0.879121,1,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/arrhytmia_guideducb_summary_m140_r6_rf.txt
+arrhytmia,rf,6,6,BO,0.856044,10,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/arrhytmia_vanilla_bo_summary_r6_rf.txt
+arrhytmia,rf,6,6,TPOT,0.8516483516483516,10,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/baselines/Tpot/arrhytmia_tpot_summary_r6_rf.json
+arrhytmia,rf,6,10,GPT,0.8527473999999999,5,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/arrhytmia_gpt_summary_r10_rf.txt
+arrhytmia,rf,8,8,Guided UCB,0.879121,1,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/arrhytmia_guideducb_summary_m140_r8_rf.txt
+arrhytmia,rf,8,8,BO,0.850549,10,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/arrhytmia_vanilla_bo_summary_r8_rf.txt
+arrhytmia,rf,8,8,TPOT,0.8538461538461538,10,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/baselines/Tpot/arrhytmia_tpot_summary_r8_rf.json
+arrhytmia,rf,8,10,GPT,0.8505496000000001,5,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/arrhytmia_gpt_summary_r10_rf.txt
+arrhytmia,rf,10,10,Guided UCB,0.879121,1,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/arrhytmia_guideducb_summary_m140_r10_rf.txt
+arrhytmia,rf,10,10,BO,0.842857,10,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/arrhytmia_vanilla_bo_summary_r10_rf.txt
+arrhytmia,rf,10,10,TPOT,0.8549450549450549,10,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/baselines/Tpot/arrhytmia_tpot_summary_r10_rf.json
+arrhytmia,rf,10,10,GPT,0.8505496000000001,5,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/arrhytmia_gpt_summary_r10_rf.txt
+arrhytmia,rf,20,20,BO,0.856044,10,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/arrhytmia_vanilla_bo_summary_r20_rf.txt
+arrhytmia,rf,20,20,TPOT,0.8527472527472527,10,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/baselines/Tpot/arrhytmia_tpot_summary_r20_rf.json
+arrhytmia,nn,2,2,Guided UCB,0.813187,1,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/arrhytmia_guideducb_summary_m140_r2_nn.txt
+arrhytmia,nn,2,2,BO,0.784615,10,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/arrhytmia_vanilla_bo_summary_r2_nn.txt
+arrhytmia,nn,2,2,TPOT,0.7659340659340659,10,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/baselines/Tpot/arrhytmia_tpot_summary_r2_nn.json
+arrhytmia,nn,2,10,GPT,0.8043958,5,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/arrhytmia_gpt_summary_r10_nn.txt
+arrhytmia,nn,4,4,Guided UCB,0.791209,1,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/arrhytmia_guideducb_summary_m140_r4_nn.txt
+arrhytmia,nn,4,4,BO,0.764835,10,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/arrhytmia_vanilla_bo_summary_r4_nn.txt
+arrhytmia,nn,4,4,TPOT,0.7736263736263735,10,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/baselines/Tpot/arrhytmia_tpot_summary_r4_nn.json
+arrhytmia,nn,4,10,GPT,0.7912089999999999,5,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/arrhytmia_gpt_summary_r10_nn.txt
+arrhytmia,nn,6,6,Guided UCB,0.791209,1,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/arrhytmia_guideducb_summary_m140_r6_nn.txt
+arrhytmia,nn,6,6,BO,0.762637,10,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/arrhytmia_vanilla_bo_summary_r6_nn.txt
+arrhytmia,nn,6,6,TPOT,0.7912087912087913,10,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/baselines/Tpot/arrhytmia_tpot_summary_r6_nn.json
+arrhytmia,nn,6,10,GPT,0.7868134,5,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/arrhytmia_gpt_summary_r10_nn.txt
+arrhytmia,nn,8,8,Guided UCB,0.791209,1,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/arrhytmia_guideducb_summary_m140_r8_nn.txt
+arrhytmia,nn,8,8,BO,0.771429,10,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/arrhytmia_vanilla_bo_summary_r8_nn.txt
+arrhytmia,nn,8,8,TPOT,0.7857142857142858,10,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/baselines/Tpot/arrhytmia_tpot_summary_r8_nn.json
+arrhytmia,nn,8,10,GPT,0.791209,5,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/arrhytmia_gpt_summary_r10_nn.txt
+arrhytmia,nn,10,10,Guided UCB,0.791209,1,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/arrhytmia_guideducb_summary_m140_r10_nn.txt
+arrhytmia,nn,10,10,BO,0.773626,10,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/arrhytmia_vanilla_bo_summary_r10_nn.txt
+arrhytmia,nn,10,10,TPOT,0.7835164835164836,10,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/baselines/Tpot/arrhytmia_tpot_summary_r10_nn.json
+arrhytmia,nn,10,10,GPT,0.7978023999999999,5,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/arrhytmia_gpt_summary_r10_nn.txt
+arrhytmia,nn,20,20,BO,0.76044,10,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/arrhytmia_vanilla_bo_summary_r20_nn.txt
+arrhytmia,nn,20,20,TPOT,0.7747252747252746,10,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/baselines/Tpot/arrhytmia_tpot_summary_r20_nn.json
+christine,lr,2,2,Guided UCB,0.680812,1,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/christine_guideducb_summary_m140_r2_lr.txt
+christine,lr,2,2,BO,0.732288,10,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/christine_vanilla_bo_summary_r2_lr.txt
+christine,lr,2,2,TPOT,0.7189114391143911,10,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/baselines/Tpot/christine_tpot_summary_r2_lr.json
+christine,lr,2,10,GPT,0.74077525,4,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/christine_gpt_summary_r10_lr.txt
+christine,lr,4,4,Guided UCB,0.754613,1,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/christine_guideducb_summary_m140_r4_lr.txt
+christine,lr,4,4,BO,0.731365,10,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/christine_vanilla_bo_summary_r4_lr.txt
+christine,lr,4,4,TPOT,0.7316420664206642,10,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/baselines/Tpot/christine_tpot_summary_r4_lr.json
+christine,lr,4,10,GPT,0.74469575,4,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/christine_gpt_summary_r10_lr.txt
+christine,lr,6,6,Guided UCB,0.756458,1,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/christine_guideducb_summary_m140_r6_lr.txt
+christine,lr,6,6,BO,0.73321,10,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/christine_vanilla_bo_summary_r6_lr.txt
+christine,lr,6,6,TPOT,0.7340405904059041,10,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/baselines/Tpot/christine_tpot_summary_r6_lr.json
+christine,lr,6,10,GPT,0.7504615,4,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/christine_gpt_summary_r10_lr.txt
+christine,lr,8,8,Guided UCB,0.756458,1,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/christine_guideducb_summary_m140_r8_lr.txt
+christine,lr,8,8,BO,0.743266,10,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/christine_vanilla_bo_summary_r8_lr.txt
+christine,lr,8,8,TPOT,0.7370848708487083,10,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/baselines/Tpot/christine_tpot_summary_r8_lr.json
+christine,lr,8,10,GPT,0.74976975,4,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/christine_gpt_summary_r10_lr.txt
+christine,lr,10,10,Guided UCB,0.756458,1,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/christine_guideducb_summary_m140_r10_lr.txt
+christine,lr,10,10,BO,0.742712,10,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/christine_vanilla_bo_summary_r10_lr.txt
+christine,lr,10,10,TPOT,0.7412361623616236,10,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/baselines/Tpot/christine_tpot_summary_r10_lr.json
+christine,lr,10,10,GPT,0.74976975,4,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/christine_gpt_summary_r10_lr.txt
+christine,lr,20,20,BO,0.75203,10,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/christine_vanilla_bo_summary_r20_lr.txt
+christine,lr,20,20,TPOT,0.7510147601476015,10,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/baselines/Tpot/christine_tpot_summary_r20_lr.json
+christine,rf,2,2,Guided UCB,0.721402,1,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/christine_guideducb_summary_m140_r2_rf.txt
+christine,rf,2,2,BO,0.728506,10,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/christine_vanilla_bo_summary_r2_rf.txt
+christine,rf,2,2,TPOT,0.7222324723247232,10,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/baselines/Tpot/christine_tpot_summary_r2_rf.json
+christine,rf,2,10,GPT,0.7239389999999999,4,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/christine_gpt_summary_r10_rf.txt
+christine,rf,4,4,Guided UCB,0.733395,1,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/christine_guideducb_summary_m140_r4_rf.txt
+christine,rf,4,4,BO,0.720387,10,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/christine_vanilla_bo_summary_r4_rf.txt
+christine,rf,4,4,TPOT,0.7226014760147601,10,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/baselines/Tpot/christine_tpot_summary_r4_rf.json
+christine,rf,4,10,GPT,0.72324725,4,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/christine_gpt_summary_r10_rf.txt
+christine,rf,6,6,Guided UCB,0.733395,1,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/christine_guideducb_summary_m140_r6_rf.txt
+christine,rf,6,6,BO,0.718635,10,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/christine_vanilla_bo_summary_r6_rf.txt
+christine,rf,6,6,TPOT,0.7212177121771217,10,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/baselines/Tpot/christine_tpot_summary_r6_rf.json
+christine,rf,6,10,GPT,0.72324725,4,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/christine_gpt_summary_r10_rf.txt
+christine,rf,8,8,Guided UCB,0.733395,1,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/christine_guideducb_summary_m140_r8_rf.txt
+christine,rf,8,8,BO,0.723985,10,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/christine_vanilla_bo_summary_r8_rf.txt
+christine,rf,8,8,TPOT,0.7219557195571955,10,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/baselines/Tpot/christine_tpot_summary_r8_rf.json
+christine,rf,8,10,GPT,0.72324725,4,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/christine_gpt_summary_r10_rf.txt
+christine,rf,10,10,Guided UCB,0.733395,1,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/christine_guideducb_summary_m140_r10_rf.txt
+christine,rf,10,10,BO,0.723339,10,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/christine_vanilla_bo_summary_r10_rf.txt
+christine,rf,10,10,TPOT,0.7229704797047971,10,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/baselines/Tpot/christine_tpot_summary_r10_rf.json
+christine,rf,10,10,GPT,0.7218635,4,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/christine_gpt_summary_r10_rf.txt
+christine,rf,20,20,BO,0.724815,10,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/christine_vanilla_bo_summary_r20_rf.txt
+christine,rf,20,20,TPOT,0.725369003690037,10,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/baselines/Tpot/christine_tpot_summary_r20_rf.json
+christine,nn,2,2,Guided UCB,0.744465,1,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/christine_guideducb_summary_m140_r2_nn.txt
+christine,nn,2,2,BO,0.729244,10,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/christine_vanilla_bo_summary_r2_nn.txt
+christine,nn,2,2,TPOT,0.7275830258302582,10,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/baselines/Tpot/christine_tpot_summary_r2_nn.json
+christine,nn,2,10,GPT,0.7320110000000001,4,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/christine_gpt_summary_r10_nn.txt
+christine,nn,4,4,Guided UCB,0.752768,1,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/christine_guideducb_summary_m140_r4_nn.txt
+christine,nn,4,4,BO,0.737546,10,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/christine_vanilla_bo_summary_r4_nn.txt
+christine,nn,4,4,TPOT,0.7366236162361623,10,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/baselines/Tpot/christine_tpot_summary_r4_nn.json
+christine,nn,4,10,GPT,0.7352397500000001,4,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/christine_gpt_summary_r10_nn.txt
+christine,nn,6,6,Guided UCB,0.74262,1,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/christine_guideducb_summary_m140_r6_nn.txt
+christine,nn,6,6,BO,0.735793,10,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/christine_vanilla_bo_summary_r6_nn.txt
+christine,nn,6,6,TPOT,0.7354243542435424,10,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/baselines/Tpot/christine_tpot_summary_r6_nn.json
+christine,nn,6,10,GPT,0.7384685,4,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/christine_gpt_summary_r10_nn.txt
+christine,nn,8,8,Guided UCB,0.737085,1,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/christine_guideducb_summary_m140_r8_nn.txt
+christine,nn,8,8,BO,0.726937,10,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/christine_vanilla_bo_summary_r8_nn.txt
+christine,nn,8,8,TPOT,0.7363468634686348,10,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/baselines/Tpot/christine_tpot_summary_r8_nn.json
+christine,nn,8,10,GPT,0.7384685,4,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/christine_gpt_summary_r10_nn.txt
+christine,nn,10,10,Guided UCB,0.737085,1,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/christine_guideducb_summary_m140_r10_nn.txt
+christine,nn,10,10,BO,0.740037,10,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/christine_vanilla_bo_summary_r10_nn.txt
+christine,nn,10,10,TPOT,0.7380996309963099,10,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/baselines/Tpot/christine_tpot_summary_r10_nn.json
+christine,nn,10,10,GPT,0.73339475,4,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/christine_gpt_summary_r10_nn.txt
+christine,nn,20,20,BO,0.73155,10,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/christine_vanilla_bo_summary_r20_nn.txt
+christine,nn,20,20,TPOT,0.7417896678966789,10,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/baselines/Tpot/christine_tpot_summary_r20_nn.json
+vehicle,lr,2,2,Guided UCB,0.811765,1,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/vehicle_guideducb_summary_m100_r2_lr.txt
+vehicle,lr,2,2,BO,0.776471,10,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/vehicle_vanilla_bo_summary_r2_lr.txt
+vehicle,lr,2,2,TPOT,0.7888235294117647,10,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/baselines/Tpot/vehicle_tpot_summary_r2_lr.json
+vehicle,lr,2,10,GPT,0.817647,5,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/vehicle_gpt_summary_r10_lr.txt
+vehicle,lr,4,4,Guided UCB,0.811765,1,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/vehicle_guideducb_summary_m100_r4_lr.txt
+vehicle,lr,4,4,BO,0.789412,10,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/vehicle_vanilla_bo_summary_r4_lr.txt
+vehicle,lr,4,4,TPOT,0.79,10,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/baselines/Tpot/vehicle_tpot_summary_r4_lr.json
+vehicle,lr,4,10,GPT,0.817647,5,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/vehicle_gpt_summary_r10_lr.txt
+vehicle,lr,6,6,Guided UCB,0.811765,1,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/vehicle_guideducb_summary_m100_r6_lr.txt
+vehicle,lr,6,6,BO,0.806471,10,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/vehicle_vanilla_bo_summary_r6_lr.txt
+vehicle,lr,6,6,TPOT,0.798235294117647,10,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/baselines/Tpot/vehicle_tpot_summary_r6_lr.json
+vehicle,lr,6,10,GPT,0.8152942,5,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/vehicle_gpt_summary_r10_lr.txt
+vehicle,lr,8,8,Guided UCB,0.811765,1,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/vehicle_guideducb_summary_m100_r8_lr.txt
+vehicle,lr,8,8,BO,0.813529,10,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/vehicle_vanilla_bo_summary_r8_lr.txt
+vehicle,lr,8,8,TPOT,0.8,10,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/baselines/Tpot/vehicle_tpot_summary_r8_lr.json
+vehicle,lr,8,10,GPT,0.8141178,5,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/vehicle_gpt_summary_r10_lr.txt
+vehicle,lr,10,10,Guided UCB,0.811765,1,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/vehicle_guideducb_summary_m100_r10_lr.txt
+vehicle,lr,10,10,BO,0.813529,10,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/vehicle_vanilla_bo_summary_r10_lr.txt
+vehicle,lr,10,10,TPOT,0.808235294117647,10,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/baselines/Tpot/vehicle_tpot_summary_r10_lr.json
+vehicle,lr,10,10,GPT,0.8141178,5,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/vehicle_gpt_summary_r10_lr.txt
+vehicle,lr,20,20,BO,0.817059,10,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/vehicle_vanilla_bo_summary_r20_lr.txt
+vehicle,lr,20,20,TPOT,0.8141176470588235,10,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/baselines/Tpot/vehicle_tpot_summary_r20_lr.json
+vehicle,rf,2,2,Guided UCB,0.758824,1,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/vehicle_guideducb_summary_m100_r2_rf.txt
+vehicle,rf,2,2,BO,0.748235,10,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/vehicle_vanilla_bo_summary_r2_rf.txt
+vehicle,rf,2,2,TPOT,0.7488235294117647,10,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/baselines/Tpot/vehicle_tpot_summary_r2_rf.json
+vehicle,rf,2,10,GPT,0.764706,5,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/vehicle_gpt_summary_r10_rf.txt
+vehicle,rf,4,4,Guided UCB,0.770588,1,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/vehicle_guideducb_summary_m100_r4_rf.txt
+vehicle,rf,4,4,BO,0.75,10,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/vehicle_vanilla_bo_summary_r4_rf.txt
+vehicle,rf,4,4,TPOT,0.7476470588235294,10,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/baselines/Tpot/vehicle_tpot_summary_r4_rf.json
+vehicle,rf,4,10,GPT,0.764706,5,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/vehicle_gpt_summary_r10_rf.txt
+vehicle,rf,6,6,Guided UCB,0.770588,1,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/vehicle_guideducb_summary_m100_r6_rf.txt
+vehicle,rf,6,6,BO,0.75,10,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/vehicle_vanilla_bo_summary_r6_rf.txt
+vehicle,rf,6,6,TPOT,0.7476470588235294,10,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/baselines/Tpot/vehicle_tpot_summary_r6_rf.json
+vehicle,rf,6,10,GPT,0.7658824,5,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/vehicle_gpt_summary_r10_rf.txt
+vehicle,rf,8,8,Guided UCB,0.764706,1,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/vehicle_guideducb_summary_m100_r8_rf.txt
+vehicle,rf,8,8,BO,0.752941,10,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/vehicle_vanilla_bo_summary_r8_rf.txt
+vehicle,rf,8,8,TPOT,0.7511764705882353,10,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/baselines/Tpot/vehicle_tpot_summary_r8_rf.json
+vehicle,rf,8,10,GPT,0.7658824,5,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/vehicle_gpt_summary_r10_rf.txt
+vehicle,rf,10,10,Guided UCB,0.764706,1,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/vehicle_guideducb_summary_m100_r10_rf.txt
+vehicle,rf,10,10,BO,0.751765,10,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/vehicle_vanilla_bo_summary_r10_rf.txt
+vehicle,rf,10,10,TPOT,0.7517647058823529,10,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/baselines/Tpot/vehicle_tpot_summary_r10_rf.json
+vehicle,rf,10,10,GPT,0.7658824,5,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/vehicle_gpt_summary_r10_rf.txt
+vehicle,rf,20,20,BO,0.750588,10,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/vehicle_vanilla_bo_summary_r20_rf.txt
+vehicle,rf,20,20,TPOT,0.7494117647058823,10,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/baselines/Tpot/vehicle_tpot_summary_r20_rf.json
+vehicle,nn,2,2,Guided UCB,0.835294,1,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/vehicle_guideducb_summary_m100_r2_nn.txt
+vehicle,nn,2,2,BO,0.807647,10,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/vehicle_vanilla_bo_summary_r2_nn.txt
+vehicle,nn,2,2,TPOT,0.7923529411764706,10,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/baselines/Tpot/vehicle_tpot_summary_r2_nn.json
+vehicle,nn,2,10,GPT,0.8294114,5,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/vehicle_gpt_summary_r10_nn.txt
+vehicle,nn,4,4,Guided UCB,0.835294,1,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/vehicle_guideducb_summary_m100_r4_nn.txt
+vehicle,nn,4,4,BO,0.817647,10,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/vehicle_vanilla_bo_summary_r4_nn.txt
+vehicle,nn,4,4,TPOT,0.7964705882352942,10,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/baselines/Tpot/vehicle_tpot_summary_r4_nn.json
+vehicle,nn,4,10,GPT,0.825882,5,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/vehicle_gpt_summary_r10_nn.txt
+vehicle,nn,6,6,Guided UCB,0.835294,1,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/vehicle_guideducb_summary_m100_r6_nn.txt
+vehicle,nn,6,6,BO,0.820588,10,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/vehicle_vanilla_bo_summary_r6_nn.txt
+vehicle,nn,6,6,TPOT,0.8017647058823529,10,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/baselines/Tpot/vehicle_tpot_summary_r6_nn.json
+vehicle,nn,6,10,GPT,0.8223527999999998,5,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/vehicle_gpt_summary_r10_nn.txt
+vehicle,nn,8,8,Guided UCB,0.835294,1,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/vehicle_guideducb_summary_m100_r8_nn.txt
+vehicle,nn,8,8,BO,0.822353,10,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/vehicle_vanilla_bo_summary_r8_nn.txt
+vehicle,nn,8,8,TPOT,0.8117647058823529,10,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/baselines/Tpot/vehicle_tpot_summary_r8_nn.json
+vehicle,nn,8,10,GPT,0.8211764,5,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/vehicle_gpt_summary_r10_nn.txt
+vehicle,nn,10,10,Guided UCB,0.835294,1,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/vehicle_guideducb_summary_m100_r10_nn.txt
+vehicle,nn,10,10,BO,0.824118,10,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/vehicle_vanilla_bo_summary_r10_nn.txt
+vehicle,nn,10,10,TPOT,0.8129411764705882,10,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/baselines/Tpot/vehicle_tpot_summary_r10_nn.json
+vehicle,nn,10,10,GPT,0.8211764,5,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/vehicle_gpt_summary_r10_nn.txt
+vehicle,nn,20,20,BO,0.827059,10,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/vehicle_vanilla_bo_summary_r20_nn.txt
+vehicle,nn,20,20,TPOT,0.8105882352941176,10,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/baselines/Tpot/vehicle_tpot_summary_r20_nn.json
+google,lr,2,2,Guided UCB,0.625934,1,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/google_guideducb_summary_m100_r2_lr.txt
+google,lr,2,2,BO,0.640235,10,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/google_vanilla_bo_summary_r2_lr.txt
+google,lr,2,2,TPOT,0.6457310565635005,10,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/baselines/Tpot/google_tpot_summary_r2_lr.json
+google,lr,2,10,GPT,0.6466381999999999,5,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/google_gpt_summary_r10_lr.txt
+google,lr,4,4,Guided UCB,0.669691,1,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/google_guideducb_summary_m100_r4_lr.txt
+google,lr,4,4,BO,0.63666,10,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/google_vanilla_bo_summary_r4_lr.txt
+google,lr,4,4,TPOT,0.6498932764140875,10,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/baselines/Tpot/google_tpot_summary_r4_lr.json
+google,lr,4,10,GPT,0.6466384,5,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/google_gpt_summary_r10_lr.txt
+google,lr,6,6,Guided UCB,0.669691,1,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/google_guideducb_summary_m100_r6_lr.txt
+google,lr,6,6,BO,0.641515,10,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/google_vanilla_bo_summary_r6_lr.txt
+google,lr,6,6,TPOT,0.6536286019210246,10,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/baselines/Tpot/google_tpot_summary_r6_lr.json
+google,lr,6,10,GPT,0.6553896,5,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/google_gpt_summary_r10_lr.txt
+google,lr,8,8,Guided UCB,0.673426,1,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/google_guideducb_summary_m100_r8_lr.txt
+google,lr,8,8,BO,0.659872,10,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/google_vanilla_bo_summary_r8_lr.txt
+google,lr,8,8,TPOT,0.6589647812166488,10,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/baselines/Tpot/google_tpot_summary_r8_lr.json
+google,lr,8,10,GPT,0.6751332000000001,5,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/google_gpt_summary_r10_lr.txt
+google,lr,10,10,Guided UCB,0.671825,1,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/google_guideducb_summary_m100_r10_lr.txt
+google,lr,10,10,BO,0.652241,10,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/google_vanilla_bo_summary_r10_lr.txt
+google,lr,10,10,TPOT,0.6588046958377801,10,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/baselines/Tpot/google_tpot_summary_r10_lr.json
+google,lr,10,10,GPT,0.6743862,5,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/google_gpt_summary_r10_lr.txt
+google,lr,20,20,BO,0.670811,10,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/google_vanilla_bo_summary_r20_lr.txt
+google,lr,20,20,TPOT,0.6711312700106723,10,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/baselines/Tpot/google_tpot_summary_r20_lr.json
+google,rf,2,2,Guided UCB,0.683031,1,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/google_guideducb_summary_m100_r2_rf.txt
+google,rf,2,2,BO,0.68079,10,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/google_vanilla_bo_summary_r2_rf.txt
+google,rf,2,2,TPOT,0.6791889007470651,10,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/baselines/Tpot/google_tpot_summary_r2_rf.json
+google,rf,2,10,GPT,0.6813236,5,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/google_gpt_summary_r10_rf.txt
+google,rf,4,4,Guided UCB,0.679829,1,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/google_guideducb_summary_m100_r4_rf.txt
+google,rf,4,4,BO,0.680256,10,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/google_vanilla_bo_summary_r4_rf.txt
+google,rf,4,4,TPOT,0.6772145144076841,10,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/baselines/Tpot/google_tpot_summary_r4_rf.json
+google,rf,4,10,GPT,0.679936,5,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/google_gpt_summary_r10_rf.txt
+google,rf,6,6,Guided UCB,0.679829,1,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/google_guideducb_summary_m100_r6_rf.txt
+google,rf,6,6,BO,0.68159,10,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/google_vanilla_bo_summary_r6_rf.txt
+google,rf,6,6,TPOT,0.6772145144076841,10,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/baselines/Tpot/google_tpot_summary_r6_rf.json
+google,rf,6,10,GPT,0.679509,5,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/google_gpt_summary_r10_rf.txt
+google,rf,8,8,Guided UCB,0.667022,1,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/google_guideducb_summary_m100_r8_rf.txt
+google,rf,8,8,BO,0.680683,10,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/google_vanilla_bo_summary_r8_rf.txt
+google,rf,8,8,TPOT,0.6789220917822839,10,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/baselines/Tpot/google_tpot_summary_r8_rf.json
+google,rf,8,10,GPT,0.68111,5,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/google_gpt_summary_r10_rf.txt
+google,rf,10,10,Guided UCB,0.685699,1,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/google_guideducb_summary_m100_r10_rf.txt
+google,rf,10,10,BO,0.683351,10,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/google_vanilla_bo_summary_r10_rf.txt
+google,rf,10,10,TPOT,0.6774813233724654,10,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/baselines/Tpot/google_tpot_summary_r10_rf.json
+google,rf,10,10,GPT,0.6821771999999999,5,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/google_gpt_summary_r10_rf.txt
+google,rf,20,20,BO,0.684739,10,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/google_vanilla_bo_summary_r20_rf.txt
+google,rf,20,20,TPOT,0.6799893276414088,10,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/baselines/Tpot/google_tpot_summary_r20_rf.json
+google,nn,2,2,Guided UCB,0.667556,1,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/google_guideducb_summary_m100_r2_nn.txt
+google,nn,2,2,BO,0.663981,10,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/google_vanilla_bo_summary_r2_nn.txt
+google,nn,2,2,TPOT,0.6641942369263607,10,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/baselines/Tpot/google_tpot_summary_r2_nn.json
+google,nn,2,10,GPT,0.661046,5,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/google_gpt_summary_r10_nn.txt
+google,nn,4,4,Guided UCB,0.691569,1,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/google_guideducb_summary_m100_r4_nn.txt
+google,nn,4,4,BO,0.665101,10,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/google_vanilla_bo_summary_r4_nn.txt
+google,nn,4,4,TPOT,0.6723585912486659,10,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/baselines/Tpot/google_tpot_summary_r4_nn.json
+google,nn,4,10,GPT,0.6659552000000001,5,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/google_gpt_summary_r10_nn.txt
+google,nn,6,6,Guided UCB,0.691569,1,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/google_guideducb_summary_m100_r6_nn.txt
+google,nn,6,6,BO,0.66825,10,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/google_vanilla_bo_summary_r6_nn.txt
+google,nn,6,6,TPOT,0.6758271077908218,10,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/baselines/Tpot/google_tpot_summary_r6_nn.json
+google,nn,6,10,GPT,0.6723584,5,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/google_gpt_summary_r10_nn.txt
+google,nn,8,8,Guided UCB,0.691035,1,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/google_guideducb_summary_m100_r8_nn.txt
+google,nn,8,8,BO,0.664194,10,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/google_vanilla_bo_summary_r8_nn.txt
+google,nn,8,8,TPOT,0.6794023479188901,10,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/baselines/Tpot/google_tpot_summary_r8_nn.json
+google,nn,8,10,GPT,0.6722516000000001,5,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/google_gpt_summary_r10_nn.txt
+google,nn,10,10,Guided UCB,0.691035,1,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/google_guideducb_summary_m100_r10_nn.txt
+google,nn,10,10,BO,0.667663,10,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/google_vanilla_bo_summary_r10_nn.txt
+google,nn,10,10,TPOT,0.6794023479188901,10,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/baselines/Tpot/google_tpot_summary_r10_nn.json
+google,nn,10,10,GPT,0.6789752000000001,5,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/google_gpt_summary_r10_nn.txt
+google,nn,20,20,BO,0.681857,10,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/google_vanilla_bo_summary_r20_nn.txt
+google,nn,20,20,TPOT,0.6878868729989327,10,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/baselines/Tpot/google_tpot_summary_r20_nn.json
+wine_red,lr,2,2,Guided UCB,0.63125,1,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/wine_red_guideducb_summary_m100_r2_lr.txt
+wine_red,lr,2,2,BO,0.594063,10,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/wine_red_vanilla_bo_summary_r2_lr.txt
+wine_red,lr,2,2,TPOT,0.5978125000000001,10,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/baselines/Tpot/wine_red_tpot_summary_r2_lr.json
+wine_red,lr,2,10,GPT,0.593125,5,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/wine_red_gpt_summary_r10_lr.txt
+wine_red,lr,4,4,Guided UCB,0.63125,1,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/wine_red_guideducb_summary_m100_r4_lr.txt
+wine_red,lr,4,4,BO,0.598125,10,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/wine_red_vanilla_bo_summary_r4_lr.txt
+wine_red,lr,4,4,TPOT,0.5959375,10,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/baselines/Tpot/wine_red_tpot_summary_r4_lr.json
+wine_red,lr,4,10,GPT,0.603125,5,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/wine_red_gpt_summary_r10_lr.txt
+wine_red,lr,6,6,Guided UCB,0.63125,1,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/wine_red_guideducb_summary_m100_r6_lr.txt
+wine_red,lr,6,6,BO,0.596562,10,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/wine_red_vanilla_bo_summary_r6_lr.txt
+wine_red,lr,6,6,TPOT,0.5959375,10,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/baselines/Tpot/wine_red_tpot_summary_r6_lr.json
+wine_red,lr,6,10,GPT,0.60125,5,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/wine_red_gpt_summary_r10_lr.txt
+wine_red,lr,8,8,Guided UCB,0.63125,1,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/wine_red_guideducb_summary_m100_r8_lr.txt
+wine_red,lr,8,8,BO,0.596562,10,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/wine_red_vanilla_bo_summary_r8_lr.txt
+wine_red,lr,8,8,TPOT,0.5962500000000001,10,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/baselines/Tpot/wine_red_tpot_summary_r8_lr.json
+wine_red,lr,8,10,GPT,0.59375,5,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/wine_red_gpt_summary_r10_lr.txt
+wine_red,lr,10,10,Guided UCB,0.63125,1,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/wine_red_guideducb_summary_m100_r10_lr.txt
+wine_red,lr,10,10,BO,0.596875,10,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/wine_red_vanilla_bo_summary_r10_lr.txt
+wine_red,lr,10,10,TPOT,0.5959375,10,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/baselines/Tpot/wine_red_tpot_summary_r10_lr.json
+wine_red,lr,10,10,GPT,0.594375,5,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/wine_red_gpt_summary_r10_lr.txt
+wine_red,lr,20,20,BO,0.596875,10,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/wine_red_vanilla_bo_summary_r20_lr.txt
+wine_red,lr,20,20,TPOT,0.5971875,10,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/baselines/Tpot/wine_red_tpot_summary_r20_lr.json
+wine_red,rf,2,2,Guided UCB,0.675,1,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/wine_red_guideducb_summary_m100_r2_rf.txt
+wine_red,rf,2,2,BO,0.674375,10,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/wine_red_vanilla_bo_summary_r2_rf.txt
+wine_red,rf,2,2,TPOT,0.6740625,10,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/baselines/Tpot/wine_red_tpot_summary_r2_rf.json
+wine_red,rf,2,10,GPT,0.6756249999999999,5,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/wine_red_gpt_summary_r10_rf.txt
+wine_red,rf,4,4,Guided UCB,0.675,1,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/wine_red_guideducb_summary_m100_r4_rf.txt
+wine_red,rf,4,4,BO,0.67625,10,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/wine_red_vanilla_bo_summary_r4_rf.txt
+wine_red,rf,4,4,TPOT,0.6737500000000001,10,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/baselines/Tpot/wine_red_tpot_summary_r4_rf.json
+wine_red,rf,4,10,GPT,0.6775,5,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/wine_red_gpt_summary_r10_rf.txt
+wine_red,rf,6,6,Guided UCB,0.675,1,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/wine_red_guideducb_summary_m100_r6_rf.txt
+wine_red,rf,6,6,BO,0.675625,10,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/wine_red_vanilla_bo_summary_r6_rf.txt
+wine_red,rf,6,6,TPOT,0.675,10,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/baselines/Tpot/wine_red_tpot_summary_r6_rf.json
+wine_red,rf,6,10,GPT,0.675,5,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/wine_red_gpt_summary_r10_rf.txt
+wine_red,rf,8,8,Guided UCB,0.675,1,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/wine_red_guideducb_summary_m100_r8_rf.txt
+wine_red,rf,8,8,BO,0.669375,10,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/wine_red_vanilla_bo_summary_r8_rf.txt
+wine_red,rf,8,8,TPOT,0.669375,10,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/baselines/Tpot/wine_red_tpot_summary_r8_rf.json
+wine_red,rf,8,10,GPT,0.674375,5,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/wine_red_gpt_summary_r10_rf.txt
+wine_red,rf,10,10,Guided UCB,0.675,1,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/wine_red_guideducb_summary_m100_r10_rf.txt
+wine_red,rf,10,10,BO,0.673125,10,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/wine_red_vanilla_bo_summary_r10_rf.txt
+wine_red,rf,10,10,TPOT,0.6712500000000001,10,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/baselines/Tpot/wine_red_tpot_summary_r10_rf.json
+wine_red,rf,10,10,GPT,0.674375,5,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/wine_red_gpt_summary_r10_rf.txt
+wine_red,rf,20,20,BO,0.67375,10,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/wine_red_vanilla_bo_summary_r20_rf.txt
+wine_red,rf,20,20,TPOT,0.6715625000000001,10,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/baselines/Tpot/wine_red_tpot_summary_r20_rf.json
+wine_red,nn,2,2,Guided UCB,0.646875,1,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/wine_red_guideducb_summary_m100_r2_nn.txt
+wine_red,nn,2,2,BO,0.60875,10,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/wine_red_vanilla_bo_summary_r2_nn.txt
+wine_red,nn,2,2,TPOT,0.609375,10,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/baselines/Tpot/wine_red_tpot_summary_r2_nn.json
+wine_red,nn,2,10,GPT,0.6074999999999999,5,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/wine_red_gpt_summary_r10_nn.txt
+wine_red,nn,4,4,Guided UCB,0.646875,1,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/wine_red_guideducb_summary_m100_r4_nn.txt
+wine_red,nn,4,4,BO,0.610312,10,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/wine_red_vanilla_bo_summary_r4_nn.txt
+wine_red,nn,4,4,TPOT,0.6096874999999999,10,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/baselines/Tpot/wine_red_tpot_summary_r4_nn.json
+wine_red,nn,4,10,GPT,0.6124999999999999,5,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/wine_red_gpt_summary_r10_nn.txt
+wine_red,nn,6,6,Guided UCB,0.646875,1,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/wine_red_guideducb_summary_m100_r6_nn.txt
+wine_red,nn,6,6,BO,0.610625,10,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/wine_red_vanilla_bo_summary_r6_nn.txt
+wine_red,nn,6,6,TPOT,0.6103124999999999,10,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/baselines/Tpot/wine_red_tpot_summary_r6_nn.json
+wine_red,nn,6,10,GPT,0.615625,5,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/wine_red_gpt_summary_r10_nn.txt
+wine_red,nn,8,8,Guided UCB,0.628125,1,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/wine_red_guideducb_summary_m100_r8_nn.txt
+wine_red,nn,8,8,BO,0.6125,10,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/wine_red_vanilla_bo_summary_r8_nn.txt
+wine_red,nn,8,8,TPOT,0.6090625000000001,10,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/baselines/Tpot/wine_red_tpot_summary_r8_nn.json
+wine_red,nn,8,10,GPT,0.610625,5,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/wine_red_gpt_summary_r10_nn.txt
+wine_red,nn,10,10,Guided UCB,0.628125,1,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/wine_red_guideducb_summary_m100_r10_nn.txt
+wine_red,nn,10,10,BO,0.613125,10,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/wine_red_vanilla_bo_summary_r10_nn.txt
+wine_red,nn,10,10,TPOT,0.6084375,10,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/baselines/Tpot/wine_red_tpot_summary_r10_nn.json
+wine_red,nn,10,10,GPT,0.610625,5,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/wine_red_gpt_summary_r10_nn.txt
+wine_red,nn,20,20,BO,0.613125,10,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/wine_red_vanilla_bo_summary_r20_nn.txt
+wine_red,nn,20,20,TPOT,0.6090625000000001,10,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/baselines/Tpot/wine_red_tpot_summary_r20_nn.json
+philippine,lr,2,2,Guided UCB,0.742931,1,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/philippine_guideducb_summary_m140_r2_lr.txt
+philippine,lr,2,2,BO,0.729477,10,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/philippine_vanilla_bo_summary_r2_lr.txt
+philippine,lr,2,2,TPOT,0.7420736932305056,10,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/baselines/Tpot/philippine_tpot_summary_r2_lr.json
+philippine,lr,2,10,GPT,0.734019,5,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/philippine_gpt_summary_r10_lr.txt
+philippine,lr,4,4,Guided UCB,0.76521,1,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/philippine_guideducb_summary_m140_r4_lr.txt
+philippine,lr,4,4,BO,0.740189,10,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/philippine_vanilla_bo_summary_r4_lr.txt
+philippine,lr,4,4,TPOT,0.7411311053984576,10,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/baselines/Tpot/philippine_tpot_summary_r4_lr.json
+philippine,lr,4,10,GPT,0.7395028,5,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/philippine_gpt_summary_r10_lr.txt
+philippine,lr,6,6,Guided UCB,0.757498,1,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/philippine_guideducb_summary_m140_r6_lr.txt
+philippine,lr,6,6,BO,0.739589,10,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/philippine_vanilla_bo_summary_r6_lr.txt
+philippine,lr,6,6,TPOT,0.7420736932305056,10,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/baselines/Tpot/philippine_tpot_summary_r6_lr.json
+philippine,lr,6,10,GPT,0.7429304,5,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/philippine_gpt_summary_r10_lr.txt
+philippine,lr,8,8,Guided UCB,0.757498,1,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/philippine_guideducb_summary_m140_r8_lr.txt
+philippine,lr,8,8,BO,0.74156,10,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/philippine_vanilla_bo_summary_r8_lr.txt
+philippine,lr,8,8,TPOT,0.7442159383033419,10,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/baselines/Tpot/philippine_tpot_summary_r8_lr.json
+philippine,lr,8,10,GPT,0.7393316000000001,5,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/philippine_gpt_summary_r10_lr.txt
+philippine,lr,10,10,Guided UCB,0.76521,1,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/philippine_guideducb_summary_m140_r10_lr.txt
+philippine,lr,10,10,BO,0.751071,10,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/philippine_vanilla_bo_summary_r10_lr.txt
+philippine,lr,10,10,TPOT,0.7454155955441302,10,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/baselines/Tpot/philippine_tpot_summary_r10_lr.json
+philippine,lr,10,10,GPT,0.7367610000000001,5,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/philippine_gpt_summary_r10_lr.txt
+philippine,lr,20,20,BO,0.7485,10,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/philippine_vanilla_bo_summary_r20_lr.txt
+philippine,lr,20,20,TPOT,0.7536418166238217,10,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/baselines/Tpot/philippine_tpot_summary_r20_lr.json
+philippine,rf,2,2,Guided UCB,0.758355,1,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/philippine_guideducb_summary_m140_r2_rf.txt
+philippine,rf,2,2,BO,0.757926,10,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/philippine_vanilla_bo_summary_r2_rf.txt
+philippine,rf,2,2,TPOT,0.7582690659811482,10,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/baselines/Tpot/philippine_tpot_summary_r2_rf.json
+philippine,rf,2,10,GPT,0.7610968,5,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/philippine_gpt_summary_r10_rf.txt
+philippine,rf,4,4,Guided UCB,0.769494,1,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/philippine_guideducb_summary_m140_r4_rf.txt
+philippine,rf,4,4,BO,0.762811,10,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/philippine_vanilla_bo_summary_r4_rf.txt
+philippine,rf,4,4,TPOT,0.7568980291345331,10,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/baselines/Tpot/philippine_tpot_summary_r4_rf.json
+philippine,rf,4,10,GPT,0.7641814,5,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/philippine_gpt_summary_r10_rf.txt
+philippine,rf,6,6,Guided UCB,0.766924,1,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/philippine_guideducb_summary_m140_r6_rf.txt
+philippine,rf,6,6,BO,0.762039,10,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/philippine_vanilla_bo_summary_r6_rf.txt
+philippine,rf,6,6,TPOT,0.7610968294772922,10,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/baselines/Tpot/philippine_tpot_summary_r6_rf.json
+philippine,rf,6,10,GPT,0.7631532,5,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/philippine_gpt_summary_r10_rf.txt
+philippine,rf,8,8,Guided UCB,0.778063,1,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/philippine_guideducb_summary_m140_r8_rf.txt
+philippine,rf,8,8,BO,0.761697,10,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/philippine_vanilla_bo_summary_r8_rf.txt
+philippine,rf,8,8,TPOT,0.7640102827763496,10,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/baselines/Tpot/philippine_tpot_summary_r8_rf.json
+philippine,rf,8,10,GPT,0.7631532,5,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/philippine_gpt_summary_r10_rf.txt
+philippine,rf,10,10,Guided UCB,0.778063,1,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/philippine_guideducb_summary_m140_r10_rf.txt
+philippine,rf,10,10,BO,0.769023,20,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/philippine_vanilla_bo_summary_r10_rf.txt
+philippine,rf,10,10,TPOT,0.7666666666666667,10,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/baselines/Tpot/philippine_tpot_summary_r10_rf.json
+philippine,rf,10,10,GPT,0.7652097999999999,5,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/philippine_gpt_summary_r10_rf.txt
+philippine,rf,20,20,BO,0.773179,10,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/philippine_vanilla_bo_summary_r20_rf.txt
+philippine,rf,20,20,TPOT,0.77146529562982,10,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/baselines/Tpot/philippine_tpot_summary_r20_rf.json
+philippine,nn,2,2,Guided UCB,0.718081,1,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/philippine_guideducb_summary_m140_r2_nn.txt
+philippine,nn,2,2,BO,0.736761,10,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/philippine_vanilla_bo_summary_r2_nn.txt
+philippine,nn,2,2,TPOT,0.7394173093401886,10,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/baselines/Tpot/philippine_tpot_summary_r2_nn.json
+philippine,nn,2,10,GPT,0.738132,5,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/philippine_gpt_summary_r10_nn.txt
+philippine,nn,4,4,Guided UCB,0.7515,1,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/philippine_guideducb_summary_m140_r4_nn.txt
+philippine,nn,4,4,BO,0.735476,10,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/philippine_vanilla_bo_summary_r4_nn.txt
+philippine,nn,4,4,TPOT,0.7387317909168809,10,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/baselines/Tpot/philippine_tpot_summary_r4_nn.json
+philippine,nn,4,10,GPT,0.7446446,5,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/philippine_gpt_summary_r10_nn.txt
+philippine,nn,6,6,Guided UCB,0.7515,1,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/philippine_guideducb_summary_m140_r6_nn.txt
+philippine,nn,6,6,BO,0.737961,10,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/philippine_vanilla_bo_summary_r6_nn.txt
+philippine,nn,6,6,TPOT,0.7444730077120822,10,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/baselines/Tpot/philippine_tpot_summary_r6_nn.json
+philippine,nn,6,10,GPT,0.7467010000000001,5,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/philippine_gpt_summary_r10_nn.txt
+philippine,nn,8,8,Guided UCB,0.756641,1,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/philippine_guideducb_summary_m140_r8_nn.txt
+philippine,nn,8,8,BO,0.740874,10,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/philippine_vanilla_bo_summary_r8_nn.txt
+philippine,nn,8,8,TPOT,0.7503856041131105,10,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/baselines/Tpot/philippine_tpot_summary_r8_nn.json
+philippine,nn,8,10,GPT,0.7463582,5,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/philippine_gpt_summary_r10_nn.txt
+philippine,nn,10,10,Guided UCB,0.7515,1,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/philippine_guideducb_summary_m140_r10_nn.txt
+philippine,nn,10,10,BO,0.741731,10,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/philippine_vanilla_bo_summary_r10_nn.txt
+philippine,nn,10,10,TPOT,0.7566409597257926,10,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/baselines/Tpot/philippine_tpot_summary_r10_nn.json
+philippine,nn,10,10,GPT,0.7501285999999999,5,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/philippine_gpt_summary_r10_nn.txt
+philippine,nn,20,20,BO,0.765724,10,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/philippine_vanilla_bo_summary_r20_nn.txt
+philippine,nn,20,20,TPOT,0.7585261353898887,10,/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/baselines/Tpot/philippine_tpot_summary_r20_nn.json

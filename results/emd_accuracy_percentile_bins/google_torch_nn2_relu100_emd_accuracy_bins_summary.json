@@ -1,0 +1,81 @@
+{
+  "dataset": "google",
+  "model": "torch_nn2_relu100",
+  "metric": "accuracy",
+  "random_state": 42,
+  "sampling": "uniform random without replacement",
+  "search_space_size": 200,
+  "requested_sample_size": 100,
+  "valid_materialized_pipelines": 100,
+  "pair_count": 4950,
+  "emd_percentile_bins": [
+    "0-10%",
+    "10-20%",
+    "20-40%",
+    "40-60%",
+    "60-80%",
+    "80-100%"
+  ],
+  "bin_statistics": [
+    {
+      "bin_index": 0,
+      "emd_percentile_bin": "0-10%",
+      "pair_count": 495,
+      "min_sliced_emd": 2.51465299017103e-05,
+      "median_sliced_emd": 0.027230264624327833,
+      "max_sliced_emd": 0.036589697841655014,
+      "median_absolute_validation_accuracy_gap": 0.004268943436499528,
+      "p90_absolute_validation_accuracy_gap": 0.012806830309498474
+    },
+    {
+      "bin_index": 1,
+      "emd_percentile_bin": "10-20%",
+      "pair_count": 495,
+      "min_sliced_emd": 0.03662824347336069,
+      "median_sliced_emd": 0.05026540788483583,
+      "max_sliced_emd": 0.07135285239933241,
+      "median_absolute_validation_accuracy_gap": 0.0048025613660618305,
+      "p90_absolute_validation_accuracy_gap": 0.013340448239060887
+    },
+    {
+      "bin_index": 2,
+      "emd_percentile_bin": "20-40%",
+      "pair_count": 990,
+      "min_sliced_emd": 0.07135353904382548,
+      "median_sliced_emd": 0.46606823052136237,
+      "max_sliced_emd": 0.47855325615494326,
+      "median_absolute_validation_accuracy_gap": 0.005869797225186768,
+      "p90_absolute_validation_accuracy_gap": 0.01547491995731054
+    },
+    {
+      "bin_index": 3,
+      "emd_percentile_bin": "40-60%",
+      "pair_count": 990,
+      "min_sliced_emd": 0.47855697977959183,
+      "median_sliced_emd": 0.521652364407592,
+      "max_sliced_emd": 0.5890961781825456,
+      "median_absolute_validation_accuracy_gap": 0.04642475987193162,
+      "p90_absolute_validation_accuracy_gap": 0.05709711846318033
+    },
+    {
+      "bin_index": 4,
+      "emd_percentile_bin": "60-80%",
+      "pair_count": 990,
+      "min_sliced_emd": 0.5891021653306773,
+      "median_sliced_emd": 0.6245760066808235,
+      "max_sliced_emd": 10.748022994467883,
+      "median_absolute_validation_accuracy_gap": 0.043223052294557085,
+      "p90_absolute_validation_accuracy_gap": 0.056563500533617916
+    },
+    {
+      "bin_index": 5,
+      "emd_percentile_bin": "80-100%",
+      "pair_count": 990,
+      "min_sliced_emd": 10.748258106374696,
+      "median_sliced_emd": 10.945414048131024,
+      "max_sliced_emd": 10.979783244415469,
+      "median_absolute_validation_accuracy_gap": 0.016008537886873064,
+      "p90_absolute_validation_accuracy_gap": 0.037886872998932675
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+Dataset: /uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/data/madelon_rf_0p1/data.csv
+Name: madelon_rf_0p1
+Method: guided_ucb
+Model: rf
+Materialization budget: 140
+Metrics: accuracy
+
+
+========================================================================================
+Metric 1: accuracy
+========================================================================================
+Runtime seconds: 13.203961
+Evaluations: 4
+Best validation score (accuracy): 0.834615
+Best test score (accuracy): 0.794231
+Best validation accuracy: 0.834615
+Best test accuracy: 0.794231
+Best point: [('imputation', 'mean'), ('outlier_cleaner', {'method': 'ZS', 'param': 4.5}), ('feature_selection', 15), ('scaler', 'standard')]
+RF hit-rate: 0/0 (0.000000)
+
+Evaluated Points History
+rank,stage,score,metric_name,val_score,test_score,val_acc,test_acc,point
+1,init,0.696154,accuracy,0.696154,0.680769,0.696154,0.680769,[('imputation', 'mode'), ('outlier_cleaner', {'method': 'ZS', 'param': 2.5}), ('feature_selection', 435), ('scaler', 'minmax')]
+2,init,0.748077,accuracy,0.748077,0.701923,0.748077,0.701923,[('imputation', 'mode'), ('outlier_cleaner', {'method': 'ZS', 'param': 2.5}), ('feature_selection', 5), ('scaler', 'minmax')]
+3,init,0.696154,accuracy,0.696154,0.682692,0.696154,0.682692,[('imputation', 'mode'), ('outlier_cleaner', {'method': 'ZS', 'param': 2.5}), ('feature_selection', 435), ('scaler', 'standard')]
+4,init,0.834615,accuracy,0.834615,0.794231,0.834615,0.794231,[('imputation', 'mean'), ('outlier_cleaner', {'method': 'ZS', 'param': 4.5}), ('feature_selection', 15), ('scaler', 'standard')]
+
+Guided RF Suggestion Log
+round_path,round_depth,method,rank,assigned_cluster,assigned_distance,is_good_hit,score,was_new_evaluation,point

@@ -1,0 +1,7 @@
+stage,score,metric_name,val_score,test_score,val_acc,test_acc,point,candidate_id,selection_reason,response_id,api_provider,api_model,reasoning_effort,api_usage,requested_sample_rows,actual_sample_rows,input_characters,sample_once,dataset_insights
+init,0.576923,accuracy,0.576923,0.569231,0.576923,0.569231,"[('imputation', 'median'), ('outlier_cleaner', {'method': 'ZS', 'param': 3.0}), ('feature_selection', 155), ('scaler', 'minmax')]",,,,,,,'',,,,,
+init,0.596154,accuracy,0.596154,0.551923,0.596154,0.551923,"[('imputation', 'mean'), ('outlier_cleaner', {'method': 'ZS', 'param': 3.0}), ('feature_selection', 155), ('scaler', 'minmax')]",,,,,,,'',,,,,
+vanilla_bo,0.601923,accuracy,0.601923,0.503846,0.601923,0.503846,"[('imputation', 'mean'), ('outlier_cleaner', {'method': 'ZS', 'param': 5.0}), ('feature_selection', 495), ('scaler', 'standard')]",,,,,,,'',,,,,
+vanilla_bo,0.592308,accuracy,0.592308,0.528846,0.592308,0.528846,"[('imputation', 'mode'), ('outlier_cleaner', {'method': 'ZS', 'param': 2.5}), ('feature_selection', 495), ('scaler', 'standard')]",,,,,,,'',,,,,
+vanilla_bo,0.638462,accuracy,0.638462,0.563462,0.638462,0.563462,"[('imputation', 'mode'), ('outlier_cleaner', {'method': 'ZS', 'param': 5.0}), ('feature_selection', 5), ('scaler', 'robust')]",,,,,,,'',,,,,
+vanilla_bo,0.580769,accuracy,0.580769,0.550000,0.580769,0.550000,"[('imputation', 'mode'), ('outlier_cleaner', {'method': 'ZS', 'param': 5.0}), ('feature_selection', 195), ('scaler', 'robust')]",,,,,,,'',,,,,

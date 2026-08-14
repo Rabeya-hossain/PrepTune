@@ -89,6 +89,31 @@ def build_search_space_from_pipeline_config(pipeline_config: List[Dict[str, Any]
     return search_space
 
 
+def normalize_model_names(model_config: Any, *, config_path: str | Path = "<config>") -> List[str]:
+    """Return the configured model(s), accepting either a string or a JSON list."""
+    raw_models = model_config if isinstance(model_config, (list, tuple)) else [model_config]
+    models = [str(model).strip() for model in raw_models]
+    if not models or any(not model for model in models):
+        raise ValueError(f"'model' must be a non-empty string or list of strings in: {config_path}")
+    # Avoid accidentally running the same model twice while preserving user order.
+    return list(dict.fromkeys(models))
+
+
+def expand_dataset_configs_by_model(configs: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
+    """Expand each dataset config into one independent config per model."""
+    expanded: List[Dict[str, Any]] = []
+    for config in configs:
+        for model in normalize_model_names(
+            config.get("models", config.get("model", "logreg")),
+            config_path=config.get("config_path", "<config>"),
+        ):
+            model_config = dict(config)
+            model_config["model"] = model
+            model_config.pop("models", None)
+            expanded.append(model_config)
+    return expanded
+
+
 def load_dataset_config_from_json(
     config_path: str | Path,
     *,
@@ -135,6 +160,8 @@ def load_dataset_config_from_json(
     else:
         metric_value = str(metric)
 
+    models = normalize_model_names(config.get("model", default_model), config_path=path)
+
     return {
         "dataset": str(dataset),
         "search_space": build_search_space_from_pipeline_config(pipeline_config),
@@ -142,8 +169,23 @@ def load_dataset_config_from_json(
         "val_size": float(split.get("val_size", default_val_size)),
         "cat_imputation": str(split.get("cat_imputation", default_cat_imputation)),
         "cat_encoding": str(split.get("cat_encoding", default_cat_encoding)),
-        "model": str(config.get("model", default_model)),
+        # Keep ``model`` scalar for legacy callers; runners use ``models`` to
+        # expand list-valued configurations into independent experiments.
+        "model": models[0],
+        "models": models,
         "metric": metric_value,
         "config_path": str(path),
         "name": str(config.get("name", Path(dataset).stem)),
+        "materialization_budget": (
+            int(config["materialization_budget"])
+            if "materialization_budget" in config else None
+        ),
+        "retraining_budget": (
+            int(config["retraining_budget"])
+            if "retraining_budget" in config else None
+        ),
+        "emd_threshold": (
+            float(config["emd_threshold"])
+            if "emd_threshold" in config else None
+        ),
     }

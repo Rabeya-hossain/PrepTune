@@ -1,7 +1,5 @@
 stage,score,metric_name,val_score,test_score,val_acc,test_acc,point
-init,0.572152,accuracy,0.572152,0.572664,0.572152,0.572664,"[('imputation', 'mean'), ('outlier_cleaner', {'method': 'ZS', 'param': 3.0}), ('scaler', 'robust'), ('kbins', {'n_bins': 20, 'cols': 'time_in_hospital'})]"
-init,0.566108,accuracy,0.566108,0.564901,0.566108,0.564901,"[('imputation', 'mode'), ('outlier_cleaner', {'method': 'IQR', 'param': 3.0}), ('scaler', 'standard'), ('kbins', {'n_bins': 5, 'cols': 'time_in_hospital'})]"
-init,0.570972,accuracy,0.570972,0.572713,0.570972,0.572713,"[('imputation', 'mean'), ('outlier_cleaner', {'method': 'ZS', 'param': 2.5}), ('scaler', 'robust'), ('kbins', {'n_bins': 20, 'cols': 'time_in_hospital'})]"
-vanilla_bo,0.570776,accuracy,0.570776,0.569323,0.570776,0.569323,"[('imputation', 'mean'), ('outlier_cleaner', {'method': 'IQR', 'param': 2.0}), ('scaler', 'robust'), ('kbins', {'n_bins': 20, 'cols': 'time_in_hospital'})]"
-vanilla_bo,0.566108,accuracy,0.566108,0.564901,0.566108,0.564901,"[('imputation', 'mean'), ('outlier_cleaner', {'method': 'ZS', 'param': 2.0}), ('scaler', 'standard'), ('kbins', {'n_bins': 5, 'cols': 'time_in_hospital'})]"
-vanilla_bo,0.566108,accuracy,0.566108,0.564901,0.566108,0.564901,"[('imputation', 'mean'), ('outlier_cleaner', {'method': 'ZS', 'param': 2.0}), ('scaler', 'power'), ('kbins', {'n_bins': 5, 'cols': 'time_in_hospital'})]"
+init,0.567631,accuracy,0.567631,0.570404,0.567631,0.570404,"[('imputation', 'mean'), ('outlier_cleaner', {'method': 'IQR', 'param': 2.0}), ('scaler', 'standard'), ('kbins', {'n_bins': 5, 'cols': 'time_in_hospital'})]"
+init,0.567631,accuracy,0.567631,0.570404,0.567631,0.570404,"[('imputation', 'mean'), ('outlier_cleaner', {'method': 'ZS', 'param': 5.0}), ('scaler', 'standard'), ('kbins', {'n_bins': 5, 'cols': 'time_in_hospital'})]"
+vanilla_bo,0.567631,accuracy,0.567631,0.570404,0.567631,0.570404,"[('imputation', 'mean'), ('outlier_cleaner', {'method': 'ZS', 'param': 2.0}), ('scaler', 'robust'), ('kbins', {'n_bins': 5, 'cols': 'time_in_hospital'})]"
+vanilla_bo,0.570923,accuracy,0.570923,0.571878,0.570923,0.571878,"[('imputation', 'mode'), ('outlier_cleaner', {'method': 'IQR', 'param': 5.0}), ('scaler', 'maxabs'), ('kbins', {'n_bins': 20, 'cols': 'time_in_hospital'})]"

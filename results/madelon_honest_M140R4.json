@@ -1,0 +1,66 @@
+{
+  "name": "madelon",
+  "M": 140,
+  "R": 4,
+  "space_size": 900,
+  "materializations_used": 140,
+  "valid": 140,
+  "retrainings_used": 4,
+  "best_config": {
+    "outlier_cleaner": {
+      "method": "ZS",
+      "param": 2.5
+    },
+    "feature_selection": 15,
+    "scaler": "standard"
+  },
+  "val_score": 0.5923076923076923,
+  "test_score": 0.6019230769230769,
+  "validated": [
+    {
+      "config": {
+        "outlier_cleaner": {
+          "method": "ZS",
+          "param": 4.0
+        },
+        "feature_selection": 235,
+        "scaler": "minmax"
+      },
+      "val": 0.5384615384615384
+    },
+    {
+      "config": {
+        "outlier_cleaner": {
+          "method": "ZS",
+          "param": 2.5
+        },
+        "feature_selection": 15,
+        "scaler": "standard"
+      },
+      "val": 0.5923076923076923
+    },
+    {
+      "config": {
+        "outlier_cleaner": {
+          "method": "ZS",
+          "param": 2.5
+        },
+        "feature_selection": 445,
+        "scaler": "robust"
+      },
+      "val": 0.55
+    },
+    {
+      "config": {
+        "outlier_cleaner": {
+          "method": "ZS",
+          "param": 2.5
+        },
+        "feature_selection": 25,
+        "scaler": "robust"
+      },
+      "val": 0.5557692307692308
+    }
+  ],
+  "wallclock_s": 5.4373204708099365
+}

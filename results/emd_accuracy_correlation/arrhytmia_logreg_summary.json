@@ -1,0 +1,19 @@
+{
+  "dataset": "arrhytmia",
+  "model": "logreg",
+  "metric": "accuracy",
+  "search_space_size": 420,
+  "requested_sample_size": 50,
+  "valid_materialized_pipelines": 50,
+  "pair_count": 1225,
+  "accuracy_difference": "absolute validation accuracy difference",
+  "pearson": {
+    "statistic": -0.10533519345314694,
+    "pvalue": 0.00022140904745043233
+  },
+  "spearman": {
+    "statistic": 0.07194109763422635,
+    "pvalue": 0.011781176571511112
+  },
+  "plot_written": true
+}

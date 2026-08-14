@@ -216,7 +216,9 @@ def read_metadata(job):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--datasets", nargs="+", default=["madelon", "arrhytmia"])
+    ap.add_argument(
+        "--datasets", nargs="+", default=["madelon", "arrhytmia", "google"]
+    )
     ap.add_argument("--methods", nargs="+", default=["guided_ucb", "bo", "tpot"])
     ap.add_argument("--mat-budget", type=int, default=140)
     ap.add_argument("--bo-runs", type=int, default=10)

@@ -11,10 +11,16 @@ class DiscretizerTF(BaseTF):
 
     method = "discretizer"
 
-    def __init__(self, n_bins=5, columns=None, strategy="uniform", max_bins=20):
+    def __init__(self, n_bins=5, columns=None, strategy="uniform", max_bins=20,
+                 encode="ordinal"):
         self.columns = self._parse_columns(columns)
         self._active_columns = None
         self.kbins = None
+
+        encode = str(encode).lower()
+        if encode not in {"ordinal", "onehot"}:
+            raise ValueError(f"Invalid discretizer encode: {encode}. Use 'ordinal' or 'onehot'.")
+        self.encode = encode
 
         if n_bins is None or str(n_bins).lower() == "none":
             self.n_bins = None
@@ -36,7 +42,7 @@ class DiscretizerTF(BaseTF):
         self.strategy = strategy
         self.kbins = KBinsDiscretizer(
             n_bins=self.n_bins,
-            encode="ordinal",
+            encode="onehot-dense" if self.encode == "onehot" else "ordinal",
             strategy=self.strategy,
         )
 
@@ -67,6 +73,13 @@ class DiscretizerTF(BaseTF):
         if not cols:
             return X, y
 
+        if self.encode == "onehot":
+            # Binned columns expand, so untouched columns keep their original
+            # order up front and the onehot bin indicators are appended after.
+            binned = self.kbins.fit_transform(X[:, cols])
+            other = [j for j in range(X.shape[1]) if j not in cols]
+            return np.hstack([X[:, other], binned]), y
+
         X_out = np.array(X, copy=True)
         X_out[:, cols] = self.kbins.fit_transform(X[:, cols])
         return X_out, y
@@ -80,6 +93,11 @@ class DiscretizerTF(BaseTF):
         if not cols:
             return X
 
+        if self.encode == "onehot":
+            binned = self.kbins.transform(X[:, cols])
+            other = [j for j in range(X.shape[1]) if j not in cols]
+            return np.hstack([X[:, other], binned])
+
         X_out = np.array(X, copy=True)
         X_out[:, cols] = self.kbins.transform(X[:, cols])
         return X_out
@@ -88,8 +106,10 @@ class DiscretizerTF(BaseTF):
 class KBinsTF(DiscretizerTF):
     method = "kbins"
 
-    def __init__(self, n_bins=5, columns=None, strategy="quantile", max_bins=20):
-        super().__init__(n_bins=n_bins, columns=columns, strategy=strategy, max_bins=max_bins)
+    def __init__(self, n_bins=5, columns=None, strategy="quantile", max_bins=20,
+                 encode="ordinal"):
+        super().__init__(n_bins=n_bins, columns=columns, strategy=strategy,
+                         max_bins=max_bins, encode=encode)
 
 
 class QuantileTF(KBinsTF):

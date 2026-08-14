@@ -1,0 +1,23 @@
+{
+  "name": "google",
+  "model": "logreg",
+  "metric": "accuracy",
+  "seed": 42,
+  "space_size": 200,
+  "strategy": "coordinate descent (space=200 > M=140)",
+  "best_config": {
+    "imputation": 5,
+    "scaler": "power",
+    "woe": {
+      "n_bins": 25,
+      "keep_original": true
+    }
+  },
+  "val_score": 0.6856990394877268,
+  "test_score": 0.6750266808964781,
+  "materializations": 16,
+  "retrainings": 17,
+  "wallclock_s": 7.995394468307495,
+  "M": 140,
+  "R": 140
+}

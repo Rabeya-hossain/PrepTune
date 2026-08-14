@@ -8,35 +8,35 @@ Metrics: accuracy
 ========================================================================================
 Metric 1: accuracy
 ========================================================================================
-Runtime seconds: 36.048095
+Runtime seconds: 37.772807
 Evaluations: 6
-Best validation score (accuracy): 0.587500
-Best test score (accuracy): 0.593750
-Best validation accuracy: 0.587500
-Best test accuracy: 0.593750
-Best point: [('outlier_cleaner', {'method': 'IQR', 'param': 2.0}), ('scaler', 'nqt'), ('feature_selection', 33)]
-RF hit-rate: 11/12 (0.916667)
+Best validation score (accuracy): 0.590625
+Best test score (accuracy): 0.628125
+Best validation accuracy: 0.590625
+Best test accuracy: 0.628125
+Best point: [('skewlog', 0.5), ('scaler', 'nqt'), ('polynomialfeatures', 2), ('feature_selection', 90)]
+RF hit-rate: 8/12 (0.666667)
 
 Evaluated Points History
 rank,stage,score,metric_name,val_score,test_score,val_acc,test_acc,point
-1,init,0.206250,accuracy,0.206250,0.256250,0.206250,0.256250,[('outlier_cleaner', {'method': 'IQR', 'param': 5.0}), ('scaler', 'standard'), ('feature_selection', 5)]
-2,init,0.234375,accuracy,0.234375,0.306250,0.234375,0.306250,[('outlier_cleaner', {'method': 'IQR', 'param': 2.0}), ('scaler', 'maxabs'), ('feature_selection', 7)]
-3,init,0.359375,accuracy,0.359375,0.400000,0.359375,0.400000,[('outlier_cleaner', {'method': 'IQR', 'param': 2.0}), ('scaler', 'standard'), ('feature_selection', 17)]
-4,init,0.556250,accuracy,0.556250,0.578125,0.556250,0.578125,[('outlier_cleaner', {'method': 'IQR', 'param': 2.0}), ('scaler', 'nqt'), ('feature_selection', 25)]
-5,refine,0.525000,accuracy,0.525000,0.562500,0.525000,0.562500,[('outlier_cleaner', {'method': 'IQR', 'param': 2.0}), ('scaler', 'nqt'), ('feature_selection', 21)]
-6,refine,0.587500,accuracy,0.587500,0.593750,0.587500,0.593750,[('outlier_cleaner', {'method': 'IQR', 'param': 2.0}), ('scaler', 'nqt'), ('feature_selection', 33)]
+1,init,0.590625,accuracy,0.590625,0.628125,0.590625,0.628125,[('skewlog', 0.5), ('scaler', 'nqt'), ('polynomialfeatures', 2), ('feature_selection', 90)]
+2,init,0.443750,accuracy,0.443750,0.500000,0.443750,0.500000,[('skewlog', 0.5), ('scaler', 'maxabs'), ('polynomialfeatures', 2), ('feature_selection', 20)]
+3,init,0.537500,accuracy,0.537500,0.600000,0.537500,0.600000,[('skewlog', 0.3), ('scaler', 'standard'), ('polynomialfeatures', 2), ('feature_selection', 50)]
+4,init,0.546875,accuracy,0.546875,0.653125,0.546875,0.653125,[('skewlog', 0.3), ('scaler', 'standard'), ('polynomialfeatures', 2), ('feature_selection', 70)]
+5,refine,0.559375,accuracy,0.559375,0.631250,0.559375,0.631250,[('skewlog', 0.3), ('scaler', 'standard'), ('polynomialfeatures', 2), ('feature_selection', 60)]
+6,refine,0.537500,accuracy,0.537500,0.653125,0.537500,0.653125,[('skewlog', 0.3), ('scaler', 'standard'), ('polynomialfeatures', 2), ('feature_selection', 190)]
 
 Guided RF Suggestion Log
 round_path,round_depth,method,rank,assigned_cluster,assigned_distance,is_good_hit,score,was_new_evaluation,point
-root,0,rf,1,0,0.920621,1,nan,0,[('outlier_cleaner', {'method': 'IQR', 'param': 2.0}), ('scaler', 'nqt'), ('feature_selection', 61)]
-root,0,rf,2,0,0.823937,1,nan,0,[('outlier_cleaner', {'method': 'IQR', 'param': 2.0}), ('scaler', 'nqt'), ('feature_selection', 45)]
-root,0,rf,3,0,0.645924,1,nan,0,[('outlier_cleaner', {'method': 'IQR', 'param': 2.0}), ('scaler', 'nqt'), ('feature_selection', 17)]
-root,0,rf,4,0,0.649629,1,nan,0,[('outlier_cleaner', {'method': 'IQR', 'param': 2.0}), ('scaler', 'nqt'), ('feature_selection', 21)]
-root,0,rf,5,0,0.668281,1,nan,0,[('outlier_cleaner', {'method': 'IQR', 'param': 2.0}), ('scaler', 'nqt'), ('feature_selection', 29)]
-root,0,rf,6,0,0.780299,1,nan,0,[('outlier_cleaner', {'method': 'IQR', 'param': 2.0}), ('scaler', 'nqt'), ('feature_selection', 33)]
-root,0,rf,7,0,0.364521,1,nan,0,[('outlier_cleaner', {'method': 'IQR', 'param': 2.0}), ('scaler', 'standard'), ('feature_selection', 25)]
-root,0,rf,8,0,0.569860,1,nan,0,[('outlier_cleaner', {'method': 'IQR', 'param': 2.0}), ('scaler', 'standard'), ('feature_selection', 61)]
-root,0,rf,9,0,0.496170,1,nan,0,[('outlier_cleaner', {'method': 'IQR', 'param': 2.0}), ('scaler', 'standard'), ('feature_selection', 21)]
-root,0,rf,10,0,0.365259,1,nan,0,[('outlier_cleaner', {'method': 'IQR', 'param': 2.0}), ('scaler', 'standard'), ('feature_selection', 33)]
-root,0,rf,11,0,0.435354,1,nan,0,[('outlier_cleaner', {'method': 'IQR', 'param': 2.0}), ('scaler', 'standard'), ('feature_selection', 45)]
-root,0,rf,12,1,0.642378,0,nan,0,[('outlier_cleaner', {'method': 'IQR', 'param': 2.0}), ('scaler', 'standard'), ('feature_selection', 11)]
+root,0,rf,1,0,1.047911,1,nan,0,[('skewlog', 0.3), ('scaler', 'standard'), ('polynomialfeatures', 2), ('feature_selection', 60)]
+root,0,rf,2,1,0.699569,0,nan,0,[('skewlog', 0.3), ('scaler', 'standard'), ('polynomialfeatures', 2), ('feature_selection', 40)]
+root,0,rf,3,0,1.500317,1,nan,0,[('skewlog', 0.3), ('scaler', 'standard'), ('polynomialfeatures', 2), ('feature_selection', 90)]
+root,0,rf,4,0,1.649727,1,nan,0,[('skewlog', 0.3), ('scaler', 'standard'), ('polynomialfeatures', 2), ('feature_selection', 120)]
+root,0,rf,5,0,1.907445,1,nan,0,[('skewlog', 0.3), ('scaler', 'standard'), ('polynomialfeatures', 2), ('feature_selection', 170)]
+root,0,rf,6,0,1.859530,1,nan,0,[('skewlog', 0.3), ('scaler', 'standard'), ('polynomialfeatures', 2), ('feature_selection', 140)]
+root,0,rf,7,0,2.107339,1,nan,0,[('skewlog', 0.3), ('scaler', 'standard'), ('polynomialfeatures', 2), ('feature_selection', 190)]
+root,0,rf,8,0,2.274220,1,nan,0,[('skewlog', 0.3), ('scaler', 'standard'), ('polynomialfeatures', 2), ('feature_selection', 260)]
+root,0,rf,9,0,1.912458,1,nan,0,[('skewlog', 0.3), ('scaler', 'standard'), ('polynomialfeatures', 2), ('feature_selection', 350)]
+root,0,rf,10,1,0.531769,0,nan,0,[('skewlog', 0.3), ('scaler', 'standard'), ('polynomialfeatures', 2), ('feature_selection', 30)]
+root,0,rf,11,1,0.522679,0,nan,0,[('skewlog', 0.3), ('scaler', 'standard'), ('polynomialfeatures', 2), ('feature_selection', 10)]
+root,0,rf,12,1,0.509007,0,nan,0,[('skewlog', 0.3), ('scaler', 'standard'), ('polynomialfeatures', 2), ('feature_selection', 20)]

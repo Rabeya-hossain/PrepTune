@@ -1,0 +1,23 @@
+[VANILLA_BO] Starting metric: accuracy
+Split shapes -> train: (5619, 8), validation: (1874, 8), test: (1874, 8)
+Class counts -> train: {0: 2535, 1: 3084}, validation: {0: 846, 1: 1028}, test: {0: 845, 1: 1029}
+Final shapes -> train: {'num': (5619, 4), 'cat': (5619, 147)}, validation: {'num': (1874, 4), 'cat': (1874, 147)}, test: {'num': (1874, 4), 'cat': (1874, 147)}
+[VANILLA_BO] metric=accuracy | run 1/5 seed=191664963
+Running vanilla GP-BO search on dataset: /uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/data/google_rf_0p15/data.csv
+[VANILLA_BO] metric=accuracy | run 1 runtime after data load: 13.86 seconds
+[VANILLA_BO] metric=accuracy | run 2/5 seed=1662057957
+Running vanilla GP-BO search on dataset: /uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/data/google_rf_0p15/data.csv
+[VANILLA_BO] metric=accuracy | run 2 runtime after data load: 8.35 seconds
+[VANILLA_BO] metric=accuracy | run 3/5 seed=1405681631
+Running vanilla GP-BO search on dataset: /uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/data/google_rf_0p15/data.csv
+[VANILLA_BO] metric=accuracy | run 3 runtime after data load: 5.29 seconds
+[VANILLA_BO] metric=accuracy | run 4/5 seed=942484272
+Running vanilla GP-BO search on dataset: /uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/data/google_rf_0p15/data.csv
+[VANILLA_BO] metric=accuracy | run 4 runtime after data load: 6.33 seconds
+[VANILLA_BO] metric=accuracy | run 5/5 seed=929893137
+Running vanilla GP-BO search on dataset: /uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/data/google_rf_0p15/data.csv
+[VANILLA_BO] metric=accuracy | run 5 runtime after data load: 5.92 seconds
+[VANILLA_BO] metric=accuracy | avg over 5 runs | best val accuracy: 0.7235 | best test accuracy: 0.5927 | avg runtime after data load: 7.95s
+[VANILLA_BO] Saved combined dataset report: results/google_rf_0p15_vanilla_bo_summary_rf.txt
+Saved summary CSV: plots/vanilla_bo_summary.csv
+Total experiment runtime: 39.93 seconds

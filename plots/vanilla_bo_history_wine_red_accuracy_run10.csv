@@ -1,7 +1,7 @@
-stage,score,metric_name,val_score,test_score,val_acc,test_acc,point
-init,0.656250,accuracy,0.656250,0.656250,0.656250,0.656250,"[('skewlog', {'skew_threshold': 0.75}), ('outlier_cleaner', {'method': 'ZS', 'param': 2.0}), ('hard_winsor', {'q': 0.04, 'min_unique': 1}), ('randomtreesembedding', {'n_estimators': 100})]"
-init,0.675000,accuracy,0.675000,0.640625,0.675000,0.640625,"[('skewlog', {'skew_threshold': 0.75}), ('outlier_cleaner', {'method': 'ZS', 'param': 2.5}), ('hard_winsor', {'q': 0.03, 'min_unique': 1}), ('randomtreesembedding', {'n_estimators': 100})]"
-init,0.650000,accuracy,0.650000,0.678125,0.650000,0.678125,"[('skewlog', {'skew_threshold': 1.25}), ('outlier_cleaner', {'method': 'ZS', 'param': 2.0}), ('hard_winsor', {'q': 0.03, 'min_unique': 1}), ('randomtreesembedding', {'n_estimators': 100})]"
-vanilla_bo,0.609375,accuracy,0.609375,0.621875,0.609375,0.621875,"[('skewlog', {'skew_threshold': 0.3}), ('outlier_cleaner', {'method': 'ZS', 'param': 2.0}), ('hard_winsor', {'q': 0.01, 'min_unique': 1}), ('randomtreesembedding', {'n_estimators': 100})]"
-vanilla_bo,0.621875,accuracy,0.621875,0.628125,0.621875,0.628125,"[('skewlog', {'skew_threshold': 0.3}), ('outlier_cleaner', {'method': 'ZS', 'param': 2.0}), ('hard_winsor', {'q': 0.02, 'min_unique': 1}), ('randomtreesembedding', {'n_estimators': 100})]"
-vanilla_bo,0.628125,accuracy,0.628125,0.640625,0.628125,0.640625,"[('skewlog', {'skew_threshold': 0.3}), ('outlier_cleaner', {'method': 'ZS', 'param': 2.0}), ('hard_winsor', {'q': 0.03, 'min_unique': 1}), ('randomtreesembedding', {'n_estimators': 100})]"
+stage,score,metric_name,val_score,test_score,val_acc,test_acc,point,candidate_id,selection_reason,response_id,api_provider,api_model,reasoning_effort,api_usage,requested_sample_rows,actual_sample_rows,input_characters,sample_once,dataset_insights
+init,0.640625,accuracy,0.640625,0.634375,0.640625,0.634375,"[('scaler', 'robust'), ('feature_selection', 11), ('randomtreesembedding', 100)]",,,,,,,'',,,,,
+init,0.593750,accuracy,0.593750,0.615625,0.593750,0.615625,"[('scaler', 'power'), ('feature_selection', 3), ('randomtreesembedding', 100)]",,,,,,,'',,,,,
+vanilla_bo,0.565625,accuracy,0.565625,0.618750,0.565625,0.618750,"[('scaler', 'minmax'), ('feature_selection', 3), ('randomtreesembedding', 100)]",,,,,,,'',,,,,
+vanilla_bo,0.634375,accuracy,0.634375,0.584375,0.634375,0.584375,"[('scaler', 'nqt'), ('feature_selection', 11), ('randomtreesembedding', 100)]",,,,,,,'',,,,,
+vanilla_bo,0.625000,accuracy,0.625000,0.618750,0.625000,0.618750,"[('scaler', 'standard'), ('feature_selection', 9), ('randomtreesembedding', 100)]",,,,,,,'',,,,,
+vanilla_bo,0.640625,accuracy,0.640625,0.634375,0.640625,0.634375,"[('scaler', 'minmax'), ('feature_selection', 11), ('randomtreesembedding', 100)]",,,,,,,'',,,,,

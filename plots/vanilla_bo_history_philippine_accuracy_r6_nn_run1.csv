@@ -1,0 +1,7 @@
+stage,score,metric_name,val_score,test_score,val_acc,test_acc,point,candidate_id,selection_reason,response_id,api_provider,api_model,reasoning_effort,api_usage,requested_sample_rows,actual_sample_rows,input_characters,sample_once,dataset_insights
+init,0.711225,accuracy,0.711225,0.691517,0.711225,0.691517,"[('scaler', 'standard'), ('feature_selection', 228), ('woe', {'n_bins': 40, 'keep_original': True})]",,,,,,,'',,,,,
+init,0.718081,accuracy,0.718081,0.688946,0.718081,0.688946,"[('scaler', 'standard'), ('feature_selection', 228), ('woe', {'n_bins': 50, 'keep_original': True})]",,,,,,,'',,,,,
+vanilla_bo,0.745501,accuracy,0.745501,0.743787,0.745501,0.743787,"[('scaler', 'maxabs'), ('feature_selection', 28), ('woe', {'n_bins': 50, 'keep_original': True})]",,,,,,,'',,,,,
+vanilla_bo,0.745501,accuracy,0.745501,0.742074,0.745501,0.742074,"[('scaler', 'maxabs'), ('feature_selection', 28), ('woe', {'n_bins': 25, 'keep_original': True})]",,,,,,,'',,,,,
+vanilla_bo,0.741217,accuracy,0.741217,0.721508,0.741217,0.721508,"[('scaler', 'maxabs'), ('feature_selection', 128), ('woe', {'n_bins': 40, 'keep_original': True})]",,,,,,,'',,,,,
+vanilla_bo,0.739503,accuracy,0.739503,0.736075,0.739503,0.736075,"[('scaler', 'robust'), ('feature_selection', 28), ('woe', {'n_bins': 40, 'keep_original': True})]",,,,,,,'',,,,,

@@ -1,0 +1,47 @@
+Dataset: /uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/data/madelon/data.csv
+Name: madelon
+Method: guided_ucb
+Model: rf
+Materialization budget: 140
+Retraining budget: 10
+Metrics: accuracy
+
+
+========================================================================================
+Metric 1: accuracy
+========================================================================================
+Runtime seconds: 6.366129
+Evaluations: 10
+Best validation score (accuracy): 0.828846
+Best test score (accuracy): 0.865385
+Best validation accuracy: 0.828846
+Best test accuracy: 0.865385
+Best point: [('outlier_cleaner', {'method': 'ZS', 'param': 2.5}), ('feature_selection', 15), ('scaler', 'standard')]
+RF hit-rate: 2/11 (0.181818)
+
+Evaluated Points History
+rank,stage,score,metric_name,val_score,test_score,val_acc,test_acc,point
+1,init,0.688462,accuracy,0.688462,0.709615,0.688462,0.709615,[('outlier_cleaner', {'method': 'ZS', 'param': 4.5}), ('feature_selection', 315), ('scaler', 'standard')]
+2,init,0.828846,accuracy,0.828846,0.865385,0.828846,0.865385,[('outlier_cleaner', {'method': 'ZS', 'param': 2.5}), ('feature_selection', 15), ('scaler', 'standard')]
+3,init,0.767308,accuracy,0.767308,0.780769,0.767308,0.780769,[('outlier_cleaner', {'method': 'ZS', 'param': 2.5}), ('feature_selection', 45), ('scaler', 'standard')]
+4,init,0.686538,accuracy,0.686538,0.701923,0.686538,0.701923,[('outlier_cleaner', {'method': 'ZS', 'param': 4.5}), ('feature_selection', 185), ('scaler', 'minmax')]
+5,init,0.694231,accuracy,0.694231,0.703846,0.694231,0.703846,[('outlier_cleaner', {'method': 'ZS', 'param': 2.5}), ('feature_selection', 5), ('scaler', 'standard')]
+6,init,0.696154,accuracy,0.696154,0.701923,0.696154,0.701923,[('outlier_cleaner', {'method': 'ZS', 'param': 2.5}), ('feature_selection', 5), ('scaler', 'minmax')]
+7,refine,0.728846,accuracy,0.728846,0.725000,0.728846,0.725000,[('outlier_cleaner', {'method': 'ZS', 'param': 4.5}), ('feature_selection', 95), ('scaler', 'standard')]
+8,refine,0.659615,accuracy,0.659615,0.673077,0.659615,0.673077,[('outlier_cleaner', {'method': 'ZS', 'param': 2.5}), ('feature_selection', 185), ('scaler', 'standard')]
+9,refine,0.823077,accuracy,0.823077,0.838462,0.823077,0.838462,[('outlier_cleaner', {'method': 'ZS', 'param': 2.5}), ('feature_selection', 25), ('scaler', 'standard')]
+10,refine,0.734615,accuracy,0.734615,0.742308,0.734615,0.742308,[('outlier_cleaner', {'method': 'ZS', 'param': 2.5}), ('feature_selection', 95), ('scaler', 'standard')]
+
+Guided RF Suggestion Log
+round_path,round_depth,method,rank,assigned_cluster,assigned_distance,is_good_hit,score,was_new_evaluation,point
+root,0,rf,1,0,0.546134,1,nan,0,[('outlier_cleaner', {'method': 'ZS', 'param': 2.5}), ('feature_selection', 435), ('scaler', 'standard')]
+root,0,rf,2,1,0.539086,0,nan,0,[('outlier_cleaner', {'method': 'ZS', 'param': 4.5}), ('feature_selection', 25), ('scaler', 'standard')]
+root,0,rf,3,0,0.178559,1,nan,0,[('outlier_cleaner', {'method': 'ZS', 'param': 4.5}), ('feature_selection', 185), ('scaler', 'standard')]
+root,0,rf,4,1,0.528294,0,nan,0,[('outlier_cleaner', {'method': 'ZS', 'param': 4.5}), ('feature_selection', 15), ('scaler', 'standard')]
+root,0,rf,5,1,0.488045,0,nan,0,[('outlier_cleaner', {'method': 'ZS', 'param': 4.5}), ('feature_selection', 45), ('scaler', 'minmax')]
+root,0,rf,6,1,0.506040,0,nan,0,[('outlier_cleaner', {'method': 'ZS', 'param': 4.5}), ('feature_selection', 25), ('scaler', 'minmax')]
+root,0,rf,7,1,0.071862,0,nan,0,[('outlier_cleaner', {'method': 'ZS', 'param': 2.5}), ('feature_selection', 315), ('scaler', 'minmax')]
+root,0,rf,8,1,0.339175,0,nan,0,[('outlier_cleaner', {'method': 'ZS', 'param': 2.5}), ('feature_selection', 435), ('scaler', 'minmax')]
+root,0,rf,9,1,0.497035,0,nan,0,[('outlier_cleaner', {'method': 'ZS', 'param': 4.5}), ('feature_selection', 15), ('scaler', 'minmax')]
+root,0,rf,10,1,0.494193,0,nan,0,[('outlier_cleaner', {'method': 'ZS', 'param': 2.5}), ('feature_selection', 15), ('scaler', 'minmax')]
+root,0,rf,11,1,0.530868,0,nan,0,[('outlier_cleaner', {'method': 'ZS', 'param': 4.5}), ('feature_selection', 5), ('scaler', 'minmax')]

@@ -1,0 +1,11 @@
+stage,score,metric_name,val_score,test_score,val_acc,test_acc,point,candidate_id,selection_reason,response_id,api_provider,api_model,reasoning_effort,api_usage,requested_sample_rows,actual_sample_rows,input_characters,sample_once,dataset_insights
+init,0.754070,accuracy,0.754070,0.747215,0.754070,0.747215,"[('scaler', 'robust'), ('feature_selection', 128), ('woe', {'n_bins': 10, 'keep_original': True})]",,,,,,,'',,,,,
+init,0.754070,accuracy,0.754070,0.758355,0.754070,0.758355,"[('scaler', 'standard'), ('feature_selection', 108), ('woe', {'n_bins': 35, 'keep_original': True})]",,,,,,,'',,,,,
+init,0.743787,accuracy,0.743787,0.754927,0.743787,0.754927,"[('scaler', 'standard'), ('feature_selection', 68), ('woe', {'n_bins': 35, 'keep_original': True})]",,,,,,,'',,,,,
+init,0.708655,accuracy,0.708655,0.661525,0.708655,0.661525,"[('scaler', 'minmax'), ('feature_selection', 308), ('woe', {'n_bins': 50, 'keep_original': True})]",,,,,,,'',,,,,
+vanilla_bo,0.719794,accuracy,0.719794,0.692374,0.719794,0.692374,"[('scaler', 'standard'), ('feature_selection', 188), ('woe', {'n_bins': 35, 'keep_original': True})]",,,,,,,'',,,,,
+vanilla_bo,0.725793,accuracy,0.725793,0.743787,0.725793,0.743787,"[('scaler', 'robust'), ('feature_selection', 168), ('woe', {'n_bins': 10, 'keep_original': True})]",,,,,,,'',,,,,
+vanilla_bo,0.759212,accuracy,0.759212,0.765210,0.759212,0.765210,"[('scaler', 'standard'), ('feature_selection', 88), ('woe', {'n_bins': 35, 'keep_original': True})]",,,,,,,'',,,,,
+vanilla_bo,0.749786,accuracy,0.749786,0.752356,0.749786,0.752356,"[('scaler', 'robust'), ('feature_selection', 88), ('woe', {'n_bins': 10, 'keep_original': True})]",,,,,,,'',,,,,
+vanilla_bo,0.742931,accuracy,0.742931,0.740360,0.742931,0.740360,"[('scaler', 'maxabs'), ('feature_selection', 28), ('woe', {'n_bins': 50, 'keep_original': True})]",,,,,,,'',,,,,
+vanilla_bo,0.719794,accuracy,0.719794,0.725793,0.719794,0.725793,"[('scaler', 'maxabs'), ('feature_selection', 248), ('woe', {'n_bins': 5, 'keep_original': True})]",,,,,,,'',,,,,

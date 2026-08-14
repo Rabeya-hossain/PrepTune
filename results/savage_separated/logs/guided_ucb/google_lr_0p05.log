@@ -1,0 +1,47 @@
+2026-07-27 02:04:44.666563: I tensorflow/core/util/port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+2026-07-27 02:04:44.680382: E external/local_xla/xla/stream_executor/cuda/cuda_fft.cc:477] Unable to register cuFFT factory: Attempting to register factory for plugin cuFFT when one has already been registered
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+E0000 00:00:1785139484.707624 2905990 cuda_dnn.cc:8310] Unable to register cuDNN factory: Attempting to register factory for plugin cuDNN when one has already been registered
+E0000 00:00:1785139484.724230 2905990 cuda_blas.cc:1418] Unable to register cuBLAS factory: Attempting to register factory for plugin cuBLAS when one has already been registered
+2026-07-27 02:04:44.755174: I tensorflow/core/platform/cpu_feature_guard.cc:210] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX512F AVX512_VNNI AVX512_BF16, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+[GuidedUCBConfig] materialization_budget=140 | retraining_budget=4 | emd_threshold=0.05
+[GuidedUCB] Starting metric: accuracy
+Split shapes -> train: (5619, 8), validation: (1874, 8), test: (1874, 8)
+Class counts -> train: {0: 2535, 1: 3084}, validation: {0: 846, 1: 1028}, test: {0: 845, 1: 1029}
+Final shapes -> train: {'num': (5619, 4), 'cat': (5619, 147)}, validation: {'num': (1874, 4), 'cat': (1874, 147)}, test: {'num': (1874, 4), 'cat': (1874, 147)}
+Running guided UCB search on dataset: /uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/data/google_lr_0p05/data.csv
+[MaterializationBudget] total=140 | sensitivity=70 | guided_ucb_search=70
+[SensitivityFilter] op#0 imputation retained parameter values: ['mean', 'median', 'mode', 3, 5]
+[SensitivityFilter] op#0 imputation retained beam pipelines:
+[SensitivityFilter]   beam[1] = [('imputation', 'mean')]
+[SensitivityFilter]   beam[2] = [('imputation', 'median')]
+[SensitivityFilter]   beam[3] = [('imputation', 'mode')]
+[SensitivityFilter]   beam[4] = [('imputation', 3)]
+[SensitivityFilter]   beam[5] = [('imputation', 5)]
+[SensitivityFilter] op#1 scaler retained parameter values: ['standard', 'robust', 'power', 'maxabs']
+[SensitivityFilter] op#1 scaler retained beam pipelines:
+[SensitivityFilter]   beam[1] = [('imputation', 'mean'), ('scaler', 'robust')]
+[SensitivityFilter]   beam[2] = [('imputation', 5), ('scaler', 'maxabs')]
+[SensitivityFilter]   beam[3] = [('imputation', 'median'), ('scaler', 'robust')]
+[SensitivityFilter]   beam[4] = [('imputation', 5), ('scaler', 'robust')]
+[SensitivityFilter]   beam[5] = [('imputation', 3), ('scaler', 'robust')]
+[SensitivityFilter] op#2 woe retained parameter values: [{'n_bins': 5, 'keep_original': True}, {'n_bins': 10, 'keep_original': True}, {'n_bins': 15, 'keep_original': True}, {'n_bins': 20, 'keep_original': True}, {'n_bins': 25, 'keep_original': True}, {'n_bins': 30, 'keep_original': True}, {'n_bins': 35, 'keep_original': True}, {'n_bins': 40, 'keep_original': True}]
+[SensitivityFilter] op#2 woe retained beam pipelines:
+[SensitivityFilter]   beam[1] = [('imputation', 5), ('scaler', 'robust'), ('woe', {'n_bins': 35, 'keep_original': True})]
+[SensitivityFilter]   beam[2] = [('imputation', 5), ('scaler', 'maxabs'), ('woe', {'n_bins': 5, 'keep_original': True})]
+[SensitivityFilter]   beam[3] = [('imputation', 'median'), ('scaler', 'robust'), ('woe', {'n_bins': 40, 'keep_original': True})]
+[SensitivityFilter]   beam[4] = [('imputation', 'mean'), ('scaler', 'robust'), ('woe', {'n_bins': 40, 'keep_original': True})]
+[SensitivityFilter]   beam[5] = [('imputation', 3), ('scaler', 'robust'), ('woe', {'n_bins': 5, 'keep_original': True})]
+[SensitivityFilter] dataset=/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/data/google_lr_0p05/data.csv | search_space 200 -> 160 | sensitivity_budget=70
+[GuidedUCB] Initial partial materialization: 21/160 candidate points | materialization remaining=49/70
+[GuidedUCB] Round 1 | eval_budget=4 | materialization_budget=49 | cluster=root | candidates=160
+[GuidedUCB] Prepared 21 valid points in 3.09s
+[GuidedUCB] Distance matrix (21x21) in 1.43s
+[GuidedUCB] MDS embedding in 0.05s
+[GuidedUCB] KMeans in 0.10s
+[GuidedUCB] Round 1 | good cluster path=root.0 | good materialized=13 | RF training rows=21 (best cluster vs all others)
+[GuidedUCB] Round 1 | unknown candidates remaining after split: 139
+[GuidedUCB] metric=accuracy | best val accuracy: 0.6419 | best test accuracy: 0.6313 | RF hit-rate: 0/0 (0.000) | runtime: 88.81s
+[GuidedUCB] Saved combined dataset report: results/google_lr_0p05_guideducb_summary_m140_lr.txt
+Total experiment runtime: 88.88 seconds

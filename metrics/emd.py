@@ -3,6 +3,7 @@ from __future__ import annotations
 import numpy as np
 
 
+
 DEFAULT_EMD_SAMPLE_FRACTION = 0.10
 DEFAULT_SLICED_WASSERSTEIN_PROJECTIONS = 50
 DEFAULT_SLICED_WASSERSTEIN_SEED = 0
@@ -24,7 +25,7 @@ def _pot_sliced_wasserstein_distance(X1, X2):
         raise ModuleNotFoundError(
             "POT is required for sliced Wasserstein EMD. Install it with: pip install POT"
         ) from exc
-
+    
     return sliced_wasserstein_distance(
         X1,
         X2,

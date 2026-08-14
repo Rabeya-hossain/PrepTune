@@ -1,0 +1,41 @@
+2026-07-27 01:58:37.873752: I tensorflow/core/util/port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+2026-07-27 01:58:37.898708: E external/local_xla/xla/stream_executor/cuda/cuda_fft.cc:477] Unable to register cuFFT factory: Attempting to register factory for plugin cuFFT when one has already been registered
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+E0000 00:00:1785139117.939851 2904092 cuda_dnn.cc:8310] Unable to register cuDNN factory: Attempting to register factory for plugin cuDNN when one has already been registered
+E0000 00:00:1785139117.949417 2904092 cuda_blas.cc:1418] Unable to register cuBLAS factory: Attempting to register factory for plugin cuBLAS when one has already been registered
+2026-07-27 01:58:37.982014: I tensorflow/core/platform/cpu_feature_guard.cc:210] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX512F AVX512_VNNI AVX512_BF16, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+[GuidedUCBConfig] materialization_budget=140 | retraining_budget=4 | emd_threshold=0.2
+[GuidedUCB] Starting metric: accuracy
+Split shapes -> train: (270, 279), validation: (91, 279), test: (91, 279)
+Class counts -> train: {0: 147, 1: 123}, validation: {0: 49, 1: 42}, test: {0: 49, 1: 42}
+Final shapes -> train: {'num': (270, 279), 'cat': (270, 0)}, validation: {'num': (91, 279), 'cat': (91, 0)}, test: {'num': (91, 279), 'cat': (91, 0)}
+Running guided UCB search on dataset: /uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/data/arrhytmia_rf_0p15/data.csv
+[MaterializationBudget] total=140 | sensitivity=70 | guided_ucb_search=70
+[SensitivityFilter] op#0 imputation retained parameter values: ['mean', 'mode', 'median', 5]
+[SensitivityFilter] op#0 imputation retained beam pipelines:
+[SensitivityFilter]   beam[1] = [('imputation', 'mean')]
+[SensitivityFilter]   beam[2] = [('imputation', 'mode')]
+[SensitivityFilter]   beam[3] = [('imputation', 'median')]
+[SensitivityFilter] op#1 feature_selection retained parameter values: [259, 239, 219, 199, 159, 139, 119, 79, 59, 39, 19]
+[SensitivityFilter] op#1 feature_selection retained beam pipelines:
+[SensitivityFilter]   beam[1] = [('imputation', 'median'), ('feature_selection', 199)]
+[SensitivityFilter]   beam[2] = [('imputation', 'mode'), ('feature_selection', 239)]
+[SensitivityFilter]   beam[3] = [('imputation', 'mean'), ('feature_selection', 259)]
+[SensitivityFilter] op#2 scaler retained parameter values: ['standard', 'minmax', 'robust']
+[SensitivityFilter] op#2 scaler retained beam pipelines:
+[SensitivityFilter]   beam[1] = [('imputation', 'mode'), ('feature_selection', 239), ('scaler', 'robust')]
+[SensitivityFilter]   beam[2] = [('imputation', 'mode'), ('feature_selection', 239), ('scaler', 'minmax')]
+[SensitivityFilter]   beam[3] = [('imputation', 'median'), ('feature_selection', 199), ('scaler', 'robust')]
+[SensitivityFilter] dataset=/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/data/arrhytmia_rf_0p15/data.csv | search_space 420 -> 132 | sensitivity_budget=70
+[GuidedUCB] Initial partial materialization: 21/132 candidate points | materialization remaining=49/70
+[GuidedUCB] Round 1 | eval_budget=4 | materialization_budget=49 | cluster=root | candidates=132
+[GuidedUCB] Prepared 21 valid points in 2.97s
+[GuidedUCB] Distance matrix (21x21) in 1.78s
+[GuidedUCB] MDS embedding in 0.52s
+[GuidedUCB] KMeans in 0.34s
+[GuidedUCB] Round 1 | good cluster path=root.1 | good materialized=7 | RF training rows=21 (best cluster vs all others)
+[GuidedUCB] Round 1 | unknown candidates remaining after split: 111
+[GuidedUCB] metric=accuracy | best val accuracy: 0.7582 | best test accuracy: 0.7253 | RF hit-rate: 0/0 (0.000) | runtime: 35.48s
+[GuidedUCB] Saved combined dataset report: results/arrhytmia_rf_0p15_guideducb_summary_m140_rf.txt
+Total experiment runtime: 35.56 seconds

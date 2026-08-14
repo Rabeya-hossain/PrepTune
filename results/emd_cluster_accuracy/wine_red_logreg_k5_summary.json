@@ -1,0 +1,51 @@
+{
+  "dataset": "wine_red",
+  "model": "logreg",
+  "search_space_size": 36,
+  "requested_sample_size": 36,
+  "valid_materialized_pipelines": 36,
+  "requested_clusters": 5,
+  "actual_clusters": 5,
+  "cluster_statistics": [
+    {
+      "cluster": 0,
+      "size": 6,
+      "mean_val_accuracy": 0.6124999999999999,
+      "std_val_accuracy": 0.008462540004829109,
+      "min_val_accuracy": 0.596875,
+      "max_val_accuracy": 0.621875
+    },
+    {
+      "cluster": 1,
+      "size": 12,
+      "mean_val_accuracy": 0.59765625,
+      "std_val_accuracy": 0.01588968521885082,
+      "min_val_accuracy": 0.58125,
+      "max_val_accuracy": 0.63125
+    },
+    {
+      "cluster": 2,
+      "size": 6,
+      "mean_val_accuracy": 0.6124999999999999,
+      "std_val_accuracy": 0.01036445246986062,
+      "min_val_accuracy": 0.59375,
+      "max_val_accuracy": 0.625
+    },
+    {
+      "cluster": 3,
+      "size": 6,
+      "mean_val_accuracy": 0.6192708333333333,
+      "std_val_accuracy": 0.0028047733370492227,
+      "min_val_accuracy": 0.615625,
+      "max_val_accuracy": 0.625
+    },
+    {
+      "cluster": 4,
+      "size": 6,
+      "mean_val_accuracy": 0.5927083333333334,
+      "std_val_accuracy": 0.0053114786599924866,
+      "min_val_accuracy": 0.584375,
+      "max_val_accuracy": 0.6
+    }
+  ]
+}

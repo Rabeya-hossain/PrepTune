@@ -1,0 +1,5 @@
+stage,score,metric_name,val_score,test_score,val_acc,test_acc,point,candidate_id,selection_reason,response_id,api_provider,api_model,reasoning_effort,api_usage,requested_sample_rows,actual_sample_rows,input_characters,sample_once,dataset_insights
+init,0.584042,accuracy,0.584042,0.574678,0.584042,0.574678,"[('imputation', 5), ('skew_log', 1.5), ('scaler', 'standard')]",,,,,,,'',,,,,
+init,0.575493,accuracy,0.575493,0.572369,0.575493,0.572369,"[('imputation', 'mean'), ('skew_log', 0.5), ('scaler', 'quantile')]",,,,,,,'',,,,,
+vanilla_bo,0.582273,accuracy,0.582273,0.573499,0.582273,0.573499,"[('imputation', 5), ('skew_log', 1.5), ('scaler', 'robust')]",,,,,,,'',,,,,
+vanilla_bo,0.584042,accuracy,0.584042,0.574678,0.584042,0.574678,"[('imputation', 'mode'), ('skew_log', 1.5), ('scaler', 'standard')]",,,,,,,'',,,,,

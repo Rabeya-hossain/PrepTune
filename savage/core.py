@@ -14,7 +14,8 @@ from sklearn.ensemble import RandomForestClassifier
 from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import accuracy_score
 from sklearn.model_selection import train_test_split
-from sklearn.preprocessing import LabelEncoder
+from sklearn.impute import SimpleImputer
+from sklearn.preprocessing import LabelEncoder, OneHotEncoder
 
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
@@ -114,11 +115,33 @@ def _load_dataset(info_path: Path):
     if label_col not in df.columns:
         raise KeyError(f"Label column {label_col!r} was not found in {dataset_path}.")
 
-    X = df.drop(columns=[label_col]).reset_index(drop=True)
+    original_X = df.drop(columns=[label_col]).reset_index(drop=True)
+    X = original_X.copy()
+    categorical_columns = X.select_dtypes(
+        include=["object", "category", "bool"]
+    ).columns.tolist()
+    # SAVAGE defines interval-valued subpopulations and therefore requires
+    # numeric columns. Category codes are used only during its search; the
+    # saved CSV is reconstructed from original_X below.
+    for column in categorical_columns:
+        categories = sorted(X[column].dropna().unique().tolist(), key=str)
+        mapping = {value: index for index, value in enumerate(categories)}
+        X[column] = X[column].map(mapping).astype(float)
+
     original_y = df[label_col].reset_index(drop=True)
     encoder = LabelEncoder()
     y = pd.Series(encoder.fit_transform(original_y), name=label_col)
-    return info, dataset_path, X, y, original_y, label_col, encoder.classes_.tolist()
+    return (
+        info,
+        dataset_path,
+        X,
+        original_X,
+        categorical_columns,
+        y,
+        original_y,
+        label_col,
+        encoder.classes_.tolist(),
+    )
 
 
 def _fit_predict_sklearn(model_name, X_train, y_train, X_test, random_state):
@@ -214,8 +237,15 @@ def _fit_predict_nn(
         return torch.argmax(model(Xte), dim=1).detach().cpu().numpy()
 
 
-def make_pipeline(best_point, model_name, random_state, validation_fraction):
+def make_pipeline(
+    best_point,
+    model_name,
+    random_state,
+    validation_fraction,
+    categorical_columns=(),
+):
     effective_point = _effective_pipeline(best_point)
+    categorical_columns = list(categorical_columns)
 
     def pipeline(X_train, y_train, X_test):
         y_train = np.asarray(y_train)
@@ -235,13 +265,53 @@ def make_pipeline(best_point, model_name, random_state, validation_fraction):
         refit_order = np.concatenate([fit_indices, val_indices])
         monitor_indices = np.arange(len(fit_indices), len(refit_order))
 
-        # HPO_feb.data.loaders uses DataFrame.columns.difference(), which sorts
-        # numeric feature names. Preserve that ordering so stochastic models
-        # (especially RF feature subsampling) reproduce runner.py results.
         if isinstance(X_train, pd.DataFrame):
-            ordered_columns = sorted(X_train.columns)
-            X_train = X_train.iloc[refit_order].loc[:, ordered_columns].to_numpy()
-            X_test = pd.DataFrame(X_test).loc[:, ordered_columns].to_numpy()
+            X_train_frame = X_train.reset_index(drop=True)
+            X_test_frame = pd.DataFrame(X_test).reset_index(drop=True)
+            present_categorical = [
+                column for column in categorical_columns
+                if column in X_train_frame.columns
+            ]
+            numeric_columns = sorted(
+                column for column in X_train_frame.columns
+                if column not in present_categorical
+            )
+
+            X_train_num = X_train_frame.iloc[refit_order][numeric_columns].to_numpy(
+                dtype=float
+            )
+            X_test_num = X_test_frame[numeric_columns].to_numpy(dtype=float)
+
+            if present_categorical:
+                # Match load_and_prepare(): learn mode imputation and one-hot
+                # categories on the inner training split, then transform the
+                # full train+validation refit partition and held-out test set.
+                category_imputer = SimpleImputer(strategy="most_frequent")
+                fit_categories = category_imputer.fit_transform(
+                    X_train_frame.iloc[fit_indices][present_categorical]
+                )
+                refit_categories = category_imputer.transform(
+                    X_train_frame.iloc[refit_order][present_categorical]
+                )
+                test_categories = category_imputer.transform(
+                    X_test_frame[present_categorical]
+                )
+                try:
+                    category_encoder = OneHotEncoder(
+                        handle_unknown="ignore", sparse_output=False
+                    )
+                except TypeError:
+                    category_encoder = OneHotEncoder(
+                        handle_unknown="ignore", sparse=False
+                    )
+                category_encoder.fit(fit_categories)
+                X_train_cat = category_encoder.transform(refit_categories)
+                X_test_cat = category_encoder.transform(test_categories)
+                X_train = np.concatenate([X_train_num, X_train_cat], axis=1)
+                X_test = np.concatenate([X_test_num, X_test_cat], axis=1)
+            else:
+                X_train = X_train_num
+                X_test = X_test_num
         else:
             X_train = np.asarray(X_train)[refit_order]
             X_test = np.asarray(X_test)
@@ -285,9 +355,17 @@ def _resolve_budget(raw_budget, n_train_rows):
 
 
 def generate(config: GeneratorConfig, args):
-    info, dataset_path, X, y, original_y, label_col, label_classes = _load_dataset(
-        args.info_path
-    )
+    (
+        info,
+        dataset_path,
+        X,
+        original_X,
+        categorical_columns,
+        y,
+        original_y,
+        label_col,
+        label_classes,
+    ) = _load_dataset(args.info_path)
     best_point = parse_best_point(args.result_path)
 
     stratify = y if y.nunique() > 1 else None
@@ -311,6 +389,7 @@ def generate(config: GeneratorConfig, args):
         config.model,
         args.random_state,
         validation_fraction,
+        categorical_columns,
     )
     clean_prediction = pipeline(X_train, y_train, X_test)
     clean_accuracy = _accuracy_metric(X_test, y_test, clean_prediction)
@@ -360,7 +439,9 @@ def generate(config: GeneratorConfig, args):
     ):
         raise RuntimeError("Held-out test features changed during reconstruction.")
 
-    dirty_df = dirty_X.copy()
+    # Translate SAVAGE's missing mask back onto the untouched source values.
+    # This prevents internal category codes from leaking into the output CSV.
+    dirty_df = original_X.mask(dirty_X.isna())
     dirty_df[label_col] = original_y
     args.output_path.parent.mkdir(parents=True, exist_ok=True)
     dirty_df.to_csv(args.output_path, index=False)
@@ -379,10 +460,21 @@ def generate(config: GeneratorConfig, args):
         "output_dataset": str(args.output_path),
         "label": label_col,
         "label_classes": label_classes,
+        "categorical_columns": categorical_columns,
+        "categorical_search_encoding": (
+            "Stable integer codes used internally; original values retained in output."
+        ),
         "model": MODEL_METADATA[config.model],
         "best_point": best_point,
         "effective_pipeline": effective_point,
-        "imputation_note": "Mean imputation inserted after outlier cleaning for SAVAGE NaNs.",
+        "imputation_note": (
+            "Used imputation from the selected best pipeline."
+            if any(
+                str(name).strip().lower() == "imputation"
+                for name, _ in best_point
+            )
+            else "Mean imputation inserted after outlier cleaning for SAVAGE NaNs."
+        ),
         "metric": "accuracy",
         "clean_accuracy": float(clean_accuracy),
         "dirty_accuracy": dirty_accuracy,

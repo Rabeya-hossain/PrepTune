@@ -1,0 +1,17 @@
+[GPT] Starting metric: accuracy
+Split shapes -> train: (270, 279), validation: (91, 279), test: (91, 279)
+Class counts -> train: {0: 147, 1: 123}, validation: {0: 49, 1: 42}, test: {0: 49, 1: 42}
+Final shapes -> train: {'num': (270, 279), 'cat': (270, 0)}, validation: {'num': (91, 279), 'cat': (91, 0)}, test: {'num': (91, 279), 'cat': (91, 0)}
+[GPT] metric=accuracy | run 1/3 seed=191664963
+Running GPT sequential search on dataset: /uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/data/arrhytmia_nn_0p15/data.csv
+[GPT] metric=accuracy | run 1 runtime after data load: 43.89 seconds
+[GPT] metric=accuracy | run 2/3 seed=1662057957
+Running GPT sequential search on dataset: /uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/data/arrhytmia_nn_0p15/data.csv
+[GPT] metric=accuracy | run 2 runtime after data load: 29.98 seconds
+[GPT] metric=accuracy | run 3/3 seed=1405681631
+Running GPT sequential search on dataset: /uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/data/arrhytmia_nn_0p15/data.csv
+[GPT] metric=accuracy | run 3 runtime after data load: 34.78 seconds
+[GPT] metric=accuracy | avg over 3 runs | best val accuracy: 0.7070 | best test accuracy: 0.7949 | avg runtime after data load: 36.22s
+[GPT] Saved combined dataset report: results/arrhytmia_nn_0p15_gpt_summary_nn.txt
+Saved summary CSV: plots/gpt_summary.csv
+Total experiment runtime: 108.73 seconds

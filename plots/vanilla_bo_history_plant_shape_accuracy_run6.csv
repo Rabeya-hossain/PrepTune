@@ -1,7 +1,7 @@
 stage,score,metric_name,val_score,test_score,val_acc,test_acc,point
-init,0.584375,accuracy,0.584375,0.609375,0.584375,0.609375,"[('outlier_cleaner', {'method': 'IQR', 'param': 2.25}), ('scaler', 'power'), ('polynomialfeatures', {'degree': 2}), ('feature_selection', 65)]"
-init,0.593750,accuracy,0.593750,0.590625,0.593750,0.590625,"[('outlier_cleaner', {'method': 'IQR', 'param': 2.5}), ('scaler', 'power'), ('polynomialfeatures', {'degree': 2}), ('feature_selection', 75)]"
-init,0.509375,accuracy,0.509375,0.543750,0.509375,0.543750,"[('outlier_cleaner', {'method': 'IQR', 'param': 3.5}), ('scaler', 'maxabs'), ('polynomialfeatures', {'degree': 2}), ('feature_selection', 295)]"
-vanilla_bo,0.596875,accuracy,0.596875,0.615625,0.596875,0.615625,"[('outlier_cleaner', {'method': 'IQR', 'param': 5.0}), ('scaler', 'power'), ('polynomialfeatures', {'degree': 2}), ('feature_selection', 115)]"
-vanilla_bo,0.581250,accuracy,0.581250,0.596875,0.581250,0.596875,"[('outlier_cleaner', {'method': 'IQR', 'param': 2.0}), ('scaler', 'power'), ('polynomialfeatures', {'degree': 2}), ('feature_selection', 235)]"
-vanilla_bo,0.556250,accuracy,0.556250,0.606250,0.556250,0.606250,"[('outlier_cleaner', {'method': 'IQR', 'param': 2.0}), ('scaler', 'power'), ('polynomialfeatures', {'degree': 2}), ('feature_selection', 345)]"
+init,0.575000,accuracy,0.575000,0.631250,0.575000,0.631250,"[('skewlog', 1.5), ('scaler', 'power'), ('polynomialfeatures', 2), ('feature_selection', 50)]"
+init,0.593750,accuracy,0.593750,0.656250,0.593750,0.656250,"[('skewlog', 2.0), ('scaler', 'power'), ('polynomialfeatures', 2), ('feature_selection', 60)]"
+init,0.553125,accuracy,0.553125,0.590625,0.553125,0.590625,"[('skewlog', 2.5), ('scaler', 'maxabs'), ('polynomialfeatures', 2), ('feature_selection', 210)]"
+vanilla_bo,0.268750,accuracy,0.268750,0.353125,0.268750,0.353125,"[('skewlog', 0.3), ('scaler', 'standard'), ('polynomialfeatures', 2), ('feature_selection', 10)]"
+vanilla_bo,0.565625,accuracy,0.565625,0.640625,0.565625,0.640625,"[('skewlog', 5.0), ('scaler', 'power'), ('polynomialfeatures', 2), ('feature_selection', 130)]"
+vanilla_bo,0.265625,accuracy,0.265625,0.359375,0.265625,0.359375,"[('skewlog', 0.3), ('scaler', 'robust'), ('polynomialfeatures', 2), ('feature_selection', 10)]"

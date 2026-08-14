@@ -1,0 +1,123 @@
+{
+  "name": "arrhytmia",
+  "M": 140,
+  "R": 4,
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    42,
+    123
+  ],
+  "rows": [
+    {
+      "seed": 0,
+      "val": 0.7912087912087912,
+      "test": 0.7032967032967034,
+      "best_config": {
+        "imputation": 9,
+        "feature_selection": 19,
+        "scaler": "standard"
+      }
+    },
+    {
+      "seed": 1,
+      "val": 0.7252747252747253,
+      "test": 0.7582417582417582,
+      "best_config": {
+        "imputation": 9,
+        "feature_selection": 19,
+        "scaler": "standard"
+      }
+    },
+    {
+      "seed": 2,
+      "val": 0.7252747252747253,
+      "test": 0.7802197802197802,
+      "best_config": {
+        "imputation": "mean",
+        "feature_selection": 19,
+        "scaler": "standard"
+      }
+    },
+    {
+      "seed": 3,
+      "val": 0.7912087912087912,
+      "test": 0.6593406593406593,
+      "best_config": {
+        "imputation": "mean",
+        "feature_selection": 279,
+        "scaler": "standard"
+      }
+    },
+    {
+      "seed": 4,
+      "val": 0.7142857142857143,
+      "test": 0.7142857142857143,
+      "best_config": {
+        "imputation": 7,
+        "feature_selection": 39,
+        "scaler": "standard"
+      }
+    },
+    {
+      "seed": 5,
+      "val": 0.7472527472527473,
+      "test": 0.7362637362637363,
+      "best_config": {
+        "imputation": "median",
+        "feature_selection": 139,
+        "scaler": "robust"
+      }
+    },
+    {
+      "seed": 6,
+      "val": 0.7802197802197802,
+      "test": 0.6703296703296703,
+      "best_config": {
+        "imputation": 5,
+        "feature_selection": 139,
+        "scaler": "robust"
+      }
+    },
+    {
+      "seed": 7,
+      "val": 0.7912087912087912,
+      "test": 0.7252747252747253,
+      "best_config": {
+        "imputation": "mean",
+        "feature_selection": 19,
+        "scaler": "standard"
+      }
+    },
+    {
+      "seed": 42,
+      "val": 0.7472527472527473,
+      "test": 0.7362637362637363,
+      "best_config": {
+        "imputation": 9,
+        "feature_selection": 259,
+        "scaler": "standard"
+      }
+    },
+    {
+      "seed": 123,
+      "val": 0.7472527472527473,
+      "test": 0.8131868131868132,
+      "best_config": {
+        "imputation": "mode",
+        "feature_selection": 39,
+        "scaler": "standard"
+      }
+    }
+  ],
+  "val_mean": 0.756043956043956,
+  "val_std": 0.028571428571428557,
+  "test_mean": 0.7296703296703297,
+  "test_std": 0.04455634051145779
+}

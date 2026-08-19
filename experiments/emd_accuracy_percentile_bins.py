@@ -6,8 +6,8 @@ For each requested dataset/model, this standalone experiment:
 2. materializes and evaluates them with the same SearchEvaluator as runner.py;
 3. computes all pairwise sliced-EMD distances and absolute validation-accuracy
    gaps;
-4. assigns pairs, ordered by EMD, to 0-10%, 10-20%, 20-40%, 40-60%,
-   60-80%, and 80-100% bins; and
+4. normalizes EMD over its observed dataset/model range and assigns pairs to
+   0.0-0.1, 0.1-0.2, 0.2-0.4, 0.4-0.6, 0.6-0.8, and 0.8-1.0 distance bins; and
 5. reports the median and 90th-percentile accuracy gap in each bin.
 
 No search, clustering, or main experiment code is modified.
@@ -40,7 +40,7 @@ from HPO_feb.metrics.emd import compute_emd_distance_matrix  # noqa: E402
 
 DEFAULT_DATASETS = ("madelon", "arrhytmia", "google", "wine_red")
 BIN_EDGES = np.asarray([0.0, 0.10, 0.20, 0.40, 0.60, 0.80, 1.00])
-BIN_LABELS = ("0-10%", "10-20%", "20-40%", "40-60%", "60-80%", "80-100%")
+BIN_LABELS = ("0.0-0.1", "0.1-0.2", "0.2-0.4", "0.4-0.6", "0.6-0.8", "0.8-1.0")
 
 
 def _point_key(point):
@@ -125,12 +125,16 @@ def _make_pair_rows(records):
     accuracies = np.asarray([record["val_accuracy"] for record in records])
     gaps = np.abs(accuracies[upper_i] - accuracies[upper_j])
 
-    # Percentile bins are rank-based. This gives the requested bin sizes even
-    # when many pipeline pairs have identical EMD values.
-    order = np.argsort(distances, kind="stable")
-    percentile = np.empty(len(order), dtype=float)
-    percentile[order] = (np.arange(len(order), dtype=float) + 0.5) / len(order)
-    bin_indices = np.searchsorted(BIN_EDGES[1:], percentile, side="right")
+    min_distance = float(np.min(distances))
+    max_distance = float(np.max(distances))
+    distance_range = max_distance - min_distance
+    if distance_range > 0.0:
+        normalized_distances = (distances - min_distance) / distance_range
+    else:
+        normalized_distances = np.zeros_like(distances, dtype=float)
+    bin_indices = np.searchsorted(
+        BIN_EDGES[1:], normalized_distances, side="right"
+    )
     bin_indices = np.minimum(bin_indices, len(BIN_LABELS) - 1)
 
     pair_rows = []
@@ -141,8 +145,8 @@ def _make_pair_rows(records):
             "pipeline_i": int(records[i]["pipeline_id"]),
             "pipeline_j": int(records[j]["pipeline_id"]),
             "sliced_emd": float(distances[pair_id]),
-            "emd_percentile": float(percentile[pair_id]),
-            "emd_bin": BIN_LABELS[bin_index],
+            "normalized_sliced_emd": float(normalized_distances[pair_id]),
+            "emd_distance_range_bin": BIN_LABELS[bin_index],
             "val_accuracy_i": float(accuracies[i]),
             "val_accuracy_j": float(accuracies[j]),
             "absolute_validation_accuracy_gap": float(gaps[pair_id]),
@@ -153,14 +157,19 @@ def _make_pair_rows(records):
 def _summarize_bins(pair_rows):
     summaries = []
     for bin_index, label in enumerate(BIN_LABELS):
-        rows = [row for row in pair_rows if row["emd_bin"] == label]
+        rows = [
+            row for row in pair_rows
+            if row["emd_distance_range_bin"] == label
+        ]
         gaps = np.asarray(
             [row["absolute_validation_accuracy_gap"] for row in rows], dtype=float
         )
         distances = np.asarray([row["sliced_emd"] for row in rows], dtype=float)
         summaries.append({
             "bin_index": bin_index,
-            "emd_percentile_bin": label,
+            "emd_distance_range_bin": label,
+            "normalized_emd_lower_bound": float(BIN_EDGES[bin_index]),
+            "normalized_emd_upper_bound": float(BIN_EDGES[bin_index + 1]),
             "pair_count": int(len(rows)),
             "min_sliced_emd": float(np.min(distances)) if len(rows) else None,
             "median_sliced_emd": float(np.median(distances)) if len(rows) else None,
@@ -241,7 +250,7 @@ def _write_plot(path, bin_summaries, title):
     )
     ax.set_xticks(x)
     ax.set_xticklabels(BIN_LABELS, fontsize=16)
-    ax.set_xlabel("Sliced-EMD Pair Percentile", fontsize=18, labelpad=8)
+    ax.set_xlabel("Normalized Sliced-EMD Distance Range (%)", fontsize=18, labelpad=8)
     ax.set_ylabel("Absolute Validation Accuracy Gap", fontsize=18, labelpad=8)
     ax.set_title(title, fontsize=20, pad=10)
     ax.tick_params(axis="y", labelsize=16)
@@ -299,7 +308,7 @@ def run_one(dataset_run, args):
         "requested_sample_size": requested,
         "valid_materialized_pipelines": len(records),
         "pair_count": len(pair_rows),
-        "emd_percentile_bins": list(BIN_LABELS),
+        "emd_distance_range_bins": list(BIN_LABELS),
         "bin_statistics": bin_summaries,
     }
     (args.output_dir / f"{stem}_summary.json").write_text(
@@ -323,7 +332,7 @@ def parse_args():
     parser.add_argument(
         "--output-dir",
         type=Path,
-        default=REPO_ROOT / "HPO_feb" / "results" / "emd_accuracy_percentile_bins",
+        default=REPO_ROOT / "HPO_feb" / "results" / "emd_accuracy_distance_bins",
     )
     return parser.parse_args()
 

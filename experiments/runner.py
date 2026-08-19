@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import argparse
+import ast
 import csv
 import sys
 import time
@@ -303,6 +304,40 @@ def _write_history_csv(history, csv_path):
             ])
 
 
+def _read_gpt_history_csv(csv_path):
+    history = []
+    with Path(csv_path).open(newline="", encoding="utf-8") as f:
+        for row in csv.DictReader(f):
+            point = ast.literal_eval(row["point"])
+            metrics = {
+                "valid": True,
+                "metric_name": row.get("metric_name", "accuracy"),
+                "val_score": float(row["val_score"]),
+                "test_score": float(row["test_score"]),
+                "val_acc": float(row["val_acc"]),
+                "test_acc": float(row["test_acc"]),
+            }
+            history.append({
+                "stage": row.get("stage", "gpt"),
+                "point": point,
+                "score": float(row["score"]),
+                "metrics": metrics,
+                "candidate_id": int(row["candidate_id"]),
+                "selection_reason": row.get("selection_reason", ""),
+                "response_id": row.get("response_id", ""),
+                "api_provider": row.get("api_provider", "openai"),
+                "api_model": row.get("api_model", ""),
+                "reasoning_effort": row.get("reasoning_effort", ""),
+                "requested_sample_rows": int(row.get("requested_sample_rows") or 0),
+                "actual_sample_rows": int(row.get("actual_sample_rows") or 0),
+                "sample_once": str(row.get("sample_once", "")).lower() == "true",
+                "dataset_insights": row.get("dataset_insights", ""),
+                "input_characters": int(row.get("input_characters") or 0),
+                "api_usage": row.get("api_usage", ""),
+            })
+    return history
+
+
 def _write_guided_comparison_csv(rows, csv_path):
     with csv_path.open("w", newline="") as f:
         writer = csv.writer(f)
@@ -410,8 +445,10 @@ def _write_guided_dataset_report(
             f.write(f"Best test accuracy: {best['test_acc']:.6f}\n")
             f.write(f"Best point: {repr(result['best_point'])}\n")
             f.write(
-                f"RF hit-rate: {result['rf_hits']}/{result['rf_suggestions']} "
-                f"({result['rf_hit_rate']:.6f})\n"
+                f"Cluster predictor: {result['cluster_predictor']}\n"
+                f"Cluster-membership hit-rate: {result['predictor_hits']}/"
+                f"{result['predictor_suggestions']} "
+                f"({result['predictor_hit_rate']:.6f})\n"
             )
 
             f.write("\nEvaluated Points History\n")
@@ -435,7 +472,7 @@ def _write_guided_dataset_report(
                     + "\n"
                 )
 
-            f.write("\nGuided RF Suggestion Log\n")
+            f.write("\nGuided Cluster-Predictor Suggestion Log\n")
             f.write(
                 "round_path,round_depth,method,rank,assigned_cluster,"
                 "assigned_distance,is_good_hit,score,was_new_evaluation,point\n"
@@ -570,7 +607,7 @@ def _run_ucb_for_dataset(dataset_run, evaluator, *, random_state, budget, ucb_kw
         sensitivity_budget = 1
         search_budget = 1
     else:
-        sensitivity_budget = max(1, min(total_materialization_budget - 1, int(np.floor(0.50 * total_materialization_budget))))
+        sensitivity_budget = max(1, min(total_materialization_budget - 1, int(np.floor(0.35 * total_materialization_budget))))
         search_budget = max(1, total_materialization_budget - sensitivity_budget)
 
     print(
@@ -633,7 +670,7 @@ def _run_guided_ucb_for_dataset(dataset_run, evaluator, *, random_state, budget,
     else:
         sensitivity_budget = max(
             1,
-            min(total_materialization_budget - 1, int(np.floor(0.50 * total_materialization_budget))),
+            min(total_materialization_budget - 1, int(np.floor(0.35 * total_materialization_budget))),
         )
         search_budget = max(1, total_materialization_budget - sensitivity_budget)
 
@@ -670,6 +707,7 @@ def _run_guided_ucb_for_dataset(dataset_run, evaluator, *, random_state, budget,
         acq_beta=ucb_kwargs["acq_beta"],
         rf_estimators=ucb_kwargs["rf_estimators"],
         rf_max_depth=ucb_kwargs["rf_max_depth"],
+        cluster_predictor=ucb_kwargs["cluster_predictor"],
     )
 
 
@@ -699,6 +737,7 @@ def _run_guided_ucb_fullspace_for_dataset(dataset_run, evaluator, *, random_stat
         acq_beta=ucb_kwargs["acq_beta"],
         rf_estimators=ucb_kwargs["rf_estimators"],
         rf_max_depth=ucb_kwargs["rf_max_depth"],
+        cluster_predictor=ucb_kwargs["cluster_predictor"],
     )
 
 
@@ -746,7 +785,8 @@ def _run_vanilla_bo_for_dataset(dataset_run, evaluator, *, random_state, budget,
 
 def _run_gpt_for_dataset(
     dataset_run, evaluator, *, random_state, budget, model, reasoning_effort,
-    sample_rows, sample_once, max_input_chars, print_api
+    sample_rows, sample_once, max_input_chars, print_api, initial_history=None,
+    checkpoint_callback=None, compact_mode=False,
 ):
     print(f"Running GPT sequential search on dataset: {dataset_run['dataset_path']}")
     evaluator.random_state = random_state
@@ -763,6 +803,10 @@ def _run_gpt_for_dataset(
         max_input_chars=max_input_chars,
         print_api=print_api,
         random_state=random_state,
+        initial_history=initial_history,
+        concise_chain=bool(initial_history) or compact_mode,
+        compact_mode=compact_mode,
+        checkpoint_callback=checkpoint_callback,
     )
     runtime = time.perf_counter() - start
     return best_point, best_score, history, runtime
@@ -814,6 +858,7 @@ def run_default_experiment(
     bo_acq_beta=1.0,
     bo_rf_estimators=300,
     bo_rf_max_depth=None,
+    cluster_predictor="rf",
     bo_runs=1,
     vanilla_bo_xi=0.01,
     gpt_model="gpt-5.6-terra",
@@ -823,6 +868,8 @@ def run_default_experiment(
     gpt_max_input_chars=2_000_000,
     gpt_print_api=False,
     gpt_runs=1,
+    gpt_resume_budget=None,
+    gpt_compact=False,
     claude_model="claude-opus-4-8",
     claude_max_tokens=4096,
     claude_sample_rows=0,
@@ -890,6 +937,7 @@ def run_default_experiment(
             acq_beta=bo_acq_beta,
             rf_estimators=bo_rf_estimators,
             rf_max_depth=bo_rf_max_depth,
+            cluster_predictor=cluster_predictor,
         )
         if uses_guided_config:
             print(
@@ -966,15 +1014,19 @@ def run_default_experiment(
                     method_hits[method_name] = method_hits.get(method_name, 0) + int(row.get("is_good_hit", 0))
                     method_totals[method_name] = method_totals.get(method_name, 0) + 1
 
-                rf_hits = method_hits.get("rf", 0)
-                rf_total = method_totals.get("rf", 0)
-                rf_hit_rate = float(rf_hits / rf_total) if rf_total else 0.0
+                predictor_name = ucb_kwargs["cluster_predictor"]
+                predictor_hits = method_hits.get(predictor_name, 0)
+                predictor_total = method_totals.get(predictor_name, 0)
+                predictor_hit_rate = (
+                    float(predictor_hits / predictor_total) if predictor_total else 0.0
+                )
 
                 print(
                     f"[{log_label}] metric={metric} | "
                     f"best val {best['metric_name']}: {best['val_score']:.4f} | "
                     f"best test {best['metric_name']}: {best['test_score']:.4f} | "
-                    f"RF hit-rate: {rf_hits}/{rf_total} ({rf_hit_rate:.3f}) | "
+                    f"{predictor_name} hit-rate: {predictor_hits}/{predictor_total} "
+                    f"({predictor_hit_rate:.3f}) | "
                     f"runtime: {runtime:.2f}s"
                 )
 
@@ -985,14 +1037,17 @@ def run_default_experiment(
                     "best_score": float(best_score),
                     "history": history,
                     "comparison_rows": comparison_rows,
-                    "rf_hit_rate": rf_hit_rate,
-                    "rf_hits": rf_hits,
-                    "rf_suggestions": rf_total,
+                    "cluster_predictor": predictor_name,
+                    "predictor_hit_rate": predictor_hit_rate,
+                    "predictor_hits": predictor_hits,
+                    "predictor_suggestions": predictor_total,
                     "runtime_seconds": runtime,
                 })
 
             report_method = "guided_ucb_fullspace" if method == "guided_ucb_fullspace" else "guided_ucb"
             report_suffix = "guideducb_fullspace" if method == "guided_ucb_fullspace" else "guideducb"
+            if cluster_predictor != "rf":
+                report_suffix += f"_{cluster_predictor}"
             report_path = _write_guided_dataset_report(
                 dataset_run,
                 metric_results,
@@ -1059,6 +1114,53 @@ def run_default_experiment(
                             xi=vanilla_bo_xi,
                         )
                     elif method == "gpt":
+                        initial_history = None
+                        checkpoint_path = None
+                        effective_gpt_sample_rows = int(gpt_sample_rows)
+                        if gpt_resume_budget is not None:
+                            resume_budget = int(gpt_resume_budget)
+                            if resume_budget >= effective_budget:
+                                raise ValueError(
+                                    "--gpt-resume-budget must be smaller than the target budget"
+                                )
+                            model_tag = _model_file_tag(dataset_run)
+                            run_suffix = "" if len(run_seeds) == 1 else f"_run{run_idx}"
+                            source_path = out_dir / (
+                                f"gpt_history_{tag}_{metric}_r{resume_budget}_{model_tag}"
+                                f"{run_suffix}.csv"
+                            )
+                            checkpoint_path = out_dir / (
+                                f"gpt_history_{tag}_{metric}_r{effective_budget}_{model_tag}"
+                                f"{run_suffix}.csv"
+                            )
+                            load_path = checkpoint_path if checkpoint_path.is_file() else source_path
+                            if not load_path.is_file():
+                                raise FileNotFoundError(
+                                    f"GPT resume history not found: {source_path}"
+                                )
+                            initial_history = _read_gpt_history_csv(load_path)
+                            if len(initial_history) < resume_budget:
+                                raise ValueError(
+                                    f"GPT resume history {load_path} has only "
+                                    f"{len(initial_history)} evaluations; expected at least {resume_budget}"
+                                )
+                            if len(initial_history) > effective_budget:
+                                raise ValueError(
+                                    f"GPT checkpoint {load_path} exceeds target budget {effective_budget}"
+                                )
+                            print(
+                                f"[GPT Resume] loaded {len(initial_history)} evaluations "
+                                f"from {load_path}"
+                            )
+                            source_sample_rows = int(
+                                initial_history[0].get("requested_sample_rows", 0)
+                            )
+                            if source_sample_rows > 0:
+                                effective_gpt_sample_rows = source_sample_rows
+                            print(
+                                "[GPT Resume] reproducing the source run's training "
+                                f"sample with {effective_gpt_sample_rows} rows"
+                            )
                         best_point, best_score, history, runtime = _run_gpt_for_dataset(
                             metric_run,
                             evaluator,
@@ -1066,10 +1168,16 @@ def run_default_experiment(
                             budget=effective_budget,
                             model=gpt_model,
                             reasoning_effort=gpt_reasoning_effort,
-                            sample_rows=gpt_sample_rows,
+                            sample_rows=effective_gpt_sample_rows,
                             sample_once=gpt_sample_once,
                             max_input_chars=gpt_max_input_chars,
                             print_api=gpt_print_api,
+                            initial_history=initial_history,
+                            checkpoint_callback=(
+                                (lambda rows, path=checkpoint_path: _write_history_csv(rows, path))
+                                if checkpoint_path is not None else None
+                            ),
+                            compact_mode=gpt_compact,
                         )
                     else:
                         best_point, best_score, history, runtime = _run_claude_for_dataset(
@@ -1320,7 +1428,7 @@ def parse_args(argv=None):
     parser.add_argument("--initial-per-cluster", type=int, default=2)
     parser.add_argument("--refine-clusters", type=int, default=2)
     parser.add_argument("--refine-per-cluster", type=int, default=2)
-    parser.add_argument("--ucb-c", type=float, default=1.0)
+    parser.add_argument("--ucb-c", type=float, default=0.2)
     parser.add_argument(
         "--bo-initial-sample", type=int, default=3,
         help="BO-only override for initial sampled points.",
@@ -1328,6 +1436,16 @@ def parse_args(argv=None):
     parser.add_argument("--bo-acq-beta", type=float, default=1.0)
     parser.add_argument("--bo-rf-estimators", type=int, default=300)
     parser.add_argument("--bo-rf-max-depth", type=int, default=None)
+    parser.add_argument(
+        "--cluster-predictor",
+        choices=["rf", "catboost"],
+        default="rf",
+        help=(
+            "Classifier used by Guided UCB to predict good-cluster membership. "
+            "The default 'rf' preserves existing behavior; 'catboost' models "
+            "numeric and categorical pipeline parameters separately."
+        ),
+    )
     parser.add_argument("--bo-runs", type=int, default=10, help="Number of BO runs with different seeds.")
     parser.add_argument(
         "--vanilla-bo-xi",
@@ -1370,6 +1488,23 @@ def parse_args(argv=None):
         help="Print each GPT request and response (never prints the API key).",
     )
     parser.add_argument("--gpt-runs", type=int, default=1)
+    parser.add_argument(
+        "--gpt-resume-budget",
+        type=int,
+        default=None,
+        help=(
+            "Resume each GPT run from its saved history CSV at this budget. "
+            "Only the additional evaluations needed to reach --retraining-budget are run."
+        ),
+    )
+    parser.add_argument(
+        "--gpt-compact",
+        action="store_true",
+        help=(
+            "Minimize GPT tokens using coded candidates, compact dataset metadata, "
+            "JSON-ID-only responses, and previous-response chaining."
+        ),
+    )
     parser.add_argument("--claude-model", default="claude-opus-4-8")
     parser.add_argument("--claude-max-tokens", type=int, default=4096)
     parser.add_argument(
@@ -1441,6 +1576,7 @@ def main(argv=None):
         bo_acq_beta=args.bo_acq_beta,
         bo_rf_estimators=args.bo_rf_estimators,
         bo_rf_max_depth=args.bo_rf_max_depth,
+        cluster_predictor=args.cluster_predictor,
         bo_runs=args.bo_runs,
         vanilla_bo_xi=args.vanilla_bo_xi,
         gpt_model=args.gpt_model,
@@ -1450,6 +1586,8 @@ def main(argv=None):
         gpt_max_input_chars=args.gpt_max_input_chars,
         gpt_print_api=args.gpt_print_api,
         gpt_runs=args.gpt_runs,
+        gpt_resume_budget=args.gpt_resume_budget,
+        gpt_compact=args.gpt_compact,
         claude_model=args.claude_model,
         claude_max_tokens=args.claude_max_tokens,
         claude_sample_rows=args.claude_sample_rows,

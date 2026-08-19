@@ -1,0 +1,75 @@
+Dataset: /uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/data/philippine/data.csv
+Name: philippine
+Method: guided_ucb
+Model: torch_nn2_relu100
+Materialization budget: 140
+Metrics: accuracy
+
+
+========================================================================================
+Metric 1: accuracy
+========================================================================================
+Runtime seconds: 157.442661
+Evaluations: 16
+Best validation score (accuracy): 0.761782
+Best test score (accuracy): 0.760069
+Best validation accuracy: 0.761782
+Best test accuracy: 0.760069
+Best point: [('scaler', 'standard'), ('feature_selection', 108), ('woe', {'n_bins': 15, 'keep_original': True})]
+Cluster predictor: catboost
+Cluster-membership hit-rate: 33/33 (1.000000)
+
+Evaluated Points History
+rank,stage,score,metric_name,val_score,test_score,val_acc,test_acc,point
+1,init,0.725793,accuracy,0.725793,0.718081,0.725793,0.718081,[('scaler', 'standard'), ('feature_selection', 248), ('woe', {'n_bins': 5, 'keep_original': True})]
+2,init,0.750643,accuracy,0.750643,0.751500,0.750643,0.751500,[('scaler', 'robust'), ('feature_selection', 28), ('woe', {'n_bins': 30, 'keep_original': True})]
+3,init,0.676093,accuracy,0.676093,0.676093,0.676093,0.676093,[('scaler', 'robust'), ('feature_selection', 308), ('woe', {'n_bins': 50, 'keep_original': True})]
+4,init,0.730077,accuracy,0.730077,0.737789,0.730077,0.737789,[('scaler', 'robust'), ('feature_selection', 248), ('woe', {'n_bins': 15, 'keep_original': True})]
+5,refine,0.737789,accuracy,0.737789,0.748929,0.737789,0.748929,[('scaler', 'robust'), ('feature_selection', 128), ('woe', {'n_bins': 10, 'keep_original': True})]
+6,refine,0.746358,accuracy,0.746358,0.762639,0.746358,0.762639,[('scaler', 'standard'), ('feature_selection', 68), ('woe', {'n_bins': 20, 'keep_original': True})]
+7,refine,0.744644,accuracy,0.744644,0.757498,0.744644,0.757498,[('scaler', 'robust'), ('feature_selection', 48), ('woe', {'n_bins': 25, 'keep_original': True})]
+8,refine,0.754927,accuracy,0.754927,0.756641,0.754927,0.756641,[('scaler', 'standard'), ('feature_selection', 28), ('woe', {'n_bins': 25, 'keep_original': True})]
+9,refine,0.747215,accuracy,0.747215,0.743787,0.747215,0.743787,[('scaler', 'robust'), ('feature_selection', 68), ('woe', {'n_bins': 35, 'keep_original': True})]
+10,refine,0.736075,accuracy,0.736075,0.762639,0.736075,0.762639,[('scaler', 'robust'), ('feature_selection', 88), ('woe', {'n_bins': 50, 'keep_original': True})]
+11,refine,0.760925,accuracy,0.760925,0.741217,0.760925,0.741217,[('scaler', 'standard'), ('feature_selection', 128), ('woe', {'n_bins': 15, 'keep_original': True})]
+12,refine,0.729220,accuracy,0.729220,0.710368,0.729220,0.710368,[('scaler', 'robust'), ('feature_selection', 148), ('woe', {'n_bins': 35, 'keep_original': True})]
+13,refine,0.751500,accuracy,0.751500,0.784062,0.751500,0.784062,[('scaler', 'standard'), ('feature_selection', 88), ('woe', {'n_bins': 20, 'keep_original': True})]
+14,refine,0.747215,accuracy,0.747215,0.751500,0.747215,0.751500,[('scaler', 'standard'), ('feature_selection', 108), ('woe', {'n_bins': 30, 'keep_original': True})]
+15,refine,0.757498,accuracy,0.757498,0.759212,0.757498,0.759212,[('scaler', 'standard'), ('feature_selection', 108), ('woe', {'n_bins': 35, 'keep_original': True})]
+16,refine,0.761782,accuracy,0.761782,0.760069,0.761782,0.760069,[('scaler', 'standard'), ('feature_selection', 108), ('woe', {'n_bins': 15, 'keep_original': True})]
+
+Guided Cluster-Predictor Suggestion Log
+round_path,round_depth,method,rank,assigned_cluster,assigned_distance,is_good_hit,score,was_new_evaluation,point
+root,0,catboost,1,0,0.205360,1,nan,0,[('scaler', 'standard'), ('feature_selection', 108), ('woe', {'n_bins': 25, 'keep_original': True})]
+root,0,catboost,2,0,0.235552,1,nan,0,[('scaler', 'standard'), ('feature_selection', 88), ('woe', {'n_bins': 25, 'keep_original': True})]
+root,0,catboost,3,0,0.206692,1,nan,0,[('scaler', 'standard'), ('feature_selection', 108), ('woe', {'n_bins': 20, 'keep_original': True})]
+root,0,catboost,4,0,0.192158,1,nan,0,[('scaler', 'standard'), ('feature_selection', 88), ('woe', {'n_bins': 30, 'keep_original': True})]
+root,0,catboost,5,0,0.207396,1,nan,0,[('scaler', 'standard'), ('feature_selection', 128), ('woe', {'n_bins': 25, 'keep_original': True})]
+root,0,catboost,6,0,0.354653,1,nan,0,[('scaler', 'robust'), ('feature_selection', 68), ('woe', {'n_bins': 30, 'keep_original': True})]
+root,0,catboost,7,0,0.365587,1,nan,0,[('scaler', 'standard'), ('feature_selection', 48), ('woe', {'n_bins': 25, 'keep_original': True})]
+root,0,catboost,8,0,0.251433,1,nan,0,[('scaler', 'standard'), ('feature_selection', 68), ('woe', {'n_bins': 20, 'keep_original': True})]
+root,0,catboost,9,0,0.236421,1,nan,0,[('scaler', 'standard'), ('feature_selection', 128), ('woe', {'n_bins': 20, 'keep_original': True})]
+root,0,catboost,10,0,0.352034,1,nan,0,[('scaler', 'robust'), ('feature_selection', 68), ('woe', {'n_bins': 40, 'keep_original': True})]
+root,0,catboost,11,0,0.352495,1,nan,0,[('scaler', 'robust'), ('feature_selection', 68), ('woe', {'n_bins': 35, 'keep_original': True})]
+root,0,catboost,12,0,0.035131,1,nan,0,[('scaler', 'standard'), ('feature_selection', 128), ('woe', {'n_bins': 30, 'keep_original': True})]
+root.0,1,catboost,1,0,0.316863,1,nan,0,[('scaler', 'robust'), ('feature_selection', 48), ('woe', {'n_bins': 30, 'keep_original': True})]
+root.0,1,catboost,2,0,0.314955,1,nan,0,[('scaler', 'robust'), ('feature_selection', 48), ('woe', {'n_bins': 35, 'keep_original': True})]
+root.0,1,catboost,3,0,0.032901,1,nan,0,[('scaler', 'robust'), ('feature_selection', 68), ('woe', {'n_bins': 25, 'keep_original': True})]
+root.0,1,catboost,4,0,0.317919,1,nan,0,[('scaler', 'robust'), ('feature_selection', 48), ('woe', {'n_bins': 25, 'keep_original': True})]
+root.0,1,catboost,5,0,0.314538,1,nan,0,[('scaler', 'robust'), ('feature_selection', 48), ('woe', {'n_bins': 40, 'keep_original': True})]
+root.0,1,catboost,6,0,0.463816,1,nan,0,[('scaler', 'robust'), ('feature_selection', 28), ('woe', {'n_bins': 35, 'keep_original': True})]
+root.0,1,catboost,7,0,0.032020,1,nan,0,[('scaler', 'robust'), ('feature_selection', 68), ('woe', {'n_bins': 20, 'keep_original': True})]
+root.0,1,catboost,8,0,0.457333,1,nan,0,[('scaler', 'standard'), ('feature_selection', 28), ('woe', {'n_bins': 25, 'keep_original': True})]
+root.0,1,catboost,9,0,0.316064,1,nan,0,[('scaler', 'robust'), ('feature_selection', 48), ('woe', {'n_bins': 20, 'keep_original': True})]
+root.0.1,2,catboost,1,0,0.439543,1,nan,0,[('scaler', 'robust'), ('feature_selection', 28), ('woe', {'n_bins': 25, 'keep_original': True})]
+root.0.1,2,catboost,2,0,0.440705,1,nan,0,[('scaler', 'robust'), ('feature_selection', 28), ('woe', {'n_bins': 20, 'keep_original': True})]
+root.0.1,2,catboost,3,0,0.437278,1,nan,0,[('scaler', 'robust'), ('feature_selection', 28), ('woe', {'n_bins': 40, 'keep_original': True})]
+root.0.1,2,catboost,4,0,0.040870,1,nan,0,[('scaler', 'robust'), ('feature_selection', 48), ('woe', {'n_bins': 10, 'keep_original': True})]
+root.0.1,2,catboost,5,0,0.445405,1,nan,0,[('scaler', 'standard'), ('feature_selection', 28), ('woe', {'n_bins': 20, 'keep_original': True})]
+root.0.1,2,catboost,6,0,0.241055,1,nan,0,[('scaler', 'standard'), ('feature_selection', 48), ('woe', {'n_bins': 30, 'keep_original': True})]
+root.0.1,2,catboost,7,0,0.037551,1,nan,0,[('scaler', 'robust'), ('feature_selection', 48), ('woe', {'n_bins': 45, 'keep_original': True})]
+root.0.0,2,catboost,1,0,0.031895,1,nan,0,[('scaler', 'standard'), ('feature_selection', 108), ('woe', {'n_bins': 15, 'keep_original': True})]
+root.0.0,2,catboost,2,0,0.191448,1,nan,0,[('scaler', 'standard'), ('feature_selection', 88), ('woe', {'n_bins': 15, 'keep_original': True})]
+root.0.0,2,catboost,3,0,0.038964,1,nan,0,[('scaler', 'standard'), ('feature_selection', 108), ('woe', {'n_bins': 35, 'keep_original': True})]
+root.0.0,2,catboost,4,0,0.189181,1,nan,0,[('scaler', 'standard'), ('feature_selection', 88), ('woe', {'n_bins': 35, 'keep_original': True})]
+root.0.0,2,catboost,5,0,0.039375,1,nan,0,[('scaler', 'standard'), ('feature_selection', 108), ('woe', {'n_bins': 40, 'keep_original': True})]

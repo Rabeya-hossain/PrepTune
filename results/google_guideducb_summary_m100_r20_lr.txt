@@ -1,0 +1,86 @@
+Dataset: /uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/data/google/data.csv
+Name: google
+Method: guided_ucb
+Model: logreg
+Materialization budget: 100
+Retraining budget: 20
+Metrics: accuracy
+
+
+========================================================================================
+Metric 1: accuracy
+========================================================================================
+Runtime seconds: 53.497464
+Evaluations: 20
+Best validation score (accuracy): 0.680363
+Best test score (accuracy): 0.672892
+Best validation accuracy: 0.680363
+Best test accuracy: 0.672892
+Best point: [('imputation', 'mode'), ('scaler', 'power'), ('woe', {'n_bins': 10, 'keep_original': True})]
+Cluster predictor: rf
+Cluster-membership hit-rate: 34/39 (0.871795)
+
+Evaluated Points History
+rank,stage,score,metric_name,val_score,test_score,val_acc,test_acc,point
+1,init,0.677161,accuracy,0.677161,0.671291,0.677161,0.671291,[('imputation', 'mode'), ('scaler', 'power'), ('woe', {'n_bins': 15, 'keep_original': True})]
+2,init,0.621131,accuracy,0.621131,0.622732,0.621131,0.622732,[('imputation', 'mode'), ('scaler', 'standard'), ('woe', {'n_bins': 15, 'keep_original': True})]
+3,init,0.624867,accuracy,0.624867,0.630203,0.624867,0.630203,[('imputation', 'median'), ('scaler', 'robust'), ('woe', {'n_bins': 10, 'keep_original': True})]
+4,init,0.614728,accuracy,0.614728,0.620598,0.614728,0.620598,[('imputation', 5), ('scaler', 'robust'), ('woe', {'n_bins': 5, 'keep_original': True})]
+5,refine,0.680363,accuracy,0.680363,0.672892,0.680363,0.672892,[('imputation', 'mode'), ('scaler', 'power'), ('woe', {'n_bins': 10, 'keep_original': True})]
+6,refine,0.618463,accuracy,0.618463,0.623266,0.618463,0.623266,[('imputation', 'mean'), ('scaler', 'maxabs'), ('woe', {'n_bins': 15, 'keep_original': True})]
+7,refine,0.623266,accuracy,0.623266,0.623266,0.623266,0.623266,[('imputation', 'mean'), ('scaler', 'standard'), ('woe', {'n_bins': 30, 'keep_original': True})]
+8,refine,0.620064,accuracy,0.620064,0.627535,0.620064,0.627535,[('imputation', 5), ('scaler', 'standard'), ('woe', {'n_bins': 30, 'keep_original': True})]
+9,refine,0.624333,accuracy,0.624333,0.624867,0.624333,0.624867,[('imputation', 'median'), ('scaler', 'robust'), ('woe', {'n_bins': 20, 'keep_original': True})]
+10,refine,0.622732,accuracy,0.622732,0.622732,0.622732,0.622732,[('imputation', 3), ('scaler', 'robust'), ('woe', {'n_bins': 15, 'keep_original': True})]
+11,refine,0.615795,accuracy,0.615795,0.623799,0.615795,0.623799,[('imputation', 'median'), ('scaler', 'robust'), ('woe', {'n_bins': 5, 'keep_original': True})]
+12,refine,0.629669,accuracy,0.629669,0.623799,0.629669,0.623799,[('imputation', 'median'), ('scaler', 'robust'), ('woe', {'n_bins': 25, 'keep_original': True})]
+13,refine,0.620064,accuracy,0.620064,0.621665,0.620064,0.621665,[('imputation', 'median'), ('scaler', 'robust'), ('woe', {'n_bins': 15, 'keep_original': True})]
+14,refine,0.629136,accuracy,0.629136,0.621665,0.629136,0.621665,[('imputation', 'median'), ('scaler', 'standard'), ('woe', {'n_bins': 40, 'keep_original': True})]
+15,refine,0.631270,accuracy,0.631270,0.625400,0.631270,0.625400,[('imputation', 'mean'), ('scaler', 'standard'), ('woe', {'n_bins': 40, 'keep_original': True})]
+16,refine,0.629669,accuracy,0.629669,0.620064,0.629669,0.620064,[('imputation', 'mode'), ('scaler', 'standard'), ('woe', {'n_bins': 40, 'keep_original': True})]
+17,refine,0.623799,accuracy,0.623799,0.632871,0.623799,0.632871,[('imputation', 5), ('scaler', 'standard'), ('woe', {'n_bins': 40, 'keep_original': True})]
+18,refine,0.624333,accuracy,0.624333,0.630736,0.624333,0.630736,[('imputation', 3), ('scaler', 'standard'), ('woe', {'n_bins': 40, 'keep_original': True})]
+19,refine,0.628602,accuracy,0.628602,0.627535,0.628602,0.627535,[('imputation', 3), ('scaler', 'standard'), ('woe', {'n_bins': 35, 'keep_original': True})]
+20,refine,0.629136,accuracy,0.629136,0.636073,0.629136,0.636073,[('imputation', 5), ('scaler', 'standard'), ('woe', {'n_bins': 35, 'keep_original': True})]
+
+Guided Cluster-Predictor Suggestion Log
+round_path,round_depth,method,rank,assigned_cluster,assigned_distance,is_good_hit,score,was_new_evaluation,point
+root,0,rf,1,0,0.025580,1,nan,0,[('imputation', 'mean'), ('scaler', 'maxabs'), ('woe', {'n_bins': 20, 'keep_original': True})]
+root,0,rf,2,0,0.024751,1,nan,0,[('imputation', 'mode'), ('scaler', 'maxabs'), ('woe', {'n_bins': 20, 'keep_original': True})]
+root,0,rf,3,0,0.032986,1,nan,0,[('imputation', 'mode'), ('scaler', 'maxabs'), ('woe', {'n_bins': 15, 'keep_original': True})]
+root,0,rf,4,0,0.538379,1,nan,0,[('imputation', 'mean'), ('scaler', 'power'), ('woe', {'n_bins': 20, 'keep_original': True})]
+root,0,rf,5,0,0.538943,1,nan,0,[('imputation', 'mean'), ('scaler', 'power'), ('woe', {'n_bins': 25, 'keep_original': True})]
+root,0,rf,6,0,0.020547,1,nan,0,[('imputation', 'mean'), ('scaler', 'maxabs'), ('woe', {'n_bins': 35, 'keep_original': True})]
+root,0,rf,7,0,0.025753,1,nan,0,[('imputation', 'mean'), ('scaler', 'maxabs'), ('woe', {'n_bins': 40, 'keep_original': True})]
+root,0,rf,8,0,0.538455,1,nan,0,[('imputation', 'mode'), ('scaler', 'power'), ('woe', {'n_bins': 20, 'keep_original': True})]
+root,0,rf,9,0,0.030741,1,nan,0,[('imputation', 3), ('scaler', 'maxabs'), ('woe', {'n_bins': 25, 'keep_original': True})]
+root,0,rf,10,0,0.531379,1,nan,0,[('imputation', 'mean'), ('scaler', 'power'), ('woe', {'n_bins': 15, 'keep_original': True})]
+root,0,rf,11,0,0.531234,1,nan,0,[('imputation', 'mode'), ('scaler', 'power'), ('woe', {'n_bins': 25, 'keep_original': True})]
+root.0,1,rf,1,0,0.058183,1,nan,0,[('imputation', 'mean'), ('scaler', 'maxabs'), ('woe', {'n_bins': 10, 'keep_original': True})]
+root.0,1,rf,2,0,0.537400,1,nan,0,[('imputation', 'median'), ('scaler', 'power'), ('woe', {'n_bins': 25, 'keep_original': True})]
+root.0,1,rf,3,0,0.031234,1,nan,0,[('imputation', 3), ('scaler', 'maxabs'), ('woe', {'n_bins': 20, 'keep_original': True})]
+root.0,1,rf,4,0,0.024775,1,nan,0,[('imputation', 'median'), ('scaler', 'maxabs'), ('woe', {'n_bins': 20, 'keep_original': True})]
+root.0,1,rf,5,0,0.059178,1,nan,0,[('imputation', 'mode'), ('scaler', 'maxabs'), ('woe', {'n_bins': 10, 'keep_original': True})]
+root.0,1,rf,6,0,0.539597,1,nan,0,[('imputation', 'mean'), ('scaler', 'power'), ('woe', {'n_bins': 40, 'keep_original': True})]
+root.0,1,rf,7,0,0.537673,1,nan,0,[('imputation', 3), ('scaler', 'power'), ('woe', {'n_bins': 25, 'keep_original': True})]
+root.0,1,rf,8,0,0.536967,1,nan,0,[('imputation', 'mean'), ('scaler', 'power'), ('woe', {'n_bins': 35, 'keep_original': True})]
+root.1,1,rf,1,0,0.099241,1,nan,0,[('imputation', 'median'), ('scaler', 'robust'), ('woe', {'n_bins': 5, 'keep_original': True})]
+root.1,1,rf,2,0,0.043364,1,nan,0,[('imputation', 'median'), ('scaler', 'robust'), ('woe', {'n_bins': 35, 'keep_original': True})]
+root.1,1,rf,3,0,0.038779,1,nan,0,[('imputation', 'median'), ('scaler', 'robust'), ('woe', {'n_bins': 40, 'keep_original': True})]
+root.1,1,rf,4,0,0.029609,1,nan,0,[('imputation', 'median'), ('scaler', 'robust'), ('woe', {'n_bins': 25, 'keep_original': True})]
+root.1,1,rf,5,1,14.916539,0,nan,0,[('imputation', 'median'), ('scaler', 'standard'), ('woe', {'n_bins': 10, 'keep_original': True})]
+root.1,1,rf,6,1,14.912665,0,nan,0,[('imputation', 'median'), ('scaler', 'standard'), ('woe', {'n_bins': 15, 'keep_original': True})]
+root.1.0,2,rf,1,0,0.099512,1,nan,0,[('imputation', 'mean'), ('scaler', 'robust'), ('woe', {'n_bins': 40, 'keep_original': True})]
+root.1.0,2,rf,2,0,0.095302,1,nan,0,[('imputation', 'mean'), ('scaler', 'robust'), ('woe', {'n_bins': 35, 'keep_original': True})]
+root.1.0,2,rf,3,1,14.910993,0,nan,0,[('imputation', 'median'), ('scaler', 'standard'), ('woe', {'n_bins': 40, 'keep_original': True})]
+root.1.0,2,rf,4,0,0.098935,1,nan,0,[('imputation', 'mean'), ('scaler', 'robust'), ('woe', {'n_bins': 25, 'keep_original': True})]
+root.1.0,2,rf,5,0,0.043038,1,nan,0,[('imputation', 'mode'), ('scaler', 'robust'), ('woe', {'n_bins': 40, 'keep_original': True})]
+root.1.0.0,3,rf,1,0,0.026336,1,nan,0,[('imputation', 'mean'), ('scaler', 'standard'), ('woe', {'n_bins': 40, 'keep_original': True})]
+root.1.0.0,3,rf,2,0,0.007352,1,nan,0,[('imputation', 'mode'), ('scaler', 'standard'), ('woe', {'n_bins': 40, 'keep_original': True})]
+root.1.0.0,3,rf,3,0,0.065619,1,nan,0,[('imputation', 5), ('scaler', 'standard'), ('woe', {'n_bins': 40, 'keep_original': True})]
+root.1.0.0.1,4,rf,1,1,0.017170,0,nan,0,[('imputation', 3), ('scaler', 'standard'), ('woe', {'n_bins': 40, 'keep_original': True})]
+root.1.0.0.1,4,rf,2,0,0.021101,1,nan,0,[('imputation', 'mode'), ('scaler', 'standard'), ('woe', {'n_bins': 35, 'keep_original': True})]
+root.1.0.0.1,4,rf,3,0,0.020207,1,nan,0,[('imputation', 'median'), ('scaler', 'standard'), ('woe', {'n_bins': 35, 'keep_original': True})]
+root.1.0.0.1.1,5,rf,1,0,0.019542,1,nan,0,[('imputation', 3), ('scaler', 'standard'), ('woe', {'n_bins': 35, 'keep_original': True})]
+root.1.0.0.1.1,5,rf,2,1,14.915536,0,nan,0,[('imputation', 3), ('scaler', 'robust'), ('woe', {'n_bins': 40, 'keep_original': True})]
+root.1.0.0.1.1.0,6,rf,1,0,0.018086,1,nan,0,[('imputation', 5), ('scaler', 'standard'), ('woe', {'n_bins': 35, 'keep_original': True})]

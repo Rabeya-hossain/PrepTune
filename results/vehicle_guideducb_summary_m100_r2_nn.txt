@@ -10,19 +10,20 @@ Metrics: accuracy
 ========================================================================================
 Metric 1: accuracy
 ========================================================================================
-Runtime seconds: 7.148233
+Runtime seconds: 6.590421
 Evaluations: 2
-Best validation score (accuracy): 0.846154
+Best validation score (accuracy): 0.834320
 Best test score (accuracy): 0.835294
-Best validation accuracy: 0.846154
+Best validation accuracy: 0.834320
 Best test accuracy: 0.835294
-Best point: [('outlier_cleaner', {'method': 'IQR', 'param': 2.0}), ('scaler', 'standard')]
-RF hit-rate: 0/0 (0.000000)
+Best point: [('outlier_cleaner', {'method': 'ZS', 'param': 4.0}), ('scaler', 'standard')]
+Cluster predictor: rf
+Cluster-membership hit-rate: 0/0 (0.000000)
 
 Evaluated Points History
 rank,stage,score,metric_name,val_score,test_score,val_acc,test_acc,point
-1,init,0.769231,accuracy,0.769231,0.805882,0.769231,0.805882,[('outlier_cleaner', {'method': 'ZS', 'param': 2.5}), ('scaler', 'minmax')]
-2,init,0.846154,accuracy,0.846154,0.835294,0.846154,0.835294,[('outlier_cleaner', {'method': 'IQR', 'param': 2.0}), ('scaler', 'standard')]
+1,init,0.775148,accuracy,0.775148,0.817647,0.775148,0.817647,[('outlier_cleaner', {'method': 'IQR', 'param': 2.5}), ('scaler', 'minmax')]
+2,init,0.834320,accuracy,0.834320,0.835294,0.834320,0.835294,[('outlier_cleaner', {'method': 'ZS', 'param': 4.0}), ('scaler', 'standard')]
 
-Guided RF Suggestion Log
+Guided Cluster-Predictor Suggestion Log
 round_path,round_depth,method,rank,assigned_cluster,assigned_distance,is_good_hit,score,was_new_evaluation,point

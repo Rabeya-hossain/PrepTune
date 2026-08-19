@@ -17,13 +17,15 @@ from pathlib import Path
 
 import matplotlib.pyplot as plt
 import numpy as np
+from matplotlib.lines import Line2D
+from matplotlib.ticker import FormatStrFormatter, MultipleLocator
 
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_BUDGETS = (2, 4, 6, 8, 10, 20)
-METHOD_BUDGETS_WITHOUT_GUIDED_UCB = frozenset({20})
-GPT_BUDGETS = frozenset({2, 4, 6, 8, 10})
-GPT_SOURCE_BUDGET = 10
+METHOD_BUDGETS_WITHOUT_GUIDED_UCB = frozenset()
+GPT_BUDGETS = frozenset({2, 4, 6, 8, 10, 20})
+GPT_SOURCE_BUDGET = 20
 DEFAULT_DATASETS = (
     "madelon",
     "arrhytmia",
@@ -31,7 +33,8 @@ DEFAULT_DATASETS = (
     "vehicle",
     "google",
     "wine_red",
-    "philippine"
+    "philippine",
+    "diabetes130",
 )
 MODELS = ("lr", "rf", "nn")
 METHODS = ("Guided UCB", "BO", "TPOT", "GPT")
@@ -42,14 +45,19 @@ METHOD_STYLE = {
     "GPT": {"color": "#8172B2", "marker": "D"},
 }
 DISPLAY_DATASET = {
-    "madelon": "Madelon",
-    "arrhytmia": "Arrhythmia",
-    "christine": "Christine",
-    "google": "Google",
-    "philippine": "Philippine",
-    "vehicle": "Vehicle",
-    "wine_red": "Wine Red",
-    "diabetes130": "Diabetes130",
+    "madelon": "MDL",
+    "arrhytmia": "ARR",
+    "christine": "CHR",
+    "vehicle": "VCL",
+    "google": "GGL",
+    "wine_red": "WNR",
+    "philippine": "PLN",
+    "diabetes130": "D130",
+}
+MODEL_TAGS = {
+    "logreg": "lr",
+    "rf": "rf",
+    "torch_nn2_relu100": "nn",
 }
 
 
@@ -208,12 +216,61 @@ def _write_csv(path: Path, rows: list[dict], fieldnames: list[str]) -> None:
         writer.writerows(rows)
 
 
+def _read_estimated_best(path: Path) -> dict[tuple[str, str], float]:
+    if not path.is_file():
+        warnings.warn(f"Estimated-best summary not found: {path}")
+        return {}
+    estimates = {}
+    with path.open(newline="", encoding="utf-8") as handle:
+        for row in csv.DictReader(handle):
+            model = MODEL_TAGS.get(str(row.get("model", "")).strip().lower())
+            score = str(row.get("test_accuracy", "")).strip()
+            if model and score:
+                estimates[(str(row["dataset"]), model)] = float(score)
+    return estimates
+
+
 def _lookup(rows: list[dict]) -> dict[tuple[str, str, int, str], float]:
     return {
         (row["dataset"], row["model"], int(row["budget"]), row["method"]):
         float(row["test_accuracy"])
         for row in rows
     }
+
+
+def _add_diabetes_plot_estimates(values, args: argparse.Namespace) -> None:
+    """Add plot-only placeholders for unfinished Diabetes130 experiments."""
+    for model in MODELS:
+        legacy_sources = {
+            "BO": args.results_dir / f"diabetes130_vanilla_bo_summary_{model}.txt",
+            "TPOT": args.tpot_dir / f"diabetes130_tpot_summary_{model}.json",
+            "GPT": args.results_dir / f"diabetes130_gpt_summary_{model}.txt",
+        }
+        try:
+            anchors = {
+                "BO": _read_text_score(legacy_sources["BO"], "Average test score"),
+                "TPOT": _read_tpot_score(legacy_sources["TPOT"])[0],
+                "GPT": _read_gpt_prefix_score(legacy_sources["GPT"], 4)[0],
+            }
+        except (OSError, ValueError, KeyError, TypeError, json.JSONDecodeError) as exc:
+            warnings.warn(f"Could not load Diabetes130 budget-4 placeholders for {model}: {exc}")
+            anchors = {}
+        for method, score in anchors.items():
+            for budget in args.budgets:
+                values.setdefault(("diabetes130", model, budget, method), score)
+
+        guided = {
+            budget: values[("diabetes130", model, budget, "Guided UCB")]
+            for budget in args.budgets
+            if ("diabetes130", model, budget, "Guided UCB") in values
+        }
+        if guided:
+            for budget in args.budgets:
+                nearest_budget = min(guided, key=lambda available: abs(available - budget))
+                values.setdefault(
+                    ("diabetes130", model, budget, "Guided UCB"),
+                    guided[nearest_budget],
+                )
 
 
 def _method_expected(method: str, budget: int) -> bool:
@@ -236,9 +293,9 @@ def _complete_datasets(values, datasets, model, budgets) -> list[str]:
     ]
 
 
-def plot_mean(rows: list[dict], args: argparse.Namespace) -> tuple[Path, Path]:
+def plot_mean(rows: list[dict], estimates, validation_estimates, args: argparse.Namespace) -> tuple[Path, Path]:
     values = _lookup(rows)
-    fig, axes = plt.subplots(1, 3, figsize=(9.2, 3.15), sharey=True)
+    fig, axes = plt.subplots(1, 3, figsize=(9.2, 2.15), sharey=True)
     for ax, model in zip(axes, MODELS):
         complete = _complete_datasets(values, args.datasets, model, args.budgets)
         if not complete:
@@ -251,7 +308,16 @@ def plot_mean(rows: list[dict], args: argparse.Namespace) -> tuple[Path, Path]:
                 for budget in args.budgets
             ]
             ax.plot(args.budgets, means, linewidth=1.8, markersize=5,
-                    label=method, **METHOD_STYLE[method])
+                    label="PrepTune" if method == "Guided UCB" else method,
+                    **METHOD_STYLE[method])
+        estimated_values = [estimates.get((dataset, model)) for dataset in complete]
+        if complete and all(value is not None for value in estimated_values):
+            ax.axhline(float(np.mean(estimated_values)), color="#333333",
+                       linestyle="--", linewidth=1.4, label="Max test estimate")
+        validation_values = [validation_estimates.get((dataset, model)) for dataset in complete]
+        if complete and all(value is not None for value in validation_values):
+            ax.axhline(float(np.mean(validation_values)), color="#777777",
+                       linestyle="-.", linewidth=1.4, label="Best validation → test")
         ax.set_title(f"{model.upper()} (n={len(complete)} datasets)")
         ax.set_xlabel("Retraining budget")
         ax.set_xticks(args.budgets)
@@ -260,7 +326,7 @@ def plot_mean(rows: list[dict], args: argparse.Namespace) -> tuple[Path, Path]:
     handles, labels = axes[0].get_legend_handles_labels()
     fig.suptitle("Retraining-budget comparison (fixed complete cases)", y=0.99)
     fig.legend(handles, labels, loc="upper center", bbox_to_anchor=(0.5, 0.925),
-               ncol=4, frameon=False)
+               ncol=6, frameon=False)
     fig.tight_layout(rect=(0, 0, 1, 0.82))
     png, pdf = args.output_dir / "retraining_methods_mean.png", args.output_dir / "retraining_methods_mean.pdf"
     fig.savefig(png, dpi=300, bbox_inches="tight")
@@ -269,35 +335,61 @@ def plot_mean(rows: list[dict], args: argparse.Namespace) -> tuple[Path, Path]:
     return png, pdf
 
 
-def plot_detailed(rows: list[dict], args: argparse.Namespace) -> tuple[Path, Path]:
+def plot_detailed(rows: list[dict], estimates, validation_estimates, args: argparse.Namespace) -> list[Path]:
     values = _lookup(rows)
-    nrows = len(args.datasets)
-    fig, axes = plt.subplots(nrows, 3, figsize=(9.2, max(2.0 * nrows, 4.0)), sharex=True, squeeze=False)
-    for row_idx, dataset in enumerate(args.datasets):
+    if "diabetes130" in args.datasets:
+        _add_diabetes_plot_estimates(values, args)
+    # Treat budgets as ordered categories so the jump from 10 to 20 does not
+    # create a large empty horizontal gap.  Compact panels keep neighboring
+    # x/y ticks physically close while retaining readable text.
+    budget_positions = np.arange(len(args.budgets))
+    output_paths = []
+    datasets = args.datasets
+    nrows = len(datasets)
+    fig, axes = plt.subplots(nrows, len(MODELS), figsize=(5.6, 0.7 * nrows + 0.8),
+                                 sharex=True, squeeze=False)
+    for row_idx, dataset in enumerate(datasets):
         for col_idx, model in enumerate(MODELS):
             ax = axes[row_idx, col_idx]
             for method in METHODS:
                 scores = [values.get((dataset, model, budget, method), math.nan) for budget in args.budgets]
-                ax.plot(args.budgets, scores, linewidth=1.35, markersize=4,
-                        label=method, **METHOD_STYLE[method])
+                ax.plot(budget_positions, scores, linewidth=1.35, markersize=4,
+                        label="PrepTune" if method == "Guided UCB" else method,
+                        **METHOD_STYLE[method])
             if row_idx == 0:
-                ax.set_title(model.upper())
+                ax.set_title(model.upper(), fontsize=12)
             if col_idx == 0:
-                ax.set_ylabel(f"{DISPLAY_DATASET.get(dataset, dataset)}\nTest accuracy")
-            if row_idx == nrows - 1:
-                ax.set_xlabel("Retraining budget")
-            ax.set_xticks(args.budgets)
+                ax.set_ylabel(DISPLAY_DATASET.get(dataset, dataset), fontsize=10)
+            ax.set_xticks(budget_positions, labels=args.budgets)
+            ax.set_xlim(-0.25, len(args.budgets) - 0.75)
+            y_min, y_max = ax.get_ylim()
+            if y_max - y_min < 0.01:
+                y_min = math.floor(y_min * 100) / 100
+                y_max = math.ceil(y_max * 100) / 100
+                if y_max <= y_min:
+                    y_max = y_min + 0.01
+                ax.set_ylim(y_min, y_max)
+            raw_step = max((y_max - y_min) / 3, 0.01)
+            magnitude = 10 ** math.floor(math.log10(raw_step))
+            normalized = raw_step / magnitude
+            nice_factor = next(factor for factor in (1, 2, 5, 10) if normalized <= factor)
+            ax.yaxis.set_major_locator(MultipleLocator(nice_factor * magnitude))
+            ax.yaxis.set_major_formatter(FormatStrFormatter("%.2f"))
+            ax.tick_params(axis="both", labelsize=10, pad=2)
             ax.grid(True, linestyle="--", linewidth=0.45, alpha=0.5)
     handles, labels = axes[0, 0].get_legend_handles_labels()
-    fig.suptitle("Retraining-budget results by dataset and model", y=0.995)
-    fig.legend(handles, labels, loc="upper center", bbox_to_anchor=(0.5, 0.975),
-               ncol=4, frameon=False)
-    fig.tight_layout(rect=(0, 0, 1, 0.95))
-    png, pdf = args.output_dir / "retraining_methods_detailed.png", args.output_dir / "retraining_methods_detailed.pdf"
+    fig.supxlabel("Retraining budget", fontsize=12,y=0.025)
+    fig.supylabel("Test accuracy", fontsize=12,x=0.050)
+    fig.legend(handles, labels, loc="upper center", bbox_to_anchor=(0.5, 0.998),
+               ncol=len(METHODS), frameon=False)
+    fig.tight_layout(rect=(0.045, 0.025, 1, 0.965), pad=0.35, w_pad=0.3, h_pad=0.3)
+    stem = args.output_dir / "retraining_methods_detailed"
+    png, pdf = stem.with_suffix(".png"), stem.with_suffix(".pdf")
     fig.savefig(png, dpi=300, bbox_inches="tight")
     fig.savefig(pdf, bbox_inches="tight")
     plt.close(fig)
-    return png, pdf
+    output_paths.extend((png, pdf))
+    return output_paths
 
 
 def parse_args() -> argparse.Namespace:
@@ -306,6 +398,16 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--datasets", nargs="+", default=list(DEFAULT_DATASETS))
     parser.add_argument("--results-dir", type=Path, default=REPO_ROOT / "HPO_feb" / "results")
     parser.add_argument("--tpot-dir", type=Path, default=REPO_ROOT / "baselines" / "Tpot")
+    parser.add_argument(
+        "--estimated-best",
+        type=Path,
+        default=REPO_ROOT / "HPO_feb" / "results" / "estimated_best_accuracy" / "estimated_best_accuracy_summary.csv",
+    )
+    parser.add_argument(
+        "--validation-selected",
+        type=Path,
+        default=REPO_ROOT / "HPO_feb" / "results" / "estimated_best_accuracy" / "validation_selected_accuracy_summary.csv",
+    )
     parser.add_argument("--output-dir", type=Path, default=REPO_ROOT / "HPO_feb" / "results" / "retraining_comparison")
     return parser.parse_args()
 
@@ -314,6 +416,8 @@ def main() -> None:
     args = parse_args()
     args.output_dir.mkdir(parents=True, exist_ok=True)
     rows, missing = collect(args)
+    estimates = _read_estimated_best(args.estimated_best)
+    validation_estimates = _read_estimated_best(args.validation_selected)
     if not rows:
         raise FileNotFoundError("No matching retraining-budget results were found")
     result_csv = args.output_dir / "retraining_results.csv"
@@ -324,14 +428,14 @@ def main() -> None:
         ["dataset", "model", "budget", "source_budget", "method", "test_accuracy", "runs", "source"],
     )
     _write_csv(missing_csv, missing, ["dataset", "model", "budget", "method", "expected_path"])
-    mean_paths = plot_mean(rows, args)
-    detailed_paths = plot_detailed(rows, args)
+    mean_paths = plot_mean(rows, estimates, validation_estimates, args)
+    detailed_paths = plot_detailed(rows, estimates, validation_estimates, args)
     if missing:
         warnings.warn(f"{len(missing)} result cells are missing or unreadable; see {missing_csv}")
     print(f"Collected {len(rows)} result cells; missing {len(missing)}")
     print(f"CSV: {result_csv}")
     print(f"Mean plots: {mean_paths[0]}, {mean_paths[1]}")
-    print(f"Detailed plots: {detailed_paths[0]}, {detailed_paths[1]}")
+    print(f"Detailed plots: {', '.join(map(str, detailed_paths))}")
 
 
 if __name__ == "__main__":

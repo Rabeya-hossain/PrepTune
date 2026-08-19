@@ -21,6 +21,10 @@ Use the supplied  dataset information, its metadata, the legal
 candidate pipelines, and prior validation results. D not try to recognize the dataset.
 Never invent a candidate, repeat an evaluated candidate, estimate a test score,
 or ask for test data. Return only the required structured response."""
+COMPACT_SYSTEM_PROMPT = (
+    "Maximize validation metric. Pick one unused legal candidate ID. "
+    "Never use test data or repeat an ID. Return JSON only."
+)
 
 
 def _json_safe(value: Any) -> Any:
@@ -105,11 +109,32 @@ def build_training_payload(evaluator, *, sample_rows: int, random_state: int) ->
     return payload
 
 
-def _candidate_payload(points: list) -> list[dict]:
-    return [
-        [idx, [[str(operator), _json_safe(parameter)] for operator, parameter in point]]
+def _candidate_payload(points: list, *, compact: bool = False):
+    if not compact:
+        return ([
+            [idx, [[str(operator), _json_safe(parameter)] for operator, parameter in point]]
+            for idx, point in enumerate(points)
+        ], None)
+    operator_names = list(dict.fromkeys(
+        str(operator) for point in points for operator, _ in point
+    ))
+    operator_ids = {name: idx for idx, name in enumerate(operator_names)}
+    candidates = [
+        [idx, [[operator_ids[str(operator)], _json_safe(parameter)]
+               for operator, parameter in point]]
         for idx, point in enumerate(points)
     ]
+    return candidates, [[idx, name] for idx, name in enumerate(operator_names)]
+
+
+def _compact_training_payload(payload: dict) -> dict:
+    payload = dict(payload)
+    metadata = dict(payload["metadata"])
+    for key in ("numeric_mean", "numeric_std", "numeric_min", "numeric_max"):
+        metadata.pop(key, None)
+    payload["metadata"] = metadata
+    payload.pop("feature_columns", None)
+    return payload
 
 
 def _fit_training_payload(
@@ -186,10 +211,25 @@ def gpt_sequential_search(
     max_input_chars: int = 2_000_000,
     print_api: bool = False,
     random_state: int = 42,
+    initial_history: list[dict] | None = None,
+    concise_chain: bool = False,
+    compact_mode: bool = False,
+    checkpoint_callback=None,
     client=None,
 ):
     """Select and evaluate one legal pipeline per GPT call."""
     points = list(search_space)
+    history: list[dict] = [dict(row) for row in (initial_history or [])]
+    # Dataset configs can evolve after the source run. Preserve every historical
+    # pipeline in the catalog so GPT sees the exact trials/results being resumed;
+    # they remain marked evaluated and therefore cannot be selected again.
+    known_points = {repr(point) for point in points}
+    for row in history:
+        key = repr(row["point"])
+        if key not in known_points:
+            points.append(row["point"])
+            known_points.add(key)
+            print("[GPT Resume] added a legacy evaluated pipeline to the candidate catalog")
     n_evaluations = min(max(int(budget), 0), len(points))
     if n_evaluations == 0:
         return None, 0.0, []
@@ -207,7 +247,7 @@ def gpt_sequential_search(
             ) from exc
         client = OpenAI()
 
-    candidates = _candidate_payload(points)
+    candidates, operator_codes = _candidate_payload(points, compact=compact_mode)
     base_payload = {
         "objective": {
             "metric": str(evaluator.metric),
@@ -217,9 +257,14 @@ def gpt_sequential_search(
         "downstream_model": {
             "name": str(evaluator.model_spec["name"]),
         },
-        "candidate_format": "[candidate_id, [[operator, parameter], ...]]",
+        "candidate_format": (
+            "[id,[[operator_code,parameter],...]]"
+            if compact_mode else "[candidate_id, [[operator, parameter], ...]]"
+        ),
         "candidate_pipelines": candidates,
     }
+    if operator_codes is not None:
+        base_payload["operator_codes"] = operator_codes
     training_payload, actual_sample_rows = _fit_training_payload(
         evaluator,
         requested_rows=sample_rows,
@@ -235,11 +280,40 @@ def gpt_sequential_search(
     metadata_only_payload = build_training_payload(
         evaluator, sample_rows=0, random_state=random_state
     )
-    history: list[dict] = []
+    if compact_mode:
+        training_payload = _compact_training_payload(training_payload)
+        metadata_only_payload = _compact_training_payload(metadata_only_payload)
+    if len(history) > n_evaluations:
+        raise ValueError(
+            f"Initial GPT history has {len(history)} evaluations, exceeding budget={n_evaluations}."
+        )
+    point_ids = {repr(point): idx for idx, point in enumerate(points)}
     evaluated_ids: set[int] = set()
-    dataset_insights = ""
+    for row in history:
+        saved_candidate_id = int(row["candidate_id"])
+        candidate_id = point_ids.get(repr(row["point"]))
+        if candidate_id is None:
+            raise ValueError(
+                "A pipeline in the initial GPT history is not present in the current search space: "
+                f"{row['point']!r}"
+            )
+        if candidate_id in evaluated_ids:
+            raise ValueError(f"Duplicate pipeline/candidate ID {candidate_id} in initial GPT history.")
+        if candidate_id != saved_candidate_id:
+            print(
+                f"[GPT Resume] remapped saved candidate ID {saved_candidate_id} "
+                f"to current ID {candidate_id}"
+            )
+        row["candidate_id"] = candidate_id
+        evaluated_ids.add(candidate_id)
+    initial_count = len(history)
+    dataset_insights = next(
+        (str(row.get("dataset_insights", "")) for row in history if row.get("dataset_insights")),
+        "",
+    )
+    previous_response_id = ""
 
-    for trial in range(n_evaluations):
+    for trial in range(initial_count, n_evaluations):
         remaining_ids = [idx for idx in range(len(points)) if idx not in evaluated_ids]
         prior_trials = [
             {
@@ -250,35 +324,52 @@ def gpt_sequential_search(
             }
             for idx, row in enumerate(history)
         ]
-        request_payload = {
-            **base_payload,
-            "objective": {
-                **base_payload["objective"],
+        is_first_new_trial = trial == initial_count
+        use_delta_request = bool(concise_chain and previous_response_id)
+        if use_delta_request:
+            latest = history[-1]
+            request_payload = {
                 "trial": trial + 1,
-                "remaining_evaluations": n_evaluations - trial,
-            },
-            "training_data": (
-                training_payload
-                if not sample_once or trial == 0
-                else metadata_only_payload
-            ),
-            "previous_validation_trials": prior_trials,
-        }
-        if sample_once and actual_sample_rows > 0:
+                "remaining": n_evaluations - trial,
+                "last_result": [
+                    int(latest["candidate_id"]),
+                    float(latest["score"]),
+                    bool(latest["metrics"].get("valid", False)),
+                ],
+                "request": "Choose one unused candidate ID. JSON only.",
+            }
+        else:
+            request_payload = {
+                **base_payload,
+                "objective": {
+                    **base_payload["objective"],
+                    "trial": trial + 1,
+                    "remaining_evaluations": n_evaluations - trial,
+                },
+                "training_data": (
+                    training_payload
+                    if not sample_once or is_first_new_trial
+                    else metadata_only_payload
+                ),
+                "previous_validation_trials": prior_trials,
+            }
+        if sample_once and actual_sample_rows > 0 and not use_delta_request and not compact_mode:
             request_payload["sample_once_protocol"] = (
-                "The raw training sample is included only on trial 1. On trial 1, "
+                "The raw training sample is included only on the first request. "
                 "return reusable dataset_insights summarizing sample properties "
                 "relevant to pipeline selection. Later trials receive that summary "
                 "instead of the raw rows."
             )
-            if trial > 0:
+            if dataset_insights:
                 request_payload["dataset_insights_from_trial_1"] = dataset_insights
 
-        properties = {
-            "candidate_id": {"type": "integer", "enum": remaining_ids},
-        }
+        candidate_id_schema = {"type": "integer"}
+        if not concise_chain:
+            candidate_id_schema["enum"] = remaining_ids
+        properties = {"candidate_id": candidate_id_schema}
         required = ["candidate_id"]
-        if sample_once and actual_sample_rows > 0 and trial == 0:
+        if (sample_once and actual_sample_rows > 0 and not dataset_insights
+                and is_first_new_trial and not compact_mode):
             properties["dataset_insights"] = {
                 "type": "string",
                 "description": (
@@ -294,10 +385,11 @@ def gpt_sequential_search(
             "required": required,
             "additionalProperties": False,
         }
+        active_prompt = COMPACT_SYSTEM_PROMPT if compact_mode else SYSTEM_PROMPT
         api_request = {
             "model": model,
             "reasoning": {"effort": reasoning_effort},
-            "instructions": SYSTEM_PROMPT,
+            "instructions": active_prompt,
             "input": request_payload,
             "text": {
                 "format": {
@@ -312,10 +404,10 @@ def gpt_sequential_search(
             print(f"\n[GPT API REQUEST trial={trial + 1}]")
             print(json.dumps(api_request, indent=2, allow_nan=False))
 
-        response = client.responses.create(
+        create_kwargs = dict(
             model=model,
             reasoning={"effort": reasoning_effort},
-            instructions=SYSTEM_PROMPT,
+            instructions=active_prompt,
             input=json.dumps(request_payload, separators=(",", ":"), allow_nan=False),
             text={
                 "format": {
@@ -326,6 +418,9 @@ def gpt_sequential_search(
                 }
             },
         )
+        if use_delta_request:
+            create_kwargs["previous_response_id"] = previous_response_id
+        response = client.responses.create(**create_kwargs)
         if print_api:
             print(f"\n[GPT API RESPONSE trial={trial + 1}]")
             print(json.dumps({
@@ -334,7 +429,7 @@ def gpt_sequential_search(
                 "usage": _response_usage(response),
             }, indent=2, allow_nan=False))
         choice = json.loads(response.output_text)
-        if sample_once and actual_sample_rows > 0 and trial == 0:
+        if "dataset_insights" in choice:
             dataset_insights = str(choice["dataset_insights"])
         candidate_id = int(choice["candidate_id"])
         if candidate_id not in remaining_ids:
@@ -364,6 +459,9 @@ def gpt_sequential_search(
             ),
             "api_usage": _response_usage(response),
         })
+        previous_response_id = str(getattr(response, "id", ""))
+        if checkpoint_callback is not None:
+            checkpoint_callback(history)
 
     best = max(history, key=lambda row: row["score"])
     return best["point"], float(best["score"]), history

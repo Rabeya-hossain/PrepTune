@@ -254,6 +254,7 @@ def guided_ucb_cluster_search(
     acq_beta: float = 1.0,
     rf_estimators: int = 300,
     rf_max_depth=None,
+    cluster_predictor: str = "rf",
 ):
     ucb_c = 0.4
     warnings.filterwarnings("ignore")
@@ -266,6 +267,11 @@ def guided_ucb_cluster_search(
     if int(initial_clusters) != 2 or int(refine_clusters) != 2:
         raise ValueError(
             "guided_ucb_cluster_search currently requires exactly 2 clusters per split."
+        )
+    cluster_predictor = str(cluster_predictor).strip().lower()
+    if cluster_predictor not in {"rf", "catboost"}:
+        raise ValueError(
+            "cluster_predictor must be one of: 'rf', 'catboost'."
         )
     def point_key(point):
         return tuple((op, repr(param)) for op, param in point)
@@ -297,6 +303,25 @@ def guided_ucb_cluster_search(
         for op, value in point:
             feats.append(float(value_maps[op][repr(value)]))
         return np.asarray(feats, dtype=float)
+
+    def encode_point_mixed(point):
+        """Preserve numeric ordering while treating strings/bools as categorical."""
+        features = {}
+
+        def add_value(name, value):
+            if isinstance(value, dict):
+                for child_name, child_value in sorted(value.items()):
+                    add_value(f"{name}.{child_name}", child_value)
+            elif isinstance(value, (bool, np.bool_)):
+                features[name] = str(bool(value))
+            elif isinstance(value, (int, float, np.integer, np.floating)):
+                features[name] = float(value)
+            else:
+                features[name] = str(value)
+
+        for stage_idx, (op, value) in enumerate(point):
+            add_value(f"stage_{stage_idx}.{op}", value)
+        return features
 
     def _get_or_build_rep(point):
         p_key = point_key(point)
@@ -567,30 +592,76 @@ def guided_ucb_cluster_search(
         split_clusters.sort(key=lambda c: (c["mean"], c["n"]), reverse=True)
         return split_clusters
 
-    def _rf_suggest(training_rows, candidate_points, n_suggest):
+    def _classifier_suggest(training_rows, candidate_points, n_suggest):
         if not training_rows or not candidate_points:
             return []
-        X_train = np.vstack([encode_point(row["point"]) for row in training_rows])
         y_train = np.asarray([row["is_good"] for row in training_rows], dtype=int)
-        X_cand = np.vstack([encode_point(point) for point in candidate_points])
 
         if len(np.unique(y_train)) < 2:
             cand_idx = list(range(len(candidate_points)))
             rng.shuffle(cand_idx)
             return [candidate_points[i] for i in cand_idx[:n_suggest]]
 
-        clf = RandomForestClassifier(
-            n_estimators=int(rf_estimators),
-            max_depth=rf_max_depth,
-            random_state=random_state,
-            n_jobs=-1,
-            class_weight="balanced",
-        )
+        if cluster_predictor == "rf":
+            # Keep the original RF representation unchanged for reproducibility.
+            X_train = np.vstack([encode_point(row["point"]) for row in training_rows])
+            X_cand = np.vstack([encode_point(point) for point in candidate_points])
+            clf = RandomForestClassifier(
+                n_estimators=int(rf_estimators),
+                max_depth=rf_max_depth,
+                random_state=random_state,
+                n_jobs=-1,
+                class_weight="balanced",
+            )
+        else:
+            try:
+                from catboost import CatBoostClassifier
+            except ImportError as exc:
+                raise ImportError(
+                    "The CatBoost cluster predictor requires the optional "
+                    "'catboost' package. Install it with: pip install catboost"
+                ) from exc
+
+            train_dicts = [encode_point_mixed(row["point"]) for row in training_rows]
+            candidate_dicts = [encode_point_mixed(point) for point in candidate_points]
+            feature_names = sorted({key for row in train_dicts + candidate_dicts for key in row})
+            categorical_indices = []
+            for feature_idx, name in enumerate(feature_names):
+                values = [row.get(name) for row in train_dicts + candidate_dicts]
+                if any(isinstance(value, str) for value in values if value is not None):
+                    categorical_indices.append(feature_idx)
+
+            def as_rows(encoded_points):
+                rows = []
+                for encoded in encoded_points:
+                    rows.append([
+                        encoded.get(name, "__missing__" if idx in categorical_indices else np.nan)
+                        for idx, name in enumerate(feature_names)
+                    ])
+                return rows
+
+            X_train = as_rows(train_dicts)
+            X_cand = as_rows(candidate_dicts)
+            clf = CatBoostClassifier(
+                iterations=int(rf_estimators),
+                depth=int(rf_max_depth) if rf_max_depth is not None else 4,
+                learning_rate=0.03,
+                loss_function="Logloss",
+                auto_class_weights="Balanced",
+                random_seed=random_state,
+                verbose=False,
+                allow_writing_files=False,
+                thread_count=-1,
+            )
         print(
-            f"[GuidedUCB] RF model refit before selection | rows={len(training_rows)} "
+            f"[GuidedUCB] {cluster_predictor} model refit before selection | "
+            f"rows={len(training_rows)} "
             f"| trees={int(rf_estimators)}"
         )
-        clf.fit(X_train, y_train)
+        if cluster_predictor == "catboost":
+            clf.fit(X_train, y_train, cat_features=categorical_indices)
+        else:
+            clf.fit(X_train, y_train)
         proba = clf.predict_proba(X_cand)
         good_col = int(np.where(clf.classes_ == 1)[0][0])
         ranked = np.argsort(proba[:, good_col])[::-1][:n_suggest]
@@ -696,20 +767,22 @@ def guided_ucb_cluster_search(
             len(unknown_candidates),
         )
         print(
-            f"[GuidedUCB] Round {round_idx} | RF suggesting {n_suggest} points from "
+            f"[GuidedUCB] Round {round_idx} | {cluster_predictor} suggesting "
+            f"{n_suggest} points from "
             f"{len(unknown_candidates)} candidates"
         )
-        rf_points = _rf_suggest(training_rows, unknown_candidates, n_suggest)
+        suggested_points = _classifier_suggest(training_rows, unknown_candidates, n_suggest)
         planned_new_keys = []
         seen_planned = set()
-        for point in rf_points:
+        for point in suggested_points:
             key = point_key(point)
             if key in score_cache or key in seen_planned:
                 continue
             seen_planned.add(key)
             planned_new_keys.append(key)
         print(
-            f"[GuidedUCB] Round {round_idx} | RF suggestions={len(rf_points)} | "
+            f"[GuidedUCB] Round {round_idx} | {cluster_predictor} "
+            f"suggestions={len(suggested_points)} | "
             f"new materializations planned={len(planned_new_keys)}"
         )
         if len(planned_new_keys) > materialization_remaining:
@@ -718,8 +791,8 @@ def guided_ucb_cluster_search(
             break
         round_materialized_keys = set()
 
-        adopted_rf_keys = set()
-        for rank, point in enumerate(rf_points, start=1):
+        adopted_predictor_keys = set()
+        for rank, point in enumerate(suggested_points, start=1):
             key = point_key(point)
             was_materialized = key in materialized_keys
             valid_rep, _ = _ensure_materialized(point)
@@ -732,7 +805,7 @@ def guided_ucb_cluster_search(
             comparison_rows.append({
                 "round_path": best_cluster["path"],
                 "round_depth": split_clusters[0]["depth"],
-                "method": "rf",
+                "method": cluster_predictor,
                 "rank": rank,
                 "point": point,
                 "assigned_cluster": assigned_cluster_idx,
@@ -751,7 +824,7 @@ def guided_ucb_cluster_search(
                 target_cluster["points"].append(point)
             target_cluster["mean"], target_cluster["n"] = cluster_stats(target_cluster["materialized_points"])
             if is_good:
-                adopted_rf_keys.add(key)
+                adopted_predictor_keys.add(key)
 
         materialization_spent = len(round_materialized_keys)
         materialization_remaining = max(materialization_remaining - materialization_spent, 0)
@@ -760,7 +833,7 @@ def guided_ucb_cluster_search(
                 unique_points = {}
                 for point in cluster["points"]:
                     key = point_key(point)
-                    if key in adopted_rf_keys or key in good_materialized_keys:
+                    if key in adopted_predictor_keys or key in good_materialized_keys:
                         unique_points[key] = point
                 cluster["points"] = list(unique_points.values())
             active_clusters.append(cluster)

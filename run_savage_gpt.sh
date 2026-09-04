@@ -31,7 +31,6 @@ skipped=0
 shopt -s nullglob
 dataset_dirs=(
   "${repo_root}"/data/arrhytmia_{lr,rf,nn}_0p*
-  "${repo_root}"/data/google_{lr,rf,nn}_0p*
 )
 
 if (( ${#dataset_dirs[@]} == 0 )); then

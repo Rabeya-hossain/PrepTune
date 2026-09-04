@@ -1,7 +1,7 @@
 stage,score,metric_name,val_score,test_score,val_acc,test_acc,point,candidate_id,selection_reason,response_id,api_provider,api_model,reasoning_effort,api_usage,requested_sample_rows,actual_sample_rows,input_characters,sample_once,dataset_insights
-init,0.684098,accuracy,0.684098,0.691569,0.684098,0.691569,"[('imputation', 5), ('scaler', 'power'), ('woe', {'n_bins': 15, 'keep_original': True})]",,,,,,,'',,,,,
-init,0.681964,accuracy,0.681964,0.685699,0.681964,0.685699,"[('imputation', 'median'), ('scaler', 'standard'), ('woe', {'n_bins': 30, 'keep_original': True})]",,,,,,,'',,,,,
-vanilla_bo,0.678228,accuracy,0.678228,0.688367,0.678228,0.688367,"[('imputation', 'mean'), ('scaler', 'standard'), ('woe', {'n_bins': 5, 'keep_original': True})]",,,,,,,'',,,,,
-vanilla_bo,0.687300,accuracy,0.687300,0.679829,0.687300,0.679829,"[('imputation', 'mode'), ('scaler', 'standard'), ('woe', {'n_bins': 5, 'keep_original': True})]",,,,,,,'',,,,,
-vanilla_bo,0.685699,accuracy,0.685699,0.679296,0.685699,0.679296,"[('imputation', 'mode'), ('scaler', 'robust'), ('woe', {'n_bins': 5, 'keep_original': True})]",,,,,,,'',,,,,
-vanilla_bo,0.677161,accuracy,0.677161,0.680896,0.677161,0.680896,"[('imputation', 3), ('scaler', 'standard'), ('woe', {'n_bins': 5, 'keep_original': True})]",,,,,,,'',,,,,
+init,0.678228,accuracy,0.678228,0.682497,0.678228,0.682497,"[('imputation', 5), ('scaler', 'power'), ('woe', {'n_bins': 15, 'keep_original': True})]",,,,,,,'',,,,,
+init,0.688901,accuracy,0.688901,0.672892,0.688901,0.672892,"[('imputation', 'median'), ('scaler', 'standard'), ('woe', {'n_bins': 30, 'keep_original': True})]",,,,,,,'',,,,,
+vanilla_bo,0.676628,accuracy,0.676628,0.676094,0.676628,0.676094,"[('imputation', 'mean'), ('scaler', 'standard'), ('woe', {'n_bins': 5, 'keep_original': True})]",,,,,,,'',,,,,
+vanilla_bo,0.678762,accuracy,0.678762,0.687300,0.678762,0.687300,"[('imputation', 3), ('scaler', 'power'), ('woe', {'n_bins': 30, 'keep_original': True})]",,,,,,,'',,,,,
+vanilla_bo,0.668090,accuracy,0.668090,0.672892,0.668090,0.672892,"[('imputation', 'mean'), ('scaler', 'standard'), ('woe', {'n_bins': 10, 'keep_original': True})]",,,,,,,'',,,,,
+vanilla_bo,0.674493,accuracy,0.674493,0.671291,0.674493,0.671291,"[('imputation', 'mode'), ('scaler', 'standard'), ('woe', {'n_bins': 30, 'keep_original': True})]",,,,,,,'',,,,,

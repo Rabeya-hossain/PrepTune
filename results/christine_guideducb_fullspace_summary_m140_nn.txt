@@ -9,21 +9,46 @@ Metrics: accuracy
 ========================================================================================
 Metric 1: accuracy
 ========================================================================================
-Runtime seconds: 62.255131
+Runtime seconds: 134.705720
 Evaluations: 4
-Best validation score (accuracy): 0.737085
-Best test score (accuracy): 0.745387
-Best validation accuracy: 0.737085
-Best test accuracy: 0.745387
-Best point: [('outlier_cleaner', {'method': 'IQR', 'param': 3.0}), ('variance_threshold', 0.07), ('feature_selection', 400), ('scaler', 'robust')]
-RF hit-rate: 0/0 (0.000000)
+Best validation score (accuracy): 0.732472
+Best test score (accuracy): 0.744465
+Best validation accuracy: 0.732472
+Best test accuracy: 0.744465
+Best point: [('outlier_cleaner', {'method': 'IQR', 'param': 2.25}), ('variance_threshold', 0.06), ('feature_selection', 400), ('scaler', 'robust')]
+Cluster predictor: rf
+Cluster-membership hit-rate: 24/24 (1.000000)
 
 Evaluated Points History
 rank,stage,score,metric_name,val_score,test_score,val_acc,test_acc,point
-1,init,0.721402,accuracy,0.721402,0.713100,0.721402,0.713100,[('outlier_cleaner', {'method': 'IQR', 'param': 4.0}), ('variance_threshold', 0.01), ('feature_selection', 800), ('scaler', 'minmax')]
-2,init,0.713100,accuracy,0.713100,0.685424,0.713100,0.685424,[('outlier_cleaner', {'method': 'IQR', 'param': 2.0}), ('variance_threshold', 0.01), ('feature_selection', 1500), ('scaler', 'maxabs')]
-3,init,0.708487,accuracy,0.708487,0.697417,0.708487,0.697417,[('outlier_cleaner', {'method': 'IQR', 'param': 2.0}), ('variance_threshold', 0.09), ('feature_selection', 1600), ('scaler', 'robust')]
-4,init,0.737085,accuracy,0.737085,0.745387,0.737085,0.745387,[('outlier_cleaner', {'method': 'IQR', 'param': 3.0}), ('variance_threshold', 0.07), ('feature_selection', 400), ('scaler', 'robust')]
+1,init,0.702952,accuracy,0.702952,0.737085,0.702952,0.737085,[('outlier_cleaner', {'method': 'IQR', 'param': 4.0}), ('variance_threshold', 0.01), ('feature_selection', 50), ('scaler', 'maxabs')]
+2,init,0.732472,accuracy,0.732472,0.744465,0.732472,0.744465,[('outlier_cleaner', {'method': 'IQR', 'param': 2.25}), ('variance_threshold', 0.06), ('feature_selection', 400), ('scaler', 'robust')]
+3,refine,0.702952,accuracy,0.702952,0.700185,0.702952,0.700185,[('outlier_cleaner', {'method': 'IQR', 'param': 2.5}), ('variance_threshold', 0.08), ('feature_selection', 1500), ('scaler', 'power')]
+4,refine,0.728782,accuracy,0.728782,0.728782,0.728782,0.728782,[('outlier_cleaner', {'method': 'IQR', 'param': 4.5}), ('variance_threshold', 0.07), ('feature_selection', 800), ('scaler', 'robust')]
 
-Guided RF Suggestion Log
+Guided Cluster-Predictor Suggestion Log
 round_path,round_depth,method,rank,assigned_cluster,assigned_distance,is_good_hit,score,was_new_evaluation,point
+root,0,rf,1,0,0.241582,1,nan,0,[('outlier_cleaner', {'method': 'IQR', 'param': 5.0}), ('variance_threshold', 0.07), ('feature_selection', 800), ('scaler', 'standard')]
+root,0,rf,2,0,0.280768,1,nan,0,[('outlier_cleaner', {'method': 'IQR', 'param': 5.0}), ('variance_threshold', 0.05), ('feature_selection', 1300), ('scaler', 'standard')]
+root,0,rf,3,0,0.145826,1,nan,0,[('outlier_cleaner', {'method': 'IQR', 'param': 2.5}), ('variance_threshold', 0.05), ('feature_selection', 1600), ('scaler', 'robust')]
+root,0,rf,4,0,0.167424,1,nan,0,[('outlier_cleaner', {'method': 'IQR', 'param': 4.5}), ('variance_threshold', 0.07), ('feature_selection', 1300), ('scaler', 'robust')]
+root,0,rf,5,0,0.244826,1,nan,0,[('outlier_cleaner', {'method': 'IQR', 'param': 4.5}), ('variance_threshold', 0.07), ('feature_selection', 1100), ('scaler', 'standard')]
+root,0,rf,6,0,0.241200,1,nan,0,[('outlier_cleaner', {'method': 'IQR', 'param': 4.5}), ('variance_threshold', 0.07), ('feature_selection', 800), ('scaler', 'robust')]
+root,0,rf,7,0,0.213959,1,nan,0,[('outlier_cleaner', {'method': 'IQR', 'param': 4.5}), ('variance_threshold', 0.07), ('feature_selection', 1500), ('scaler', 'robust')]
+root,0,rf,8,0,0.289279,1,nan,0,[('outlier_cleaner', {'method': 'IQR', 'param': 4.5}), ('variance_threshold', 0.07), ('feature_selection', 1500), ('scaler', 'standard')]
+root,0,rf,9,0,0.260927,1,nan,0,[('outlier_cleaner', {'method': 'IQR', 'param': 4.5}), ('variance_threshold', 0.04), ('feature_selection', 1300), ('scaler', 'standard')]
+root,0,rf,10,0,0.102465,1,nan,0,[('outlier_cleaner', {'method': 'IQR', 'param': 5.0}), ('variance_threshold', 0.07), ('feature_selection', 1100), ('scaler', 'standard')]
+root,0,rf,11,0,0.020836,1,nan,0,[('outlier_cleaner', {'method': 'IQR', 'param': 5.0}), ('variance_threshold', 0.07), ('feature_selection', 1300), ('scaler', 'standard')]
+root,0,rf,12,0,0.305852,1,nan,0,[('outlier_cleaner', {'method': 'IQR', 'param': 5.0}), ('variance_threshold', 0.07), ('feature_selection', 1300), ('scaler', 'robust')]
+root,0,rf,13,0,0.091168,1,nan,0,[('outlier_cleaner', {'method': 'IQR', 'param': 5.0}), ('variance_threshold', 0.07), ('feature_selection', 1500), ('scaler', 'standard')]
+root,0,rf,14,0,0.293412,1,nan,0,[('outlier_cleaner', {'method': 'IQR', 'param': 5.0}), ('variance_threshold', 0.07), ('feature_selection', 1500), ('scaler', 'robust')]
+root,0,rf,15,0,0.291463,1,nan,0,[('outlier_cleaner', {'method': 'IQR', 'param': 2.5}), ('variance_threshold', 0.05), ('feature_selection', 1500), ('scaler', 'robust')]
+root,0,rf,16,0,0.043815,1,nan,0,[('outlier_cleaner', {'method': 'IQR', 'param': 2.5}), ('variance_threshold', 0.05), ('feature_selection', 1300), ('scaler', 'standard')]
+root,0,rf,17,0,0.020836,1,nan,0,[('outlier_cleaner', {'method': 'IQR', 'param': 5.0}), ('variance_threshold', 0.04), ('feature_selection', 1300), ('scaler', 'standard')]
+root,0,rf,18,0,0.240510,1,nan,0,[('outlier_cleaner', {'method': 'IQR', 'param': 4.5}), ('variance_threshold', 0.07), ('feature_selection', 800), ('scaler', 'standard')]
+root,0,rf,19,0,0.243561,1,nan,0,[('outlier_cleaner', {'method': 'IQR', 'param': 4.5}), ('variance_threshold', 0.05), ('feature_selection', 800), ('scaler', 'power')]
+root,0,rf,20,0,0.359731,1,nan,0,[('outlier_cleaner', {'method': 'IQR', 'param': 4.5}), ('variance_threshold', 0.05), ('feature_selection', 800), ('scaler', 'robust')]
+root,0,rf,21,0,0.284429,1,nan,0,[('outlier_cleaner', {'method': 'IQR', 'param': 4.5}), ('variance_threshold', 0.05), ('feature_selection', 1100), ('scaler', 'robust')]
+root,0,rf,22,0,0.102788,1,nan,0,[('outlier_cleaner', {'method': 'IQR', 'param': 4.5}), ('variance_threshold', 0.05), ('feature_selection', 1100), ('scaler', 'standard')]
+root,0,rf,23,0,0.263993,1,nan,0,[('outlier_cleaner', {'method': 'IQR', 'param': 2.25}), ('variance_threshold', 0.05), ('feature_selection', 1600), ('scaler', 'robust')]
+root,0,rf,24,0,0.273442,1,nan,0,[('outlier_cleaner', {'method': 'IQR', 'param': 2.25}), ('variance_threshold', 0.05), ('feature_selection', 1500), ('scaler', 'robust')]

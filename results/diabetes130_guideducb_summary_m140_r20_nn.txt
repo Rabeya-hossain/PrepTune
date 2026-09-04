@@ -1,0 +1,47 @@
+Dataset: /uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/data/diabetes130/data.csv
+Name: diabetes130
+Method: guided_ucb
+Model: torch_nn2_relu100
+Materialization budget: 140
+Retraining budget: 20
+Metrics: accuracy
+
+
+========================================================================================
+Metric 1: accuracy
+========================================================================================
+Runtime seconds: 2383.722742
+Evaluations: 13
+Best validation score (accuracy): 0.584042
+Best test score (accuracy): 0.574236
+Best validation accuracy: 0.584042
+Best test accuracy: 0.574236
+Best point: [('imputation', 'mean'), ('outlier_cleaner', 2.5), ('scaler', 'robust')]
+Cluster predictor: rf
+Cluster-membership hit-rate: 3/7 (0.428571)
+
+Evaluated Points History
+rank,stage,score,metric_name,val_score,test_score,val_acc,test_acc,point
+1,init,0.581634,accuracy,0.581634,0.580230,0.581634,0.580230,[('imputation', 'mean'), ('outlier_cleaner', 4.0), ('scaler', 'maxabs')]
+2,init,0.581388,accuracy,0.581388,0.571190,0.581388,0.571190,[('imputation', 'mean'), ('outlier_cleaner', 2.0), ('scaler', 'power')]
+3,refine,0.580209,accuracy,0.580209,0.574580,0.580209,0.574580,[('imputation', 'mean'), ('outlier_cleaner', 2.0), ('scaler', 'maxabs')]
+4,refine,0.578686,accuracy,0.578686,0.575759,0.578686,0.575759,[('imputation', 'mean'), ('outlier_cleaner', 5.0), ('scaler', 'maxabs')]
+5,refine,0.575886,accuracy,0.575886,0.578068,0.575886,0.578068,[('imputation', 'mean'), ('outlier_cleaner', 2.0), ('scaler', 'quantile')]
+6,refine,0.577409,accuracy,0.577409,0.573990,0.577409,0.573990,[('imputation', 'mean'), ('outlier_cleaner', 5.0), ('scaler', 'quantile')]
+7,refine,0.582862,accuracy,0.582862,0.575120,0.582862,0.575120,[('imputation', 'mean'), ('outlier_cleaner', 5.0), ('scaler', 'standard')]
+8,refine,0.581388,accuracy,0.581388,0.574138,0.581388,0.574138,[('imputation', 'mean'), ('outlier_cleaner', 2.5), ('scaler', 'power')]
+9,refine,0.583010,accuracy,0.583010,0.573008,0.583010,0.573008,[('imputation', 'mean'), ('outlier_cleaner', 2.0), ('scaler', 'robust')]
+10,refine,0.583698,accuracy,0.583698,0.576054,0.583698,0.576054,[('imputation', 'mean'), ('outlier_cleaner', 5.0), ('scaler', 'robust')]
+11,refine,0.584042,accuracy,0.584042,0.574236,0.584042,0.574236,[('imputation', 'mean'), ('outlier_cleaner', 2.5), ('scaler', 'robust')]
+12,refine,0.583747,accuracy,0.583747,0.572516,0.583747,0.572516,[('imputation', 'mean'), ('outlier_cleaner', 3.0), ('scaler', 'robust')]
+13,refine,0.583845,accuracy,0.583845,0.575071,0.583845,0.575071,[('imputation', 'mean'), ('outlier_cleaner', 4.5), ('scaler', 'robust')]
+
+Guided Cluster-Predictor Suggestion Log
+round_path,round_depth,method,rank,assigned_cluster,assigned_distance,is_good_hit,score,was_new_evaluation,point
+root,0,rf,1,0,0.149684,1,nan,0,[('imputation', 'mean'), ('outlier_cleaner', 2.5), ('scaler', 'maxabs')]
+root,0,rf,2,0,0.230672,1,nan,0,[('imputation', 'mean'), ('outlier_cleaner', 4.5), ('scaler', 'maxabs')]
+root,0,rf,3,0,0.236468,1,nan,0,[('imputation', 'mean'), ('outlier_cleaner', 5.0), ('scaler', 'maxabs')]
+root,0,rf,4,1,0.081957,0,nan,0,[('imputation', 'mean'), ('outlier_cleaner', 5.0), ('scaler', 'standard')]
+root,0,rf,5,1,0.430058,0,nan,0,[('imputation', 'mean'), ('outlier_cleaner', 5.0), ('scaler', 'robust')]
+root,0,rf,6,1,0.088063,0,nan,0,[('imputation', 'mean'), ('outlier_cleaner', 4.5), ('scaler', 'power')]
+root,0,rf,7,1,0.060915,0,nan,0,[('imputation', 'mean'), ('outlier_cleaner', 3.5), ('scaler', 'standard')]

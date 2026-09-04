@@ -6,4 +6,4 @@ vanilla_bo,0.721893,accuracy,0.721893,0.758824,0.721893,0.758824,"[('outlier_cle
 vanilla_bo,0.692308,accuracy,0.692308,0.682353,0.692308,0.682353,"[('outlier_cleaner', {'method': 'IQR', 'param': 2.0}), ('scaler', 'maxabs')]",,,,,,,'',,,,,
 vanilla_bo,0.769231,accuracy,0.769231,0.811765,0.769231,0.811765,"[('outlier_cleaner', {'method': 'IQR', 'param': 2.0}), ('scaler', 'standard')]",,,,,,,'',,,,,
 vanilla_bo,0.715976,accuracy,0.715976,0.788235,0.715976,0.788235,"[('outlier_cleaner', {'method': 'IQR', 'param': 2.0}), ('scaler', 'nqt')]",,,,,,,'',,,,,
-vanilla_bo,0.686391,accuracy,0.686391,0.758824,0.686391,0.758824,"[('outlier_cleaner', {'method': 'IQR', 'param': 2.0}), ('scaler', 'quantile')]",,,,,,,'',,,,,
+vanilla_bo,0.775148,accuracy,0.775148,0.817647,0.775148,0.817647,"[('outlier_cleaner', {'method': 'ZS', 'param': 4.5}), ('scaler', 'standard')]",,,,,,,'',,,,,

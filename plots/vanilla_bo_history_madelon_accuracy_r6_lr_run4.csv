@@ -1,7 +1,7 @@
 stage,score,metric_name,val_score,test_score,val_acc,test_acc,point,candidate_id,selection_reason,response_id,api_provider,api_model,reasoning_effort,api_usage,requested_sample_rows,actual_sample_rows,input_characters,sample_once,dataset_insights
 init,0.530769,accuracy,0.530769,0.592308,0.530769,0.592308,"[('outlier_cleaner', {'method': 'ZS', 'param': 3.0}), ('feature_selection', 95), ('scaler', 'minmax')]",,,,,,,'',,,,,
 init,0.546154,accuracy,0.546154,0.548077,0.546154,0.548077,"[('outlier_cleaner', {'method': 'ZS', 'param': 4.5}), ('feature_selection', 445), ('scaler', 'robust')]",,,,,,,'',,,,,
-vanilla_bo,0.555769,accuracy,0.555769,0.548077,0.555769,0.548077,"[('outlier_cleaner', {'method': 'ZS', 'param': 4.5}), ('feature_selection', 455), ('scaler', 'robust')]",,,,,,,'',,,,,
-vanilla_bo,0.553846,accuracy,0.553846,0.551923,0.553846,0.551923,"[('outlier_cleaner', {'method': 'ZS', 'param': 3.5}), ('feature_selection', 465), ('scaler', 'minmax')]",,,,,,,'',,,,,
-vanilla_bo,0.553846,accuracy,0.553846,0.548077,0.553846,0.548077,"[('outlier_cleaner', {'method': 'ZS', 'param': 5.0}), ('feature_selection', 495), ('scaler', 'robust')]",,,,,,,'',,,,,
-vanilla_bo,0.559615,accuracy,0.559615,0.551923,0.559615,0.551923,"[('outlier_cleaner', {'method': 'ZS', 'param': 2.5}), ('feature_selection', 275), ('scaler', 'minmax')]",,,,,,,'',,,,,
+vanilla_bo,0.544231,accuracy,0.544231,0.546154,0.544231,0.546154,"[('outlier_cleaner', {'method': 'ZS', 'param': 2.5}), ('feature_selection', 495), ('scaler', 'minmax')]",,,,,,,'',,,,,
+vanilla_bo,0.563462,accuracy,0.563462,0.561538,0.563462,0.561538,"[('outlier_cleaner', {'method': 'ZS', 'param': 2.5}), ('feature_selection', 315), ('scaler', 'minmax')]",,,,,,,'',,,,,
+vanilla_bo,0.592308,accuracy,0.592308,0.592308,0.592308,0.592308,"[('outlier_cleaner', {'method': 'ZS', 'param': 2.5}), ('feature_selection', 315), ('scaler', 'maxabs')]",,,,,,,'',,,,,
+vanilla_bo,0.584615,accuracy,0.584615,0.576923,0.584615,0.576923,"[('outlier_cleaner', {'method': 'ZS', 'param': 2.5}), ('feature_selection', 495), ('scaler', 'maxabs')]",,,,,,,'',,,,,

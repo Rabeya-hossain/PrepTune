@@ -83,7 +83,10 @@ def _ordered_value_indices(values: Sequence) -> List[int]:
 def _emd_rep_from_ctx(ctx):
     if ctx is None:
         return None
-    return np.asarray(ctx.get("Xtr_numeric", ctx["Xtr"]), dtype=float)
+    return (
+        np.asarray(ctx.get("Xtr_numeric", ctx["Xtr"]), dtype=float),
+        list(ctx.get("numeric_feature_names") or [f"x_{i}" for i in range(np.asarray(ctx.get("Xtr_numeric", ctx["Xtr"])).shape[1])]),
+    )
 
 
 def _rep_X(rep):
@@ -97,7 +100,9 @@ def _rep_X(rep):
 def _emd_between_reps(rep_a, rep_b):
     if rep_a is None or rep_b is None:
         return math.nan
-    return float(max_feature_emd(rep_a, rep_b))
+    Xa, names_a = rep_a
+    Xb, names_b = rep_b
+    return float(max_feature_emd(Xa, Xb, feature_names1=names_a, feature_names2=names_b))
 
 
 def _fixed_interval_indices(n_values: int, n_keep: int) -> List[int]:

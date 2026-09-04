@@ -47,7 +47,8 @@ DATASET_LABELS = {
     "philippine": "PLN",
     "diabetes130": "D130",
 }
-FONT_SIZE = 19
+FONT_SIZE = 21
+MODEL_ORDER = ("lr", "rf", "nn")
 
 
 def load_runtime_tables(results_dir):
@@ -82,17 +83,14 @@ def load_runtime_tables(results_dir):
     return tables
 
 
-def plot_runtime_table(table, model, output_dir=OUTPUT_DIR):
-    """Plot one model's runtime table and save PDF and PNG versions."""
+def plot_runtime_panel(ax, table, model):
+    """Plot one model's runtime table on an existing subplot."""
     datasets = table.index.tolist()
     methods = table.columns.tolist()
     x = np.arange(len(datasets))
     group_width = 0.82
     bar_width = group_width / len(methods)
     offsets = (np.arange(len(methods)) - (len(methods) - 1) / 2) * bar_width
-
-    fig_width = max(10.5, 1.35 * len(datasets))
-    fig, ax = plt.subplots(figsize=(fig_width, 6.0))
 
     fallback_colors = plt.colormaps["tab10"].colors
     for i, method in enumerate(methods):
@@ -123,30 +121,69 @@ def plot_runtime_table(table, model, output_dir=OUTPUT_DIR):
         fontsize=FONT_SIZE,
     )
     ax.set_xlim(-0.6, len(datasets) - 0.4)
-    ax.set_xlabel("Dataset", fontsize=FONT_SIZE, labelpad=8)
+    ax.set_title(
+        MODEL_LABELS.get(model, model.upper()),
+        fontsize=FONT_SIZE + 2,
+        pad=10,
+    )
+    ax.set_xlabel("Dataset", fontsize=FONT_SIZE, labelpad=6)
     ax.set_ylabel("Running Time (s, log scale)", fontsize=FONT_SIZE, labelpad=8)
-    ax.tick_params(axis="y", labelsize=FONT_SIZE)
+    ax.tick_params(axis="both", labelsize=FONT_SIZE)
     ax.grid(axis="y", which="major", linestyle="--", linewidth=0.7, alpha=0.65, zorder=0)
-    ax.legend(
-        loc="lower center",
-        bbox_to_anchor=(0.5, 1.01),
-        ncol=len(methods),
+    return ax
+
+
+def plot_runtime_comparison(runtime_tables, output_dir=OUTPUT_DIR):
+    """Plot all discovered models side by side in a single 1 x N figure."""
+    models = [model for model in MODEL_ORDER if model in runtime_tables]
+    models.extend(model for model in runtime_tables if model not in models)
+    if not models:
+        raise ValueError("No runtime tables were supplied")
+
+    # A wide, moderately short canvas keeps three panels readable without making
+    # the y-axis visually taller than necessary.
+    fig, axes = plt.subplots(
+        1,
+        len(models),
+        figsize=(25, 5.4),
+        squeeze=False,
+    )
+    axes = axes.ravel()
+
+    for ax, model in zip(axes, models):
+        plot_runtime_panel(ax, runtime_tables[model], model)
+
+    # One y-axis title and one legend avoid repeating large text in every panel.
+    for ax in axes[1:]:
+        ax.set_ylabel("")
+
+    handles_by_label = {}
+    for ax in axes:
+        handles, labels = ax.get_legend_handles_labels()
+        handles_by_label.update(zip(labels, handles))
+
+    fig.legend(
+        handles_by_label.values(),
+        handles_by_label.keys(),
+        loc="upper center",
+        bbox_to_anchor=(0.5, 1.02),
+        ncol=len(handles_by_label),
         frameon=False,
         fontsize=FONT_SIZE,
         handlelength=0.9,
         handletextpad=0.35,
-        columnspacing=1.0,
+        columnspacing=1.1,
     )
-    fig.tight_layout()
+    fig.subplots_adjust(left=0.065, right=0.995, bottom=0.18, top=0.76, wspace=0.20)
 
     output_dir.mkdir(parents=True, exist_ok=True)
-    fig.savefig(output_dir / f"runtime_comparison_{model}.pdf", bbox_inches="tight")
+    fig.savefig(output_dir / "runtime_comparison_all_models.pdf", bbox_inches="tight")
     fig.savefig(
-        output_dir / f"runtime_comparison_{model}.png",
+        output_dir / "runtime_comparison_all_models.png",
         dpi=300,
         bbox_inches="tight",
     )
-    return fig, ax
+    return fig, axes
 
 
 runtime_tables = load_runtime_tables(RESULTS_DIR)
@@ -154,5 +191,6 @@ runtime_tables = load_runtime_tables(RESULTS_DIR)
 for model, runtime_table in runtime_tables.items():
     print(f"{MODEL_LABELS.get(model, model.upper())} runtime (seconds)")
     display(runtime_table)
-    plot_runtime_table(runtime_table, model)
-    plt.show()
+
+plot_runtime_comparison(runtime_tables)
+plt.show()

@@ -1,7 +1,7 @@
 stage,score,metric_name,val_score,test_score,val_acc,test_acc,point,candidate_id,selection_reason,response_id,api_provider,api_model,reasoning_effort,api_usage,requested_sample_rows,actual_sample_rows,input_characters,sample_once,dataset_insights
-init,0.681250,accuracy,0.681250,0.671875,0.681250,0.671875,"[('outlier_cleaner', {'method': 'ZS', 'param': 2.5}), ('scaler', 'standard')]",,,,,,,'',,,,,
-init,0.675000,accuracy,0.675000,0.675000,0.675000,0.675000,"[('outlier_cleaner', {'method': 'ZS', 'param': 4.0}), ('scaler', 'robust')]",,,,,,,'',,,,,
-vanilla_bo,0.675000,accuracy,0.675000,0.684375,0.675000,0.684375,"[('outlier_cleaner', {'method': 'ZS', 'param': 2.5}), ('scaler', 'maxabs')]",,,,,,,'',,,,,
-vanilla_bo,0.675000,accuracy,0.675000,0.678125,0.675000,0.678125,"[('outlier_cleaner', {'method': 'ZS', 'param': 2.5}), ('scaler', 'minmax')]",,,,,,,'',,,,,
-vanilla_bo,0.681250,accuracy,0.681250,0.681250,0.681250,0.681250,"[('outlier_cleaner', {'method': 'ZS', 'param': 2.5}), ('scaler', 'robust')]",,,,,,,'',,,,,
-vanilla_bo,0.681250,accuracy,0.681250,0.675000,0.681250,0.675000,"[('outlier_cleaner', {'method': 'ZS', 'param': 2.5}), ('scaler', 'power')]",,,,,,,'',,,,,
+init,0.712500,accuracy,0.712500,0.675000,0.712500,0.675000,"[('scaler', 'minmax'), ('feature_selection', 9), ('randomtreesembedding', {'n_estimators': 100})]",,,,,,,'',,,,,
+init,0.693750,accuracy,0.693750,0.687500,0.693750,0.687500,"[('scaler', 'standard'), ('feature_selection', 11), ('randomtreesembedding', {'n_estimators': 100})]",,,,,,,'',,,,,
+vanilla_bo,0.693750,accuracy,0.693750,0.687500,0.693750,0.687500,"[('scaler', 'minmax'), ('feature_selection', 11), ('randomtreesembedding', {'n_estimators': 100})]",,,,,,,'',,,,,
+vanilla_bo,0.675000,accuracy,0.675000,0.678125,0.675000,0.678125,"[('scaler', 'minmax'), ('feature_selection', 7), ('randomtreesembedding', {'n_estimators': 100})]",,,,,,,'',,,,,
+vanilla_bo,0.671875,accuracy,0.671875,0.675000,0.671875,0.675000,"[('scaler', 'minmax'), ('feature_selection', 5), ('randomtreesembedding', {'n_estimators': 100})]",,,,,,,'',,,,,
+vanilla_bo,0.646875,accuracy,0.646875,0.606250,0.646875,0.606250,"[('scaler', 'minmax'), ('feature_selection', 3), ('randomtreesembedding', {'n_estimators': 100})]",,,,,,,'',,,,,

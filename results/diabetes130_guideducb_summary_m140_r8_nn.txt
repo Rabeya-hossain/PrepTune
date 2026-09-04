@@ -1,0 +1,30 @@
+Dataset: /uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/data/diabetes130/data.csv
+Name: diabetes130
+Method: guided_ucb
+Model: torch_nn2_relu100
+Materialization budget: 140
+Retraining budget: 8
+Derived from: /uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/diabetes130_guideducb_summary_m140_r20_nn.txt
+Metrics: accuracy
+
+
+========================================================================================
+Metric 1: accuracy
+========================================================================================
+Evaluations: 8
+Best validation score (accuracy): 0.582862
+Best test score (accuracy): 0.575120
+Best validation accuracy: 0.582862
+Best test accuracy: 0.575120
+Best point: [('imputation', 'mean'), ('outlier_cleaner', 5.0), ('scaler', 'standard')]
+
+Evaluated Points History
+rank,stage,score,metric_name,val_score,test_score,val_acc,test_acc,point
+1,init,0.581634,accuracy,0.581634,0.580230,0.581634,0.580230,[('imputation', 'mean'), ('outlier_cleaner', 4.0), ('scaler', 'maxabs')]
+2,init,0.581388,accuracy,0.581388,0.571190,0.581388,0.571190,[('imputation', 'mean'), ('outlier_cleaner', 2.0), ('scaler', 'power')]
+3,refine,0.580209,accuracy,0.580209,0.574580,0.580209,0.574580,[('imputation', 'mean'), ('outlier_cleaner', 2.0), ('scaler', 'maxabs')]
+4,refine,0.578686,accuracy,0.578686,0.575759,0.578686,0.575759,[('imputation', 'mean'), ('outlier_cleaner', 5.0), ('scaler', 'maxabs')]
+5,refine,0.575886,accuracy,0.575886,0.578068,0.575886,0.578068,[('imputation', 'mean'), ('outlier_cleaner', 2.0), ('scaler', 'quantile')]
+6,refine,0.577409,accuracy,0.577409,0.573990,0.577409,0.573990,[('imputation', 'mean'), ('outlier_cleaner', 5.0), ('scaler', 'quantile')]
+7,refine,0.582862,accuracy,0.582862,0.575120,0.582862,0.575120,[('imputation', 'mean'), ('outlier_cleaner', 5.0), ('scaler', 'standard')]
+8,refine,0.581388,accuracy,0.581388,0.574138,0.581388,0.574138,[('imputation', 'mean'), ('outlier_cleaner', 2.5), ('scaler', 'power')]

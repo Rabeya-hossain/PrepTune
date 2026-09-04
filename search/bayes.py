@@ -18,6 +18,7 @@ def bayes_rf_search(
     *,
     budget: int,
     random_state: int = 42,
+    initial_random_state: int | None = None,
     initial_sample: int = 20,
     acq_beta: float = 1.0,
     rf_estimators: int = 100,
@@ -27,6 +28,9 @@ def bayes_rf_search(
     if budget <= 0 or not points:
         return None, 0.0, []
 
+    if initial_random_state is None:
+        initial_random_state = random_state
+    initial_rng = np.random.default_rng(initial_random_state)
     rng = np.random.default_rng(random_state)
 
     def _point_key(point):
@@ -59,7 +63,7 @@ def bayes_rf_search(
     score_cache: Dict[Tuple, float] = {}
 
     n_init = min(max(int(initial_sample), 1), len(points), int(budget))
-    init_points = lhs_like_sample(points, n_init, rng)
+    init_points = lhs_like_sample(points, n_init, initial_rng)
     for point in init_points:
         key = _point_key(point)
         if key in score_cache:
@@ -128,6 +132,7 @@ def vanilla_gp_bo_search(
     *,
     budget: int,
     random_state: int = 42,
+    initial_random_state: int | None = None,
     initial_sample: int = 5,
     xi: float = 0.01,
 ):
@@ -136,6 +141,9 @@ def vanilla_gp_bo_search(
     if budget <= 0 or not points:
         return None, 0.0, []
 
+    if initial_random_state is None:
+        initial_random_state = random_state
+    initial_rng = np.random.default_rng(initial_random_state)
     rng = np.random.default_rng(random_state)
 
     def _point_key(point):
@@ -181,7 +189,7 @@ def vanilla_gp_bo_search(
         history.append({"stage": stage, "point": point, "score": score, "metrics": metrics})
 
     n_init = min(max(int(initial_sample), 1), len(points), int(budget))
-    for point in lhs_like_sample(points, n_init, rng):
+    for point in lhs_like_sample(points, n_init, initial_rng):
         evaluate_point(point, "init")
         if len(history) >= budget:
             break

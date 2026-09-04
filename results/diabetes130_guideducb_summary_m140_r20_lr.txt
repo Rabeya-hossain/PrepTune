@@ -1,0 +1,70 @@
+Dataset: /uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/data/diabetes130/data.csv
+Name: diabetes130
+Method: guided_ucb
+Model: logreg
+Materialization budget: 140
+Source materialization budget: 60
+Relabeled source file: /uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/diabetes130_guideducb_summary_m60_r20_lr.txt
+Retraining budget: 20
+Metrics: accuracy
+
+
+========================================================================================
+Metric 1: accuracy
+========================================================================================
+Runtime seconds: 354.216824
+Evaluations: 20
+Best validation score (accuracy): 0.577310
+Best test score (accuracy): 0.572713
+Best validation accuracy: 0.577310
+Best test accuracy: 0.572713
+Best point: [('imputation', 'mean'), ('outlier_cleaner', 3.0), ('scaler', 'robust')]
+Cluster predictor: rf
+Cluster-membership hit-rate: 15/21 (0.714286)
+
+Evaluated Points History
+rank,stage,score,metric_name,val_score,test_score,val_acc,test_acc,point
+1,init,0.572790,accuracy,0.572790,0.571337,0.572790,0.571337,[('imputation', 'mean'), ('outlier_cleaner', 2.0), ('scaler', 'power')]
+2,init,0.573183,accuracy,0.573183,0.572222,0.573183,0.572222,[('imputation', 'mean'), ('outlier_cleaner', 2.0), ('scaler', 'quantile')]
+3,refine,0.573036,accuracy,0.573036,0.572418,0.573036,0.572418,[('imputation', 'mean'), ('outlier_cleaner', 3.5), ('scaler', 'quantile')]
+4,refine,0.575247,accuracy,0.575247,0.574433,0.575247,0.574433,[('imputation', 'mean'), ('outlier_cleaner', 2.0), ('scaler', 'maxabs')]
+5,refine,0.576967,accuracy,0.576967,0.572320,0.576967,0.572320,[('imputation', 'mean'), ('outlier_cleaner', 3.0), ('scaler', 'maxabs')]
+6,refine,0.575836,accuracy,0.575836,0.572959,0.575836,0.572959,[('imputation', 'mean'), ('outlier_cleaner', 5.0), ('scaler', 'maxabs')]
+7,refine,0.573232,accuracy,0.573232,0.571829,0.573232,0.571829,[('imputation', 'mean'), ('outlier_cleaner', 3.0), ('scaler', 'power')]
+8,refine,0.575689,accuracy,0.575689,0.572222,0.575689,0.572222,[('imputation', 'mean'), ('outlier_cleaner', 4.0), ('scaler', 'standard')]
+9,refine,0.577114,accuracy,0.577114,0.573352,0.577114,0.573352,[('imputation', 'mean'), ('outlier_cleaner', 2.5), ('scaler', 'robust')]
+10,refine,0.576082,accuracy,0.576082,0.572025,0.576082,0.572025,[('imputation', 'mean'), ('outlier_cleaner', 4.0), ('scaler', 'robust')]
+11,refine,0.577310,accuracy,0.577310,0.572713,0.577310,0.572713,[('imputation', 'mean'), ('outlier_cleaner', 3.0), ('scaler', 'robust')]
+12,refine,0.575247,accuracy,0.575247,0.574875,0.575247,0.574875,[('imputation', 'mean'), ('outlier_cleaner', 2.0), ('scaler', 'robust')]
+13,refine,0.576033,accuracy,0.576033,0.572811,0.576033,0.572811,[('imputation', 'mean'), ('outlier_cleaner', 3.5), ('scaler', 'robust')]
+14,refine,0.575542,accuracy,0.575542,0.572123,0.575542,0.572123,[('imputation', 'mean'), ('outlier_cleaner', 4.5), ('scaler', 'robust')]
+15,refine,0.577114,accuracy,0.577114,0.573303,0.577114,0.573303,[('imputation', 'mean'), ('outlier_cleaner', 2.5), ('scaler', 'maxabs')]
+16,refine,0.576328,accuracy,0.576328,0.572173,0.576328,0.572173,[('imputation', 'mean'), ('outlier_cleaner', 3.5), ('scaler', 'maxabs')]
+17,refine,0.575345,accuracy,0.575345,0.572271,0.575345,0.572271,[('imputation', 'mean'), ('outlier_cleaner', 4.5), ('scaler', 'maxabs')]
+18,refine,0.573232,accuracy,0.573232,0.571730,0.573232,0.571730,[('imputation', 'mean'), ('outlier_cleaner', 2.5), ('scaler', 'quantile')]
+19,refine,0.572839,accuracy,0.572839,0.571141,0.572839,0.571141,[('imputation', 'mean'), ('outlier_cleaner', 4.5), ('scaler', 'power')]
+20,refine,0.575394,accuracy,0.575394,0.572713,0.575394,0.572713,[('imputation', 'mean'), ('outlier_cleaner', 4.5), ('scaler', 'standard')]
+
+Guided Cluster-Predictor Suggestion Log
+round_path,round_depth,method,rank,assigned_cluster,assigned_distance,is_good_hit,score,was_new_evaluation,point
+root,0,rf,1,0,0.076728,1,nan,0,[('imputation', 'mean'), ('outlier_cleaner', 5.0), ('scaler', 'maxabs')]
+root,0,rf,2,0,0.041238,1,nan,0,[('imputation', 'mean'), ('outlier_cleaner', 4.5), ('scaler', 'maxabs')]
+root,0,rf,3,0,0.198826,1,nan,0,[('imputation', 'mean'), ('outlier_cleaner', 5.0), ('scaler', 'quantile')]
+root,0,rf,4,0,0.113445,1,nan,0,[('imputation', 'mean'), ('outlier_cleaner', 2.0), ('scaler', 'maxabs')]
+root,0,rf,5,0,0.176375,1,nan,0,[('imputation', 'mean'), ('outlier_cleaner', 4.0), ('scaler', 'quantile')]
+root,0,rf,6,0,0.176402,1,nan,0,[('imputation', 'mean'), ('outlier_cleaner', 3.5), ('scaler', 'quantile')]
+root.1,1,rf,1,0,0.092000,1,nan,0,[('imputation', 'mean'), ('outlier_cleaner', 2.5), ('scaler', 'maxabs')]
+root.1,1,rf,2,1,0.793950,0,nan,0,[('imputation', 'mean'), ('outlier_cleaner', 5.0), ('scaler', 'power')]
+root.1,1,rf,3,1,0.741765,0,nan,0,[('imputation', 'mean'), ('outlier_cleaner', 5.0), ('scaler', 'robust')]
+root.1,1,rf,4,1,0.801969,0,nan,0,[('imputation', 'mean'), ('outlier_cleaner', 5.0), ('scaler', 'standard')]
+root.1,1,rf,5,1,0.000401,0,nan,0,[('imputation', 'mean'), ('outlier_cleaner', 3.0), ('scaler', 'quantile')]
+root.0,1,rf,1,0,0.040069,1,nan,0,[('imputation', 'mean'), ('outlier_cleaner', 3.0), ('scaler', 'robust')]
+root.0,1,rf,2,0,0.170499,1,nan,0,[('imputation', 'mean'), ('outlier_cleaner', 2.0), ('scaler', 'robust')]
+root.0,1,rf,3,0,0.074703,1,nan,0,[('imputation', 'mean'), ('outlier_cleaner', 4.5), ('scaler', 'robust')]
+root.0,1,rf,4,1,0.138719,0,nan,0,[('imputation', 'mean'), ('outlier_cleaner', 3.5), ('scaler', 'standard')]
+root.0.1,2,rf,1,0,0.411207,1,nan,0,[('imputation', 'mean'), ('outlier_cleaner', 2.0), ('scaler', 'standard')]
+root.0.1,2,rf,2,0,0.411389,1,nan,0,[('imputation', 'mean'), ('outlier_cleaner', 3.0), ('scaler', 'standard')]
+root.0.1,2,rf,3,0,0.425536,1,nan,0,[('imputation', 'mean'), ('outlier_cleaner', 2.5), ('scaler', 'power')]
+root.1.1,2,rf,1,0,0.177807,1,nan,0,[('imputation', 'mean'), ('outlier_cleaner', 2.5), ('scaler', 'quantile')]
+root.1.1,2,rf,2,0,0.857452,1,nan,0,[('imputation', 'mean'), ('outlier_cleaner', 4.5), ('scaler', 'power')]
+root.1.1.0,3,rf,1,1,0.149761,0,nan,0,[('imputation', 'mean'), ('outlier_cleaner', 4.5), ('scaler', 'standard')]

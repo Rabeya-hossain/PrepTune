@@ -3,5 +3,3 @@ init,0.563462,accuracy,0.563462,0.553846,0.563462,0.553846,"[('imputation', 'mea
 init,0.555769,accuracy,0.555769,0.555769,0.555769,0.555769,"[('imputation', 'mean'), ('outlier_cleaner', {'method': 'ZS', 'param': 3.0}), ('feature_selection', 285), ('scaler', 'minmax')]",,,,,,,'',,,,,
 vanilla_bo,0.628846,accuracy,0.628846,0.648077,0.628846,0.648077,"[('imputation', 'mode'), ('outlier_cleaner', {'method': 'ZS', 'param': 5.0}), ('feature_selection', 5), ('scaler', 'robust')]",,,,,,,'',,,,,
 vanilla_bo,0.596154,accuracy,0.596154,0.586538,0.596154,0.586538,"[('imputation', 'mode'), ('outlier_cleaner', {'method': 'ZS', 'param': 4.0}), ('feature_selection', 25), ('scaler', 'robust')]",,,,,,,'',,,,,
-vanilla_bo,0.550000,accuracy,0.550000,0.553846,0.550000,0.553846,"[('imputation', 'mode'), ('outlier_cleaner', {'method': 'ZS', 'param': 5.0}), ('feature_selection', 305), ('scaler', 'standard')]",,,,,,,'',,,,,
-vanilla_bo,0.596154,accuracy,0.596154,0.590385,0.596154,0.590385,"[('imputation', 'mean'), ('outlier_cleaner', {'method': 'ZS', 'param': 5.0}), ('feature_selection', 25), ('scaler', 'standard')]",,,,,,,'',,,,,

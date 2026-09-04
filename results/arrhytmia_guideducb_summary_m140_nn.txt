@@ -9,33 +9,37 @@ Metrics: accuracy
 ========================================================================================
 Metric 1: accuracy
 ========================================================================================
-Runtime seconds: 13.640628
+Runtime seconds: 10.925925
 Evaluations: 4
-Best validation score (accuracy): 0.703297
-Best test score (accuracy): 0.791209
-Best validation accuracy: 0.703297
-Best test accuracy: 0.791209
-Best point: [('imputation', 'median'), ('feature_selection', 239), ('scaler', 'minmax')]
-RF hit-rate: 12/12 (1.000000)
+Best validation score (accuracy): 0.758242
+Best test score (accuracy): 0.747253
+Best validation accuracy: 0.758242
+Best test accuracy: 0.747253
+Best point: [('imputation', 'mode'), ('feature_selection', 210), ('scaler', 'standard')]
+Cluster predictor: rf
+Cluster-membership hit-rate: 9/15 (0.600000)
 
 Evaluated Points History
 rank,stage,score,metric_name,val_score,test_score,val_acc,test_acc,point
-1,init,0.703297,accuracy,0.703297,0.791209,0.703297,0.791209,[('imputation', 'median'), ('feature_selection', 239), ('scaler', 'minmax')]
-2,init,0.681319,accuracy,0.681319,0.725275,0.681319,0.725275,[('imputation', 7), ('feature_selection', 139), ('scaler', 'robust')]
-3,refine,0.648352,accuracy,0.648352,0.791209,0.648352,0.791209,[('imputation', 'mean'), ('feature_selection', 59), ('scaler', 'minmax')]
-4,refine,0.692308,accuracy,0.692308,0.813187,0.692308,0.813187,[('imputation', 7), ('feature_selection', 19), ('scaler', 'robust')]
+1,init,0.758242,accuracy,0.758242,0.747253,0.758242,0.747253,[('imputation', 'mode'), ('feature_selection', 210), ('scaler', 'standard')]
+2,init,0.681319,accuracy,0.681319,0.813187,0.681319,0.813187,[('imputation', 'median'), ('feature_selection', 50), ('scaler', 'standard')]
+3,refine,0.736264,accuracy,0.736264,0.780220,0.736264,0.780220,[('imputation', 'mean'), ('feature_selection', 230), ('scaler', 'standard')]
+4,refine,0.725275,accuracy,0.725275,0.813187,0.725275,0.813187,[('imputation', 'mean'), ('feature_selection', 110), ('scaler', 'standard')]
 
-Guided RF Suggestion Log
+Guided Cluster-Predictor Suggestion Log
 round_path,round_depth,method,rank,assigned_cluster,assigned_distance,is_good_hit,score,was_new_evaluation,point
-root,0,rf,1,0,0.289158,1,nan,0,[('imputation', 9), ('feature_selection', 39), ('scaler', 'minmax')]
-root,0,rf,2,0,0.265898,1,nan,0,[('imputation', 9), ('feature_selection', 19), ('scaler', 'minmax')]
-root,0,rf,3,0,0.348637,1,nan,0,[('imputation', 9), ('feature_selection', 39), ('scaler', 'standard')]
-root,0,rf,4,0,0.287206,1,nan,0,[('imputation', 'mean'), ('feature_selection', 19), ('scaler', 'standard')]
-root,0,rf,5,0,0.300414,1,nan,0,[('imputation', 9), ('feature_selection', 59), ('scaler', 'minmax')]
-root,0,rf,6,0,0.265898,1,nan,0,[('imputation', 'mean'), ('feature_selection', 19), ('scaler', 'minmax')]
-root,0,rf,7,0,0.300414,1,nan,0,[('imputation', 'mean'), ('feature_selection', 59), ('scaler', 'minmax')]
-root,0,rf,8,0,0.404986,1,nan,0,[('imputation', 9), ('feature_selection', 59), ('scaler', 'standard')]
-root,0,rf,9,0,0.289158,1,nan,0,[('imputation', 'mean'), ('feature_selection', 39), ('scaler', 'minmax')]
-root,0,rf,10,0,0.348637,1,nan,0,[('imputation', 'mean'), ('feature_selection', 39), ('scaler', 'standard')]
-root,0,rf,11,0,0.220542,1,nan,0,[('imputation', 9), ('feature_selection', 59), ('scaler', 'maxabs')]
-root,0,rf,12,0,0.224675,1,nan,0,[('imputation', 9), ('feature_selection', 39), ('scaler', 'maxabs')]
+root,0,rf,1,0,0.196082,1,nan,0,[('imputation', 'median'), ('feature_selection', 150), ('scaler', 'standard')]
+root,0,rf,2,0,0.337936,1,nan,0,[('imputation', 'median'), ('feature_selection', 210), ('scaler', 'standard')]
+root,0,rf,3,0,0.149980,1,nan,0,[('imputation', 'median'), ('feature_selection', 230), ('scaler', 'standard')]
+root,0,rf,4,0,0.262310,1,nan,0,[('imputation', 'mean'), ('feature_selection', 150), ('scaler', 'standard')]
+root,0,rf,5,0,0.192203,1,nan,0,[('imputation', 'mean'), ('feature_selection', 130), ('scaler', 'standard')]
+root,0,rf,6,0,0.200314,1,nan,0,[('imputation', 'mode'), ('feature_selection', 130), ('scaler', 'standard')]
+root,0,rf,7,0,0.297732,1,nan,0,[('imputation', 'median'), ('feature_selection', 110), ('scaler', 'standard')]
+root,0,rf,8,0,0.376578,1,nan,0,[('imputation', 'mode'), ('feature_selection', 70), ('scaler', 'standard')]
+root,0,rf,9,0,0.327877,1,nan,0,[('imputation', 'mean'), ('feature_selection', 230), ('scaler', 'standard')]
+root,0,rf,10,1,0.398477,0,nan,0,[('imputation', 'mode'), ('feature_selection', 50), ('scaler', 'standard')]
+root,0,rf,11,1,0.475601,0,nan,0,[('imputation', 'mode'), ('feature_selection', 230), ('scaler', 'minmax')]
+root,0,rf,12,1,0.475149,0,nan,0,[('imputation', 'median'), ('feature_selection', 230), ('scaler', 'minmax')]
+root,0,rf,13,1,0.380611,0,nan,0,[('imputation', 'mode'), ('feature_selection', 150), ('scaler', 'minmax')]
+root,0,rf,14,1,0.102666,0,nan,0,[('imputation', 'mode'), ('feature_selection', 230), ('scaler', 'maxabs')]
+root,0,rf,15,1,0.120453,0,nan,0,[('imputation', 'median'), ('feature_selection', 230), ('scaler', 'maxabs')]

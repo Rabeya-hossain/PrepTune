@@ -11,7 +11,6 @@ vanilla_bo,0.584615,accuracy,0.584615,0.576923,0.584615,0.576923,"[('outlier_cle
 vanilla_bo,0.538462,accuracy,0.538462,0.542308,0.538462,0.542308,"[('outlier_cleaner', {'method': 'ZS', 'param': 2.5}), ('feature_selection', 495), ('scaler', 'standard')]",,,,,,,'',,,,,
 vanilla_bo,0.540385,accuracy,0.540385,0.548077,0.540385,0.548077,"[('outlier_cleaner', {'method': 'ZS', 'param': 2.5}), ('feature_selection', 495), ('scaler', 'robust')]",,,,,,,'',,,,,
 vanilla_bo,0.578846,accuracy,0.578846,0.575000,0.578846,0.575000,"[('outlier_cleaner', {'method': 'ZS', 'param': 4.0}), ('feature_selection', 445), ('scaler', 'maxabs')]",,,,,,,'',,,,,
-vanilla_bo,0.605769,accuracy,0.605769,0.607692,0.605769,0.607692,"[('outlier_cleaner', {'method': 'ZS', 'param': 4.5}), ('feature_selection', 95), ('scaler', 'maxabs')]",,,,,,,'',,,,,
 vanilla_bo,0.551923,accuracy,0.551923,0.548077,0.551923,0.548077,"[('outlier_cleaner', {'method': 'ZS', 'param': 2.5}), ('feature_selection', 485), ('scaler', 'minmax')]",,,,,,,'',,,,,
 vanilla_bo,0.588462,accuracy,0.588462,0.582692,0.588462,0.582692,"[('outlier_cleaner', {'method': 'ZS', 'param': 2.5}), ('feature_selection', 485), ('scaler', 'maxabs')]",,,,,,,'',,,,,
 vanilla_bo,0.540385,accuracy,0.540385,0.553846,0.540385,0.553846,"[('outlier_cleaner', {'method': 'ZS', 'param': 2.5}), ('feature_selection', 485), ('scaler', 'standard')]",,,,,,,'',,,,,
@@ -19,3 +18,4 @@ vanilla_bo,0.548077,accuracy,0.548077,0.553846,0.548077,0.553846,"[('outlier_cle
 vanilla_bo,0.548077,accuracy,0.548077,0.548077,0.548077,0.548077,"[('outlier_cleaner', {'method': 'ZS', 'param': 2.5}), ('feature_selection', 475), ('scaler', 'minmax')]",,,,,,,'',,,,,
 vanilla_bo,0.590385,accuracy,0.590385,0.586538,0.590385,0.586538,"[('outlier_cleaner', {'method': 'ZS', 'param': 2.5}), ('feature_selection', 475), ('scaler', 'maxabs')]",,,,,,,'',,,,,
 vanilla_bo,0.540385,accuracy,0.540385,0.546154,0.540385,0.546154,"[('outlier_cleaner', {'method': 'ZS', 'param': 2.5}), ('feature_selection', 475), ('scaler', 'standard')]",,,,,,,'',,,,,
+vanilla_bo,0.550000,accuracy,0.550000,0.546154,0.550000,0.546154,"[('outlier_cleaner', {'method': 'ZS', 'param': 2.5}), ('feature_selection', 475), ('scaler', 'robust')]",,,,,,,'',,,,,

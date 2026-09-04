@@ -107,10 +107,10 @@ def find_repo_root():
 def read_text_score(path, average):
     text = path.read_text(encoding="utf-8", errors="replace")
     label = "Average test score" if average else "Best test score"
-    match = re.search(rf"^{label}\\s*\\([^)]*\\):\\s*([-+0-9.eE]+)", text, re.MULTILINE)
+    match = re.search(rf"^{label}\s*\([^)]*\):\s*([-+0-9.eE]+)", text, re.MULTILINE)
     if match is None:
         label = "Average test accuracy" if average else "Best test accuracy"
-        match = re.search(rf"^{label}:\\s*([-+0-9.eE]+)", text, re.MULTILINE)
+        match = re.search(rf"^{label}:\s*([-+0-9.eE]+)", text, re.MULTILINE)
     if match is None:
         raise ValueError(f"Test score not found in {path}")
     return float(match.group(1))
@@ -367,9 +367,10 @@ plt.savefig(
 )
 
 plt.savefig(
-    "missing_value_injection_3x3_one_column.png",
+    "savage.png",
     dpi=400,
-    bbox_inches="tight"
+    bbox_inches="tight",
+    pad_inches=0.0
 )
 
 plt.show()

@@ -5,7 +5,7 @@ script_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 repo_root="$(cd "${script_dir}/.." && pwd)"
 python_bin="${PYTHON_BIN:-python}"
 bo_runs="${BO_RUNS:-5}"
-budget="${BUDGET:-6}"
+budget="${BUDGET:-4}"
 log_root="${script_dir}/results/savage_separated/logs/vanilla_bo"
 
 mkdir -p "${log_root}"

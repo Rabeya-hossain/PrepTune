@@ -9,21 +9,33 @@ Metrics: accuracy
 ========================================================================================
 Metric 1: accuracy
 ========================================================================================
-Runtime seconds: 102.811887
+Runtime seconds: 293.780935
 Evaluations: 4
-Best validation score (accuracy): 0.576967
-Best test score (accuracy): 0.572320
-Best validation accuracy: 0.576967
-Best test accuracy: 0.572320
-Best point: [('imputation', 'mean'), ('outlier_cleaner', 3.0), ('scaler', 'maxabs')]
-RF hit-rate: 0/0 (0.000000)
+Best validation score (accuracy): 0.575591
+Best test score (accuracy): 0.572959
+Best validation accuracy: 0.575591
+Best test accuracy: 0.572959
+Best point: [('imputation', 'mean'), ('outlier_cleaner', 5.0), ('scaler', 'standard')]
+Cluster predictor: rf
+Cluster-membership hit-rate: 5/11 (0.454545)
 
 Evaluated Points History
 rank,stage,score,metric_name,val_score,test_score,val_acc,test_acc,point
-1,init,0.576967,accuracy,0.576967,0.572320,0.576967,0.572320,[('imputation', 'mean'), ('outlier_cleaner', 3.0), ('scaler', 'maxabs')]
-2,init,0.573183,accuracy,0.573183,0.572222,0.573183,0.572222,[('imputation', 'mean'), ('outlier_cleaner', 2.0), ('scaler', 'quantile')]
-3,init,0.576082,accuracy,0.576082,0.572025,0.576082,0.572025,[('imputation', 'mean'), ('outlier_cleaner', 4.0), ('scaler', 'robust')]
-4,init,0.572790,accuracy,0.572790,0.571337,0.572790,0.571337,[('imputation', 'mean'), ('outlier_cleaner', 2.0), ('scaler', 'power')]
+1,init,0.575345,accuracy,0.575345,0.572271,0.575345,0.572271,[('imputation', 'mean'), ('outlier_cleaner', 4.5), ('scaler', 'maxabs')]
+2,init,0.575542,accuracy,0.575542,0.572123,0.575542,0.572123,[('imputation', 'mean'), ('outlier_cleaner', 4.5), ('scaler', 'robust')]
+3,refine,0.572790,accuracy,0.572790,0.571337,0.572790,0.571337,[('imputation', 'mean'), ('outlier_cleaner', 2.0), ('scaler', 'power')]
+4,refine,0.575591,accuracy,0.575591,0.572959,0.575591,0.572959,[('imputation', 'mean'), ('outlier_cleaner', 5.0), ('scaler', 'standard')]
 
-Guided RF Suggestion Log
+Guided Cluster-Predictor Suggestion Log
 round_path,round_depth,method,rank,assigned_cluster,assigned_distance,is_good_hit,score,was_new_evaluation,point
+root,0,rf,1,0,0.138303,1,nan,0,[('imputation', 'mean'), ('outlier_cleaner', 3.5), ('scaler', 'standard')]
+root,0,rf,2,0,0.144807,1,nan,0,[('imputation', 'mean'), ('outlier_cleaner', 4.0), ('scaler', 'standard')]
+root,0,rf,3,0,0.419446,1,nan,0,[('imputation', 'mean'), ('outlier_cleaner', 2.0), ('scaler', 'robust')]
+root,0,rf,4,0,0.430058,1,nan,0,[('imputation', 'mean'), ('outlier_cleaner', 5.0), ('scaler', 'robust')]
+root,0,rf,5,0,0.081957,1,nan,0,[('imputation', 'mean'), ('outlier_cleaner', 5.0), ('scaler', 'standard')]
+root,0,rf,6,1,0.004481,0,nan,0,[('imputation', 'mean'), ('outlier_cleaner', 2.0), ('scaler', 'quantile')]
+root,0,rf,7,1,0.236468,0,nan,0,[('imputation', 'mean'), ('outlier_cleaner', 5.0), ('scaler', 'maxabs')]
+root,0,rf,8,1,0.149684,0,nan,0,[('imputation', 'mean'), ('outlier_cleaner', 2.5), ('scaler', 'maxabs')]
+root,0,rf,9,1,0.000186,0,nan,0,[('imputation', 'mean'), ('outlier_cleaner', 3.5), ('scaler', 'quantile')]
+root,0,rf,10,1,0.176350,0,nan,0,[('imputation', 'mean'), ('outlier_cleaner', 3.0), ('scaler', 'maxabs')]
+root,0,rf,11,1,0.218264,0,nan,0,[('imputation', 'mean'), ('outlier_cleaner', 4.0), ('scaler', 'maxabs')]

@@ -9,21 +9,28 @@ Metrics: accuracy
 ========================================================================================
 Metric 1: accuracy
 ========================================================================================
-Runtime seconds: 58.287109
+Runtime seconds: 59.171152
 Evaluations: 4
-Best validation score (accuracy): 0.729705
-Best test score (accuracy): 0.729705
-Best validation accuracy: 0.729705
-Best test accuracy: 0.729705
-Best point: [('outlier_cleaner', {'method': 'IQR', 'param': 2.0}), ('variance_threshold', 0.0), ('feature_selection', 400), ('scaler', 'standard')]
-RF hit-rate: 0/0 (0.000000)
+Best validation score (accuracy): 0.714022
+Best test score (accuracy): 0.734317
+Best validation accuracy: 0.714022
+Best test accuracy: 0.734317
+Best point: [('outlier_cleaner', {'method': 'IQR', 'param': 2.0}), ('variance_threshold', 0.02), ('feature_selection', 50), ('scaler', 'standard')]
+Cluster predictor: rf
+Cluster-membership hit-rate: 6/6 (1.000000)
 
 Evaluated Points History
 rank,stage,score,metric_name,val_score,test_score,val_acc,test_acc,point
-1,init,0.714945,accuracy,0.714945,0.749077,0.714945,0.749077,[('outlier_cleaner', {'method': 'IQR', 'param': 2.0}), ('variance_threshold', 0.01), ('feature_selection', 100), ('scaler', 'maxabs')]
-2,init,0.705720,accuracy,0.705720,0.693727,0.705720,0.693727,[('outlier_cleaner', {'method': 'IQR', 'param': 3.0}), ('variance_threshold', 0.01), ('feature_selection', 1100), ('scaler', 'maxabs')]
-3,init,0.729705,accuracy,0.729705,0.729705,0.729705,0.729705,[('outlier_cleaner', {'method': 'IQR', 'param': 2.0}), ('variance_threshold', 0.0), ('feature_selection', 400), ('scaler', 'standard')]
-4,init,0.726015,accuracy,0.726015,0.700185,0.726015,0.700185,[('outlier_cleaner', {'method': 'IQR', 'param': 3.0}), ('variance_threshold', 0.0), ('feature_selection', 1600), ('scaler', 'standard')]
+1,init,0.714022,accuracy,0.714022,0.734317,0.714022,0.734317,[('outlier_cleaner', {'method': 'IQR', 'param': 2.0}), ('variance_threshold', 0.02), ('feature_selection', 50), ('scaler', 'standard')]
+2,init,0.706642,accuracy,0.706642,0.710332,0.706642,0.710332,[('outlier_cleaner', {'method': 'IQR', 'param': 5.0}), ('variance_threshold', 0.0), ('feature_selection', 1100), ('scaler', 'standard')]
+3,refine,0.706642,accuracy,0.706642,0.726015,0.706642,0.726015,[('outlier_cleaner', {'method': 'IQR', 'param': 5.0}), ('variance_threshold', 0.02), ('feature_selection', 50), ('scaler', 'maxabs')]
+4,refine,0.702952,accuracy,0.702952,0.728782,0.702952,0.728782,[('outlier_cleaner', {'method': 'IQR', 'param': 2.0}), ('variance_threshold', 0.02), ('feature_selection', 1100), ('scaler', 'maxabs')]
 
-Guided RF Suggestion Log
+Guided Cluster-Predictor Suggestion Log
 round_path,round_depth,method,rank,assigned_cluster,assigned_distance,is_good_hit,score,was_new_evaluation,point
+root,0,rf,1,0,0.394838,1,nan,0,[('outlier_cleaner', {'method': 'IQR', 'param': 2.0}), ('variance_threshold', 0.0), ('feature_selection', 50), ('scaler', 'maxabs')]
+root,0,rf,2,0,0.401029,1,nan,0,[('outlier_cleaner', {'method': 'IQR', 'param': 5.0}), ('variance_threshold', 0.02), ('feature_selection', 50), ('scaler', 'maxabs')]
+root,0,rf,3,0,0.401029,1,nan,0,[('outlier_cleaner', {'method': 'IQR', 'param': 5.0}), ('variance_threshold', 0.0), ('feature_selection', 50), ('scaler', 'maxabs')]
+root,0,rf,4,0,0.477269,1,nan,0,[('outlier_cleaner', {'method': 'IQR', 'param': 5.0}), ('variance_threshold', 0.02), ('feature_selection', 50), ('scaler', 'standard')]
+root,0,rf,5,0,0.365394,1,nan,0,[('outlier_cleaner', {'method': 'IQR', 'param': 5.0}), ('variance_threshold', 0.02), ('feature_selection', 1100), ('scaler', 'maxabs')]
+root,0,rf,6,0,0.406594,1,nan,0,[('outlier_cleaner', {'method': 'IQR', 'param': 2.0}), ('variance_threshold', 0.02), ('feature_selection', 1100), ('scaler', 'maxabs')]

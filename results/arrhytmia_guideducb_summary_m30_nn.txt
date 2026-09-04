@@ -9,22 +9,25 @@ Metrics: accuracy
 ========================================================================================
 Metric 1: accuracy
 ========================================================================================
-Runtime seconds: 5.794880
-Evaluations: 3
-Best validation score (accuracy): 0.725275
-Best test score (accuracy): 0.747253
-Best validation accuracy: 0.725275
-Best test accuracy: 0.747253
-Best point: [('imputation', 'mean'), ('feature_selection', 219), ('scaler', 'standard')]
-RF hit-rate: 2/2 (1.000000)
+Runtime seconds: 7.934542
+Evaluations: 4
+Best validation score (accuracy): 0.736264
+Best test score (accuracy): 0.802198
+Best validation accuracy: 0.736264
+Best test accuracy: 0.802198
+Best point: [('imputation', 9), ('feature_selection', 270), ('scaler', 'maxabs')]
+Cluster predictor: rf
+Cluster-membership hit-rate: 3/3 (1.000000)
 
 Evaluated Points History
 rank,stage,score,metric_name,val_score,test_score,val_acc,test_acc,point
-1,init,0.670330,accuracy,0.670330,0.791209,0.670330,0.791209,[('imputation', 'mean'), ('feature_selection', 19), ('scaler', 'robust')]
-2,init,0.692308,accuracy,0.692308,0.813187,0.692308,0.813187,[('imputation', 'mode'), ('feature_selection', 279), ('scaler', 'minmax')]
-3,init,0.725275,accuracy,0.725275,0.747253,0.725275,0.747253,[('imputation', 'mean'), ('feature_selection', 219), ('scaler', 'standard')]
+1,init,0.714286,accuracy,0.714286,0.725275,0.714286,0.725275,[('imputation', 'mean'), ('feature_selection', 130), ('scaler', 'quantile')]
+2,init,0.725275,accuracy,0.725275,0.780220,0.725275,0.780220,[('imputation', 'mean'), ('feature_selection', 270), ('scaler', 'maxabs')]
+3,refine,0.736264,accuracy,0.736264,0.802198,0.736264,0.802198,[('imputation', 9), ('feature_selection', 270), ('scaler', 'maxabs')]
+4,refine,0.736264,accuracy,0.736264,0.802198,0.736264,0.802198,[('imputation', 9), ('feature_selection', 130), ('scaler', 'maxabs')]
 
-Guided RF Suggestion Log
+Guided Cluster-Predictor Suggestion Log
 round_path,round_depth,method,rank,assigned_cluster,assigned_distance,is_good_hit,score,was_new_evaluation,point
-root,0,rf,1,0,0.250090,1,nan,0,[('imputation', 9), ('feature_selection', 139), ('scaler', 'minmax')]
-root,0,rf,2,0,0.983916,1,nan,0,[('imputation', 'median'), ('feature_selection', 139), ('scaler', 'standard')]
+root,0,rf,1,0,0.194838,1,nan,0,[('imputation', 9), ('feature_selection', 270), ('scaler', 'maxabs')]
+root,0,rf,2,0,0.172809,1,nan,0,[('imputation', 9), ('feature_selection', 130), ('scaler', 'maxabs')]
+root,0,rf,3,0,0.194023,1,nan,0,[('imputation', 'mean'), ('feature_selection', 50), ('scaler', 'maxabs')]

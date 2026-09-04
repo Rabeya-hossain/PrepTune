@@ -10,64 +10,54 @@ Metric 1: accuracy
 ========================================================================================
 Runs: 5
 Seeds: [191664963, 1662057957, 1405681631, 942484272, 929893137]
-Average validation score (accuracy): 0.769264
-Average test score (accuracy): 0.615475
-Average validation accuracy: 0.769264
-Average test accuracy: 0.615475
-Average evaluations: 6.00
-Average runtime seconds: 372.731592
+Average validation score (accuracy): 0.759765
+Average test score (accuracy): 0.608965
+Average validation accuracy: 0.759765
+Average test accuracy: 0.608965
+Average evaluations: 4.00
+Average runtime seconds: 80.005263
 
 Best Result Per Run
 run,seed,runtime_seconds,evaluations,metric_name,best_val_score,best_test_score,best_val_acc,best_test_acc,best_point
-1,191664963,367.701925,6,accuracy,0.778015,0.618463,0.778015,0.618463,[('imputation', 'mean'), ('scaler', 'power'), ('woe', {'n_bins': 5, 'keep_original': True})]
-2,1662057957,467.927315,6,accuracy,0.753469,0.616862,0.753469,0.616862,[('imputation', 'median'), ('scaler', 'maxabs'), ('woe', {'n_bins': 20, 'keep_original': True})]
-3,1405681631,310.666125,6,accuracy,0.781217,0.618997,0.781217,0.618997,[('imputation', 'mode'), ('scaler', 'power'), ('woe', {'n_bins': 25, 'keep_original': True})]
-4,942484272,323.403074,6,accuracy,0.760406,0.610459,0.760406,0.610459,[('imputation', 'mean'), ('scaler', 'robust'), ('woe', {'n_bins': 35, 'keep_original': True})]
-5,929893137,393.959521,6,accuracy,0.773212,0.612593,0.773212,0.612593,[('imputation', 'mean'), ('scaler', 'robust'), ('woe', {'n_bins': 10, 'keep_original': True})]
+1,191664963,81.692162,4,accuracy,0.768410,0.609925,0.768410,0.609925,[('imputation', 'mean'), ('scaler', 'robust'), ('woe', {'n_bins': 30, 'keep_original': True})]
+2,1662057957,82.049523,4,accuracy,0.749733,0.604589,0.749733,0.604589,[('imputation', 'median'), ('scaler', 'maxabs'), ('woe', {'n_bins': 30, 'keep_original': True})]
+3,1405681631,71.774522,4,accuracy,0.777481,0.618463,0.777481,0.618463,[('imputation', 'mode'), ('scaler', 'power'), ('woe', {'n_bins': 25, 'keep_original': True})]
+4,942484272,85.512527,4,accuracy,0.736393,0.606190,0.736393,0.606190,[('imputation', 'mean'), ('scaler', 'standard'), ('woe', {'n_bins': 5, 'keep_original': True})]
+5,929893137,78.997581,4,accuracy,0.766809,0.605656,0.766809,0.605656,[('imputation', 'mean'), ('scaler', 'robust'), ('woe', {'n_bins': 10, 'keep_original': True})]
 
 Evaluated Points History By Run
 
 Run 1 | seed=191664963
 rank,stage,score,metric_name,val_score,test_score,val_acc,test_acc,point
-1,init,0.765208,accuracy,0.765208,0.610459,0.765208,0.610459,[('imputation', 'mean'), ('scaler', 'robust'), ('woe', {'n_bins': 30, 'keep_original': True})]
-2,init,0.762540,accuracy,0.762540,0.618463,0.762540,0.618463,[('imputation', 'mean'), ('scaler', 'robust'), ('woe', {'n_bins': 40, 'keep_original': True})]
-3,vanilla_bo,0.733725,accuracy,0.733725,0.599253,0.733725,0.599253,[('imputation', 'mean'), ('scaler', 'standard'), ('woe', {'n_bins': 5, 'keep_original': True})]
-4,vanilla_bo,0.778015,accuracy,0.778015,0.618463,0.778015,0.618463,[('imputation', 'mean'), ('scaler', 'power'), ('woe', {'n_bins': 5, 'keep_original': True})]
-5,vanilla_bo,0.709712,accuracy,0.709712,0.677161,0.709712,0.677161,[('imputation', 5), ('scaler', 'power'), ('woe', {'n_bins': 5, 'keep_original': True})]
-6,vanilla_bo,0.731590,accuracy,0.731590,0.586446,0.731590,0.586446,[('imputation', 'mean'), ('scaler', 'minmax'), ('woe', {'n_bins': 5, 'keep_original': True})]
+1,init,0.768410,accuracy,0.768410,0.609925,0.768410,0.609925,[('imputation', 'mean'), ('scaler', 'robust'), ('woe', {'n_bins': 30, 'keep_original': True})]
+2,init,0.762540,accuracy,0.762540,0.606724,0.762540,0.606724,[('imputation', 'mean'), ('scaler', 'robust'), ('woe', {'n_bins': 40, 'keep_original': True})]
+3,vanilla_bo,0.653682,accuracy,0.653682,0.612060,0.653682,0.612060,[('imputation', 5), ('scaler', 'maxabs'), ('woe', {'n_bins': 30, 'keep_original': True})]
+4,vanilla_bo,0.736393,accuracy,0.736393,0.606190,0.736393,0.606190,[('imputation', 'mean'), ('scaler', 'standard'), ('woe', {'n_bins': 5, 'keep_original': True})]
 
 Run 2 | seed=1662057957
 rank,stage,score,metric_name,val_score,test_score,val_acc,test_acc,point
-1,init,0.753469,accuracy,0.753469,0.616862,0.753469,0.616862,[('imputation', 'median'), ('scaler', 'maxabs'), ('woe', {'n_bins': 20, 'keep_original': True})]
-2,init,0.752401,accuracy,0.752401,0.600320,0.752401,0.600320,[('imputation', 'median'), ('scaler', 'maxabs'), ('woe', {'n_bins': 30, 'keep_original': True})]
-3,vanilla_bo,0.734258,accuracy,0.734258,0.587513,0.734258,0.587513,[('imputation', 'mean'), ('scaler', 'standard'), ('woe', {'n_bins': 5, 'keep_original': True})]
-4,vanilla_bo,0.724120,accuracy,0.724120,0.602988,0.724120,0.602988,[('imputation', 'mode'), ('scaler', 'standard'), ('woe', {'n_bins': 5, 'keep_original': True})]
-5,vanilla_bo,0.627535,accuracy,0.627535,0.627001,0.627535,0.627001,[('imputation', 5), ('scaler', 'maxabs'), ('woe', {'n_bins': 5, 'keep_original': True})]
-6,vanilla_bo,0.639808,accuracy,0.639808,0.626467,0.639808,0.626467,[('imputation', 3), ('scaler', 'standard'), ('woe', {'n_bins': 5, 'keep_original': True})]
+1,init,0.749200,accuracy,0.749200,0.612060,0.749200,0.612060,[('imputation', 'median'), ('scaler', 'maxabs'), ('woe', {'n_bins': 20, 'keep_original': True})]
+2,init,0.749733,accuracy,0.749733,0.604589,0.749733,0.604589,[('imputation', 'median'), ('scaler', 'maxabs'), ('woe', {'n_bins': 30, 'keep_original': True})]
+3,vanilla_bo,0.736393,accuracy,0.736393,0.606190,0.736393,0.606190,[('imputation', 'mean'), ('scaler', 'standard'), ('woe', {'n_bins': 5, 'keep_original': True})]
+4,vanilla_bo,0.739061,accuracy,0.739061,0.596585,0.739061,0.596585,[('imputation', 'median'), ('scaler', 'minmax'), ('woe', {'n_bins': 40, 'keep_original': True})]
 
 Run 3 | seed=1405681631
 rank,stage,score,metric_name,val_score,test_score,val_acc,test_acc,point
-1,init,0.781217,accuracy,0.781217,0.618997,0.781217,0.618997,[('imputation', 'mode'), ('scaler', 'power'), ('woe', {'n_bins': 25, 'keep_original': True})]
-2,init,0.755069,accuracy,0.755069,0.605656,0.755069,0.605656,[('imputation', 'mean'), ('scaler', 'standard'), ('woe', {'n_bins': 10, 'keep_original': True})]
-3,vanilla_bo,0.770544,accuracy,0.770544,0.616862,0.770544,0.616862,[('imputation', 'mode'), ('scaler', 'robust'), ('woe', {'n_bins': 25, 'keep_original': True})]
-4,vanilla_bo,0.756670,accuracy,0.756670,0.602455,0.756670,0.602455,[('imputation', 'mode'), ('scaler', 'minmax'), ('woe', {'n_bins': 25, 'keep_original': True})]
-5,vanilla_bo,0.780683,accuracy,0.780683,0.614194,0.780683,0.614194,[('imputation', 'mean'), ('scaler', 'power'), ('woe', {'n_bins': 5, 'keep_original': True})]
-6,vanilla_bo,0.731057,accuracy,0.731057,0.584845,0.731057,0.584845,[('imputation', 'mean'), ('scaler', 'maxabs'), ('woe', {'n_bins': 5, 'keep_original': True})]
+1,init,0.777481,accuracy,0.777481,0.618463,0.777481,0.618463,[('imputation', 'mode'), ('scaler', 'power'), ('woe', {'n_bins': 25, 'keep_original': True})]
+2,init,0.751334,accuracy,0.751334,0.606724,0.751334,0.606724,[('imputation', 'mean'), ('scaler', 'standard'), ('woe', {'n_bins': 10, 'keep_original': True})]
+3,vanilla_bo,0.736393,accuracy,0.736393,0.606190,0.736393,0.606190,[('imputation', 'mean'), ('scaler', 'standard'), ('woe', {'n_bins': 5, 'keep_original': True})]
+4,vanilla_bo,0.761473,accuracy,0.761473,0.598186,0.761473,0.598186,[('imputation', 'mean'), ('scaler', 'standard'), ('woe', {'n_bins': 25, 'keep_original': True})]
 
 Run 4 | seed=942484272
 rank,stage,score,metric_name,val_score,test_score,val_acc,test_acc,point
-1,init,0.718250,accuracy,0.718250,0.608858,0.718250,0.608858,[('imputation', 'median'), ('scaler', 'minmax'), ('woe', {'n_bins': 5, 'keep_original': True})]
-2,init,0.722519,accuracy,0.722519,0.585379,0.722519,0.585379,[('imputation', 'mean'), ('scaler', 'minmax'), ('woe', {'n_bins': 5, 'keep_original': True})]
-3,vanilla_bo,0.721985,accuracy,0.721985,0.609392,0.721985,0.609392,[('imputation', 'mode'), ('scaler', 'standard'), ('woe', {'n_bins': 5, 'keep_original': True})]
-4,vanilla_bo,0.734258,accuracy,0.734258,0.593383,0.734258,0.593383,[('imputation', 'mean'), ('scaler', 'standard'), ('woe', {'n_bins': 5, 'keep_original': True})]
-5,vanilla_bo,0.750800,accuracy,0.750800,0.602988,0.750800,0.602988,[('imputation', 'mean'), ('scaler', 'robust'), ('woe', {'n_bins': 5, 'keep_original': True})]
-6,vanilla_bo,0.760406,accuracy,0.760406,0.610459,0.760406,0.610459,[('imputation', 'mean'), ('scaler', 'robust'), ('woe', {'n_bins': 35, 'keep_original': True})]
+1,init,0.719317,accuracy,0.719317,0.600320,0.719317,0.600320,[('imputation', 'median'), ('scaler', 'minmax'), ('woe', {'n_bins': 5, 'keep_original': True})]
+2,init,0.724653,accuracy,0.724653,0.576307,0.724653,0.576307,[('imputation', 'mean'), ('scaler', 'minmax'), ('woe', {'n_bins': 5, 'keep_original': True})]
+3,vanilla_bo,0.727855,accuracy,0.727855,0.607791,0.727855,0.607791,[('imputation', 'mode'), ('scaler', 'standard'), ('woe', {'n_bins': 5, 'keep_original': True})]
+4,vanilla_bo,0.736393,accuracy,0.736393,0.606190,0.736393,0.606190,[('imputation', 'mean'), ('scaler', 'standard'), ('woe', {'n_bins': 5, 'keep_original': True})]
 
 Run 5 | seed=929893137
 rank,stage,score,metric_name,val_score,test_score,val_acc,test_acc,point
-1,init,0.756670,accuracy,0.756670,0.601921,0.756670,0.601921,[('imputation', 'mean'), ('scaler', 'standard'), ('woe', {'n_bins': 10, 'keep_original': True})]
-2,init,0.773212,accuracy,0.773212,0.612593,0.773212,0.612593,[('imputation', 'mean'), ('scaler', 'robust'), ('woe', {'n_bins': 10, 'keep_original': True})]
-3,vanilla_bo,0.710779,accuracy,0.710779,0.628068,0.710779,0.628068,[('imputation', 5), ('scaler', 'robust'), ('woe', {'n_bins': 35, 'keep_original': True})]
-4,vanilla_bo,0.751868,accuracy,0.751868,0.593917,0.751868,0.593917,[('imputation', 'mean'), ('scaler', 'minmax'), ('woe', {'n_bins': 10, 'keep_original': True})]
-5,vanilla_bo,0.751868,accuracy,0.751868,0.601387,0.751868,0.601387,[('imputation', 'mean'), ('scaler', 'robust'), ('woe', {'n_bins': 5, 'keep_original': True})]
-6,vanilla_bo,0.725187,accuracy,0.725187,0.583778,0.725187,0.583778,[('imputation', 'mean'), ('scaler', 'maxabs'), ('woe', {'n_bins': 5, 'keep_original': True})]
+1,init,0.751334,accuracy,0.751334,0.606724,0.751334,0.606724,[('imputation', 'mean'), ('scaler', 'standard'), ('woe', {'n_bins': 10, 'keep_original': True})]
+2,init,0.766809,accuracy,0.766809,0.605656,0.766809,0.605656,[('imputation', 'mean'), ('scaler', 'robust'), ('woe', {'n_bins': 10, 'keep_original': True})]
+3,vanilla_bo,0.701708,accuracy,0.701708,0.623266,0.701708,0.623266,[('imputation', 5), ('scaler', 'robust'), ('woe', {'n_bins': 40, 'keep_original': True})]
+4,vanilla_bo,0.747599,accuracy,0.747599,0.598719,0.747599,0.598719,[('imputation', 'mean'), ('scaler', 'minmax'), ('woe', {'n_bins': 10, 'keep_original': True})]

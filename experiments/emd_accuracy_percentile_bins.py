@@ -107,6 +107,7 @@ def _sample_materialize_evaluate(dataset_run, max_pipelines, random_state):
             "point": point,
             "Xtr_numeric": Xtr_numeric,
             "ytr": np.asarray(ctx["ytr"]),
+            "numeric_feature_names": list(ctx.get("numeric_feature_names") or [f"x_{i}" for i in range(Xtr_numeric.shape[1])]),
             "val_accuracy": float(metrics["val_acc"]),
             "test_accuracy": float(metrics["test_acc"]),
             "val_score": float(metrics["val_score"]),
@@ -118,7 +119,10 @@ def _sample_materialize_evaluate(dataset_run, max_pipelines, random_state):
 
 
 def _make_pair_rows(records):
-    datasets = [(record["Xtr_numeric"], record["ytr"]) for record in records]
+    datasets = [
+        (record["Xtr_numeric"], record["ytr"], record["numeric_feature_names"])
+        for record in records
+    ]
     distance_matrix = compute_emd_distance_matrix(datasets)
     upper_i, upper_j = np.triu_indices(len(records), k=1)
     distances = distance_matrix[upper_i, upper_j]

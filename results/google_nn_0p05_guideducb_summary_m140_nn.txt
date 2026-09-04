@@ -9,21 +9,22 @@ Metrics: accuracy
 ========================================================================================
 Metric 1: accuracy
 ========================================================================================
-Runtime seconds: 550.124784
+Runtime seconds: 160.907181
 Evaluations: 4
-Best validation score (accuracy): 0.724653
-Best test score (accuracy): 0.658485
-Best validation accuracy: 0.724653
-Best test accuracy: 0.658485
-Best point: [('imputation', 'median'), ('scaler', 'power'), ('woe', {'n_bins': 20, 'keep_original': True})]
-RF hit-rate: 0/0 (0.000000)
+Best validation score (accuracy): 0.699039
+Best test score (accuracy): 0.634472
+Best validation accuracy: 0.699039
+Best test accuracy: 0.634472
+Best point: [('imputation', 'mode'), ('scaler', 'robust'), ('woe', {'n_bins': 25, 'keep_original': True})]
+Cluster predictor: rf
+Cluster-membership hit-rate: 0/0 (0.000000)
 
 Evaluated Points History
 rank,stage,score,metric_name,val_score,test_score,val_acc,test_acc,point
-1,init,0.724653,accuracy,0.724653,0.658485,0.724653,0.658485,[('imputation', 'median'), ('scaler', 'power'), ('woe', {'n_bins': 20, 'keep_original': True})]
-2,init,0.679829,accuracy,0.679829,0.624867,0.679829,0.624867,[('imputation', 'median'), ('scaler', 'maxabs'), ('woe', {'n_bins': 10, 'keep_original': True})]
-3,init,0.694771,accuracy,0.694771,0.648879,0.694771,0.648879,[('imputation', 3), ('scaler', 'robust'), ('woe', {'n_bins': 35, 'keep_original': True})]
-4,init,0.699039,accuracy,0.699039,0.634472,0.699039,0.634472,[('imputation', 'mode'), ('scaler', 'robust'), ('woe', {'n_bins': 25, 'keep_original': True})]
+1,init,0.693170,accuracy,0.693170,0.650480,0.693170,0.650480,[('imputation', 3), ('scaler', 'robust'), ('woe', {'n_bins': 10, 'keep_original': True})]
+2,init,0.699039,accuracy,0.699039,0.634472,0.699039,0.634472,[('imputation', 'mode'), ('scaler', 'robust'), ('woe', {'n_bins': 25, 'keep_original': True})]
+3,init,0.687300,accuracy,0.687300,0.639274,0.687300,0.639274,[('imputation', 3), ('scaler', 'standard'), ('woe', {'n_bins': 25, 'keep_original': True})]
+4,init,0.672892,accuracy,0.672892,0.610459,0.672892,0.610459,[('imputation', 'mean'), ('scaler', 'standard'), ('woe', {'n_bins': 5, 'keep_original': True})]
 
-Guided RF Suggestion Log
+Guided Cluster-Predictor Suggestion Log
 round_path,round_depth,method,rank,assigned_cluster,assigned_distance,is_good_hit,score,was_new_evaluation,point

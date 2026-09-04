@@ -1,5 +1,5 @@
 stage,score,metric_name,val_score,test_score,val_acc,test_acc,point,candidate_id,selection_reason,response_id,api_provider,api_model,reasoning_effort,api_usage,requested_sample_rows,actual_sample_rows,input_characters,sample_once,dataset_insights
-init,0.685699,accuracy,0.685699,0.680363,0.685699,0.680363,"[('imputation', 'median'), ('scaler', 'robust'), ('woe', {'n_bins': 40, 'keep_original': True})]",,,,,,,'',,,,,
-init,0.687834,accuracy,0.687834,0.687834,0.687834,0.687834,"[('imputation', 5), ('scaler', 'minmax'), ('woe', {'n_bins': 5, 'keep_original': True})]",,,,,,,'',,,,,
-vanilla_bo,0.677695,accuracy,0.677695,0.670758,0.677695,0.670758,"[('imputation', 'mean'), ('scaler', 'standard'), ('woe', {'n_bins': 5, 'keep_original': True})]",,,,,,,'',,,,,
-vanilla_bo,0.683031,accuracy,0.683031,0.689434,0.683031,0.689434,"[('imputation', 'mode'), ('scaler', 'standard'), ('woe', {'n_bins': 5, 'keep_original': True})]",,,,,,,'',,,,,
+init,0.683565,accuracy,0.683565,0.677695,0.683565,0.677695,"[('imputation', 'median'), ('scaler', 'robust'), ('woe', {'n_bins': 40, 'keep_original': True})]",,,,,,,'',,,,,
+init,0.674493,accuracy,0.674493,0.674493,0.674493,0.674493,"[('imputation', 5), ('scaler', 'minmax'), ('woe', {'n_bins': 5, 'keep_original': True})]",,,,,,,'',,,,,
+vanilla_bo,0.676628,accuracy,0.676628,0.676094,0.676628,0.676094,"[('imputation', 'mean'), ('scaler', 'standard'), ('woe', {'n_bins': 5, 'keep_original': True})]",,,,,,,'',,,,,
+vanilla_bo,0.683565,accuracy,0.683565,0.686766,0.683565,0.686766,"[('imputation', 'median'), ('scaler', 'maxabs'), ('woe', {'n_bins': 35, 'keep_original': True})]",,,,,,,'',,,,,

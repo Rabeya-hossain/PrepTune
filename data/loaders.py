@@ -82,6 +82,7 @@ def load_and_prepare(
         Xtr_num = Xtr_num[:, keep]
         Xval_num = Xval_num[:, keep]
         Xte_num = Xte_num[:, keep]
+        num_cols = num_cols[keep]
 
     if len(cat_cols) > 0:
         if cat_imputation == "mode":
@@ -116,22 +117,27 @@ def load_and_prepare(
         Xtr_cat_enc = encoder.fit_transform(Xtr_cat)
         Xval_cat_enc = encoder.transform(Xval_cat)
         Xte_cat_enc = encoder.transform(Xte_cat)
+        cat_feature_names = encoder.get_feature_names_out(cat_cols).astype(str).tolist()
     else:
         Xtr_cat_enc = np.empty((len(Xtr), 0))
         Xval_cat_enc = np.empty((len(Xval), 0))
         Xte_cat_enc = np.empty((len(Xte), 0))
+        cat_feature_names = []
 
     if return_feature_parts:
-        Xtr_out = {"num": Xtr_num, "cat": Xtr_cat_enc}
-        Xval_out = {"num": Xval_num, "cat": Xval_cat_enc}
-        Xte_out = {"num": Xte_num, "cat": Xte_cat_enc}
+        names = {"num_names": num_cols.astype(str).tolist(), "cat_names": cat_feature_names}
+        Xtr_out = {"num": Xtr_num, "cat": Xtr_cat_enc, **names}
+        Xval_out = {"num": Xval_num, "cat": Xval_cat_enc, **names}
+        Xte_out = {"num": Xte_num, "cat": Xte_cat_enc, **names}
     else:
         Xtr_out = np.concatenate([Xtr_num, Xtr_cat_enc], axis=1)
         Xval_out = np.concatenate([Xval_num, Xval_cat_enc], axis=1)
         Xte_out = np.concatenate([Xte_num, Xte_cat_enc], axis=1)
 
     def _shape(X):
-        return {k: v.shape for k, v in X.items()} if isinstance(X, dict) else X.shape
+        if isinstance(X, dict):
+            return {k: v.shape for k, v in X.items() if hasattr(v, "shape")}
+        return X.shape
 
     print(
         f"Final shapes -> train: {_shape(Xtr_out)}, "

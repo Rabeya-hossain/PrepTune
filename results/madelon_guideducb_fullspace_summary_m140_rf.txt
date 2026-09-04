@@ -9,47 +9,22 @@ Metrics: accuracy
 ========================================================================================
 Metric 1: accuracy
 ========================================================================================
-Runtime seconds: 7.824839
-Evaluations: 6
-Best validation score (accuracy): 0.823077
-Best test score (accuracy): 0.838462
-Best validation accuracy: 0.823077
-Best test accuracy: 0.838462
-Best point: [('outlier_cleaner', {'method': 'ZS', 'param': 3.5}), ('feature_selection', 25), ('scaler', 'standard')]
-RF hit-rate: 24/24 (1.000000)
+Runtime seconds: 9.413031
+Evaluations: 4
+Best validation score (accuracy): 0.819231
+Best test score (accuracy): 0.825000
+Best validation accuracy: 0.819231
+Best test accuracy: 0.825000
+Best point: [('outlier_cleaner', {'method': 'ZS', 'param': 4.0}), ('feature_selection', 25), ('scaler', 'standard')]
+Cluster predictor: rf
+Cluster-membership hit-rate: 0/0 (0.000000)
 
 Evaluated Points History
 rank,stage,score,metric_name,val_score,test_score,val_acc,test_acc,point
-1,init,0.694231,accuracy,0.694231,0.707692,0.694231,0.707692,[('outlier_cleaner', {'method': 'ZS', 'param': 2.5}), ('feature_selection', 375), ('scaler', 'standard')]
-2,init,0.823077,accuracy,0.823077,0.838462,0.823077,0.838462,[('outlier_cleaner', {'method': 'ZS', 'param': 3.5}), ('feature_selection', 25), ('scaler', 'standard')]
-3,init,0.665385,accuracy,0.665385,0.690385,0.665385,0.690385,[('outlier_cleaner', {'method': 'ZS', 'param': 3.0}), ('feature_selection', 415), ('scaler', 'minmax')]
-4,init,0.690385,accuracy,0.690385,0.688462,0.690385,0.688462,[('outlier_cleaner', {'method': 'ZS', 'param': 5.0}), ('feature_selection', 5), ('scaler', 'robust')]
-5,refine,0.709615,accuracy,0.709615,0.740385,0.709615,0.740385,[('outlier_cleaner', {'method': 'ZS', 'param': 2.5}), ('feature_selection', 85), ('scaler', 'robust')]
-6,refine,0.678846,accuracy,0.678846,0.744231,0.678846,0.744231,[('outlier_cleaner', {'method': 'ZS', 'param': 2.5}), ('feature_selection', 165), ('scaler', 'standard')]
+1,init,0.667308,accuracy,0.667308,0.700000,0.667308,0.700000,[('outlier_cleaner', {'method': 'ZS', 'param': 3.5}), ('feature_selection', 375), ('scaler', 'maxabs')]
+2,init,0.819231,accuracy,0.819231,0.825000,0.819231,0.825000,[('outlier_cleaner', {'method': 'ZS', 'param': 4.0}), ('feature_selection', 25), ('scaler', 'standard')]
+3,init,0.650000,accuracy,0.650000,0.684615,0.650000,0.684615,[('outlier_cleaner', {'method': 'ZS', 'param': 3.5}), ('feature_selection', 495), ('scaler', 'standard')]
+4,init,0.676923,accuracy,0.676923,0.732692,0.676923,0.732692,[('outlier_cleaner', {'method': 'ZS', 'param': 2.5}), ('feature_selection', 175), ('scaler', 'robust')]
 
-Guided RF Suggestion Log
+Guided Cluster-Predictor Suggestion Log
 round_path,round_depth,method,rank,assigned_cluster,assigned_distance,is_good_hit,score,was_new_evaluation,point
-root,0,rf,1,0,0.209852,1,nan,0,[('outlier_cleaner', {'method': 'ZS', 'param': 2.5}), ('feature_selection', 115), ('scaler', 'standard')]
-root,0,rf,2,0,0.301648,1,nan,0,[('outlier_cleaner', {'method': 'ZS', 'param': 2.5}), ('feature_selection', 75), ('scaler', 'standard')]
-root,0,rf,3,0,0.396152,1,nan,0,[('outlier_cleaner', {'method': 'ZS', 'param': 2.5}), ('feature_selection', 45), ('scaler', 'standard')]
-root,0,rf,4,0,0.437048,1,nan,0,[('outlier_cleaner', {'method': 'ZS', 'param': 2.5}), ('feature_selection', 35), ('scaler', 'standard')]
-root,0,rf,5,0,0.250093,1,nan,0,[('outlier_cleaner', {'method': 'ZS', 'param': 2.5}), ('feature_selection', 95), ('scaler', 'standard')]
-root,0,rf,6,0,0.298587,1,nan,0,[('outlier_cleaner', {'method': 'ZS', 'param': 2.5}), ('feature_selection', 65), ('scaler', 'standard')]
-root,0,rf,7,0,0.331220,1,nan,0,[('outlier_cleaner', {'method': 'ZS', 'param': 2.5}), ('feature_selection', 55), ('scaler', 'standard')]
-root,0,rf,8,0,0.189778,1,nan,0,[('outlier_cleaner', {'method': 'ZS', 'param': 2.5}), ('feature_selection', 105), ('scaler', 'standard')]
-root,0,rf,9,0,0.237955,1,nan,0,[('outlier_cleaner', {'method': 'ZS', 'param': 2.5}), ('feature_selection', 85), ('scaler', 'standard')]
-root,0,rf,10,0,0.469081,1,nan,0,[('outlier_cleaner', {'method': 'ZS', 'param': 2.5}), ('feature_selection', 25), ('scaler', 'standard')]
-root,0,rf,11,0,0.334225,1,nan,0,[('outlier_cleaner', {'method': 'ZS', 'param': 3.5}), ('feature_selection', 95), ('scaler', 'robust')]
-root,0,rf,12,0,0.407022,1,nan,0,[('outlier_cleaner', {'method': 'ZS', 'param': 3.5}), ('feature_selection', 65), ('scaler', 'robust')]
-root,0,rf,13,0,0.286131,1,nan,0,[('outlier_cleaner', {'method': 'ZS', 'param': 3.5}), ('feature_selection', 85), ('scaler', 'robust')]
-root,0,rf,14,0,0.313927,1,nan,0,[('outlier_cleaner', {'method': 'ZS', 'param': 3.5}), ('feature_selection', 75), ('scaler', 'robust')]
-root,0,rf,15,0,0.339258,1,nan,0,[('outlier_cleaner', {'method': 'ZS', 'param': 2.5}), ('feature_selection', 65), ('scaler', 'robust')]
-root,0,rf,16,0,0.230181,1,nan,0,[('outlier_cleaner', {'method': 'ZS', 'param': 2.5}), ('feature_selection', 105), ('scaler', 'robust')]
-root,0,rf,17,0,0.369827,1,nan,0,[('outlier_cleaner', {'method': 'ZS', 'param': 2.5}), ('feature_selection', 55), ('scaler', 'robust')]
-root,0,rf,18,0,0.309029,1,nan,0,[('outlier_cleaner', {'method': 'ZS', 'param': 2.5}), ('feature_selection', 75), ('scaler', 'robust')]
-root,0,rf,19,0,0.255076,1,nan,0,[('outlier_cleaner', {'method': 'ZS', 'param': 2.5}), ('feature_selection', 95), ('scaler', 'robust')]
-root,0,rf,20,0,0.252260,1,nan,0,[('outlier_cleaner', {'method': 'ZS', 'param': 4.5}), ('feature_selection', 385), ('scaler', 'robust')]
-root,0,rf,21,0,0.229314,1,nan,0,[('outlier_cleaner', {'method': 'ZS', 'param': 2.5}), ('feature_selection', 185), ('scaler', 'standard')]
-root,0,rf,22,0,0.208566,1,nan,0,[('outlier_cleaner', {'method': 'ZS', 'param': 2.5}), ('feature_selection', 115), ('scaler', 'robust')]
-root,0,rf,23,0,0.247853,1,nan,0,[('outlier_cleaner', {'method': 'ZS', 'param': 2.5}), ('feature_selection', 195), ('scaler', 'standard')]
-root,0,rf,24,0,0.400238,1,nan,0,[('outlier_cleaner', {'method': 'ZS', 'param': 2.5}), ('feature_selection', 45), ('scaler', 'robust')]

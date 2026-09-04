@@ -9,21 +9,39 @@ Metrics: accuracy
 ========================================================================================
 Metric 1: accuracy
 ========================================================================================
-Runtime seconds: 6.969306
+Runtime seconds: 35.037681
 Evaluations: 4
-Best validation score (accuracy): 0.684098
-Best test score (accuracy): 0.680363
-Best validation accuracy: 0.684098
-Best test accuracy: 0.680363
-Best point: [('imputation', 'mean'), ('scaler', 'power'), ('woe', {'n_bins': 25, 'keep_original': True})]
-RF hit-rate: 0/0 (0.000000)
+Best validation score (accuracy): 0.679296
+Best test score (accuracy): 0.690502
+Best validation accuracy: 0.679296
+Best test accuracy: 0.690502
+Best point: [('imputation', 'median'), ('scaler', 'maxabs'), ('woe', {'n_bins': 10, 'keep_original': True})]
+Cluster predictor: rf
+Cluster-membership hit-rate: 17/17 (1.000000)
 
 Evaluated Points History
 rank,stage,score,metric_name,val_score,test_score,val_acc,test_acc,point
-1,init,0.684098,accuracy,0.684098,0.680363,0.684098,0.680363,[('imputation', 'mean'), ('scaler', 'power'), ('woe', {'n_bins': 25, 'keep_original': True})]
-2,init,0.679296,accuracy,0.679296,0.690502,0.679296,0.690502,[('imputation', 'median'), ('scaler', 'maxabs'), ('woe', {'n_bins': 10, 'keep_original': True})]
-3,init,0.679296,accuracy,0.679296,0.671825,0.679296,0.671825,[('imputation', 'mode'), ('scaler', 'robust'), ('woe', {'n_bins': 10, 'keep_original': True})]
-4,init,0.674493,accuracy,0.674493,0.681430,0.674493,0.681430,[('imputation', 'mean'), ('scaler', 'robust'), ('woe', {'n_bins': 40, 'keep_original': True})]
+1,init,0.679296,accuracy,0.679296,0.690502,0.679296,0.690502,[('imputation', 'median'), ('scaler', 'maxabs'), ('woe', {'n_bins': 10, 'keep_original': True})]
+2,init,0.674493,accuracy,0.674493,0.681430,0.674493,0.681430,[('imputation', 'mean'), ('scaler', 'robust'), ('woe', {'n_bins': 40, 'keep_original': True})]
+3,refine,0.676094,accuracy,0.676094,0.681964,0.676094,0.681964,[('imputation', 3), ('scaler', 'power'), ('woe', {'n_bins': 25, 'keep_original': True})]
+4,refine,0.667022,accuracy,0.667022,0.672359,0.667022,0.672359,[('imputation', 'mean'), ('scaler', 'maxabs'), ('woe', {'n_bins': 10, 'keep_original': True})]
 
-Guided RF Suggestion Log
+Guided Cluster-Predictor Suggestion Log
 round_path,round_depth,method,rank,assigned_cluster,assigned_distance,is_good_hit,score,was_new_evaluation,point
+root,0,rf,1,0,0.536606,1,nan,0,[('imputation', 5), ('scaler', 'power'), ('woe', {'n_bins': 30, 'keep_original': True})]
+root,0,rf,2,0,0.017367,1,nan,0,[('imputation', 5), ('scaler', 'maxabs'), ('woe', {'n_bins': 25, 'keep_original': True})]
+root,0,rf,3,0,0.017727,1,nan,0,[('imputation', 3), ('scaler', 'maxabs'), ('woe', {'n_bins': 30, 'keep_original': True})]
+root,0,rf,4,0,0.018435,1,nan,0,[('imputation', 3), ('scaler', 'maxabs'), ('woe', {'n_bins': 25, 'keep_original': True})]
+root,0,rf,5,0,0.017367,1,nan,0,[('imputation', 5), ('scaler', 'minmax'), ('woe', {'n_bins': 30, 'keep_original': True})]
+root,0,rf,6,0,0.536419,1,nan,0,[('imputation', 5), ('scaler', 'power'), ('woe', {'n_bins': 25, 'keep_original': True})]
+root,0,rf,7,0,0.009448,1,nan,0,[('imputation', 3), ('scaler', 'minmax'), ('woe', {'n_bins': 30, 'keep_original': True})]
+root,0,rf,8,0,0.058279,1,nan,0,[('imputation', 'mean'), ('scaler', 'maxabs'), ('woe', {'n_bins': 10, 'keep_original': True})]
+root,0,rf,9,0,0.536601,1,nan,0,[('imputation', 3), ('scaler', 'power'), ('woe', {'n_bins': 30, 'keep_original': True})]
+root,0,rf,10,0,0.023824,1,nan,0,[('imputation', 5), ('scaler', 'maxabs'), ('woe', {'n_bins': 20, 'keep_original': True})]
+root,0,rf,11,0,0.536317,1,nan,0,[('imputation', 'mean'), ('scaler', 'power'), ('woe', {'n_bins': 30, 'keep_original': True})]
+root,0,rf,12,0,0.023823,1,nan,0,[('imputation', 5), ('scaler', 'minmax'), ('woe', {'n_bins': 20, 'keep_original': True})]
+root,0,rf,13,0,0.022227,1,nan,0,[('imputation', 'mean'), ('scaler', 'maxabs'), ('woe', {'n_bins': 30, 'keep_original': True})]
+root,0,rf,14,0,0.030636,1,nan,0,[('imputation', 'mean'), ('scaler', 'maxabs'), ('woe', {'n_bins': 20, 'keep_original': True})]
+root,0,rf,15,0,0.535961,1,nan,0,[('imputation', 5), ('scaler', 'power'), ('woe', {'n_bins': 20, 'keep_original': True})]
+root,0,rf,16,0,0.024382,1,nan,0,[('imputation', 3), ('scaler', 'minmax'), ('woe', {'n_bins': 20, 'keep_original': True})]
+root,0,rf,17,0,0.536228,1,nan,0,[('imputation', 3), ('scaler', 'power'), ('woe', {'n_bins': 20, 'keep_original': True})]

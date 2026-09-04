@@ -20,8 +20,8 @@ else
   materialization_budgets=(30 60 80 100 120 140 160)
 fi
 
-for materialization_budget in "${materialization_budgets[@]}"; do
-  for ds in "${datasets[@]}"; do
+for ds in "${datasets[@]}"; do
+  for materialization_budget in "${materialization_budgets[@]}"; do
     echo "Running guided_ucb on ${ds} with materialization budget ${materialization_budget}"
     python experiments/runner.py \
       --dataset "$ds" \

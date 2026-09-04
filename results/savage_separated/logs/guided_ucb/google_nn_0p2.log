@@ -1,9 +1,9 @@
-2026-07-27 02:48:29.611809: I tensorflow/core/util/port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
-2026-07-27 02:48:29.657320: E external/local_xla/xla/stream_executor/cuda/cuda_fft.cc:477] Unable to register cuFFT factory: Attempting to register factory for plugin cuFFT when one has already been registered
+2026-09-01 03:15:28.519704: I tensorflow/core/util/port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+2026-09-01 03:15:28.553403: E external/local_xla/xla/stream_executor/cuda/cuda_fft.cc:477] Unable to register cuFFT factory: Attempting to register factory for plugin cuFFT when one has already been registered
 WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
-E0000 00:00:1785142109.735513 2913737 cuda_dnn.cc:8310] Unable to register cuDNN factory: Attempting to register factory for plugin cuDNN when one has already been registered
-E0000 00:00:1785142109.763380 2913737 cuda_blas.cc:1418] Unable to register cuBLAS factory: Attempting to register factory for plugin cuBLAS when one has already been registered
-2026-07-27 02:48:29.810754: I tensorflow/core/platform/cpu_feature_guard.cc:210] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+E0000 00:00:1788254128.579952 3720163 cuda_dnn.cc:8310] Unable to register cuDNN factory: Attempting to register factory for plugin cuDNN when one has already been registered
+E0000 00:00:1788254128.595567 3720163 cuda_blas.cc:1418] Unable to register cuBLAS factory: Attempting to register factory for plugin cuBLAS when one has already been registered
+2026-09-01 03:15:28.625733: I tensorflow/core/platform/cpu_feature_guard.cc:210] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
 To enable the following instructions: AVX512F AVX512_VNNI AVX512_BF16, in other operations, rebuild TensorFlow with the appropriate compiler flags.
 [GuidedUCBConfig] materialization_budget=140 | retraining_budget=4 | emd_threshold=0.05
 [GuidedUCB] Starting metric: accuracy
@@ -11,37 +11,127 @@ Split shapes -> train: (5619, 8), validation: (1874, 8), test: (1874, 8)
 Class counts -> train: {0: 2535, 1: 3084}, validation: {0: 846, 1: 1028}, test: {0: 845, 1: 1029}
 Final shapes -> train: {'num': (5619, 4), 'cat': (5619, 147)}, validation: {'num': (1874, 4), 'cat': (1874, 147)}, test: {'num': (1874, 4), 'cat': (1874, 147)}
 Running guided UCB search on dataset: /uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/data/google_nn_0p2/data.csv
-[MaterializationBudget] total=140 | sensitivity=70 | guided_ucb_search=70
+[MaterializationBudget] total=140 | sensitivity=49 | guided_ucb_search=91
 [SensitivityFilter] op#0 imputation retained parameter values: ['mean', 'median', 'mode', 3, 5]
 [SensitivityFilter] op#0 imputation retained beam pipelines:
 [SensitivityFilter]   beam[1] = [('imputation', 'mean')]
-[SensitivityFilter]   beam[2] = [('imputation', 'median')]
+[SensitivityFilter]   beam[2] = [('imputation', 3)]
 [SensitivityFilter]   beam[3] = [('imputation', 'mode')]
-[SensitivityFilter]   beam[4] = [('imputation', 3)]
-[SensitivityFilter]   beam[5] = [('imputation', 5)]
-[SensitivityFilter] op#1 scaler retained parameter values: ['standard', 'robust', 'power', 'maxabs']
+[SensitivityFilter] op#1 scaler retained parameter values: ['standard', 'robust']
 [SensitivityFilter] op#1 scaler retained beam pipelines:
-[SensitivityFilter]   beam[1] = [('imputation', 'mean'), ('scaler', 'robust')]
-[SensitivityFilter]   beam[2] = [('imputation', 'mean'), ('scaler', 'maxabs')]
-[SensitivityFilter]   beam[3] = [('imputation', 'mode'), ('scaler', 'robust')]
-[SensitivityFilter]   beam[4] = [('imputation', 'mode'), ('scaler', 'power')]
-[SensitivityFilter]   beam[5] = [('imputation', 'mode'), ('scaler', 'standard')]
+[SensitivityFilter]   beam[1] = [('imputation', 'mode'), ('scaler', 'standard')]
+[SensitivityFilter]   beam[2] = [('imputation', 'mode'), ('scaler', 'robust')]
+[SensitivityFilter]   beam[3] = [('imputation', 'mean'), ('scaler', 'robust')]
 [SensitivityFilter] op#2 woe retained parameter values: [{'n_bins': 5, 'keep_original': True}, {'n_bins': 10, 'keep_original': True}, {'n_bins': 15, 'keep_original': True}, {'n_bins': 20, 'keep_original': True}, {'n_bins': 25, 'keep_original': True}, {'n_bins': 30, 'keep_original': True}, {'n_bins': 35, 'keep_original': True}, {'n_bins': 40, 'keep_original': True}]
 [SensitivityFilter] op#2 woe retained beam pipelines:
-[SensitivityFilter]   beam[1] = [('imputation', 'mode'), ('scaler', 'power'), ('woe', {'n_bins': 35, 'keep_original': True})]
-[SensitivityFilter]   beam[2] = [('imputation', 'mode'), ('scaler', 'robust'), ('woe', {'n_bins': 5, 'keep_original': True})]
-[SensitivityFilter]   beam[3] = [('imputation', 'mean'), ('scaler', 'robust'), ('woe', {'n_bins': 30, 'keep_original': True})]
-[SensitivityFilter]   beam[4] = [('imputation', 'mean'), ('scaler', 'robust'), ('woe', {'n_bins': 5, 'keep_original': True})]
-[SensitivityFilter]   beam[5] = [('imputation', 'mean'), ('scaler', 'maxabs'), ('woe', {'n_bins': 5, 'keep_original': True})]
-[SensitivityFilter] dataset=/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/data/google_nn_0p2/data.csv | search_space 200 -> 160 | sensitivity_budget=70
-[GuidedUCB] Initial partial materialization: 21/160 candidate points | materialization remaining=49/70
-[GuidedUCB] Round 1 | eval_budget=4 | materialization_budget=49 | cluster=root | candidates=160
-[GuidedUCB] Prepared 21 valid points in 21.04s
-[GuidedUCB] Distance matrix (21x21) in 6.80s
-[GuidedUCB] MDS embedding in 0.29s
-[GuidedUCB] KMeans in 0.22s
-[GuidedUCB] Round 1 | good cluster path=root.0 | good materialized=13 | RF training rows=21 (best cluster vs all others)
-[GuidedUCB] Round 1 | unknown candidates remaining after split: 139
-[GuidedUCB] metric=accuracy | best val accuracy: 0.7785 | best test accuracy: 0.6291 | RF hit-rate: 0/0 (0.000) | runtime: 535.70s
+[SensitivityFilter]   beam[1] = [('imputation', 'mode'), ('scaler', 'robust'), ('woe', {'n_bins': 40, 'keep_original': True})]
+[SensitivityFilter]   beam[2] = [('imputation', 'mode'), ('scaler', 'standard'), ('woe', {'n_bins': 5, 'keep_original': True})]
+[SensitivityFilter]   beam[3] = [('imputation', 'mean'), ('scaler', 'robust'), ('woe', {'n_bins': 15, 'keep_original': True})]
+[SensitivityFilter] dataset=/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/data/google_nn_0p2/data.csv | search_space 200 -> 80 | sensitivity_budget=49
+[GuidedUCB] Initial partial materialization: 28/80 candidate points | materialization remaining=63/91
+[GuidedUCB] Round 1 | eval_budget=4 | materialization_budget=63 | cluster=root | candidates=80
+[GuidedUCB] Prepared 28 valid points in 7.85s
+[GuidedUCB] Distance matrix (28x28) in 28.54s
+[GuidedUCB] K-medoids in 0.00s
+[GuidedUCB]   Cluster 0 medoid: point 15 [('imputation', 'median'), ('scaler', 'standard'), ('woe', {'n_bins': 25, 'keep_original': True})]
+[GuidedUCB]   Cluster 1 medoid: point 9 [('imputation', 'median'), ('scaler', 'robust'), ('woe', {'n_bins': 25, 'keep_original': True})]
+[GuidedUCB] Cluster membership:
+[GuidedUCB]   Cluster 0 (14 points)
+[GuidedUCB]       1: [('imputation', 'median'), ('scaler', 'standard'), ('woe', {'n_bins': 15, 'keep_original': True})]
+[GuidedUCB]       2: [('imputation', 5), ('scaler', 'standard'), ('woe', {'n_bins': 30, 'keep_original': True})]
+[GuidedUCB]       3: [('imputation', 'mean'), ('scaler', 'standard'), ('woe', {'n_bins': 30, 'keep_original': True})]
+[GuidedUCB]       4: [('imputation', 'median'), ('scaler', 'standard'), ('woe', {'n_bins': 20, 'keep_original': True})]
+[GuidedUCB]       5: [('imputation', 'median'), ('scaler', 'standard'), ('woe', {'n_bins': 35, 'keep_original': True})]
+[GuidedUCB]       6: [('imputation', 'mode'), ('scaler', 'standard'), ('woe', {'n_bins': 35, 'keep_original': True})]
+[GuidedUCB]       7: [('imputation', 3), ('scaler', 'standard'), ('woe', {'n_bins': 10, 'keep_original': True})]
+[GuidedUCB]       8: [('imputation', 3), ('scaler', 'standard'), ('woe', {'n_bins': 25, 'keep_original': True})]
+[GuidedUCB]       9: [('imputation', 'mean'), ('scaler', 'standard'), ('woe', {'n_bins': 10, 'keep_original': True})]
+[GuidedUCB]      10: [('imputation', 'median'), ('scaler', 'standard'), ('woe', {'n_bins': 25, 'keep_original': True})]
+[GuidedUCB]      11: [('imputation', 'mode'), ('scaler', 'standard'), ('woe', {'n_bins': 25, 'keep_original': True})]
+[GuidedUCB]      12: [('imputation', 'mean'), ('scaler', 'standard'), ('woe', {'n_bins': 5, 'keep_original': True})]
+[GuidedUCB]      13: [('imputation', 'mode'), ('scaler', 'standard'), ('woe', {'n_bins': 15, 'keep_original': True})]
+[GuidedUCB]      14: [('imputation', 'mode'), ('scaler', 'standard'), ('woe', {'n_bins': 30, 'keep_original': True})]
+[GuidedUCB]   Cluster 1 (14 points)
+[GuidedUCB]       1: [('imputation', 'mean'), ('scaler', 'robust'), ('woe', {'n_bins': 40, 'keep_original': True})]
+[GuidedUCB]       2: [('imputation', 'median'), ('scaler', 'robust'), ('woe', {'n_bins': 10, 'keep_original': True})]
+[GuidedUCB]       3: [('imputation', 'mean'), ('scaler', 'robust'), ('woe', {'n_bins': 20, 'keep_original': True})]
+[GuidedUCB]       4: [('imputation', 'median'), ('scaler', 'robust'), ('woe', {'n_bins': 25, 'keep_original': True})]
+[GuidedUCB]       5: [('imputation', 'mode'), ('scaler', 'robust'), ('woe', {'n_bins': 25, 'keep_original': True})]
+[GuidedUCB]       6: [('imputation', 'median'), ('scaler', 'robust'), ('woe', {'n_bins': 40, 'keep_original': True})]
+[GuidedUCB]       7: [('imputation', 'mode'), ('scaler', 'robust'), ('woe', {'n_bins': 30, 'keep_original': True})]
+[GuidedUCB]       8: [('imputation', 3), ('scaler', 'robust'), ('woe', {'n_bins': 10, 'keep_original': True})]
+[GuidedUCB]       9: [('imputation', 3), ('scaler', 'robust'), ('woe', {'n_bins': 25, 'keep_original': True})]
+[GuidedUCB]      10: [('imputation', 5), ('scaler', 'robust'), ('woe', {'n_bins': 15, 'keep_original': True})]
+[GuidedUCB]      11: [('imputation', 5), ('scaler', 'robust'), ('woe', {'n_bins': 25, 'keep_original': True})]
+[GuidedUCB]      12: [('imputation', 'mean'), ('scaler', 'robust'), ('woe', {'n_bins': 30, 'keep_original': True})]
+[GuidedUCB]      13: [('imputation', 'median'), ('scaler', 'robust'), ('woe', {'n_bins': 15, 'keep_original': True})]
+[GuidedUCB]      14: [('imputation', 'median'), ('scaler', 'robust'), ('woe', {'n_bins': 20, 'keep_original': True})]
+[GuidedUCB] Discarded random anchor: point 1 [('imputation', 'mean'), ('scaler', 'robust'), ('woe', {'n_bins': 40, 'keep_original': True})]
+[GuidedUCB] Representative selection: 2 of 14 points
+[GuidedUCB]   Selected 1: point 8 [('imputation', 3), ('scaler', 'robust'), ('woe', {'n_bins': 10, 'keep_original': True})]
+[GuidedUCB]     distance -> point 1: 3.0192003273 | [('imputation', 'mean'), ('scaler', 'robust'), ('woe', {'n_bins': 40, 'keep_original': True})]
+[GuidedUCB]     distance -> point 2: 0.4430341405 | [('imputation', 'median'), ('scaler', 'robust'), ('woe', {'n_bins': 10, 'keep_original': True})]
+[GuidedUCB]     distance -> point 3: 2.9175861597 | [('imputation', 'mean'), ('scaler', 'robust'), ('woe', {'n_bins': 20, 'keep_original': True})]
+[GuidedUCB]     distance -> point 4: 0.5764212536 | [('imputation', 'median'), ('scaler', 'robust'), ('woe', {'n_bins': 25, 'keep_original': True})]
+[GuidedUCB]     distance -> point 5: 0.5785228267 | [('imputation', 'mode'), ('scaler', 'robust'), ('woe', {'n_bins': 25, 'keep_original': True})]
+[GuidedUCB]     distance -> point 6: 0.5776664867 | [('imputation', 'median'), ('scaler', 'robust'), ('woe', {'n_bins': 40, 'keep_original': True})]
+[GuidedUCB]     distance -> point 7: 0.6131991696 | [('imputation', 'mode'), ('scaler', 'robust'), ('woe', {'n_bins': 30, 'keep_original': True})]
+[GuidedUCB]     distance -> point 8: 0.0000000000 [SELECTED] | [('imputation', 3), ('scaler', 'robust'), ('woe', {'n_bins': 10, 'keep_original': True})]
+[GuidedUCB]     distance -> point 9: 0.1654104589 | [('imputation', 3), ('scaler', 'robust'), ('woe', {'n_bins': 25, 'keep_original': True})]
+[GuidedUCB]     distance -> point 10: 0.2515149066 | [('imputation', 5), ('scaler', 'robust'), ('woe', {'n_bins': 15, 'keep_original': True})]
+[GuidedUCB]     distance -> point 11: 0.3008212136 | [('imputation', 5), ('scaler', 'robust'), ('woe', {'n_bins': 25, 'keep_original': True})]
+[GuidedUCB]     distance -> point 12: 3.0251561850 [SELECTED] | [('imputation', 'mean'), ('scaler', 'robust'), ('woe', {'n_bins': 30, 'keep_original': True})]
+[GuidedUCB]     distance -> point 13: 0.6094033528 | [('imputation', 'median'), ('scaler', 'robust'), ('woe', {'n_bins': 15, 'keep_original': True})]
+[GuidedUCB]     distance -> point 14: 0.5767208531 | [('imputation', 'median'), ('scaler', 'robust'), ('woe', {'n_bins': 20, 'keep_original': True})]
+[GuidedUCB]   Selected 2: point 12 [('imputation', 'mean'), ('scaler', 'robust'), ('woe', {'n_bins': 30, 'keep_original': True})]
+[GuidedUCB]     distance -> point 1: 0.0585177439 | [('imputation', 'mean'), ('scaler', 'robust'), ('woe', {'n_bins': 40, 'keep_original': True})]
+[GuidedUCB]     distance -> point 2: 3.0095451649 | [('imputation', 'median'), ('scaler', 'robust'), ('woe', {'n_bins': 10, 'keep_original': True})]
+[GuidedUCB]     distance -> point 3: 0.6762618651 | [('imputation', 'mean'), ('scaler', 'robust'), ('woe', {'n_bins': 20, 'keep_original': True})]
+[GuidedUCB]     distance -> point 4: 2.9965740819 | [('imputation', 'median'), ('scaler', 'robust'), ('woe', {'n_bins': 25, 'keep_original': True})]
+[GuidedUCB]     distance -> point 5: 2.9971712668 | [('imputation', 'mode'), ('scaler', 'robust'), ('woe', {'n_bins': 25, 'keep_original': True})]
+[GuidedUCB]     distance -> point 6: 2.9961491475 | [('imputation', 'median'), ('scaler', 'robust'), ('woe', {'n_bins': 40, 'keep_original': True})]
+[GuidedUCB]     distance -> point 7: 2.9970999712 | [('imputation', 'mode'), ('scaler', 'robust'), ('woe', {'n_bins': 30, 'keep_original': True})]
+[GuidedUCB]     distance -> point 8: 3.0251561850 [SELECTED] | [('imputation', 3), ('scaler', 'robust'), ('woe', {'n_bins': 10, 'keep_original': True})]
+[GuidedUCB]     distance -> point 9: 3.0046229926 | [('imputation', 3), ('scaler', 'robust'), ('woe', {'n_bins': 25, 'keep_original': True})]
+[GuidedUCB]     distance -> point 10: 2.9875805830 | [('imputation', 5), ('scaler', 'robust'), ('woe', {'n_bins': 15, 'keep_original': True})]
+[GuidedUCB]     distance -> point 11: 2.9759641389 | [('imputation', 5), ('scaler', 'robust'), ('woe', {'n_bins': 25, 'keep_original': True})]
+[GuidedUCB]     distance -> point 12: 0.0000000000 [SELECTED] | [('imputation', 'mean'), ('scaler', 'robust'), ('woe', {'n_bins': 30, 'keep_original': True})]
+[GuidedUCB]     distance -> point 13: 2.9972999500 | [('imputation', 'median'), ('scaler', 'robust'), ('woe', {'n_bins': 15, 'keep_original': True})]
+[GuidedUCB]     distance -> point 14: 2.9964512158 | [('imputation', 'median'), ('scaler', 'robust'), ('woe', {'n_bins': 20, 'keep_original': True})]
+[GuidedUCB] Discarded random anchor: point 12 [('imputation', 'mean'), ('scaler', 'standard'), ('woe', {'n_bins': 5, 'keep_original': True})]
+[GuidedUCB] Representative selection: 2 of 14 points
+[GuidedUCB]   Selected 1: point 3 [('imputation', 'mean'), ('scaler', 'standard'), ('woe', {'n_bins': 30, 'keep_original': True})]
+[GuidedUCB]     distance -> point 1: 0.8344369698 | [('imputation', 'median'), ('scaler', 'standard'), ('woe', {'n_bins': 15, 'keep_original': True})]
+[GuidedUCB]     distance -> point 2: 0.9811399121 | [('imputation', 5), ('scaler', 'standard'), ('woe', {'n_bins': 30, 'keep_original': True})]
+[GuidedUCB]     distance -> point 3: 0.0000000000 [SELECTED] | [('imputation', 'mean'), ('scaler', 'standard'), ('woe', {'n_bins': 30, 'keep_original': True})]
+[GuidedUCB]     distance -> point 4: 0.8357064450 | [('imputation', 'median'), ('scaler', 'standard'), ('woe', {'n_bins': 20, 'keep_original': True})]
+[GuidedUCB]     distance -> point 5: 0.8323720669 | [('imputation', 'median'), ('scaler', 'standard'), ('woe', {'n_bins': 35, 'keep_original': True})]
+[GuidedUCB]     distance -> point 6: 0.8324393269 | [('imputation', 'mode'), ('scaler', 'standard'), ('woe', {'n_bins': 35, 'keep_original': True})]
+[GuidedUCB]     distance -> point 7: 1.0883694011 [SELECTED] | [('imputation', 3), ('scaler', 'standard'), ('woe', {'n_bins': 10, 'keep_original': True})]
+[GuidedUCB]     distance -> point 8: 1.0194484683 | [('imputation', 3), ('scaler', 'standard'), ('woe', {'n_bins': 25, 'keep_original': True})]
+[GuidedUCB]     distance -> point 9: 0.9151906369 | [('imputation', 'mean'), ('scaler', 'standard'), ('woe', {'n_bins': 10, 'keep_original': True})]
+[GuidedUCB]     distance -> point 10: 0.8351041781 | [('imputation', 'median'), ('scaler', 'standard'), ('woe', {'n_bins': 25, 'keep_original': True})]
+[GuidedUCB]     distance -> point 11: 0.8354335602 | [('imputation', 'mode'), ('scaler', 'standard'), ('woe', {'n_bins': 25, 'keep_original': True})]
+[GuidedUCB]     distance -> point 12: 1.0132496438 | [('imputation', 'mean'), ('scaler', 'standard'), ('woe', {'n_bins': 5, 'keep_original': True})]
+[GuidedUCB]     distance -> point 13: 0.8347941999 | [('imputation', 'mode'), ('scaler', 'standard'), ('woe', {'n_bins': 15, 'keep_original': True})]
+[GuidedUCB]     distance -> point 14: 0.8336128013 | [('imputation', 'mode'), ('scaler', 'standard'), ('woe', {'n_bins': 30, 'keep_original': True})]
+[GuidedUCB]   Selected 2: point 7 [('imputation', 3), ('scaler', 'standard'), ('woe', {'n_bins': 10, 'keep_original': True})]
+[GuidedUCB]     distance -> point 1: 0.6353966897 | [('imputation', 'median'), ('scaler', 'standard'), ('woe', {'n_bins': 15, 'keep_original': True})]
+[GuidedUCB]     distance -> point 2: 0.2881566295 | [('imputation', 5), ('scaler', 'standard'), ('woe', {'n_bins': 30, 'keep_original': True})]
+[GuidedUCB]     distance -> point 3: 1.0883694011 [SELECTED] | [('imputation', 'mean'), ('scaler', 'standard'), ('woe', {'n_bins': 30, 'keep_original': True})]
+[GuidedUCB]     distance -> point 4: 0.5996129162 | [('imputation', 'median'), ('scaler', 'standard'), ('woe', {'n_bins': 20, 'keep_original': True})]
+[GuidedUCB]     distance -> point 5: 0.6377056782 | [('imputation', 'median'), ('scaler', 'standard'), ('woe', {'n_bins': 35, 'keep_original': True})]
+[GuidedUCB]     distance -> point 6: 0.6378185211 | [('imputation', 'mode'), ('scaler', 'standard'), ('woe', {'n_bins': 35, 'keep_original': True})]
+[GuidedUCB]     distance -> point 7: 0.0000000000 [SELECTED] | [('imputation', 3), ('scaler', 'standard'), ('woe', {'n_bins': 10, 'keep_original': True})]
+[GuidedUCB]     distance -> point 8: 0.1925013912 | [('imputation', 3), ('scaler', 'standard'), ('woe', {'n_bins': 25, 'keep_original': True})]
+[GuidedUCB]     distance -> point 9: 0.4538922985 | [('imputation', 'mean'), ('scaler', 'standard'), ('woe', {'n_bins': 10, 'keep_original': True})]
+[GuidedUCB]     distance -> point 10: 0.5995576286 | [('imputation', 'median'), ('scaler', 'standard'), ('woe', {'n_bins': 25, 'keep_original': True})]
+[GuidedUCB]     distance -> point 11: 0.5995885896 | [('imputation', 'mode'), ('scaler', 'standard'), ('woe', {'n_bins': 25, 'keep_original': True})]
+[GuidedUCB]     distance -> point 12: 0.1677641954 | [('imputation', 'mean'), ('scaler', 'standard'), ('woe', {'n_bins': 5, 'keep_original': True})]
+[GuidedUCB]     distance -> point 13: 0.6354086574 | [('imputation', 'mode'), ('scaler', 'standard'), ('woe', {'n_bins': 15, 'keep_original': True})]
+[GuidedUCB]     distance -> point 14: 0.6373880849 | [('imputation', 'mode'), ('scaler', 'standard'), ('woe', {'n_bins': 30, 'keep_original': True})]
+[GuidedUCB] Round 1 | good cluster path=root.0 | good materialized=14 | RF training rows=28 (best cluster vs all others)
+[GuidedUCB] Round 1 | unknown candidates remaining after split: 52
+[GuidedUCB] metric=accuracy | best val accuracy: 0.7684 | best test accuracy: 0.6099 | rf hit-rate: 0/0 (0.000) | runtime: 233.52s
 [GuidedUCB] Saved combined dataset report: results/google_nn_0p2_guideducb_summary_m140_nn.txt
-Total experiment runtime: 535.86 seconds
+Total experiment runtime: 233.66 seconds

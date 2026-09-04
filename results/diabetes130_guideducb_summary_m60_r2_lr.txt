@@ -1,0 +1,24 @@
+Dataset: /uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/data/diabetes130/data.csv
+Name: diabetes130
+Method: guided_ucb
+Model: logreg
+Materialization budget: 60
+Retraining budget: 2
+Derived from: /uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/diabetes130_guideducb_summary_m60_r20_lr.txt
+Metrics: accuracy
+
+
+========================================================================================
+Metric 1: accuracy
+========================================================================================
+Evaluations: 2
+Best validation score (accuracy): 0.573183
+Best test score (accuracy): 0.572222
+Best validation accuracy: 0.573183
+Best test accuracy: 0.572222
+Best point: [('imputation', 'mean'), ('outlier_cleaner', 2.0), ('scaler', 'quantile')]
+
+Evaluated Points History
+rank,stage,score,metric_name,val_score,test_score,val_acc,test_acc,point
+1,init,0.572790,accuracy,0.572790,0.571337,0.572790,0.571337,[('imputation', 'mean'), ('outlier_cleaner', 2.0), ('scaler', 'power')]
+2,init,0.573183,accuracy,0.573183,0.572222,0.573183,0.572222,[('imputation', 'mean'), ('outlier_cleaner', 2.0), ('scaler', 'quantile')]

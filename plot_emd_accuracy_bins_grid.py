@@ -27,7 +27,7 @@ DATASET_LABELS = {
     "madelon": "Madelon",
     "vehicle": "Vehicle",
     "christine": "Christine",
-    "arrhytmia": "Arrhytmia"
+    "arrhytmia": "Arrhythmia"
 }
 MODEL_LABELS = {
     "logreg": "LR",

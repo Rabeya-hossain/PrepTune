@@ -19,13 +19,16 @@ from HPO_feb.search.models import (
 
 def _split_feature_matrix(X):
     if isinstance(X, dict) and "num" in X and "cat" in X:
-        return np.asarray(X["num"]), np.asarray(X["cat"])
+        return (
+            np.asarray(X["num"]), np.asarray(X["cat"]),
+            list(X.get("num_names", [])), list(X.get("cat_names", [])),
+        )
 
     # Callers that provide a single matrix have no categorical metadata, so
     # preserve the historical behavior by treating every column as numeric.
     X_num = np.asarray(X)
     X_cat = np.empty((X_num.shape[0], 0), dtype=float)
-    return X_num, X_cat
+    return X_num, X_cat, [f"x_{i}" for i in range(X_num.shape[1])], []
 
 
 def _concat_feature_parts(X_num, X_cat):
@@ -90,9 +93,9 @@ class SearchEvaluator:
         self._transform_cache.clear()
         self._refit_transform_cache.clear()
         self._metric_cache.clear()
-        self.Xtr_num_raw, self.Xtr_cat_raw = _split_feature_matrix(Xtr_raw)
-        self.Xval_num_raw, self.Xval_cat_raw = _split_feature_matrix(Xval_raw)
-        self.Xte_num_raw, self.Xte_cat_raw = _split_feature_matrix(Xte_raw)
+        self.Xtr_num_raw, self.Xtr_cat_raw, self.numeric_feature_names, self.categorical_feature_names = _split_feature_matrix(Xtr_raw)
+        self.Xval_num_raw, self.Xval_cat_raw, _, _ = _split_feature_matrix(Xval_raw)
+        self.Xte_num_raw, self.Xte_cat_raw, _, _ = _split_feature_matrix(Xte_raw)
 
         # Retain these attributes for compatibility with code that inspects the
         # evaluator directly. Pipeline operators use only the numeric parts.
@@ -131,6 +134,7 @@ class SearchEvaluator:
 
         Xval_num_t = pipe.transform(self.Xval_num_raw)
         Xte_num_t = pipe.transform(self.Xte_num_raw)
+        output_feature_names = pipe.get_feature_names_out(self.numeric_feature_names)
         if (
             Xval_num_t.shape[0] != self.Xval_cat_raw.shape[0]
             or Xte_num_t.shape[0] != self.Xte_cat_raw.shape[0]
@@ -150,6 +154,7 @@ class SearchEvaluator:
             "Xtr_numeric": np.asarray(Xtr_t),
             "Xval_numeric": np.asarray(Xval_num_t),
             "Xte_numeric": np.asarray(Xte_num_t),
+            "numeric_feature_names": output_feature_names,
             "ytr": ytr_t,
             "yval": self.yval_raw,
             "yte": self.yte_raw,
@@ -188,6 +193,7 @@ class SearchEvaluator:
 
         Xval_num_t = pipe.transform(self.Xval_num_raw)
         Xte_num_t = pipe.transform(self.Xte_num_raw)
+        output_feature_names = pipe.get_feature_names_out(self.numeric_feature_names)
         if (
             Xval_num_t.shape[0] != self.Xval_cat_raw.shape[0]
             or Xte_num_t.shape[0] != self.Xte_cat_raw.shape[0]
@@ -202,6 +208,7 @@ class SearchEvaluator:
             "Xtr_numeric": np.asarray(X_train_val_t),
             "Xval_numeric": np.asarray(Xval_num_t),
             "Xte_numeric": np.asarray(Xte_num_t),
+            "numeric_feature_names": output_feature_names,
             "ytr": y_train_val_t,
             "yval": self.yval_raw,
             "yte": self.yte_raw,

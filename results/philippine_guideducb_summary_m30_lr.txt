@@ -9,22 +9,25 @@ Metrics: accuracy
 ========================================================================================
 Metric 1: accuracy
 ========================================================================================
-Runtime seconds: 10.913020
-Evaluations: 3
-Best validation score (accuracy): 0.736932
-Best test score (accuracy): 0.748929
-Best validation accuracy: 0.736932
-Best test accuracy: 0.748929
-Best point: [('scaler', 'standard'), ('feature_selection', 28), ('woe', {'n_bins': 50, 'keep_original': True})]
-RF hit-rate: 2/2 (1.000000)
+Runtime seconds: 15.242722
+Evaluations: 4
+Best validation score (accuracy): 0.748929
+Best test score (accuracy): 0.760925
+Best validation accuracy: 0.748929
+Best test accuracy: 0.760925
+Best point: [('scaler', 'quantile'), ('feature_selection', 28), ('woe', {'n_bins': 50, 'keep_original': True})]
+Cluster predictor: rf
+Cluster-membership hit-rate: 3/3 (1.000000)
 
 Evaluated Points History
 rank,stage,score,metric_name,val_score,test_score,val_acc,test_acc,point
-1,init,0.730934,accuracy,0.730934,0.744644,0.730934,0.744644,[('scaler', 'standard'), ('feature_selection', 108), ('woe', {'n_bins': 50, 'keep_original': True})]
-2,init,0.736932,accuracy,0.736932,0.748929,0.736932,0.748929,[('scaler', 'standard'), ('feature_selection', 28), ('woe', {'n_bins': 50, 'keep_original': True})]
-3,init,0.724936,accuracy,0.724936,0.748072,0.724936,0.748072,[('scaler', 'robust'), ('feature_selection', 228), ('woe', {'n_bins': 25, 'keep_original': True})]
+1,init,0.736932,accuracy,0.736932,0.757498,0.736932,0.757498,[('scaler', 'quantile'), ('feature_selection', 128), ('woe', {'n_bins': 25, 'keep_original': True})]
+2,init,0.730934,accuracy,0.730934,0.742931,0.730934,0.742931,[('scaler', 'standard'), ('feature_selection', 128), ('woe', {'n_bins': 25, 'keep_original': True})]
+3,refine,0.748929,accuracy,0.748929,0.760925,0.748929,0.760925,[('scaler', 'quantile'), ('feature_selection', 28), ('woe', {'n_bins': 50, 'keep_original': True})]
+4,refine,0.719794,accuracy,0.719794,0.726650,0.719794,0.726650,[('scaler', 'maxabs'), ('feature_selection', 28), ('woe', {'n_bins': 5, 'keep_original': True})]
 
-Guided RF Suggestion Log
+Guided Cluster-Predictor Suggestion Log
 round_path,round_depth,method,rank,assigned_cluster,assigned_distance,is_good_hit,score,was_new_evaluation,point
-root,0,rf,1,0,0.037943,1,nan,0,[('scaler', 'standard'), ('feature_selection', 108), ('woe', {'n_bins': 40, 'keep_original': True})]
-root,0,rf,2,0,0.457276,1,nan,0,[('scaler', 'standard'), ('feature_selection', 28), ('woe', {'n_bins': 40, 'keep_original': True})]
+root,0,rf,1,0,0.592036,1,nan,0,[('scaler', 'maxabs'), ('feature_selection', 28), ('woe', {'n_bins': 50, 'keep_original': True})]
+root,0,rf,2,0,0.298482,1,nan,0,[('scaler', 'quantile'), ('feature_selection', 28), ('woe', {'n_bins': 50, 'keep_original': True})]
+root,0,rf,3,0,0.308376,1,nan,0,[('scaler', 'maxabs'), ('feature_selection', 28), ('woe', {'n_bins': 5, 'keep_original': True})]

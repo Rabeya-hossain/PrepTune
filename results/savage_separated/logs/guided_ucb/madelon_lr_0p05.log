@@ -1,9 +1,9 @@
-2026-07-27 01:33:03.019955: I tensorflow/core/util/port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
-2026-07-27 01:33:03.034475: E external/local_xla/xla/stream_executor/cuda/cuda_fft.cc:477] Unable to register cuFFT factory: Attempting to register factory for plugin cuFFT when one has already been registered
+2026-09-01 02:55:21.562536: I tensorflow/core/util/port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+2026-09-01 02:55:21.572005: E external/local_xla/xla/stream_executor/cuda/cuda_fft.cc:477] Unable to register cuFFT factory: Attempting to register factory for plugin cuFFT when one has already been registered
 WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
-E0000 00:00:1785137583.089841 2884054 cuda_dnn.cc:8310] Unable to register cuDNN factory: Attempting to register factory for plugin cuDNN when one has already been registered
-E0000 00:00:1785137583.095836 2884054 cuda_blas.cc:1418] Unable to register cuBLAS factory: Attempting to register factory for plugin cuBLAS when one has already been registered
-2026-07-27 01:33:03.114359: I tensorflow/core/platform/cpu_feature_guard.cc:210] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+E0000 00:00:1788252921.582979 3682248 cuda_dnn.cc:8310] Unable to register cuDNN factory: Attempting to register factory for plugin cuDNN when one has already been registered
+E0000 00:00:1788252921.586734 3682248 cuda_blas.cc:1418] Unable to register cuBLAS factory: Attempting to register factory for plugin cuBLAS when one has already been registered
+2026-09-01 02:55:21.598684: I tensorflow/core/platform/cpu_feature_guard.cc:210] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
 To enable the following instructions: AVX512F AVX512_VNNI AVX512_BF16, in other operations, rebuild TensorFlow with the appropriate compiler flags.
 [GuidedUCBConfig] materialization_budget=140 | retraining_budget=4 | emd_threshold=0.5
 [GuidedUCB] Starting metric: accuracy
@@ -11,28 +11,124 @@ Split shapes -> train: (1560, 500), validation: (520, 500), test: (520, 500)
 Class counts -> train: {0: 780, 1: 780}, validation: {0: 260, 1: 260}, test: {0: 260, 1: 260}
 Final shapes -> train: {'num': (1560, 500), 'cat': (1560, 0)}, validation: {'num': (520, 500), 'cat': (520, 0)}, test: {'num': (520, 500), 'cat': (520, 0)}
 Running guided UCB search on dataset: /uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/data/madelon_lr_0p05/data.csv
-[MaterializationBudget] total=140 | sensitivity=70 | guided_ucb_search=70
+[MaterializationBudget] total=140 | sensitivity=49 | guided_ucb_search=91
 [SensitivityFilter] op#0 imputation retained parameter values: ['mean', 'mode']
 [SensitivityFilter] op#0 imputation retained beam pipelines:
 [SensitivityFilter]   beam[1] = [('imputation', 'mean')]
-[SensitivityFilter] op#1 outlier_cleaner retained parameter values: [{'method': 'ZS', 'param': 2.5}, {'method': 'ZS', 'param': 4.5}]
+[SensitivityFilter] op#1 outlier_cleaner retained parameter values: [{'method': 'ZS', 'param': 2.5}, {'method': 'ZS', 'param': 3.0}, {'method': 'ZS', 'param': 4.5}]
 [SensitivityFilter] op#1 outlier_cleaner retained beam pipelines:
 [SensitivityFilter]   beam[1] = [('imputation', 'mean'), ('outlier_cleaner', {'method': 'ZS', 'param': 4.5})]
-[SensitivityFilter] op#2 feature_selection retained parameter values: [435, 315, 185, 95, 45, 25, 15, 5]
+[SensitivityFilter] op#2 feature_selection retained parameter values: [5, 15, 35, 75, 125, 185, 315, 495]
 [SensitivityFilter] op#2 feature_selection retained beam pipelines:
-[SensitivityFilter]   beam[1] = [('imputation', 'mean'), ('outlier_cleaner', {'method': 'ZS', 'param': 4.5}), ('feature_selection', 25)]
+[SensitivityFilter]   beam[1] = [('imputation', 'mean'), ('outlier_cleaner', {'method': 'ZS', 'param': 4.5}), ('feature_selection', 185)]
 [SensitivityFilter] op#3 scaler retained parameter values: ['standard', 'minmax']
 [SensitivityFilter] op#3 scaler retained beam pipelines:
-[SensitivityFilter]   beam[1] = [('imputation', 'mean'), ('outlier_cleaner', {'method': 'ZS', 'param': 4.5}), ('feature_selection', 25), ('scaler', 'standard')]
-[SensitivityFilter] dataset=/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/data/madelon_lr_0p05/data.csv | search_space 2700 -> 64 | sensitivity_budget=70
-[GuidedUCB] Initial partial materialization: 21/64 candidate points | materialization remaining=49/70
-[GuidedUCB] Round 1 | eval_budget=4 | materialization_budget=49 | cluster=root | candidates=64
-[GuidedUCB] Prepared 21 valid points in 2.03s
-[GuidedUCB] Distance matrix (21x21) in 0.68s
-[GuidedUCB] MDS embedding in 0.18s
-[GuidedUCB] KMeans in 0.06s
-[GuidedUCB] Round 1 | good cluster path=root.0 | good materialized=9 | RF training rows=21 (best cluster vs all others)
-[GuidedUCB] Round 1 | unknown candidates remaining after split: 43
-[GuidedUCB] metric=accuracy | best val accuracy: 0.6346 | best test accuracy: 0.6481 | RF hit-rate: 0/0 (0.000) | runtime: 36.87s
+[SensitivityFilter]   beam[1] = [('imputation', 'mean'), ('outlier_cleaner', {'method': 'ZS', 'param': 4.5}), ('feature_selection', 185), ('scaler', 'standard')]
+[SensitivityFilter] dataset=/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/data/madelon_lr_0p05/data.csv | search_space 2700 -> 96 | sensitivity_budget=49
+[GuidedUCB] Initial partial materialization: 28/96 candidate points | materialization remaining=63/91
+[GuidedUCB] Round 1 | eval_budget=4 | materialization_budget=63 | cluster=root | candidates=96
+[GuidedUCB] Prepared 28 valid points in 1.57s
+[GuidedUCB] Distance matrix (28x28) in 2.62s
+[GuidedUCB] K-medoids in 0.00s
+[GuidedUCB]   Cluster 0 medoid: point 1 [('imputation', 'mode'), ('outlier_cleaner', {'method': 'ZS', 'param': 2.5}), ('feature_selection', 15), ('scaler', 'standard')]
+[GuidedUCB]   Cluster 1 medoid: point 24 [('imputation', 'mode'), ('outlier_cleaner', {'method': 'ZS', 'param': 2.5}), ('feature_selection', 185), ('scaler', 'minmax')]
+[GuidedUCB] Cluster membership:
+[GuidedUCB]   Cluster 0 (10 points)
+[GuidedUCB]       1: [('imputation', 'mode'), ('outlier_cleaner', {'method': 'ZS', 'param': 2.5}), ('feature_selection', 15), ('scaler', 'standard')]
+[GuidedUCB]       2: [('imputation', 'mean'), ('outlier_cleaner', {'method': 'ZS', 'param': 4.5}), ('feature_selection', 15), ('scaler', 'standard')]
+[GuidedUCB]       3: [('imputation', 'mode'), ('outlier_cleaner', {'method': 'ZS', 'param': 2.5}), ('feature_selection', 35), ('scaler', 'standard')]
+[GuidedUCB]       4: [('imputation', 'mean'), ('outlier_cleaner', {'method': 'ZS', 'param': 2.5}), ('feature_selection', 15), ('scaler', 'standard')]
+[GuidedUCB]       5: [('imputation', 'mean'), ('outlier_cleaner', {'method': 'ZS', 'param': 3.0}), ('feature_selection', 75), ('scaler', 'standard')]
+[GuidedUCB]       6: [('imputation', 'mean'), ('outlier_cleaner', {'method': 'ZS', 'param': 3.0}), ('feature_selection', 315), ('scaler', 'standard')]
+[GuidedUCB]       7: [('imputation', 'mean'), ('outlier_cleaner', {'method': 'ZS', 'param': 3.0}), ('feature_selection', 185), ('scaler', 'standard')]
+[GuidedUCB]       8: [('imputation', 'mode'), ('outlier_cleaner', {'method': 'ZS', 'param': 3.0}), ('feature_selection', 75), ('scaler', 'standard')]
+[GuidedUCB]       9: [('imputation', 'mode'), ('outlier_cleaner', {'method': 'ZS', 'param': 3.0}), ('feature_selection', 5), ('scaler', 'standard')]
+[GuidedUCB]      10: [('imputation', 'mode'), ('outlier_cleaner', {'method': 'ZS', 'param': 4.5}), ('feature_selection', 15), ('scaler', 'standard')]
+[GuidedUCB]   Cluster 1 (18 points)
+[GuidedUCB]       1: [('imputation', 'mode'), ('outlier_cleaner', {'method': 'ZS', 'param': 3.0}), ('feature_selection', 75), ('scaler', 'minmax')]
+[GuidedUCB]       2: [('imputation', 'mean'), ('outlier_cleaner', {'method': 'ZS', 'param': 2.5}), ('feature_selection', 495), ('scaler', 'minmax')]
+[GuidedUCB]       3: [('imputation', 'mean'), ('outlier_cleaner', {'method': 'ZS', 'param': 2.5}), ('feature_selection', 5), ('scaler', 'minmax')]
+[GuidedUCB]       4: [('imputation', 'mean'), ('outlier_cleaner', {'method': 'ZS', 'param': 3.0}), ('feature_selection', 315), ('scaler', 'minmax')]
+[GuidedUCB]       5: [('imputation', 'mean'), ('outlier_cleaner', {'method': 'ZS', 'param': 3.0}), ('feature_selection', 185), ('scaler', 'minmax')]
+[GuidedUCB]       6: [('imputation', 'mean'), ('outlier_cleaner', {'method': 'ZS', 'param': 3.0}), ('feature_selection', 125), ('scaler', 'minmax')]
+[GuidedUCB]       7: [('imputation', 'mean'), ('outlier_cleaner', {'method': 'ZS', 'param': 3.0}), ('feature_selection', 5), ('scaler', 'minmax')]
+[GuidedUCB]       8: [('imputation', 'mean'), ('outlier_cleaner', {'method': 'ZS', 'param': 4.5}), ('feature_selection', 315), ('scaler', 'minmax')]
+[GuidedUCB]       9: [('imputation', 'mean'), ('outlier_cleaner', {'method': 'ZS', 'param': 4.5}), ('feature_selection', 125), ('scaler', 'minmax')]
+[GuidedUCB]      10: [('imputation', 'mean'), ('outlier_cleaner', {'method': 'ZS', 'param': 4.5}), ('feature_selection', 35), ('scaler', 'minmax')]
+[GuidedUCB]      11: [('imputation', 'mode'), ('outlier_cleaner', {'method': 'ZS', 'param': 2.5}), ('feature_selection', 35), ('scaler', 'minmax')]
+[GuidedUCB]      12: [('imputation', 'mode'), ('outlier_cleaner', {'method': 'ZS', 'param': 4.5}), ('feature_selection', 75), ('scaler', 'minmax')]
+[GuidedUCB]      13: [('imputation', 'mean'), ('outlier_cleaner', {'method': 'ZS', 'param': 2.5}), ('feature_selection', 185), ('scaler', 'minmax')]
+[GuidedUCB]      14: [('imputation', 'mean'), ('outlier_cleaner', {'method': 'ZS', 'param': 2.5}), ('feature_selection', 15), ('scaler', 'minmax')]
+[GuidedUCB]      15: [('imputation', 'mean'), ('outlier_cleaner', {'method': 'ZS', 'param': 3.0}), ('feature_selection', 75), ('scaler', 'minmax')]
+[GuidedUCB]      16: [('imputation', 'mean'), ('outlier_cleaner', {'method': 'ZS', 'param': 4.5}), ('feature_selection', 185), ('scaler', 'minmax')]
+[GuidedUCB]      17: [('imputation', 'mode'), ('outlier_cleaner', {'method': 'ZS', 'param': 2.5}), ('feature_selection', 185), ('scaler', 'minmax')]
+[GuidedUCB]      18: [('imputation', 'mode'), ('outlier_cleaner', {'method': 'ZS', 'param': 4.5}), ('feature_selection', 495), ('scaler', 'minmax')]
+[GuidedUCB] Discarded random anchor: point 16 [('imputation', 'mean'), ('outlier_cleaner', {'method': 'ZS', 'param': 4.5}), ('feature_selection', 185), ('scaler', 'minmax')]
+[GuidedUCB] Representative selection: 2 of 18 points
+[GuidedUCB]   Selected 1: point 7 [('imputation', 'mean'), ('outlier_cleaner', {'method': 'ZS', 'param': 3.0}), ('feature_selection', 5), ('scaler', 'minmax')]
+[GuidedUCB]     distance -> point 1: 0.5592943290 | [('imputation', 'mode'), ('outlier_cleaner', {'method': 'ZS', 'param': 3.0}), ('feature_selection', 75), ('scaler', 'minmax')]
+[GuidedUCB]     distance -> point 2: 0.5339748208 | [('imputation', 'mean'), ('outlier_cleaner', {'method': 'ZS', 'param': 2.5}), ('feature_selection', 495), ('scaler', 'minmax')]
+[GuidedUCB]     distance -> point 3: 0.0297809368 | [('imputation', 'mean'), ('outlier_cleaner', {'method': 'ZS', 'param': 2.5}), ('feature_selection', 5), ('scaler', 'minmax')]
+[GuidedUCB]     distance -> point 4: 0.4837986710 | [('imputation', 'mean'), ('outlier_cleaner', {'method': 'ZS', 'param': 3.0}), ('feature_selection', 315), ('scaler', 'minmax')]
+[GuidedUCB]     distance -> point 5: 0.5330154399 | [('imputation', 'mean'), ('outlier_cleaner', {'method': 'ZS', 'param': 3.0}), ('feature_selection', 185), ('scaler', 'minmax')]
+[GuidedUCB]     distance -> point 6: 0.5258178468 | [('imputation', 'mean'), ('outlier_cleaner', {'method': 'ZS', 'param': 3.0}), ('feature_selection', 125), ('scaler', 'minmax')]
+[GuidedUCB]     distance -> point 7: 0.0000000000 [SELECTED] | [('imputation', 'mean'), ('outlier_cleaner', {'method': 'ZS', 'param': 3.0}), ('feature_selection', 5), ('scaler', 'minmax')]
+[GuidedUCB]     distance -> point 8: 0.4845336047 | [('imputation', 'mean'), ('outlier_cleaner', {'method': 'ZS', 'param': 4.5}), ('feature_selection', 315), ('scaler', 'minmax')]
+[GuidedUCB]     distance -> point 9: 0.5200413828 | [('imputation', 'mean'), ('outlier_cleaner', {'method': 'ZS', 'param': 4.5}), ('feature_selection', 125), ('scaler', 'minmax')]
+[GuidedUCB]     distance -> point 10: 0.5048233639 | [('imputation', 'mean'), ('outlier_cleaner', {'method': 'ZS', 'param': 4.5}), ('feature_selection', 35), ('scaler', 'minmax')]
+[GuidedUCB]     distance -> point 11: 0.5008393189 | [('imputation', 'mode'), ('outlier_cleaner', {'method': 'ZS', 'param': 2.5}), ('feature_selection', 35), ('scaler', 'minmax')]
+[GuidedUCB]     distance -> point 12: 0.5581881787 | [('imputation', 'mode'), ('outlier_cleaner', {'method': 'ZS', 'param': 4.5}), ('feature_selection', 75), ('scaler', 'minmax')]
+[GuidedUCB]     distance -> point 13: 0.5448849582 | [('imputation', 'mean'), ('outlier_cleaner', {'method': 'ZS', 'param': 2.5}), ('feature_selection', 185), ('scaler', 'minmax')]
+[GuidedUCB]     distance -> point 14: 0.4447766964 | [('imputation', 'mean'), ('outlier_cleaner', {'method': 'ZS', 'param': 2.5}), ('feature_selection', 15), ('scaler', 'minmax')]
+[GuidedUCB]     distance -> point 15: 0.5592951847 [SELECTED] | [('imputation', 'mean'), ('outlier_cleaner', {'method': 'ZS', 'param': 3.0}), ('feature_selection', 75), ('scaler', 'minmax')]
+[GuidedUCB]     distance -> point 16: 0.5190214636 | [('imputation', 'mean'), ('outlier_cleaner', {'method': 'ZS', 'param': 4.5}), ('feature_selection', 185), ('scaler', 'minmax')]
+[GuidedUCB]     distance -> point 17: 0.5448835806 | [('imputation', 'mode'), ('outlier_cleaner', {'method': 'ZS', 'param': 2.5}), ('feature_selection', 185), ('scaler', 'minmax')]
+[GuidedUCB]     distance -> point 18: 0.5176967756 | [('imputation', 'mode'), ('outlier_cleaner', {'method': 'ZS', 'param': 4.5}), ('feature_selection', 495), ('scaler', 'minmax')]
+[GuidedUCB]   Selected 2: point 15 [('imputation', 'mean'), ('outlier_cleaner', {'method': 'ZS', 'param': 3.0}), ('feature_selection', 75), ('scaler', 'minmax')]
+[GuidedUCB]     distance -> point 1: 0.0003480073 | [('imputation', 'mode'), ('outlier_cleaner', {'method': 'ZS', 'param': 3.0}), ('feature_selection', 75), ('scaler', 'minmax')]
+[GuidedUCB]     distance -> point 2: 0.4797701897 | [('imputation', 'mean'), ('outlier_cleaner', {'method': 'ZS', 'param': 2.5}), ('feature_selection', 495), ('scaler', 'minmax')]
+[GuidedUCB]     distance -> point 3: 0.5578133283 | [('imputation', 'mean'), ('outlier_cleaner', {'method': 'ZS', 'param': 2.5}), ('feature_selection', 5), ('scaler', 'minmax')]
+[GuidedUCB]     distance -> point 4: 0.4320216342 | [('imputation', 'mean'), ('outlier_cleaner', {'method': 'ZS', 'param': 3.0}), ('feature_selection', 315), ('scaler', 'minmax')]
+[GuidedUCB]     distance -> point 5: 0.4156921425 | [('imputation', 'mean'), ('outlier_cleaner', {'method': 'ZS', 'param': 3.0}), ('feature_selection', 185), ('scaler', 'minmax')]
+[GuidedUCB]     distance -> point 6: 0.2876473587 | [('imputation', 'mean'), ('outlier_cleaner', {'method': 'ZS', 'param': 3.0}), ('feature_selection', 125), ('scaler', 'minmax')]
+[GuidedUCB]     distance -> point 7: 0.5592951847 [SELECTED] | [('imputation', 'mean'), ('outlier_cleaner', {'method': 'ZS', 'param': 3.0}), ('feature_selection', 5), ('scaler', 'minmax')]
+[GuidedUCB]     distance -> point 8: 0.4263767642 | [('imputation', 'mean'), ('outlier_cleaner', {'method': 'ZS', 'param': 4.5}), ('feature_selection', 315), ('scaler', 'minmax')]
+[GuidedUCB]     distance -> point 9: 0.3200008343 | [('imputation', 'mean'), ('outlier_cleaner', {'method': 'ZS', 'param': 4.5}), ('feature_selection', 125), ('scaler', 'minmax')]
+[GuidedUCB]     distance -> point 10: 0.4010586604 | [('imputation', 'mean'), ('outlier_cleaner', {'method': 'ZS', 'param': 4.5}), ('feature_selection', 35), ('scaler', 'minmax')]
+[GuidedUCB]     distance -> point 11: 0.3997340848 | [('imputation', 'mode'), ('outlier_cleaner', {'method': 'ZS', 'param': 2.5}), ('feature_selection', 35), ('scaler', 'minmax')]
+[GuidedUCB]     distance -> point 12: 0.0381934079 | [('imputation', 'mode'), ('outlier_cleaner', {'method': 'ZS', 'param': 4.5}), ('feature_selection', 75), ('scaler', 'minmax')]
+[GuidedUCB]     distance -> point 13: 0.3670770611 | [('imputation', 'mean'), ('outlier_cleaner', {'method': 'ZS', 'param': 2.5}), ('feature_selection', 185), ('scaler', 'minmax')]
+[GuidedUCB]     distance -> point 14: 0.5034425024 | [('imputation', 'mean'), ('outlier_cleaner', {'method': 'ZS', 'param': 2.5}), ('feature_selection', 15), ('scaler', 'minmax')]
+[GuidedUCB]     distance -> point 15: 0.0000000000 [SELECTED] | [('imputation', 'mean'), ('outlier_cleaner', {'method': 'ZS', 'param': 3.0}), ('feature_selection', 75), ('scaler', 'minmax')]
+[GuidedUCB]     distance -> point 16: 0.4050020050 | [('imputation', 'mean'), ('outlier_cleaner', {'method': 'ZS', 'param': 4.5}), ('feature_selection', 185), ('scaler', 'minmax')]
+[GuidedUCB]     distance -> point 17: 0.3670772066 | [('imputation', 'mode'), ('outlier_cleaner', {'method': 'ZS', 'param': 2.5}), ('feature_selection', 185), ('scaler', 'minmax')]
+[GuidedUCB]     distance -> point 18: 0.4905921866 | [('imputation', 'mode'), ('outlier_cleaner', {'method': 'ZS', 'param': 4.5}), ('feature_selection', 495), ('scaler', 'minmax')]
+[GuidedUCB] Discarded random anchor: point 1 [('imputation', 'mode'), ('outlier_cleaner', {'method': 'ZS', 'param': 2.5}), ('feature_selection', 15), ('scaler', 'standard')]
+[GuidedUCB] Representative selection: 2 of 10 points
+[GuidedUCB]   Selected 1: point 6 [('imputation', 'mean'), ('outlier_cleaner', {'method': 'ZS', 'param': 3.0}), ('feature_selection', 315), ('scaler', 'standard')]
+[GuidedUCB]     distance -> point 1: 0.8001519820 | [('imputation', 'mode'), ('outlier_cleaner', {'method': 'ZS', 'param': 2.5}), ('feature_selection', 15), ('scaler', 'standard')]
+[GuidedUCB]     distance -> point 2: 0.8001522831 | [('imputation', 'mean'), ('outlier_cleaner', {'method': 'ZS', 'param': 4.5}), ('feature_selection', 15), ('scaler', 'standard')]
+[GuidedUCB]     distance -> point 3: 0.6826909269 | [('imputation', 'mode'), ('outlier_cleaner', {'method': 'ZS', 'param': 2.5}), ('feature_selection', 35), ('scaler', 'standard')]
+[GuidedUCB]     distance -> point 4: 0.8001531683 | [('imputation', 'mean'), ('outlier_cleaner', {'method': 'ZS', 'param': 2.5}), ('feature_selection', 15), ('scaler', 'standard')]
+[GuidedUCB]     distance -> point 5: 0.5278552713 | [('imputation', 'mean'), ('outlier_cleaner', {'method': 'ZS', 'param': 3.0}), ('feature_selection', 75), ('scaler', 'standard')]
+[GuidedUCB]     distance -> point 6: 0.0000000000 [SELECTED] | [('imputation', 'mean'), ('outlier_cleaner', {'method': 'ZS', 'param': 3.0}), ('feature_selection', 315), ('scaler', 'standard')]
+[GuidedUCB]     distance -> point 7: 0.2549657460 | [('imputation', 'mean'), ('outlier_cleaner', {'method': 'ZS', 'param': 3.0}), ('feature_selection', 185), ('scaler', 'standard')]
+[GuidedUCB]     distance -> point 8: 0.5278565537 | [('imputation', 'mode'), ('outlier_cleaner', {'method': 'ZS', 'param': 3.0}), ('feature_selection', 75), ('scaler', 'standard')]
+[GuidedUCB]     distance -> point 9: 0.8892980709 [SELECTED] | [('imputation', 'mode'), ('outlier_cleaner', {'method': 'ZS', 'param': 3.0}), ('feature_selection', 5), ('scaler', 'standard')]
+[GuidedUCB]     distance -> point 10: 0.8001513571 | [('imputation', 'mode'), ('outlier_cleaner', {'method': 'ZS', 'param': 4.5}), ('feature_selection', 15), ('scaler', 'standard')]
+[GuidedUCB]   Selected 2: point 9 [('imputation', 'mode'), ('outlier_cleaner', {'method': 'ZS', 'param': 3.0}), ('feature_selection', 5), ('scaler', 'standard')]
+[GuidedUCB]     distance -> point 1: 0.5075980807 | [('imputation', 'mode'), ('outlier_cleaner', {'method': 'ZS', 'param': 2.5}), ('feature_selection', 15), ('scaler', 'standard')]
+[GuidedUCB]     distance -> point 2: 0.5087896307 | [('imputation', 'mean'), ('outlier_cleaner', {'method': 'ZS', 'param': 4.5}), ('feature_selection', 15), ('scaler', 'standard')]
+[GuidedUCB]     distance -> point 3: 0.6679235854 | [('imputation', 'mode'), ('outlier_cleaner', {'method': 'ZS', 'param': 2.5}), ('feature_selection', 35), ('scaler', 'standard')]
+[GuidedUCB]     distance -> point 4: 0.5076099451 | [('imputation', 'mean'), ('outlier_cleaner', {'method': 'ZS', 'param': 2.5}), ('feature_selection', 15), ('scaler', 'standard')]
+[GuidedUCB]     distance -> point 5: 0.7683146320 | [('imputation', 'mean'), ('outlier_cleaner', {'method': 'ZS', 'param': 3.0}), ('feature_selection', 75), ('scaler', 'standard')]
+[GuidedUCB]     distance -> point 6: 0.8892980709 [SELECTED] | [('imputation', 'mean'), ('outlier_cleaner', {'method': 'ZS', 'param': 3.0}), ('feature_selection', 315), ('scaler', 'standard')]
+[GuidedUCB]     distance -> point 7: 0.8670795827 | [('imputation', 'mean'), ('outlier_cleaner', {'method': 'ZS', 'param': 3.0}), ('feature_selection', 185), ('scaler', 'standard')]
+[GuidedUCB]     distance -> point 8: 0.7683236958 | [('imputation', 'mode'), ('outlier_cleaner', {'method': 'ZS', 'param': 3.0}), ('feature_selection', 75), ('scaler', 'standard')]
+[GuidedUCB]     distance -> point 9: 0.0000000000 [SELECTED] | [('imputation', 'mode'), ('outlier_cleaner', {'method': 'ZS', 'param': 3.0}), ('feature_selection', 5), ('scaler', 'standard')]
+[GuidedUCB]     distance -> point 10: 0.5087767501 | [('imputation', 'mode'), ('outlier_cleaner', {'method': 'ZS', 'param': 4.5}), ('feature_selection', 15), ('scaler', 'standard')]
+[GuidedUCB] Round 1 | good cluster path=root.1 | good materialized=10 | RF training rows=28 (best cluster vs all others)
+[GuidedUCB] Round 1 | unknown candidates remaining after split: 68
+[GuidedUCB] metric=accuracy | best val accuracy: 0.6308 | best test accuracy: 0.6462 | rf hit-rate: 0/0 (0.000) | runtime: 31.82s
 [GuidedUCB] Saved combined dataset report: results/madelon_lr_0p05_guideducb_summary_m140_lr.txt
-Total experiment runtime: 37.08 seconds
+Total experiment runtime: 31.91 seconds

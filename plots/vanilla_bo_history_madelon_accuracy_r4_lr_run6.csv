@@ -2,4 +2,4 @@ stage,score,metric_name,val_score,test_score,val_acc,test_acc,point,candidate_id
 init,0.550000,accuracy,0.550000,0.538462,0.550000,0.538462,"[('outlier_cleaner', {'method': 'ZS', 'param': 3.5}), ('feature_selection', 455), ('scaler', 'robust')]",,,,,,,'',,,,,
 init,0.551923,accuracy,0.551923,0.538462,0.551923,0.538462,"[('outlier_cleaner', {'method': 'ZS', 'param': 3.0}), ('feature_selection', 455), ('scaler', 'robust')]",,,,,,,'',,,,,
 vanilla_bo,0.544231,accuracy,0.544231,0.546154,0.544231,0.546154,"[('outlier_cleaner', {'method': 'ZS', 'param': 2.5}), ('feature_selection', 495), ('scaler', 'minmax')]",,,,,,,'',,,,,
-vanilla_bo,0.588462,accuracy,0.588462,0.578846,0.588462,0.578846,"[('outlier_cleaner', {'method': 'ZS', 'param': 2.5}), ('feature_selection', 495), ('scaler', 'maxabs')]",,,,,,,'',,,,,
+vanilla_bo,0.584615,accuracy,0.584615,0.576923,0.584615,0.576923,"[('outlier_cleaner', {'method': 'ZS', 'param': 2.5}), ('feature_selection', 495), ('scaler', 'maxabs')]",,,,,,,'',,,,,

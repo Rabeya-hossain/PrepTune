@@ -6,11 +6,97 @@ from time import time
 
 import numpy as np
 from sklearn.ensemble import RandomForestClassifier
-from sklearn.cluster import KMeans
-from sklearn.manifold import MDS
 
 from HPO_feb.metrics.emd import max_feature_emd
 from HPO_feb.search.sampling import lhs_like_sample
+
+
+def _print_cluster_members(prefix, clusters):
+    """Print every point assigned to each newly created cluster."""
+    print(f"[{prefix}] Cluster membership:", flush=True)
+    for cluster_id in sorted(clusters):
+        points = clusters[cluster_id]
+        print(
+            f"[{prefix}]   Cluster {cluster_id} ({len(points)} points)",
+            flush=True,
+        )
+        for point_index, point in enumerate(points, start=1):
+            print(
+                f"[{prefix}]     {point_index:>3}: {point!r}",
+                flush=True,
+            )
+
+
+def _print_representative_distances(
+    prefix, points, distance_matrix, selected_indices, anchor_idx=None,
+):
+    """Print distances from each selected representative to every cluster point."""
+    selected_set = set(selected_indices)
+    if anchor_idx is not None:
+        anchor_status = "Selected random anchor" if anchor_idx in selected_set else "Discarded random anchor"
+        print(
+            f"[{prefix}] {anchor_status}: point {anchor_idx + 1} "
+            f"{points[anchor_idx]!r}",
+            flush=True,
+        )
+    print(
+        f"[{prefix}] Representative selection: "
+        f"{len(selected_indices)} of {len(points)} points",
+        flush=True,
+    )
+    for selection_rank, selected_idx in enumerate(selected_indices, start=1):
+        print(
+            f"[{prefix}]   Selected {selection_rank}: point {selected_idx + 1} "
+            f"{points[selected_idx]!r}",
+            flush=True,
+        )
+        for candidate_idx, distance in enumerate(distance_matrix[selected_idx]):
+            marker = " [SELECTED]" if candidate_idx in selected_set else ""
+            print(
+                f"[{prefix}]     distance -> point {candidate_idx + 1}: "
+                f"{float(distance):.10f}{marker} | {points[candidate_idx]!r}",
+                flush=True,
+            )
+
+
+def _kmedoids_labels(distance_matrix, k, rng, max_iter=100):
+    """Cluster a precomputed distance matrix using farthest-first K-medoids."""
+    distances = np.asarray(distance_matrix, dtype=float)
+    n_points = len(distances)
+    n_clusters = min(max(int(k), 1), n_points)
+
+    # Every medoid is an actual point. Start randomly, then repeatedly choose
+    # the point farthest from its nearest existing medoid.
+    medoid_indices = [int(rng.integers(n_points))]
+    while len(medoid_indices) < n_clusters:
+        nearest_medoid_distance = np.min(distances[:, medoid_indices], axis=1)
+        nearest_medoid_distance[medoid_indices] = -np.inf
+        medoid_indices.append(int(np.argmax(nearest_medoid_distance)))
+
+    # PAM-style refinement: assign points, then make the most central actual
+    # point in each cluster its new medoid.
+    for _ in range(max_iter):
+        labels = np.argmin(distances[:, medoid_indices], axis=1)
+        for cluster_id, medoid_idx in enumerate(medoid_indices):
+            labels[medoid_idx] = cluster_id
+
+        updated_medoids = []
+        for cluster_id, current_medoid in enumerate(medoid_indices):
+            members = np.flatnonzero(labels == cluster_id)
+            if len(members) == 0:
+                updated_medoids.append(current_medoid)
+                continue
+            within_cluster_cost = distances[np.ix_(members, members)].sum(axis=1)
+            updated_medoids.append(int(members[int(np.argmin(within_cluster_cost))]))
+
+        if updated_medoids == medoid_indices:
+            break
+        medoid_indices = updated_medoids
+
+    labels = np.argmin(distances[:, medoid_indices], axis=1)
+    for cluster_id, medoid_idx in enumerate(medoid_indices):
+        labels[medoid_idx] = cluster_id
+    return labels, medoid_indices
 
 
 def ucb_cluster_search(
@@ -53,6 +139,7 @@ def ucb_cluster_search(
         rep = (
             np.asarray(ctx.get("Xtr_numeric", ctx["Xtr"]), dtype=float),
             np.asarray(ctx["ytr"]),
+            list(ctx.get("numeric_feature_names") or [f"x_{i}" for i in range(np.asarray(ctx.get("Xtr_numeric", ctx["Xtr"])).shape[1])]),
         )
         repr_cache[p_key] = rep
         return rep, p_key
@@ -64,14 +151,14 @@ def ucb_cluster_search(
         n = len(datasets)
         D = np.zeros((n, n), dtype=float)
         for i in range(n):
-            Xi, yi = datasets[i]
+            Xi, yi, names_i = datasets[i]
             for j in range(i + 1, n):
                 key = _pair_key(point_keys[i], point_keys[j])
                 if key in distance_cache:
                     d = distance_cache[key]
                 else:
-                    Xj, yj = datasets[j]
-                    d = float(max_feature_emd(Xi, Xj, y1=yi, y2=yj))
+                    Xj, yj, names_j = datasets[j]
+                    d = float(max_feature_emd(Xi, Xj, y1=yi, y2=yj, feature_names1=names_i, feature_names2=names_j))
                     distance_cache[key] = d
                 D[i, j] = D[j, i] = d
         return D
@@ -80,14 +167,27 @@ def ucb_cluster_search(
     # Diverse point selection (farthest-point) within a cluster.
     # ------------------------------------------------------------------
     def select_cluster_points(points, n_select):
-        n_select = int(min(max(n_select, 0), len(points)))
+        n_select = int(max(n_select, 0))
         if n_select == 0:
             return []
-        if n_select == len(points):
-            return list(points)
+
+        unevaluated_points = [
+            point for point in points
+            if point_key(point) not in score_cache
+        ]
+        skipped = len(points) - len(unevaluated_points)
+        if skipped:
+            print(
+                f"[UCB] Skipping {skipped} previously evaluated point(s) "
+                "during representative selection",
+                flush=True,
+            )
+        n_select = min(n_select, len(unevaluated_points))
+        if n_select == 0:
+            return []
 
         valid_points, point_keys, datasets = [], [], []
-        for point in points:
+        for point in unevaluated_points:
             rep, p_key = _get_or_build_rep(point)
             if rep is None:
                 continue
@@ -102,15 +202,26 @@ def ucb_cluster_search(
             return list(valid_points)
 
         D = _distance_matrix(point_keys, datasets)
-        seed_idx = int(rng.integers(len(valid_points)))
-        selected_idx = [seed_idx]
-        selected_set = {seed_idx}
+        anchor_idx = int(rng.integers(len(valid_points)))
+        first_candidates = [i for i in range(len(valid_points)) if i != anchor_idx]
+        first_idx = max(first_candidates, key=lambda i: float(D[anchor_idx, i]))
+        selected_idx = [first_idx]
+        selected_set = {first_idx}
 
-        if n_select >= 2 and len(valid_points) > 1:
-            farthest_idx = int(np.argmax(D[seed_idx]))
-            if farthest_idx not in selected_set:
-                selected_idx.append(farthest_idx)
-                selected_set.add(farthest_idx)
+        if n_select >= 2:
+            # Complete the double sweep: after finding the point farthest from
+            # the random anchor, find the point farthest from that first point.
+            # The random anchor is a valid candidate and may be selected again.
+            second_candidates = [
+                i for i in range(len(valid_points))
+                if i not in selected_set
+            ]
+            second_idx = max(
+                second_candidates,
+                key=lambda i: float(D[first_idx, i]),
+            )
+            selected_idx.append(second_idx)
+            selected_set.add(second_idx)
 
         while len(selected_idx) < n_select:
             best_idx, best_min_dist = None, -np.inf
@@ -126,10 +237,13 @@ def ucb_cluster_search(
             selected_idx.append(best_idx)
             selected_set.add(best_idx)
 
+        _print_representative_distances(
+            "UCB", valid_points, D, selected_idx, anchor_idx,
+        )
         return [valid_points[i] for i in selected_idx]
 
     # ------------------------------------------------------------------
-    # Cluster points via EMD distance matrix + MDS + KMeans.
+    # Cluster points directly from the EMD distance matrix with K-medoids.
     # ------------------------------------------------------------------
     def cluster_points(points, k):
         valid_points, valid_keys, datasets = [], [], []
@@ -143,30 +257,28 @@ def ucb_cluster_search(
             datasets.append(rep)
         print(f"[UCB] Prepared {len(valid_points)} valid points in {time() - t0:.2f}s")
         if len(valid_points) <= 1:
-            return {0: valid_points}
+            clusters = {0: valid_points}
+            _print_cluster_members("UCB", clusters)
+            return clusters
 
         t0 = time()
         D = _distance_matrix(valid_keys, datasets)
         print(f"[UCB] Distance matrix ({len(valid_points)}x{len(valid_points)}) in {time() - t0:.2f}s")
 
         t0 = time()
-        embedded = MDS(
-            n_components=min(5, len(valid_points) - 1),
-            dissimilarity="precomputed",
-            random_state=random_state,
-        ).fit_transform(D)
-        print(f"[UCB] MDS embedding in {time() - t0:.2f}s")
-
-        t0 = time()
-        labels = KMeans(
-            n_clusters=min(k, len(valid_points)),
-            random_state=random_state,
-        ).fit_predict(embedded)
-        print(f"[UCB] KMeans in {time() - t0:.2f}s")
+        labels, medoid_indices = _kmedoids_labels(D, k, rng)
+        print(f"[UCB] K-medoids in {time() - t0:.2f}s")
+        for cluster_id, medoid_idx in enumerate(medoid_indices):
+            print(
+                f"[UCB]   Cluster {cluster_id} medoid: "
+                f"point {medoid_idx + 1} {valid_points[medoid_idx]!r}",
+                flush=True,
+            )
 
         clusters = defaultdict(list)
         for point, label in zip(valid_points, labels):
-            clusters[label].append(point)
+            clusters[int(label)].append(point)
+        _print_cluster_members("UCB", clusters)
         return clusters
 
     def cluster_stats(points):
@@ -337,6 +449,7 @@ def guided_ucb_cluster_search(
         rep = (
             np.asarray(ctx.get("Xtr_numeric", ctx["Xtr"]), dtype=float),
             np.asarray(ctx["ytr"]),
+            list(ctx.get("numeric_feature_names") or [f"x_{i}" for i in range(np.asarray(ctx.get("Xtr_numeric", ctx["Xtr"])).shape[1])]),
         )
         repr_cache[p_key] = rep
         materialized_keys.add(p_key)
@@ -353,9 +466,9 @@ def guided_ucb_cluster_search(
         key = _pair_key(key_a, key_b)
         if key in distance_cache:
             return float(distance_cache[key])
-        Xa, ya = rep_a
-        Xb, yb = rep_b
-        d = float(max_feature_emd(Xa, Xb, y1=ya, y2=yb))
+        Xa, ya, names_a = rep_a
+        Xb, yb, names_b = rep_b
+        d = float(max_feature_emd(Xa, Xb, y1=ya, y2=yb, feature_names1=names_a, feature_names2=names_b))
         distance_cache[key] = d
         return d
 
@@ -363,27 +476,40 @@ def guided_ucb_cluster_search(
         n = len(datasets)
         D = np.zeros((n, n), dtype=float)
         for i in range(n):
-            Xi, yi = datasets[i]
+            Xi, yi, names_i = datasets[i]
             for j in range(i + 1, n):
                 key = _pair_key(point_keys[i], point_keys[j])
                 if key in distance_cache:
                     d = distance_cache[key]
                 else:
-                    Xj, yj = datasets[j]
-                    d = float(max_feature_emd(Xi, Xj, y1=yi, y2=yj))
+                    Xj, yj, names_j = datasets[j]
+                    d = float(max_feature_emd(Xi, Xj, y1=yi, y2=yj, feature_names1=names_i, feature_names2=names_j))
                     distance_cache[key] = d
                 D[i, j] = D[j, i] = d
         return D
 
     def select_cluster_points(points, n_select):
-        n_select = int(min(max(n_select, 0), len(points)))
+        n_select = int(max(n_select, 0))
         if n_select == 0:
             return []
-        if n_select == len(points):
-            return list(points)
+
+        unevaluated_points = [
+            point for point in points
+            if point_key(point) not in score_cache
+        ]
+        skipped = len(points) - len(unevaluated_points)
+        if skipped:
+            print(
+                f"[GuidedUCB] Skipping {skipped} previously evaluated point(s) "
+                "during representative selection",
+                flush=True,
+            )
+        n_select = min(n_select, len(unevaluated_points))
+        if n_select == 0:
+            return []
 
         valid_points, point_keys, datasets = [], [], []
-        for point in points:
+        for point in unevaluated_points:
             rep, p_key = _get_or_build_rep(point)
             if rep is None:
                 continue
@@ -398,15 +524,26 @@ def guided_ucb_cluster_search(
             return list(valid_points)
 
         D = _distance_matrix(point_keys, datasets)
-        seed_idx = int(rng.integers(len(valid_points)))
-        selected_idx = [seed_idx]
-        selected_set = {seed_idx}
+        anchor_idx = int(rng.integers(len(valid_points)))
+        first_candidates = [i for i in range(len(valid_points)) if i != anchor_idx]
+        first_idx = max(first_candidates, key=lambda i: float(D[anchor_idx, i]))
+        selected_idx = [first_idx]
+        selected_set = {first_idx}
 
-        if n_select >= 2 and len(valid_points) > 1:
-            farthest_idx = int(np.argmax(D[seed_idx]))
-            if farthest_idx not in selected_set:
-                selected_idx.append(farthest_idx)
-                selected_set.add(farthest_idx)
+        if n_select >= 2:
+            # Complete the double sweep: after finding the point farthest from
+            # the random anchor, find the point farthest from that first point.
+            # The random anchor is a valid candidate and may be selected again.
+            second_candidates = [
+                i for i in range(len(valid_points))
+                if i not in selected_set
+            ]
+            second_idx = max(
+                second_candidates,
+                key=lambda i: float(D[first_idx, i]),
+            )
+            selected_idx.append(second_idx)
+            selected_set.add(second_idx)
 
         while len(selected_idx) < n_select:
             best_idx, best_min_dist = None, -np.inf
@@ -422,6 +559,9 @@ def guided_ucb_cluster_search(
             selected_idx.append(best_idx)
             selected_set.add(best_idx)
 
+        _print_representative_distances(
+            "GuidedUCB", valid_points, D, selected_idx, anchor_idx,
+        )
         return [valid_points[i] for i in selected_idx]
 
     def cluster_points(points, k):
@@ -436,7 +576,9 @@ def guided_ucb_cluster_search(
             datasets.append(rep)
         print(f"[GuidedUCB] Prepared {len(valid_points)} valid points in {time() - t0:.2f}s")
         if len(valid_points) <= 1:
-            return {0: valid_points}
+            clusters = {0: valid_points}
+            _print_cluster_members("GuidedUCB", clusters)
+            return clusters
 
         t0 = time()
         D = _distance_matrix(valid_keys, datasets)
@@ -446,23 +588,19 @@ def guided_ucb_cluster_search(
         )
 
         t0 = time()
-        embedded = MDS(
-            n_components=min(5, len(valid_points) - 1),
-            dissimilarity="precomputed",
-            random_state=random_state,
-        ).fit_transform(D)
-        print(f"[GuidedUCB] MDS embedding in {time() - t0:.2f}s")
-
-        t0 = time()
-        labels = KMeans(
-            n_clusters=min(k, len(valid_points)),
-            random_state=random_state,
-        ).fit_predict(embedded)
-        print(f"[GuidedUCB] KMeans in {time() - t0:.2f}s")
+        labels, medoid_indices = _kmedoids_labels(D, k, rng)
+        print(f"[GuidedUCB] K-medoids in {time() - t0:.2f}s")
+        for cluster_id, medoid_idx in enumerate(medoid_indices):
+            print(
+                f"[GuidedUCB]   Cluster {cluster_id} medoid: "
+                f"point {medoid_idx + 1} {valid_points[medoid_idx]!r}",
+                flush=True,
+            )
 
         clusters = defaultdict(list)
         for point, label in zip(valid_points, labels):
             clusters[int(label)].append(point)
+        _print_cluster_members("GuidedUCB", clusters)
         return clusters
 
     def cluster_stats(points):

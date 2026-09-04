@@ -1,7 +1,7 @@
 stage,score,metric_name,val_score,test_score,val_acc,test_acc,point,candidate_id,selection_reason,response_id,api_provider,api_model,reasoning_effort,api_usage,requested_sample_rows,actual_sample_rows,input_characters,sample_once,dataset_insights
-init,0.724936,accuracy,0.724936,0.707798,0.724936,0.707798,"[('scaler', 'quantile'), ('feature_selection', 208), ('woe', {'n_bins': 15, 'keep_original': True})]",,,,,,,'',,,,,
-init,0.725793,accuracy,0.725793,0.726650,0.725793,0.726650,"[('scaler', 'standard'), ('feature_selection', 168), ('woe', {'n_bins': 30, 'keep_original': True})]",,,,,,,'',,,,,
-vanilla_bo,0.734362,accuracy,0.734362,0.726650,0.734362,0.726650,"[('scaler', 'standard'), ('feature_selection', 168), ('woe', {'n_bins': 5, 'keep_original': True})]",,,,,,,'',,,,,
-vanilla_bo,0.726650,accuracy,0.726650,0.729220,0.726650,0.729220,"[('scaler', 'minmax'), ('feature_selection', 168), ('woe', {'n_bins': 5, 'keep_original': True})]",,,,,,,'',,,,,
-vanilla_bo,0.723222,accuracy,0.723222,0.721508,0.723222,0.721508,"[('scaler', 'standard'), ('feature_selection', 308), ('woe', {'n_bins': 5, 'keep_original': True})]",,,,,,,'',,,,,
-vanilla_bo,0.716367,accuracy,0.716367,0.716367,0.716367,0.716367,"[('scaler', 'standard'), ('feature_selection', 308), ('woe', {'n_bins': 10, 'keep_original': True})]",,,,,,,'',,,,,
+init,0.729220,accuracy,0.729220,0.705227,0.729220,0.705227,"[('scaler', 'quantile'), ('feature_selection', 208), ('woe', {'n_bins': 15, 'keep_original': True})]",,,,,,,'',,,,,
+init,0.724936,accuracy,0.724936,0.736075,0.724936,0.736075,"[('scaler', 'standard'), ('feature_selection', 168), ('woe', {'n_bins': 30, 'keep_original': True})]",,,,,,,'',,,,,
+vanilla_bo,0.698372,accuracy,0.698372,0.713796,0.698372,0.713796,"[('scaler', 'quantile'), ('feature_selection', 288), ('woe', {'n_bins': 30, 'keep_original': True})]",,,,,,,'',,,,,
+vanilla_bo,0.711225,accuracy,0.711225,0.723222,0.711225,0.723222,"[('scaler', 'standard'), ('feature_selection', 308), ('woe', {'n_bins': 5, 'keep_original': True})]",,,,,,,'',,,,,
+vanilla_bo,0.719794,accuracy,0.719794,0.726650,0.719794,0.726650,"[('scaler', 'standard'), ('feature_selection', 308), ('woe', {'n_bins': 10, 'keep_original': True})]",,,,,,,'',,,,,
+vanilla_bo,0.724079,accuracy,0.724079,0.695801,0.724079,0.695801,"[('scaler', 'standard'), ('feature_selection', 308), ('woe', {'n_bins': 15, 'keep_original': True})]",,,,,,,'',,,,,

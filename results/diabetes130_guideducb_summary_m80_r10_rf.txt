@@ -1,0 +1,32 @@
+Dataset: /uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/data/diabetes130/data.csv
+Name: diabetes130
+Method: guided_ucb
+Model: rf
+Materialization budget: 80
+Retraining budget: 10
+Derived from: /uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/HPO_feb/results/diabetes130_guideducb_summary_m80_r20_rf.txt
+Metrics: accuracy
+
+
+========================================================================================
+Metric 1: accuracy
+========================================================================================
+Evaluations: 10
+Best validation score (accuracy): 0.573871
+Best test score (accuracy): 0.573843
+Best validation accuracy: 0.573871
+Best test accuracy: 0.573843
+Best point: [('imputation', 'mean'), ('outlier_cleaner', 5.0), ('scaler', 'quantile')]
+
+Evaluated Points History
+rank,stage,score,metric_name,val_score,test_score,val_acc,test_acc,point
+1,init,0.572790,accuracy,0.572790,0.570993,0.572790,0.570993,[('imputation', 'mean'), ('outlier_cleaner', 5.0), ('scaler', 'maxabs')]
+2,init,0.570825,accuracy,0.570825,0.570944,0.570825,0.570944,[('imputation', 'mean'), ('outlier_cleaner', 4.5), ('scaler', 'robust')]
+3,refine,0.571758,accuracy,0.571758,0.567603,0.571758,0.567603,[('imputation', 'mean'), ('outlier_cleaner', 2.0), ('scaler', 'maxabs')]
+4,refine,0.571021,accuracy,0.571021,0.572467,0.571021,0.572467,[('imputation', 'mean'), ('outlier_cleaner', 4.5), ('scaler', 'maxabs')]
+5,refine,0.570383,accuracy,0.570383,0.568881,0.570383,0.568881,[('imputation', 'mean'), ('outlier_cleaner', 2.0), ('scaler', 'quantile')]
+6,refine,0.573871,accuracy,0.573871,0.573843,0.573871,0.573843,[('imputation', 'mean'), ('outlier_cleaner', 5.0), ('scaler', 'quantile')]
+7,refine,0.573331,accuracy,0.573331,0.570256,0.573331,0.570256,[('imputation', 'mean'), ('outlier_cleaner', 5.0), ('scaler', 'robust')]
+8,refine,0.572004,accuracy,0.572004,0.571337,0.572004,0.571337,[('imputation', 'mean'), ('outlier_cleaner', 2.5), ('scaler', 'robust')]
+9,refine,0.572545,accuracy,0.572545,0.569863,0.572545,0.569863,[('imputation', 'mean'), ('outlier_cleaner', 5.0), ('scaler', 'standard')]
+10,refine,0.572053,accuracy,0.572053,0.570551,0.572053,0.570551,[('imputation', 'mean'), ('outlier_cleaner', 3.5), ('scaler', 'power')]

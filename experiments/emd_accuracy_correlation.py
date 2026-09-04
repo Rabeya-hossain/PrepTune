@@ -135,7 +135,8 @@ def run_one(dataset_run, *, max_pipelines, random_state, output_dir):
         Xtr = np.asarray(ctx.get("Xtr_numeric", ctx["Xtr"]), dtype=float)
         ytr = np.asarray(ctx["ytr"])
         val_accuracy = float(metrics["val_acc"])
-        materialized.append((pipeline_id, point, Xtr, ytr, val_accuracy))
+        names = list(ctx.get("numeric_feature_names") or [f"x_{i}" for i in range(Xtr.shape[1])])
+        materialized.append((pipeline_id, point, Xtr, ytr, names, val_accuracy))
         pipeline_rows.append({
             "pipeline_id": pipeline_id,
             "point": repr(point),
@@ -151,10 +152,10 @@ def run_one(dataset_run, *, max_pipelines, random_state, output_dir):
     distances = []
     accuracy_changes = []
     for i in range(len(materialized)):
-        id_i, _, Xi, yi, accuracy_i = materialized[i]
+        id_i, _, Xi, yi, names_i, accuracy_i = materialized[i]
         for j in range(i + 1, len(materialized)):
-            id_j, _, Xj, yj, accuracy_j = materialized[j]
-            distance = float(max_feature_emd(Xi, Xj, y1=yi, y2=yj))
+            id_j, _, Xj, yj, names_j, accuracy_j = materialized[j]
+            distance = float(max_feature_emd(Xi, Xj, y1=yi, y2=yj, feature_names1=names_i, feature_names2=names_j))
             accuracy_change = abs(accuracy_i - accuracy_j)
             distances.append(distance)
             accuracy_changes.append(accuracy_change)

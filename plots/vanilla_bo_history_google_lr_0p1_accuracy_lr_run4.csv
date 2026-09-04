@@ -3,5 +3,3 @@ init,0.614194,accuracy,0.614194,0.607791,0.614194,0.607791,"[('imputation', 'med
 init,0.612593,accuracy,0.612593,0.624333,0.612593,0.624333,"[('imputation', 'mean'), ('scaler', 'minmax'), ('woe', {'n_bins': 5, 'keep_original': True})]",,,,,,,'',,,,,
 vanilla_bo,0.607257,accuracy,0.607257,0.577908,0.607257,0.577908,"[('imputation', 'mode'), ('scaler', 'standard'), ('woe', {'n_bins': 5, 'keep_original': True})]",,,,,,,'',,,,,
 vanilla_bo,0.630736,accuracy,0.630736,0.620598,0.630736,0.620598,"[('imputation', 5), ('scaler', 'minmax'), ('woe', {'n_bins': 35, 'keep_original': True})]",,,,,,,'',,,,,
-vanilla_bo,0.630203,accuracy,0.630203,0.602988,0.630203,0.602988,"[('imputation', 'mean'), ('scaler', 'robust'), ('woe', {'n_bins': 35, 'keep_original': True})]",,,,,,,'',,,,,
-vanilla_bo,0.619530,accuracy,0.619530,0.627001,0.619530,0.627001,"[('imputation', 'mode'), ('scaler', 'power'), ('woe', {'n_bins': 30, 'keep_original': True})]",,,,,,,'',,,,,

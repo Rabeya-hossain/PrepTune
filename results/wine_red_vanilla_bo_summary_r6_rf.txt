@@ -11,114 +11,114 @@ Metric 1: accuracy
 ========================================================================================
 Runs: 10
 Seeds: [191664963, 1662057957, 1405681631, 942484272, 929893137, 1843824992, 184566854, 1497586438, 432652533, 202244314]
-Average validation score (accuracy): 0.698125
-Average test score (accuracy): 0.675625
-Average validation accuracy: 0.698125
-Average test accuracy: 0.675625
+Average validation score (accuracy): 0.710625
+Average test score (accuracy): 0.676250
+Average validation accuracy: 0.710625
+Average test accuracy: 0.676250
 Average evaluations: 6.00
-Average runtime seconds: 1.180945
+Average runtime seconds: 3.696690
 
 Best Result Per Run
 run,seed,runtime_seconds,evaluations,metric_name,best_val_score,best_test_score,best_val_acc,best_test_acc,best_point
-1,191664963,1.189081,6,accuracy,0.700000,0.668750,0.700000,0.668750,[('outlier_cleaner', {'method': 'ZS', 'param': 3.0}), ('scaler', 'minmax')]
-2,1662057957,1.234434,6,accuracy,0.687500,0.656250,0.687500,0.656250,[('outlier_cleaner', {'method': 'ZS', 'param': 2.5}), ('scaler', 'minmax')]
-3,1405681631,1.163861,6,accuracy,0.681250,0.671875,0.681250,0.671875,[('outlier_cleaner', {'method': 'ZS', 'param': 2.5}), ('scaler', 'standard')]
-4,942484272,1.216179,6,accuracy,0.696875,0.703125,0.696875,0.703125,[('outlier_cleaner', {'method': 'ZS', 'param': 2.5}), ('scaler', 'nqt')]
-5,929893137,1.137486,6,accuracy,0.696875,0.678125,0.696875,0.678125,[('outlier_cleaner', {'method': 'ZS', 'param': 3.0}), ('scaler', 'minmax')]
-6,1843824992,1.280315,6,accuracy,0.709375,0.650000,0.709375,0.650000,[('outlier_cleaner', {'method': 'ZS', 'param': 4.0}), ('scaler', 'maxabs')]
-7,184566854,1.154865,6,accuracy,0.703125,0.687500,0.703125,0.687500,[('outlier_cleaner', {'method': 'ZS', 'param': 2.5}), ('scaler', 'minmax')]
-8,1497586438,1.148933,6,accuracy,0.709375,0.693750,0.709375,0.693750,[('outlier_cleaner', {'method': 'ZS', 'param': 2.5}), ('scaler', 'minmax')]
-9,432652533,1.137292,6,accuracy,0.715625,0.671875,0.715625,0.671875,[('outlier_cleaner', {'method': 'ZS', 'param': 2.5}), ('scaler', 'standard')]
-10,202244314,1.147002,6,accuracy,0.681250,0.675000,0.681250,0.675000,[('outlier_cleaner', {'method': 'ZS', 'param': 3.5}), ('scaler', 'standard')]
+1,191664963,4.643488,6,accuracy,0.712500,0.675000,0.712500,0.675000,[('scaler', 'minmax'), ('feature_selection', 9), ('randomtreesembedding', {'n_estimators': 100})]
+2,1662057957,3.254065,6,accuracy,0.693750,0.687500,0.693750,0.687500,[('scaler', 'minmax'), ('feature_selection', 11), ('randomtreesembedding', {'n_estimators': 100})]
+3,1405681631,2.991873,6,accuracy,0.712500,0.675000,0.712500,0.675000,[('scaler', 'minmax'), ('feature_selection', 9), ('randomtreesembedding', {'n_estimators': 100})]
+4,942484272,3.280149,6,accuracy,0.712500,0.675000,0.712500,0.675000,[('scaler', 'minmax'), ('feature_selection', 9), ('randomtreesembedding', {'n_estimators': 100})]
+5,929893137,3.657416,6,accuracy,0.712500,0.675000,0.712500,0.675000,[('scaler', 'minmax'), ('feature_selection', 9), ('randomtreesembedding', {'n_estimators': 100})]
+6,1843824992,3.569555,6,accuracy,0.712500,0.675000,0.712500,0.675000,[('scaler', 'minmax'), ('feature_selection', 9), ('randomtreesembedding', {'n_estimators': 100})]
+7,184566854,4.383146,6,accuracy,0.712500,0.675000,0.712500,0.675000,[('scaler', 'robust'), ('feature_selection', 9), ('randomtreesembedding', {'n_estimators': 100})]
+8,1497586438,4.180819,6,accuracy,0.712500,0.675000,0.712500,0.675000,[('scaler', 'standard'), ('feature_selection', 9), ('randomtreesembedding', {'n_estimators': 100})]
+9,432652533,3.654540,6,accuracy,0.712500,0.675000,0.712500,0.675000,[('scaler', 'minmax'), ('feature_selection', 9), ('randomtreesembedding', {'n_estimators': 100})]
+10,202244314,3.351845,6,accuracy,0.712500,0.675000,0.712500,0.675000,[('scaler', 'minmax'), ('feature_selection', 9), ('randomtreesembedding', {'n_estimators': 100})]
 
 Evaluated Points History By Run
 
 Run 1 | seed=191664963
 rank,stage,score,metric_name,val_score,test_score,val_acc,test_acc,point
-1,init,0.690625,accuracy,0.690625,0.659375,0.690625,0.659375,[('outlier_cleaner', {'method': 'ZS', 'param': 2.5}), ('scaler', 'standard')]
-2,init,0.678125,accuracy,0.678125,0.671875,0.678125,0.671875,[('outlier_cleaner', {'method': 'ZS', 'param': 5.0}), ('scaler', 'nqt')]
-3,vanilla_bo,0.700000,accuracy,0.700000,0.668750,0.700000,0.668750,[('outlier_cleaner', {'method': 'ZS', 'param': 3.0}), ('scaler', 'minmax')]
-4,vanilla_bo,0.678125,accuracy,0.678125,0.681250,0.678125,0.681250,[('outlier_cleaner', {'method': 'ZS', 'param': 5.0}), ('scaler', 'robust')]
-5,vanilla_bo,0.684375,accuracy,0.684375,0.656250,0.684375,0.656250,[('outlier_cleaner', {'method': 'ZS', 'param': 3.5}), ('scaler', 'minmax')]
-6,vanilla_bo,0.671875,accuracy,0.671875,0.668750,0.671875,0.668750,[('outlier_cleaner', {'method': 'ZS', 'param': 4.0}), ('scaler', 'minmax')]
+1,init,0.712500,accuracy,0.712500,0.675000,0.712500,0.675000,[('scaler', 'minmax'), ('feature_selection', 9), ('randomtreesembedding', {'n_estimators': 100})]
+2,init,0.653125,accuracy,0.653125,0.675000,0.653125,0.675000,[('scaler', 'maxabs'), ('feature_selection', 5), ('randomtreesembedding', {'n_estimators': 100})]
+3,vanilla_bo,0.693750,accuracy,0.693750,0.687500,0.693750,0.687500,[('scaler', 'minmax'), ('feature_selection', 11), ('randomtreesembedding', {'n_estimators': 100})]
+4,vanilla_bo,0.712500,accuracy,0.712500,0.675000,0.712500,0.675000,[('scaler', 'standard'), ('feature_selection', 9), ('randomtreesembedding', {'n_estimators': 100})]
+5,vanilla_bo,0.675000,accuracy,0.675000,0.678125,0.675000,0.678125,[('scaler', 'minmax'), ('feature_selection', 7), ('randomtreesembedding', {'n_estimators': 100})]
+6,vanilla_bo,0.646875,accuracy,0.646875,0.606250,0.646875,0.606250,[('scaler', 'minmax'), ('feature_selection', 3), ('randomtreesembedding', {'n_estimators': 100})]
 
 Run 2 | seed=1662057957
 rank,stage,score,metric_name,val_score,test_score,val_acc,test_acc,point
-1,init,0.671875,accuracy,0.671875,0.671875,0.671875,0.671875,[('outlier_cleaner', {'method': 'ZS', 'param': 3.5}), ('scaler', 'maxabs')]
-2,init,0.668750,accuracy,0.668750,0.690625,0.668750,0.690625,[('outlier_cleaner', {'method': 'ZS', 'param': 3.0}), ('scaler', 'maxabs')]
-3,vanilla_bo,0.687500,accuracy,0.687500,0.656250,0.687500,0.656250,[('outlier_cleaner', {'method': 'ZS', 'param': 2.5}), ('scaler', 'minmax')]
-4,vanilla_bo,0.665625,accuracy,0.665625,0.690625,0.665625,0.690625,[('outlier_cleaner', {'method': 'ZS', 'param': 4.5}), ('scaler', 'minmax')]
-5,vanilla_bo,0.671875,accuracy,0.671875,0.684375,0.671875,0.684375,[('outlier_cleaner', {'method': 'ZS', 'param': 3.0}), ('scaler', 'minmax')]
-6,vanilla_bo,0.687500,accuracy,0.687500,0.653125,0.687500,0.653125,[('outlier_cleaner', {'method': 'ZS', 'param': 2.5}), ('scaler', 'standard')]
+1,init,0.668750,accuracy,0.668750,0.675000,0.668750,0.675000,[('scaler', 'power'), ('feature_selection', 9), ('randomtreesembedding', {'n_estimators': 100})]
+2,init,0.646875,accuracy,0.646875,0.606250,0.646875,0.606250,[('scaler', 'standard'), ('feature_selection', 3), ('randomtreesembedding', {'n_estimators': 100})]
+3,vanilla_bo,0.693750,accuracy,0.693750,0.687500,0.693750,0.687500,[('scaler', 'minmax'), ('feature_selection', 11), ('randomtreesembedding', {'n_estimators': 100})]
+4,vanilla_bo,0.675000,accuracy,0.675000,0.678125,0.675000,0.678125,[('scaler', 'minmax'), ('feature_selection', 7), ('randomtreesembedding', {'n_estimators': 100})]
+5,vanilla_bo,0.693750,accuracy,0.693750,0.687500,0.693750,0.687500,[('scaler', 'standard'), ('feature_selection', 11), ('randomtreesembedding', {'n_estimators': 100})]
+6,vanilla_bo,0.671875,accuracy,0.671875,0.675000,0.671875,0.675000,[('scaler', 'minmax'), ('feature_selection', 5), ('randomtreesembedding', {'n_estimators': 100})]
 
 Run 3 | seed=1405681631
 rank,stage,score,metric_name,val_score,test_score,val_acc,test_acc,point
-1,init,0.681250,accuracy,0.681250,0.671875,0.681250,0.671875,[('outlier_cleaner', {'method': 'ZS', 'param': 2.5}), ('scaler', 'standard')]
-2,init,0.675000,accuracy,0.675000,0.675000,0.675000,0.675000,[('outlier_cleaner', {'method': 'ZS', 'param': 4.0}), ('scaler', 'robust')]
-3,vanilla_bo,0.675000,accuracy,0.675000,0.684375,0.675000,0.684375,[('outlier_cleaner', {'method': 'ZS', 'param': 2.5}), ('scaler', 'maxabs')]
-4,vanilla_bo,0.675000,accuracy,0.675000,0.678125,0.675000,0.678125,[('outlier_cleaner', {'method': 'ZS', 'param': 2.5}), ('scaler', 'minmax')]
-5,vanilla_bo,0.681250,accuracy,0.681250,0.681250,0.681250,0.681250,[('outlier_cleaner', {'method': 'ZS', 'param': 2.5}), ('scaler', 'robust')]
-6,vanilla_bo,0.681250,accuracy,0.681250,0.675000,0.681250,0.675000,[('outlier_cleaner', {'method': 'ZS', 'param': 2.5}), ('scaler', 'power')]
+1,init,0.712500,accuracy,0.712500,0.675000,0.712500,0.675000,[('scaler', 'minmax'), ('feature_selection', 9), ('randomtreesembedding', {'n_estimators': 100})]
+2,init,0.693750,accuracy,0.693750,0.687500,0.693750,0.687500,[('scaler', 'standard'), ('feature_selection', 11), ('randomtreesembedding', {'n_estimators': 100})]
+3,vanilla_bo,0.693750,accuracy,0.693750,0.687500,0.693750,0.687500,[('scaler', 'minmax'), ('feature_selection', 11), ('randomtreesembedding', {'n_estimators': 100})]
+4,vanilla_bo,0.675000,accuracy,0.675000,0.678125,0.675000,0.678125,[('scaler', 'minmax'), ('feature_selection', 7), ('randomtreesembedding', {'n_estimators': 100})]
+5,vanilla_bo,0.671875,accuracy,0.671875,0.675000,0.671875,0.675000,[('scaler', 'minmax'), ('feature_selection', 5), ('randomtreesembedding', {'n_estimators': 100})]
+6,vanilla_bo,0.646875,accuracy,0.646875,0.606250,0.646875,0.606250,[('scaler', 'minmax'), ('feature_selection', 3), ('randomtreesembedding', {'n_estimators': 100})]
 
 Run 4 | seed=942484272
 rank,stage,score,metric_name,val_score,test_score,val_acc,test_acc,point
-1,init,0.681250,accuracy,0.681250,0.684375,0.681250,0.684375,[('outlier_cleaner', {'method': 'ZS', 'param': 3.0}), ('scaler', 'nqt')]
-2,init,0.696875,accuracy,0.696875,0.703125,0.696875,0.703125,[('outlier_cleaner', {'method': 'ZS', 'param': 2.5}), ('scaler', 'nqt')]
-3,vanilla_bo,0.687500,accuracy,0.687500,0.706250,0.687500,0.706250,[('outlier_cleaner', {'method': 'ZS', 'param': 2.5}), ('scaler', 'minmax')]
-4,vanilla_bo,0.696875,accuracy,0.696875,0.696875,0.696875,0.696875,[('outlier_cleaner', {'method': 'ZS', 'param': 2.5}), ('scaler', 'standard')]
-5,vanilla_bo,0.693750,accuracy,0.693750,0.696875,0.693750,0.696875,[('outlier_cleaner', {'method': 'ZS', 'param': 2.5}), ('scaler', 'robust')]
-6,vanilla_bo,0.696875,accuracy,0.696875,0.690625,0.696875,0.690625,[('outlier_cleaner', {'method': 'ZS', 'param': 2.5}), ('scaler', 'power')]
+1,init,0.671875,accuracy,0.671875,0.675000,0.671875,0.675000,[('scaler', 'standard'), ('feature_selection', 5), ('randomtreesembedding', {'n_estimators': 100})]
+2,init,0.643750,accuracy,0.643750,0.656250,0.643750,0.656250,[('scaler', 'power'), ('feature_selection', 11), ('randomtreesembedding', {'n_estimators': 100})]
+3,vanilla_bo,0.712500,accuracy,0.712500,0.675000,0.712500,0.675000,[('scaler', 'minmax'), ('feature_selection', 9), ('randomtreesembedding', {'n_estimators': 100})]
+4,vanilla_bo,0.693750,accuracy,0.693750,0.687500,0.693750,0.687500,[('scaler', 'minmax'), ('feature_selection', 11), ('randomtreesembedding', {'n_estimators': 100})]
+5,vanilla_bo,0.675000,accuracy,0.675000,0.678125,0.675000,0.678125,[('scaler', 'minmax'), ('feature_selection', 7), ('randomtreesembedding', {'n_estimators': 100})]
+6,vanilla_bo,0.671875,accuracy,0.671875,0.675000,0.671875,0.675000,[('scaler', 'minmax'), ('feature_selection', 5), ('randomtreesembedding', {'n_estimators': 100})]
 
 Run 5 | seed=929893137
 rank,stage,score,metric_name,val_score,test_score,val_acc,test_acc,point
-1,init,0.681250,accuracy,0.681250,0.687500,0.681250,0.687500,[('outlier_cleaner', {'method': 'ZS', 'param': 2.5}), ('scaler', 'standard')]
-2,init,0.687500,accuracy,0.687500,0.671875,0.687500,0.671875,[('outlier_cleaner', {'method': 'ZS', 'param': 4.5}), ('scaler', 'robust')]
-3,vanilla_bo,0.690625,accuracy,0.690625,0.675000,0.690625,0.675000,[('outlier_cleaner', {'method': 'ZS', 'param': 4.5}), ('scaler', 'standard')]
-4,vanilla_bo,0.696875,accuracy,0.696875,0.678125,0.696875,0.678125,[('outlier_cleaner', {'method': 'ZS', 'param': 3.0}), ('scaler', 'minmax')]
-5,vanilla_bo,0.687500,accuracy,0.687500,0.696875,0.687500,0.696875,[('outlier_cleaner', {'method': 'ZS', 'param': 2.5}), ('scaler', 'minmax')]
-6,vanilla_bo,0.696875,accuracy,0.696875,0.675000,0.696875,0.675000,[('outlier_cleaner', {'method': 'ZS', 'param': 3.0}), ('scaler', 'standard')]
+1,init,0.703125,accuracy,0.703125,0.690625,0.703125,0.690625,[('scaler', 'quantile'), ('feature_selection', 7), ('randomtreesembedding', {'n_estimators': 100})]
+2,init,0.712500,accuracy,0.712500,0.675000,0.712500,0.675000,[('scaler', 'minmax'), ('feature_selection', 9), ('randomtreesembedding', {'n_estimators': 100})]
+3,vanilla_bo,0.693750,accuracy,0.693750,0.687500,0.693750,0.687500,[('scaler', 'minmax'), ('feature_selection', 11), ('randomtreesembedding', {'n_estimators': 100})]
+4,vanilla_bo,0.675000,accuracy,0.675000,0.678125,0.675000,0.678125,[('scaler', 'minmax'), ('feature_selection', 7), ('randomtreesembedding', {'n_estimators': 100})]
+5,vanilla_bo,0.671875,accuracy,0.671875,0.675000,0.671875,0.675000,[('scaler', 'minmax'), ('feature_selection', 5), ('randomtreesembedding', {'n_estimators': 100})]
+6,vanilla_bo,0.646875,accuracy,0.646875,0.606250,0.646875,0.606250,[('scaler', 'minmax'), ('feature_selection', 3), ('randomtreesembedding', {'n_estimators': 100})]
 
 Run 6 | seed=1843824992
 rank,stage,score,metric_name,val_score,test_score,val_acc,test_acc,point
-1,init,0.703125,accuracy,0.703125,0.646875,0.703125,0.646875,[('outlier_cleaner', {'method': 'ZS', 'param': 5.0}), ('scaler', 'nqt')]
-2,init,0.681250,accuracy,0.681250,0.650000,0.681250,0.650000,[('outlier_cleaner', {'method': 'ZS', 'param': 3.5}), ('scaler', 'standard')]
-3,vanilla_bo,0.706250,accuracy,0.706250,0.656250,0.706250,0.656250,[('outlier_cleaner', {'method': 'ZS', 'param': 4.5}), ('scaler', 'nqt')]
-4,vanilla_bo,0.681250,accuracy,0.681250,0.671875,0.681250,0.671875,[('outlier_cleaner', {'method': 'ZS', 'param': 2.5}), ('scaler', 'nqt')]
-5,vanilla_bo,0.700000,accuracy,0.700000,0.653125,0.700000,0.653125,[('outlier_cleaner', {'method': 'ZS', 'param': 4.5}), ('scaler', 'power')]
-6,vanilla_bo,0.709375,accuracy,0.709375,0.650000,0.709375,0.650000,[('outlier_cleaner', {'method': 'ZS', 'param': 4.0}), ('scaler', 'maxabs')]
+1,init,0.653125,accuracy,0.653125,0.675000,0.653125,0.675000,[('scaler', 'maxabs'), ('feature_selection', 5), ('randomtreesembedding', {'n_estimators': 100})]
+2,init,0.693750,accuracy,0.693750,0.687500,0.693750,0.687500,[('scaler', 'standard'), ('feature_selection', 11), ('randomtreesembedding', {'n_estimators': 100})]
+3,vanilla_bo,0.712500,accuracy,0.712500,0.675000,0.712500,0.675000,[('scaler', 'minmax'), ('feature_selection', 9), ('randomtreesembedding', {'n_estimators': 100})]
+4,vanilla_bo,0.612500,accuracy,0.612500,0.646875,0.612500,0.646875,[('scaler', 'power'), ('feature_selection', 3), ('randomtreesembedding', {'n_estimators': 100})]
+5,vanilla_bo,0.693750,accuracy,0.693750,0.687500,0.693750,0.687500,[('scaler', 'robust'), ('feature_selection', 11), ('randomtreesembedding', {'n_estimators': 100})]
+6,vanilla_bo,0.675000,accuracy,0.675000,0.678125,0.675000,0.678125,[('scaler', 'minmax'), ('feature_selection', 7), ('randomtreesembedding', {'n_estimators': 100})]
 
 Run 7 | seed=184566854
 rank,stage,score,metric_name,val_score,test_score,val_acc,test_acc,point
-1,init,0.675000,accuracy,0.675000,0.681250,0.675000,0.681250,[('outlier_cleaner', {'method': 'ZS', 'param': 3.5}), ('scaler', 'standard')]
-2,init,0.678125,accuracy,0.678125,0.681250,0.678125,0.681250,[('outlier_cleaner', {'method': 'ZS', 'param': 3.5}), ('scaler', 'power')]
-3,vanilla_bo,0.703125,accuracy,0.703125,0.687500,0.703125,0.687500,[('outlier_cleaner', {'method': 'ZS', 'param': 2.5}), ('scaler', 'minmax')]
-4,vanilla_bo,0.693750,accuracy,0.693750,0.687500,0.693750,0.687500,[('outlier_cleaner', {'method': 'ZS', 'param': 2.5}), ('scaler', 'maxabs')]
-5,vanilla_bo,0.687500,accuracy,0.687500,0.662500,0.687500,0.662500,[('outlier_cleaner', {'method': 'ZS', 'param': 3.0}), ('scaler', 'minmax')]
-6,vanilla_bo,0.693750,accuracy,0.693750,0.678125,0.693750,0.678125,[('outlier_cleaner', {'method': 'ZS', 'param': 4.5}), ('scaler', 'minmax')]
+1,init,0.712500,accuracy,0.712500,0.675000,0.712500,0.675000,[('scaler', 'robust'), ('feature_selection', 9), ('randomtreesembedding', {'n_estimators': 100})]
+2,init,0.703125,accuracy,0.703125,0.690625,0.703125,0.690625,[('scaler', 'quantile'), ('feature_selection', 7), ('randomtreesembedding', {'n_estimators': 100})]
+3,vanilla_bo,0.693750,accuracy,0.693750,0.687500,0.693750,0.687500,[('scaler', 'robust'), ('feature_selection', 11), ('randomtreesembedding', {'n_estimators': 100})]
+4,vanilla_bo,0.693750,accuracy,0.693750,0.687500,0.693750,0.687500,[('scaler', 'minmax'), ('feature_selection', 11), ('randomtreesembedding', {'n_estimators': 100})]
+5,vanilla_bo,0.671875,accuracy,0.671875,0.675000,0.671875,0.675000,[('scaler', 'minmax'), ('feature_selection', 5), ('randomtreesembedding', {'n_estimators': 100})]
+6,vanilla_bo,0.646875,accuracy,0.646875,0.606250,0.646875,0.606250,[('scaler', 'minmax'), ('feature_selection', 3), ('randomtreesembedding', {'n_estimators': 100})]
 
 Run 8 | seed=1497586438
 rank,stage,score,metric_name,val_score,test_score,val_acc,test_acc,point
-1,init,0.675000,accuracy,0.675000,0.700000,0.675000,0.700000,[('outlier_cleaner', {'method': 'ZS', 'param': 3.0}), ('scaler', 'power')]
-2,init,0.693750,accuracy,0.693750,0.678125,0.693750,0.678125,[('outlier_cleaner', {'method': 'ZS', 'param': 4.0}), ('scaler', 'robust')]
-3,vanilla_bo,0.696875,accuracy,0.696875,0.678125,0.696875,0.678125,[('outlier_cleaner', {'method': 'ZS', 'param': 4.0}), ('scaler', 'standard')]
-4,vanilla_bo,0.709375,accuracy,0.709375,0.693750,0.709375,0.693750,[('outlier_cleaner', {'method': 'ZS', 'param': 2.5}), ('scaler', 'minmax')]
-5,vanilla_bo,0.703125,accuracy,0.703125,0.696875,0.703125,0.696875,[('outlier_cleaner', {'method': 'ZS', 'param': 2.5}), ('scaler', 'standard')]
-6,vanilla_bo,0.706250,accuracy,0.706250,0.700000,0.706250,0.700000,[('outlier_cleaner', {'method': 'ZS', 'param': 2.5}), ('scaler', 'robust')]
+1,init,0.675000,accuracy,0.675000,0.678125,0.675000,0.678125,[('scaler', 'standard'), ('feature_selection', 7), ('randomtreesembedding', {'n_estimators': 100})]
+2,init,0.668750,accuracy,0.668750,0.675000,0.668750,0.675000,[('scaler', 'power'), ('feature_selection', 9), ('randomtreesembedding', {'n_estimators': 100})]
+3,vanilla_bo,0.712500,accuracy,0.712500,0.675000,0.712500,0.675000,[('scaler', 'standard'), ('feature_selection', 9), ('randomtreesembedding', {'n_estimators': 100})]
+4,vanilla_bo,0.693750,accuracy,0.693750,0.687500,0.693750,0.687500,[('scaler', 'minmax'), ('feature_selection', 11), ('randomtreesembedding', {'n_estimators': 100})]
+5,vanilla_bo,0.712500,accuracy,0.712500,0.675000,0.712500,0.675000,[('scaler', 'minmax'), ('feature_selection', 9), ('randomtreesembedding', {'n_estimators': 100})]
+6,vanilla_bo,0.693750,accuracy,0.693750,0.687500,0.693750,0.687500,[('scaler', 'standard'), ('feature_selection', 11), ('randomtreesembedding', {'n_estimators': 100})]
 
 Run 9 | seed=432652533
 rank,stage,score,metric_name,val_score,test_score,val_acc,test_acc,point
-1,init,0.715625,accuracy,0.715625,0.671875,0.715625,0.671875,[('outlier_cleaner', {'method': 'ZS', 'param': 2.5}), ('scaler', 'standard')]
-2,init,0.706250,accuracy,0.706250,0.668750,0.706250,0.668750,[('outlier_cleaner', {'method': 'ZS', 'param': 2.5}), ('scaler', 'power')]
-3,vanilla_bo,0.684375,accuracy,0.684375,0.671875,0.684375,0.671875,[('outlier_cleaner', {'method': 'ZS', 'param': 5.0}), ('scaler', 'standard')]
-4,vanilla_bo,0.693750,accuracy,0.693750,0.665625,0.693750,0.665625,[('outlier_cleaner', {'method': 'ZS', 'param': 3.0}), ('scaler', 'minmax')]
-5,vanilla_bo,0.687500,accuracy,0.687500,0.662500,0.687500,0.662500,[('outlier_cleaner', {'method': 'ZS', 'param': 3.5}), ('scaler', 'minmax')]
-6,vanilla_bo,0.696875,accuracy,0.696875,0.687500,0.696875,0.687500,[('outlier_cleaner', {'method': 'ZS', 'param': 4.0}), ('scaler', 'minmax')]
+1,init,0.712500,accuracy,0.712500,0.675000,0.712500,0.675000,[('scaler', 'minmax'), ('feature_selection', 9), ('randomtreesembedding', {'n_estimators': 100})]
+2,init,0.703125,accuracy,0.703125,0.690625,0.703125,0.690625,[('scaler', 'quantile'), ('feature_selection', 7), ('randomtreesembedding', {'n_estimators': 100})]
+3,vanilla_bo,0.693750,accuracy,0.693750,0.687500,0.693750,0.687500,[('scaler', 'minmax'), ('feature_selection', 11), ('randomtreesembedding', {'n_estimators': 100})]
+4,vanilla_bo,0.675000,accuracy,0.675000,0.678125,0.675000,0.678125,[('scaler', 'minmax'), ('feature_selection', 7), ('randomtreesembedding', {'n_estimators': 100})]
+5,vanilla_bo,0.671875,accuracy,0.671875,0.675000,0.671875,0.675000,[('scaler', 'minmax'), ('feature_selection', 5), ('randomtreesembedding', {'n_estimators': 100})]
+6,vanilla_bo,0.646875,accuracy,0.646875,0.606250,0.646875,0.606250,[('scaler', 'minmax'), ('feature_selection', 3), ('randomtreesembedding', {'n_estimators': 100})]
 
 Run 10 | seed=202244314
 rank,stage,score,metric_name,val_score,test_score,val_acc,test_acc,point
-1,init,0.675000,accuracy,0.675000,0.659375,0.675000,0.659375,[('outlier_cleaner', {'method': 'ZS', 'param': 4.0}), ('scaler', 'standard')]
-2,init,0.681250,accuracy,0.681250,0.675000,0.681250,0.675000,[('outlier_cleaner', {'method': 'ZS', 'param': 3.5}), ('scaler', 'standard')]
-3,vanilla_bo,0.675000,accuracy,0.675000,0.653125,0.675000,0.653125,[('outlier_cleaner', {'method': 'ZS', 'param': 2.5}), ('scaler', 'minmax')]
-4,vanilla_bo,0.678125,accuracy,0.678125,0.659375,0.678125,0.659375,[('outlier_cleaner', {'method': 'ZS', 'param': 2.5}), ('scaler', 'standard')]
-5,vanilla_bo,0.675000,accuracy,0.675000,0.656250,0.675000,0.656250,[('outlier_cleaner', {'method': 'ZS', 'param': 2.5}), ('scaler', 'robust')]
-6,vanilla_bo,0.646875,accuracy,0.646875,0.653125,0.646875,0.653125,[('outlier_cleaner', {'method': 'ZS', 'param': 2.5}), ('scaler', 'power')]
+1,init,0.646875,accuracy,0.646875,0.606250,0.646875,0.606250,[('scaler', 'robust'), ('feature_selection', 3), ('randomtreesembedding', {'n_estimators': 100})]
+2,init,0.643750,accuracy,0.643750,0.656250,0.643750,0.656250,[('scaler', 'power'), ('feature_selection', 11), ('randomtreesembedding', {'n_estimators': 100})]
+3,vanilla_bo,0.712500,accuracy,0.712500,0.675000,0.712500,0.675000,[('scaler', 'minmax'), ('feature_selection', 9), ('randomtreesembedding', {'n_estimators': 100})]
+4,vanilla_bo,0.646875,accuracy,0.646875,0.606250,0.646875,0.606250,[('scaler', 'maxabs'), ('feature_selection', 3), ('randomtreesembedding', {'n_estimators': 100})]
+5,vanilla_bo,0.675000,accuracy,0.675000,0.678125,0.675000,0.678125,[('scaler', 'minmax'), ('feature_selection', 7), ('randomtreesembedding', {'n_estimators': 100})]
+6,vanilla_bo,0.671875,accuracy,0.671875,0.675000,0.671875,0.675000,[('scaler', 'minmax'), ('feature_selection', 5), ('randomtreesembedding', {'n_estimators': 100})]

@@ -10,29 +10,27 @@ Metrics: accuracy
 ========================================================================================
 Metric 1: accuracy
 ========================================================================================
-Runtime seconds: 8.609917
-Evaluations: 6
+Runtime seconds: 17.461215
+Evaluations: 9
 Best validation score (accuracy): 0.693750
 Best test score (accuracy): 0.687500
 Best validation accuracy: 0.693750
 Best test accuracy: 0.687500
-Best point: [('scaler', 'robust'), ('feature_selection', 11), ('randomtreesembedding', {'n_estimators': 100})]
+Best point: [('scaler', 'minmax'), ('feature_selection', 11), ('randomtreesembedding', {'n_estimators': 100})]
 Cluster predictor: rf
-Cluster-membership hit-rate: 3/5 (0.600000)
+Cluster-membership hit-rate: 0/0 (0.000000)
 
 Evaluated Points History
 rank,stage,score,metric_name,val_score,test_score,val_acc,test_acc,point
-1,init,0.693750,accuracy,0.693750,0.687500,0.693750,0.687500,[('scaler', 'robust'), ('feature_selection', 11), ('randomtreesembedding', {'n_estimators': 100})]
-2,init,0.628125,accuracy,0.628125,0.631250,0.628125,0.631250,[('scaler', 'nqt'), ('feature_selection', 3), ('randomtreesembedding', {'n_estimators': 100})]
-3,init,0.678125,accuracy,0.678125,0.656250,0.678125,0.656250,[('scaler', 'nqt'), ('feature_selection', 9), ('randomtreesembedding', {'n_estimators': 100})]
-4,init,0.681250,accuracy,0.681250,0.653125,0.681250,0.653125,[('scaler', 'nqt'), ('feature_selection', 7), ('randomtreesembedding', {'n_estimators': 100})]
-5,refine,0.693750,accuracy,0.693750,0.687500,0.693750,0.687500,[('scaler', 'maxabs'), ('feature_selection', 11), ('randomtreesembedding', {'n_estimators': 100})]
-6,refine,0.693750,accuracy,0.693750,0.687500,0.693750,0.687500,[('scaler', 'minmax'), ('feature_selection', 11), ('randomtreesembedding', {'n_estimators': 100})]
+1,init,0.646875,accuracy,0.646875,0.606250,0.646875,0.606250,[('scaler', 'minmax'), ('feature_selection', 3), ('randomtreesembedding', {'n_estimators': 100})]
+2,init,0.693750,accuracy,0.693750,0.687500,0.693750,0.687500,[('scaler', 'minmax'), ('feature_selection', 11), ('randomtreesembedding', {'n_estimators': 100})]
+3,init,0.653125,accuracy,0.653125,0.681250,0.653125,0.681250,[('scaler', 'power'), ('feature_selection', 7), ('randomtreesembedding', {'n_estimators': 100})]
+4,init,0.668750,accuracy,0.668750,0.675000,0.668750,0.675000,[('scaler', 'power'), ('feature_selection', 9), ('randomtreesembedding', {'n_estimators': 100})]
+5,refine,0.643750,accuracy,0.643750,0.656250,0.643750,0.656250,[('scaler', 'power'), ('feature_selection', 11), ('randomtreesembedding', {'n_estimators': 100})]
+6,refine,0.693750,accuracy,0.693750,0.687500,0.693750,0.687500,[('scaler', 'robust'), ('feature_selection', 11), ('randomtreesembedding', {'n_estimators': 100})]
+7,refine,0.646875,accuracy,0.646875,0.606250,0.646875,0.606250,[('scaler', 'robust'), ('feature_selection', 3), ('randomtreesembedding', {'n_estimators': 100})]
+8,refine,0.671875,accuracy,0.671875,0.675000,0.671875,0.675000,[('scaler', 'minmax'), ('feature_selection', 5), ('randomtreesembedding', {'n_estimators': 100})]
+9,refine,0.671875,accuracy,0.671875,0.675000,0.671875,0.675000,[('scaler', 'robust'), ('feature_selection', 5), ('randomtreesembedding', {'n_estimators': 100})]
 
 Guided Cluster-Predictor Suggestion Log
 round_path,round_depth,method,rank,assigned_cluster,assigned_distance,is_good_hit,score,was_new_evaluation,point
-root,0,rf,1,1,0.196152,0,nan,0,[('scaler', 'nqt'), ('feature_selection', 11), ('randomtreesembedding', {'n_estimators': 100})]
-root,0,rf,2,0,0.186464,1,nan,0,[('scaler', 'maxabs'), ('feature_selection', 5), ('randomtreesembedding', {'n_estimators': 100})]
-root,0,rf,3,1,0.165925,0,nan,0,[('scaler', 'minmax'), ('feature_selection', 3), ('randomtreesembedding', {'n_estimators': 100})]
-root,0,rf,4,0,0.181536,1,nan,0,[('scaler', 'maxabs'), ('feature_selection', 11), ('randomtreesembedding', {'n_estimators': 100})]
-root,0,rf,5,0,0.181536,1,nan,0,[('scaler', 'minmax'), ('feature_selection', 11), ('randomtreesembedding', {'n_estimators': 100})]

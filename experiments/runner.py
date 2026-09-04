@@ -741,14 +741,14 @@ def _run_guided_ucb_fullspace_for_dataset(dataset_run, evaluator, *, random_stat
     )
 
 
-def _run_bo_for_dataset(dataset_run, evaluator, *, random_state, budget, bo_kwargs):
+def _run_bo_for_dataset(dataset_run, evaluator, *, random_state, initial_random_state, budget, bo_kwargs):
     print(f"Running BO search on dataset: {dataset_run['dataset_path']}")
-    evaluator.random_state = random_state
     evaluator.reset_caches()
     start = time.perf_counter()
     best_point, best_score, history = bayes_rf_search(
         dataset_run["search_space"], evaluator,
-        budget=budget, random_state=random_state, **bo_kwargs,
+        budget=budget, random_state=random_state,
+        initial_random_state=initial_random_state, **bo_kwargs,
     )
     runtime = time.perf_counter() - start
     return best_point, best_score, history, runtime
@@ -767,15 +767,18 @@ def _run_smac3_for_dataset(dataset_run, evaluator, *, random_state, budget):
     return best_point, best_score, history, runtime
 
 
-def _run_vanilla_bo_for_dataset(dataset_run, evaluator, *, random_state, budget, initial_sample, xi):
+def _run_vanilla_bo_for_dataset(
+    dataset_run, evaluator, *, random_state, initial_random_state,
+    budget, initial_sample, xi,
+):
     print(f"Running vanilla GP-BO search on dataset: {dataset_run['dataset_path']}")
-    evaluator.random_state = random_state
     evaluator.reset_caches()
     start = time.perf_counter()
     best_point, best_score, history = vanilla_gp_bo_search(
         dataset_run["search_space"], evaluator,
         budget=budget,
         random_state=random_state,
+        initial_random_state=initial_random_state,
         initial_sample=initial_sample,
         xi=xi,
     )
@@ -1084,7 +1087,8 @@ def run_default_experiment(
 
                 # Build evaluator once per metric with a fixed split_random_state so train/val/test are stable.
                 evaluator = _build_evaluator(
-                    metric_run, random_state=run_seeds[0], split_random_state=int(random_state),
+                    metric_run, random_state=int(random_state),
+                    split_random_state=int(random_state),
                 )
 
                 run_result_rows = []
@@ -1092,11 +1096,16 @@ def run_default_experiment(
                 all_history_sizes = []
                 all_runtime_seconds = []
                 for run_idx, run_seed in enumerate(run_seeds, start=1):
-                    print(f"[{log_label}] metric={metric} | run {run_idx}/{len(run_seeds)} seed={run_seed}")
+                    seed_label = "initial-point seed" if method in {"bo", "vanilla_bo"} else "seed"
+                    print(
+                        f"[{log_label}] metric={metric} | run {run_idx}/{len(run_seeds)} "
+                        f"{seed_label}={run_seed}"
+                    )
                     if method == "bo":
                         best_point, best_score, history, runtime = _run_bo_for_dataset(
                             metric_run, evaluator,
-                            random_state=run_seed,
+                            random_state=int(random_state),
+                            initial_random_state=run_seed,
                             budget=effective_budget,
                             bo_kwargs=effective_bo_kwargs,
                         )
@@ -1108,7 +1117,8 @@ def run_default_experiment(
                     elif method == "vanilla_bo":
                         best_point, best_score, history, runtime = _run_vanilla_bo_for_dataset(
                             metric_run, evaluator,
-                            random_state=run_seed,
+                            random_state=int(random_state),
+                            initial_random_state=run_seed,
                             budget=effective_budget,
                             initial_sample=effective_bo_initial_sample,
                             xi=vanilla_bo_xi,
@@ -1392,7 +1402,7 @@ def parse_args(argv=None):
         "--budget", "--retraining-budget",
         dest="budget",
         type=int,
-        default=None,
+        default=4,
         help=(
             "Total evaluations/retraining budget. For Guided UCB, overrides "
             "'retraining_budget' in info.json; otherwise the config value or 4 is used."
@@ -1428,9 +1438,9 @@ def parse_args(argv=None):
     parser.add_argument("--initial-per-cluster", type=int, default=2)
     parser.add_argument("--refine-clusters", type=int, default=2)
     parser.add_argument("--refine-per-cluster", type=int, default=2)
-    parser.add_argument("--ucb-c", type=float, default=0.2)
+    parser.add_argument("--ucb-c", type=float, default=1.0)
     parser.add_argument(
-        "--bo-initial-sample", type=int, default=3,
+        "--bo-initial-sample", type=int, default=2,
         help="BO-only override for initial sampled points.",
     )
     parser.add_argument("--bo-acq-beta", type=float, default=1.0)
@@ -1446,7 +1456,10 @@ def parse_args(argv=None):
             "numeric and categorical pipeline parameters separately."
         ),
     )
-    parser.add_argument("--bo-runs", type=int, default=10, help="Number of BO runs with different seeds.")
+    parser.add_argument(
+        "--bo-runs", type=int, default=10,
+        help="Number of BO runs with different initial-point seeds; model and split seeds stay fixed.",
+    )
     parser.add_argument(
         "--vanilla-bo-xi",
         type=float,

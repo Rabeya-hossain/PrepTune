@@ -1,7 +1,5 @@
 stage,score,metric_name,val_score,test_score,val_acc,test_acc,point,candidate_id,selection_reason,response_id,api_provider,api_model,reasoning_effort,api_usage,requested_sample_rows,actual_sample_rows,input_characters,sample_once,dataset_insights
-init,0.765208,accuracy,0.765208,0.610459,0.765208,0.610459,"[('imputation', 'mean'), ('scaler', 'robust'), ('woe', {'n_bins': 30, 'keep_original': True})]",,,,,,,'',,,,,
-init,0.762540,accuracy,0.762540,0.618463,0.762540,0.618463,"[('imputation', 'mean'), ('scaler', 'robust'), ('woe', {'n_bins': 40, 'keep_original': True})]",,,,,,,'',,,,,
-vanilla_bo,0.733725,accuracy,0.733725,0.599253,0.733725,0.599253,"[('imputation', 'mean'), ('scaler', 'standard'), ('woe', {'n_bins': 5, 'keep_original': True})]",,,,,,,'',,,,,
-vanilla_bo,0.778015,accuracy,0.778015,0.618463,0.778015,0.618463,"[('imputation', 'mean'), ('scaler', 'power'), ('woe', {'n_bins': 5, 'keep_original': True})]",,,,,,,'',,,,,
-vanilla_bo,0.709712,accuracy,0.709712,0.677161,0.709712,0.677161,"[('imputation', 5), ('scaler', 'power'), ('woe', {'n_bins': 5, 'keep_original': True})]",,,,,,,'',,,,,
-vanilla_bo,0.731590,accuracy,0.731590,0.586446,0.731590,0.586446,"[('imputation', 'mean'), ('scaler', 'minmax'), ('woe', {'n_bins': 5, 'keep_original': True})]",,,,,,,'',,,,,
+init,0.768410,accuracy,0.768410,0.609925,0.768410,0.609925,"[('imputation', 'mean'), ('scaler', 'robust'), ('woe', {'n_bins': 30, 'keep_original': True})]",,,,,,,'',,,,,
+init,0.762540,accuracy,0.762540,0.606724,0.762540,0.606724,"[('imputation', 'mean'), ('scaler', 'robust'), ('woe', {'n_bins': 40, 'keep_original': True})]",,,,,,,'',,,,,
+vanilla_bo,0.653682,accuracy,0.653682,0.612060,0.653682,0.612060,"[('imputation', 5), ('scaler', 'maxabs'), ('woe', {'n_bins': 30, 'keep_original': True})]",,,,,,,'',,,,,
+vanilla_bo,0.736393,accuracy,0.736393,0.606190,0.736393,0.606190,"[('imputation', 'mean'), ('scaler', 'standard'), ('woe', {'n_bins': 5, 'keep_original': True})]",,,,,,,'',,,,,

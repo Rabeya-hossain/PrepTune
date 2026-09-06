@@ -1,0 +1,16 @@
+{ "name": "vehicle", "dataset": "data/vehicle/data.csv", "label": "target", "model": ["logreg", "rf", "nn"],
+  "metric": ["acc"], "split": { "test_size": 0.2, "val_size": 0.2, "cat_imputation": "mode" },
+  "materialization_budget": 100,
+  "retraining_budget": 4,
+  "emd_threshold": 0.5,
+  "random_state": 42,
+  "pipeline": [
+    
+ {
+      "name": "outlier_cleaner",
+      "space": {
+        "method": ["ZS","IQR"],
+        "param": [2.0, 2.5, 3.0, 3.5, 4.0, 4.5, 5.0, 5.5, 6.0]
+      }
+    },
+    { "name": "scaler", "space": ["minmax","maxabs","standard","robust","quantile","nqt"] } ] }

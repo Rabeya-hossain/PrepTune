@@ -1,0 +1,45 @@
+{
+  "name": "wine_red",
+  "dataset": "data/wine_red/data.csv",
+  "label": "class",
+  "model": ["logreg"],
+  "metric": [
+    "acc"
+  ],
+  "materialization_budget": 100,
+  "retraining_budget": 4,
+  "emd_threshold": 0.3,
+  "split": {
+    "test_size": 0.2,
+    "val_size": 0.2,
+    "cat_imputation": "mode"
+  },
+  "pipeline": [
+    {
+      "name": "scaler",
+      "space": [
+        "minmax",
+        "standard",
+        "robust",
+        "power",
+        "quantile",
+        "maxabs"
+       
+      ]
+    },
+     {
+      "name":"feature_selection",
+      "space": {
+        "start": 11,
+        "stop": 3,
+        "step": -2
+      }
+    },
+    {
+      "name":"randomtreesembedding",
+      "space": {
+        "n_estimators":[100]
+      }
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+Dataset: /uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/data/madelon/data.csv
+Name: madelon
+Method: preptune
+Model: logreg
+Materialization budget: 140
+Evaluation budget: 4
+
+Metric: accuracy
+Runtime seconds: 11.723388
+Evaluations: 4
+Best validation score (accuracy): 0.628846
+Best test score (accuracy): 0.646154
+Best validation accuracy: 0.628846
+Best test accuracy: 0.646154
+Best point: [('outlier_cleaner', {'method': 'ZS', 'param': 3.0}), ('feature_selection', 5), ('scaler', 'standard')]
+History:
+1,init,0.628846,[('outlier_cleaner', {'method': 'ZS', 'param': 3.0}), ('feature_selection', 5), ('scaler', 'standard')]
+2,init,0.628846,[('outlier_cleaner', {'method': 'ZS', 'param': 3.0}), ('feature_selection', 5), ('scaler', 'maxabs')]
+3,init,0.551923,[('outlier_cleaner', {'method': 'ZS', 'param': 3.0}), ('feature_selection', 245), ('scaler', 'standard')]
+4,init,0.551923,[('outlier_cleaner', {'method': 'ZS', 'param': 4.5}), ('feature_selection', 35), ('scaler', 'standard')]

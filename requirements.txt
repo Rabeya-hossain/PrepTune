@@ -1,7 +1,0 @@
-numpy
-pandas
-POT
-scikit-learn
-
-# Optional: required by configs that use the neural-network model.
-# torch

@@ -180,10 +180,7 @@ def load_dataset_config_from_json(
             int(config["materialization_budget"])
             if "materialization_budget" in config else None
         ),
-        "retraining_budget": (
-            int(config["retraining_budget"])
-            if "retraining_budget" in config else None
-        ),
+        "budget": int(config["budget"]) if "budget" in config else None,
         "emd_threshold": (
             float(config["emd_threshold"])
             if "emd_threshold" in config else None

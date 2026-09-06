@@ -1,7 +1,0 @@
-stage,score,metric_name,val_score,test_score,val_acc,test_acc,point,candidate_id,selection_reason,response_id,api_provider,api_model,reasoning_effort,api_usage,requested_sample_rows,actual_sample_rows,input_characters,sample_once,dataset_insights
-init,0.634375,accuracy,0.634375,0.615625,0.634375,0.615625,"[('scaler', 'robust'), ('feature_selection', 5), ('randomtreesembedding', 100)]",,,,,,,'',,,,,
-init,0.615625,accuracy,0.615625,0.615625,0.615625,0.615625,"[('scaler', 'nqt'), ('feature_selection', 7), ('randomtreesembedding', 100)]",,,,,,,'',,,,,
-vanilla_bo,0.562500,accuracy,0.562500,0.590625,0.562500,0.590625,"[('scaler', 'robust'), ('feature_selection', 3), ('randomtreesembedding', 100)]",,,,,,,'',,,,,
-vanilla_bo,0.562500,accuracy,0.562500,0.590625,0.562500,0.590625,"[('scaler', 'minmax'), ('feature_selection', 3), ('randomtreesembedding', 100)]",,,,,,,'',,,,,
-vanilla_bo,0.634375,accuracy,0.634375,0.615625,0.634375,0.615625,"[('scaler', 'minmax'), ('feature_selection', 5), ('randomtreesembedding', 100)]",,,,,,,'',,,,,
-vanilla_bo,0.615625,accuracy,0.615625,0.596875,0.615625,0.596875,"[('scaler', 'minmax'), ('feature_selection', 7), ('randomtreesembedding', 100)]",,,,,,,'',,,,,

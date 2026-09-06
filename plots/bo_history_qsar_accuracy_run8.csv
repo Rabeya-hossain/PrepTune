@@ -1,7 +1,0 @@
-stage,score,metric_name,val_score,test_score,val_acc,test_acc,point
-init,0.848341,accuracy,0.848341,0.848341,0.848341,0.848341,"[('scaler', 'standard'), ('feature_selection', 29)]"
-init,0.819905,accuracy,0.819905,0.810427,0.819905,0.810427,"[('scaler', 'quantile'), ('feature_selection', 20)]"
-init,0.800948,accuracy,0.800948,0.824645,0.800948,0.824645,"[('scaler', 'robust'), ('feature_selection', 19)]"
-bo,0.838863,accuracy,0.838863,0.834123,0.838863,0.834123,"[('scaler', 'standard'), ('feature_selection', 25)]"
-bo,0.848341,accuracy,0.848341,0.829384,0.848341,0.829384,"[('scaler', 'standard'), ('feature_selection', 28)]"
-bo,0.843602,accuracy,0.843602,0.829384,0.843602,0.829384,"[('scaler', 'robust'), ('feature_selection', 28)]"

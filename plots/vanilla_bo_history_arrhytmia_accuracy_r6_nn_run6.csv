@@ -1,7 +1,0 @@
-stage,score,metric_name,val_score,test_score,val_acc,test_acc,point,candidate_id,selection_reason,response_id,api_provider,api_model,reasoning_effort,api_usage,requested_sample_rows,actual_sample_rows,input_characters,sample_once,dataset_insights
-init,0.714286,accuracy,0.714286,0.802198,0.714286,0.802198,"[('imputation', 9), ('feature_selection', 230), ('scaler', 'minmax')]",,,,,,,'',,,,,
-init,0.714286,accuracy,0.714286,0.780220,0.714286,0.780220,"[('imputation', 'median'), ('feature_selection', 50), ('scaler', 'power')]",,,,,,,'',,,,,
-vanilla_bo,0.725275,accuracy,0.725275,0.780220,0.725275,0.780220,"[('imputation', 'mean'), ('feature_selection', 270), ('scaler', 'maxabs')]",,,,,,,'',,,,,
-vanilla_bo,0.681319,accuracy,0.681319,0.813187,0.681319,0.813187,"[('imputation', 'mean'), ('feature_selection', 50), ('scaler', 'standard')]",,,,,,,'',,,,,
-vanilla_bo,0.736264,accuracy,0.736264,0.802198,0.736264,0.802198,"[('imputation', 9), ('feature_selection', 270), ('scaler', 'maxabs')]",,,,,,,'',,,,,
-vanilla_bo,0.714286,accuracy,0.714286,0.813187,0.714286,0.813187,"[('imputation', 9), ('feature_selection', 50), ('scaler', 'maxabs')]",,,,,,,'',,,,,

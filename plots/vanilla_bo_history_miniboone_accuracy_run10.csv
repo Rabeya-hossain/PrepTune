@@ -1,7 +1,0 @@
-stage,score,metric_name,val_score,test_score,val_acc,test_acc,point,candidate_id,selection_reason,response_id,api_provider,api_model,reasoning_effort,api_usage,requested_sample_rows,actual_sample_rows,input_characters,sample_once,dataset_insights
-init,0.932149,accuracy,0.932149,0.935032,0.932149,0.935032,"[('outlier_cleaner', {'method': 'ZS', 'param': 5.0}), ('scaler', 'standard')]",,,,,,,'',,,,,
-init,0.931611,accuracy,0.931611,0.934763,0.931611,0.934763,"[('outlier_cleaner', {'method': 'ZS', 'param': 3.5}), ('scaler', 'maxabs')]",,,,,,,'',,,,,
-vanilla_bo,0.931227,accuracy,0.931227,0.935532,0.931227,0.935532,"[('outlier_cleaner', {'method': 'ZS', 'param': 2.5}), ('scaler', 'standard')]",,,,,,,'',,,,,
-vanilla_bo,0.931957,accuracy,0.931957,0.934264,0.931957,0.934264,"[('outlier_cleaner', {'method': 'ZS', 'param': 3.0}), ('scaler', 'standard')]",,,,,,,'',,,,,
-vanilla_bo,0.931227,accuracy,0.931227,0.934648,0.931227,0.934648,"[('outlier_cleaner', {'method': 'ZS', 'param': 4.0}), ('scaler', 'standard')]",,,,,,,'',,,,,
-vanilla_bo,0.932149,accuracy,0.932149,0.935340,0.932149,0.935340,"[('outlier_cleaner', {'method': 'ZS', 'param': 4.5}), ('scaler', 'standard')]",,,,,,,'',,,,,

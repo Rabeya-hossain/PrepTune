@@ -1,5 +1,0 @@
-stage,score,metric_name,val_score,test_score,val_acc,test_acc,point
-init,0.570628,accuracy,0.570628,0.570502,0.570628,0.570502,"[('imputation', 'mean'), ('outlier_cleaner', {'method': 'IQR', 'param': 2.0}), ('scaler', 'robust'), ('kbins', {'n_bins': 17, 'cols': 'time_in_hospital'})]"
-init,0.573282,accuracy,0.573282,0.571829,0.573282,0.571829,"[('imputation', 'median'), ('outlier_cleaner', {'method': 'ZS', 'param': 3.0}), ('scaler', 'minmax'), ('kbins', {'n_bins': 8, 'cols': 'time_in_hospital'})]"
-vanilla_bo,0.576279,accuracy,0.576279,0.574678,0.576279,0.574678,"[('imputation', 'median'), ('outlier_cleaner', {'method': 'ZS', 'param': 2.5}), ('scaler', 'standard'), ('kbins', {'n_bins': 20, 'cols': 'time_in_hospital'})]"
-vanilla_bo,0.576279,accuracy,0.576279,0.573843,0.576279,0.573843,"[('imputation', 'median'), ('outlier_cleaner', {'method': 'ZS', 'param': 2.0}), ('scaler', 'robust'), ('kbins', {'n_bins': 20, 'cols': 'time_in_hospital'})]"

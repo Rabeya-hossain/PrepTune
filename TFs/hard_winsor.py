@@ -14,7 +14,7 @@ class HardWinsorTF(BaseTF):
     which extreme values survive, so accuracy has a narrow peak at a specific ``q``.
     This is a much finer / harsher control than DiffPrep's coarse fixed outlier
     thresholds (ZS 2/3/4, MAD 2/2.5/3, IQR 1/1.5/2), so a fine ``q`` needle is a
-    value guided_ucb's sensitivity filter locks onto but budget-limited BO/TPOT miss.
+    value PrepTune's sensitivity filter can identify.
 
     Name-preserving: column count/order unchanged (column j in -> column j out).
     Fit on train only -> no leakage. Binary / low-cardinality columns (< min_unique

@@ -1,7 +1,0 @@
-stage,score,metric_name,val_score,test_score,val_acc,test_acc,point
-init,0.931225,accuracy,0.931225,0.953337,0.931225,0.953337,"[('polynomialfeatures', {'degree': 2}), ('variance_threshold', 0.0), ('outlier_cleaner', {'method': 'iqr', 'param': 5}), ('scaler', 'robust'), ('kbins', {'n_bins': 5, 'cols': 5})]"
-init,0.939759,accuracy,0.939759,0.941796,0.939759,0.941796,"[('polynomialfeatures', {'degree': 2}), ('variance_threshold', 0.03), ('outlier_cleaner', {'method': 'iqr', 'param': 2.5}), ('scaler', 'minmax'), ('kbins', {'n_bins': 10, 'cols': 5})]"
-init,0.938253,accuracy,0.938253,0.932263,0.938253,0.932263,"[('polynomialfeatures', {'degree': 2}), ('variance_threshold', 0.05), ('outlier_cleaner', {'method': 'iqr', 'param': 3.5}), ('scaler', 'maxabs'), ('kbins', {'n_bins': 20, 'cols': 5})]"
-vanilla_bo,0.960341,accuracy,0.960341,0.961867,0.960341,0.961867,"[('polynomialfeatures', {'degree': 2}), ('variance_threshold', 0.04), ('outlier_cleaner', {'method': 'iqr', 'param': 3}), ('scaler', 'standard'), ('kbins', {'n_bins': 'none', 'cols': 5})]"
-vanilla_bo,0.940763,accuracy,0.940763,0.934772,0.940763,0.934772,"[('polynomialfeatures', {'degree': 2}), ('variance_threshold', 0.05), ('outlier_cleaner', {'method': 'iqr', 'param': 2.5}), ('scaler', 'standard'), ('kbins', {'n_bins': 20, 'cols': 5})]"
-vanilla_bo,0.952309,accuracy,0.952309,0.966382,0.952309,0.966382,"[('polynomialfeatures', {'degree': 2}), ('variance_threshold', 0.0), ('outlier_cleaner', {'method': 'iqr', 'param': 2}), ('scaler', 'minmax'), ('kbins', {'n_bins': 10, 'cols': 5})]"

@@ -1,2 +1,0 @@
-dataset,tag,metric_name,best_val_score,best_test_score,best_val_acc,best_test_acc,best_score,evaluations,best_point,runs,seeds,best_test_acc_std,runtime_seconds,avg_runtime_seconds
-/uufs/chpc.utah.edu/common/home/u1591808/Documents/HPO/data/wine_red/data.csv,wine_red,accuracy,0.634375,0.615625,0.634375,0.615625,0.634375,4,"[('scaler', 'nqt'), ('feature_selection', 11), ('randomtreesembedding', {'n_estimators': 100})]",1,[42],0.0,,

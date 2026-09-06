@@ -1,5 +1,0 @@
-stage,score,metric_name,val_score,test_score,val_acc,test_acc,point,candidate_id,selection_reason,response_id,api_provider,api_model,reasoning_effort,api_usage,requested_sample_rows,actual_sample_rows,input_characters,sample_once,dataset_insights
-init,0.696494,accuracy,0.696494,0.708487,0.696494,0.708487,"[('outlier_cleaner', {'method': 'IQR', 'param': 4.0}), ('variance_threshold', 0.2), ('feature_selection', 1410), ('scaler', 'maxabs')]",,,,,,,'',,,,,
-init,0.752768,accuracy,0.752768,0.729705,0.752768,0.729705,"[('outlier_cleaner', {'method': 'IQR', 'param': 3.0}), ('variance_threshold', 0.8), ('feature_selection', 610), ('scaler', 'robust')]",,,,,,,'',,,,,
-vanilla_bo,0.718635,accuracy,0.718635,0.692804,0.718635,0.692804,"[('outlier_cleaner', {'method': 'IQR', 'param': 2.0}), ('variance_threshold', 0.0), ('feature_selection', 1610), ('scaler', 'standard')]",,,,,,,'',,,,,
-vanilla_bo,0.744465,accuracy,0.744465,0.742620,0.744465,0.742620,"[('outlier_cleaner', {'method': 'IQR', 'param': 3.0}), ('variance_threshold', 0.8), ('feature_selection', 410), ('scaler', 'robust')]",,,,,,,'',,,,,

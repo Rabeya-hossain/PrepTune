@@ -1,7 +1,0 @@
-stage,score,metric_name,val_score,test_score,val_acc,test_acc,point
-init,0.575000,accuracy,0.575000,0.631250,0.575000,0.631250,"[('skewlog', 1.5), ('scaler', 'power'), ('polynomialfeatures', 2), ('feature_selection', 50)]"
-init,0.593750,accuracy,0.593750,0.656250,0.593750,0.656250,"[('skewlog', 2.0), ('scaler', 'power'), ('polynomialfeatures', 2), ('feature_selection', 60)]"
-init,0.553125,accuracy,0.553125,0.590625,0.553125,0.590625,"[('skewlog', 2.5), ('scaler', 'maxabs'), ('polynomialfeatures', 2), ('feature_selection', 210)]"
-vanilla_bo,0.268750,accuracy,0.268750,0.353125,0.268750,0.353125,"[('skewlog', 0.3), ('scaler', 'standard'), ('polynomialfeatures', 2), ('feature_selection', 10)]"
-vanilla_bo,0.565625,accuracy,0.565625,0.640625,0.565625,0.640625,"[('skewlog', 5.0), ('scaler', 'power'), ('polynomialfeatures', 2), ('feature_selection', 130)]"
-vanilla_bo,0.265625,accuracy,0.265625,0.359375,0.265625,0.359375,"[('skewlog', 0.3), ('scaler', 'robust'), ('polynomialfeatures', 2), ('feature_selection', 10)]"

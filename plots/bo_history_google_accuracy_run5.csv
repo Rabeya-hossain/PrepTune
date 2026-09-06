@@ -1,7 +1,0 @@
-stage,score,metric_name,val_score,test_score,val_acc,test_acc,point
-init,0.664354,accuracy,0.664354,0.647279,0.664354,0.647279,"[('skewlog', {'skew_threshold': 5.0}), ('imputation', 'median'), ('scaler', 'quantile'), ('feature_selection', 60)]"
-init,0.672359,accuracy,0.672359,0.661153,0.672359,0.661153,"[('skewlog', {'skew_threshold': 0.3}), ('imputation', 'median'), ('scaler', 'minmax'), ('feature_selection', 100)]"
-init,0.674493,accuracy,0.674493,0.667022,0.674493,0.667022,"[('skewlog', {'skew_threshold': 2.0}), ('imputation', 'mean'), ('scaler', 'standard'), ('feature_selection', 140)]"
-bo,0.675027,accuracy,0.675027,0.665955,0.675027,0.665955,"[('skewlog', {'skew_threshold': 2.0}), ('imputation', 'mean'), ('scaler', 'standard'), ('feature_selection', 130)]"
-bo,0.675027,accuracy,0.675027,0.665955,0.675027,0.665955,"[('skewlog', {'skew_threshold': 5.0}), ('imputation', 'mean'), ('scaler', 'standard'), ('feature_selection', 130)]"
-bo,0.675560,accuracy,0.675560,0.665955,0.675560,0.665955,"[('skewlog', {'skew_threshold': 5.0}), ('imputation', 'median'), ('scaler', 'standard'), ('feature_selection', 130)]"

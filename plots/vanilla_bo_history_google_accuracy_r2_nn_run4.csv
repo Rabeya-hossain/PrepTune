@@ -1,3 +1,0 @@
-stage,score,metric_name,val_score,test_score,val_acc,test_acc,point,candidate_id,selection_reason,response_id,api_provider,api_model,reasoning_effort,api_usage,requested_sample_rows,actual_sample_rows,input_characters,sample_once,dataset_insights
-init,0.636606,accuracy,0.636606,0.645678,0.636606,0.645678,"[('imputation', 3), ('scaler', 'minmax'), ('woe', {'n_bins': 10, 'keep_original': True})]",,,,,,,'',,,,,
-vanilla_bo,0.644077,accuracy,0.644077,0.639274,0.644077,0.639274,"[('imputation', 'mean'), ('scaler', 'minmax'), ('woe', {'n_bins': 10, 'keep_original': True})]",,,,,,,'',,,,,

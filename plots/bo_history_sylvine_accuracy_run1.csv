@@ -1,7 +1,0 @@
-stage,score,metric_name,val_score,test_score,val_acc,test_acc,point
-init,0.940488,accuracy,0.940488,0.937561,0.940488,0.937561,"[('scaler', 'standard'), ('polynomialfeatures', {'degree': 2}), ('feature_selection', 184)]"
-init,0.914146,accuracy,0.914146,0.921951,0.914146,0.921951,"[('scaler', 'quantile'), ('polynomialfeatures', {'degree': 3}), ('feature_selection', 88)]"
-init,0.914146,accuracy,0.914146,0.913171,0.914146,0.913171,"[('scaler', 'minmax'), ('polynomialfeatures', {'degree': 1}), ('feature_selection', 28)]"
-bo,0.943415,accuracy,0.943415,0.936585,0.943415,0.936585,"[('scaler', 'standard'), ('polynomialfeatures', {'degree': 2}), ('feature_selection', 148)]"
-bo,0.938537,accuracy,0.938537,0.938537,0.938537,0.938537,"[('scaler', 'standard'), ('polynomialfeatures', {'degree': 3}), ('feature_selection', 148)]"
-bo,0.920000,accuracy,0.920000,0.913171,0.920000,0.913171,"[('scaler', 'standard'), ('polynomialfeatures', {'degree': 1}), ('feature_selection', 124)]"

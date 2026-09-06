@@ -1,5 +1,0 @@
-stage,score,metric_name,val_score,test_score,val_acc,test_acc,point,candidate_id,selection_reason,response_id,api_provider,api_model,reasoning_effort,api_usage,requested_sample_rows,actual_sample_rows,input_characters,sample_once,dataset_insights
-init,0.572643,accuracy,0.572643,0.568046,0.572643,0.568046,"[('imputation', 'median'), ('outlier_cleaner', 5.0), ('scaler', 'power')]",,,,,,,'',,,,,
-init,0.572053,accuracy,0.572053,0.566130,0.572053,0.566130,"[('imputation', 'mode'), ('outlier_cleaner', 2.5), ('scaler', 'robust')]",,,,,,,'',,,,,
-vanilla_bo,0.570776,accuracy,0.570776,0.569962,0.570776,0.569962,"[('imputation', 'mean'), ('outlier_cleaner', 2.0), ('scaler', 'standard')]",,,,,,,'',,,,,
-vanilla_bo,0.570284,accuracy,0.570284,0.570895,0.570284,0.570895,"[('imputation', 5), ('outlier_cleaner', 2.0), ('scaler', 'quantile')]",,,,,,,'',,,,,

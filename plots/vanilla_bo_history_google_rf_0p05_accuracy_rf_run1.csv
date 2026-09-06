@@ -1,5 +1,0 @@
-stage,score,metric_name,val_score,test_score,val_acc,test_acc,point,candidate_id,selection_reason,response_id,api_provider,api_model,reasoning_effort,api_usage,requested_sample_rows,actual_sample_rows,input_characters,sample_once,dataset_insights
-init,0.721451,accuracy,0.721451,0.653682,0.721451,0.653682,"[('imputation', 'mean'), ('scaler', 'robust'), ('woe', {'n_bins': 30, 'keep_original': True})]",,,,,,,'',,,,,
-init,0.715048,accuracy,0.715048,0.659018,0.715048,0.659018,"[('imputation', 'mean'), ('scaler', 'robust'), ('woe', {'n_bins': 40, 'keep_original': True})]",,,,,,,'',,,,,
-vanilla_bo,0.715582,accuracy,0.715582,0.651014,0.715582,0.651014,"[('imputation', 5), ('scaler', 'maxabs'), ('woe', {'n_bins': 30, 'keep_original': True})]",,,,,,,'',,,,,
-vanilla_bo,0.715582,accuracy,0.715582,0.649413,0.715582,0.649413,"[('imputation', 'mean'), ('scaler', 'standard'), ('woe', {'n_bins': 5, 'keep_original': True})]",,,,,,,'',,,,,

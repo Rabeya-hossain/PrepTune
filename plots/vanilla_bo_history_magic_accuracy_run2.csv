@@ -1,7 +1,0 @@
-stage,score,metric_name,val_score,test_score,val_acc,test_acc,point
-init,0.788118,accuracy,0.788118,0.801262,0.788118,0.801262,"[('outlier_cleaner', {'method': 'ZS', 'param': 2.5}), ('scaler', 'standard'), ('kbins', {'n_bins': 'none'})]"
-init,0.822818,accuracy,0.822818,0.836225,0.822818,0.836225,"[('outlier_cleaner', {'method': 'ZS', 'param': 4.5}), ('scaler', 'minmax'), ('kbins', {'n_bins': 10})]"
-init,0.813091,accuracy,0.813091,0.819401,0.813091,0.819401,"[('outlier_cleaner', {'method': 'ZS', 'param': 2.5}), ('scaler', 'power'), ('kbins', {'n_bins': 5})]"
-vanilla_bo,0.827287,accuracy,0.827287,0.838065,0.827287,0.838065,"[('outlier_cleaner', {'method': 'ZS', 'param': 2.0}), ('scaler', 'power'), ('kbins', {'n_bins': 15})]"
-vanilla_bo,0.826236,accuracy,0.826236,0.838065,0.826236,0.838065,"[('outlier_cleaner', {'method': 'ZS', 'param': 5.0}), ('scaler', 'power'), ('kbins', {'n_bins': 20})]"
-vanilla_bo,0.827287,accuracy,0.827287,0.838065,0.827287,0.838065,"[('outlier_cleaner', {'method': 'ZS', 'param': 3.5}), ('scaler', 'power'), ('kbins', {'n_bins': 15})]"

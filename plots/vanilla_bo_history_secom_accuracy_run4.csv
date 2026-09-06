@@ -1,7 +1,0 @@
-stage,score,metric_name,val_score,test_score,val_acc,test_acc,point
-init,0.891720,accuracy,0.891720,0.914013,0.891720,0.914013,"[('imputation', 'mean'), ('feature_selection', 235), ('scaler', 'power')]"
-init,0.888535,accuracy,0.888535,0.926752,0.888535,0.926752,"[('imputation', 'mode'), ('feature_selection', 115), ('scaler', 'standard')]"
-init,0.904459,accuracy,0.904459,0.914013,0.904459,0.914013,"[('imputation', 'mode'), ('feature_selection', 235), ('scaler', 'robust')]"
-vanilla_bo,0.933121,accuracy,0.933121,0.929936,0.933121,0.929936,"[('imputation', 'mean'), ('feature_selection', 5), ('scaler', 'standard')]"
-vanilla_bo,0.933121,accuracy,0.933121,0.929936,0.933121,0.929936,"[('imputation', 'mean'), ('feature_selection', 5), ('scaler', 'robust')]"
-vanilla_bo,0.929936,accuracy,0.929936,0.929936,0.929936,0.929936,"[('imputation', 'mean'), ('feature_selection', 15), ('scaler', 'standard')]"

@@ -1,3 +1,0 @@
-stage,score,metric_name,val_score,test_score,val_acc,test_acc,point,candidate_id,selection_reason,response_id,api_provider,api_model,reasoning_effort,api_usage,requested_sample_rows,actual_sample_rows,input_characters,sample_once,dataset_insights
-init,0.723222,accuracy,0.723222,0.754927,0.723222,0.754927,"[('scaler', 'standard'), ('feature_selection', 268), ('woe', {'n_bins': 15, 'keep_original': True})]",,,,,,,'',,,,,
-vanilla_bo,0.740360,accuracy,0.740360,0.745501,0.740360,0.745501,"[('scaler', 'standard'), ('feature_selection', 188), ('woe', {'n_bins': 40, 'keep_original': True})]",,,,,,,'',,,,,

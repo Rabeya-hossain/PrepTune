@@ -1,7 +1,0 @@
-stage,score,metric_name,val_score,test_score,val_acc,test_acc,point
-init,0.876276,accuracy,0.876276,0.876824,0.876276,0.876824,"[('imputation', 'median'), ('scaler', 'quantile'), ('randomtreesembedding', {'n_estimators': 100}), ('feature_selection', 70)]"
-init,0.876824,accuracy,0.876824,0.877372,0.876824,0.877372,"[('imputation', 'mean'), ('scaler', 'standard'), ('randomtreesembedding', {'n_estimators': 100}), ('feature_selection', 60)]"
-init,0.876824,accuracy,0.876824,0.877304,0.876824,0.877304,"[('imputation', 'mean'), ('scaler', 'robust'), ('randomtreesembedding', {'n_estimators': 100}), ('feature_selection', 50)]"
-vanilla_bo,0.877030,accuracy,0.877030,0.877030,0.877030,0.877030,"[('imputation', 'mean'), ('scaler', 'standard'), ('randomtreesembedding', {'n_estimators': 100}), ('feature_selection', 10)]"
-vanilla_bo,0.877030,accuracy,0.877030,0.877030,0.877030,0.877030,"[('imputation', 'mode'), ('scaler', 'standard'), ('randomtreesembedding', {'n_estimators': 100}), ('feature_selection', 10)]"
-vanilla_bo,0.877098,accuracy,0.877098,0.877304,0.877098,0.877304,"[('imputation', 'mean'), ('scaler', 'standard'), ('randomtreesembedding', {'n_estimators': 100}), ('feature_selection', 20)]"

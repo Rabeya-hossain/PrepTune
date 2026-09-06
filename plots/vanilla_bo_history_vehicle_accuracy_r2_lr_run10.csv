@@ -1,3 +1,0 @@
-stage,score,metric_name,val_score,test_score,val_acc,test_acc,point,candidate_id,selection_reason,response_id,api_provider,api_model,reasoning_effort,api_usage,requested_sample_rows,actual_sample_rows,input_characters,sample_once,dataset_insights
-init,0.668639,accuracy,0.668639,0.652941,0.668639,0.652941,"[('outlier_cleaner', {'method': 'ZS', 'param': 5.5}), ('scaler', 'maxabs')]",,,,,,,'',,,,,
-vanilla_bo,0.751479,accuracy,0.751479,0.805882,0.751479,0.805882,"[('outlier_cleaner', {'method': 'IQR', 'param': 2.5}), ('scaler', 'robust')]",,,,,,,'',,,,,
